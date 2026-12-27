@@ -88,8 +88,9 @@ body.md-arena-on .battle-top {
   border: 1px solid rgba(148, 163, 255, .2) !important;
   border-radius: 20px !important;
   box-shadow: 0 12px 32px rgba(0, 0, 0, .32) !important;
-  backdrop-filter: blur(18px) !important;
-  -webkit-backdrop-filter: blur(18px) !important;
+  /* E3-02：保留顶栏唯一轻量毛玻璃锚点，半径降为 12px */
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
   color: #EEF2FF !important;
 }
 
@@ -263,12 +264,14 @@ body.md-arena-on #arenaHintSlot .battle-hint:disabled {
 
 /* ---------- 主对局卡片（深色玻璃容器） ---------- */
 body.md-arena-on #battleCard.battle-card {
-  background: rgba(20, 25, 49, .88) !important;
-  border: 1px solid rgba(148, 163, 255, .16) !important;
+  /* E3-02：移除大卡片 20px 毛玻璃重采样，改用 0.95 深靛底 + 径向光晕 + 1px 内边框高光 */
+  background-color: rgba(20, 25, 49, .95) !important;
+  background-image: radial-gradient(120% 90% at 50% 0%, rgba(99, 102, 241, .10), rgba(99, 102, 241, 0) 62%) !important;
+  border: 1px solid rgba(255, 255, 255, .08) !important;
   border-radius: 26px !important;
-  box-shadow: 0 24px 64px rgba(0, 0, 0, .42), inset 0 1px 0 rgba(255, 255, 255, .05) !important;
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, .42), inset 0 1px 0 rgba(255, 255, 255, .08) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
   color: #F1F5FF !important;
   width: calc(100% - 24px) !important;
   max-width: 920px !important;

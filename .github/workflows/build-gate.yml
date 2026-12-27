@@ -91,12 +91,24 @@ jobs:
       - name: Arena cold-start browser gate (E0-03)
         run: node scripts/check-arena-e2e.mjs --out=e2e-report.json
 
+      - name: Blur area budget browser gate (E3-02)
+        run: node scripts/check-blur-budget.mjs --out=blur-budget-report.json
+
       - name: Upload e2e-report.json (E0-03)
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: e2e-report
           path: e2e-report.json
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload blur-budget-report.json (E3-02)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: blur-budget-report
+          path: blur-budget-report.json
           if-no-files-found: error
           retention-days: 14
 
