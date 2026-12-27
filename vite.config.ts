@@ -45,8 +45,9 @@ function stripEnvPlaceholders() {
  * 线上表现为落到 404 兜底。所以现在反过来——tests/p1-5-color-duel.test.mjs
  * 守卫「下线页不得注册、且必须有 301 规则」，避免有人误加回来。
  *
- * 源文件与 src/pages/duel-sequence.ts 等实现暂留仓库归档（历史回归测试仍读它们），
- * 但不再进入产物、不再被索引、不再有可玩入口。
+ * E4-05（2026-12-27）起，7 款下线页根 HTML、src/pages/duel-sequence.ts 与
+ * src/pages/daily-game.ts 死源码已从仓库彻底删除（原本不进 dist，删除不改变产物）；
+ * 各下线目录仅保留 lobby/index.html 供大厅契约测试引用，由 _redirects 统一 301 到大厅。
  */
 export default defineConfig({
   plugins: [filterStage(), stripEnvPlaceholders()],

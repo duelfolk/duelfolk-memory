@@ -98,7 +98,7 @@ test('P1-10 dictVersion 与 VERSION 全站一致', () => {
   };
   walk('.');
   const withKey = htmls.filter((f) => /dictVersion:\s*\d+/.test(read(f)));
-  assert.ok(withKey.length >= 28, `应有至少 28 个 html 带 dictVersion，实际 ${withKey.length}`);
+  assert.ok(withKey.length >= 20, `E4-05 删除 7 份死 HTML 后仍应有至少 20 个存活 html 带 dictVersion，实际 ${withKey.length}`);
   for (const f of withKey) {
     const m = read(f).match(/dictVersion:\s*(\d+)/);
     assert.equal(Number(m[1]), v, `${f} 的 dictVersion 与 VERSION 不一致`);
@@ -107,7 +107,7 @@ test('P1-10 dictVersion 与 VERSION 全站一致', () => {
 
 test('P1-10 日挑战前端未被引入连击乘数', () => {
   // 服务端 kdaily.js 不在前端仓库；这里锁「前端日挑战没有加连击」的契约
-  for (const f of ['public/js/daily-teaser.mjs', 'src/pages/daily-game.ts']) {
+  for (const f of ['public/js/daily-teaser.mjs', 'public/daily/index.html']) {
     const dc = read(f);
     assert.ok(!/streakMult|STREAK_MULT/.test(dc), `${f} 不应引入连击乘数`);
   }
