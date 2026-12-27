@@ -414,6 +414,29 @@
   html[data-theme="dark"] .battle-explain b.ex-bad,html[data-theme="dark"] .battle-result .rv-badge.bad,html[data-theme="dark"] .battle-result .rv-row.is-bad b,html[data-theme="dark"] .battle-result.lose h2{color:#F87171}
   html[data-theme="dark"] .battle-result .res-chip,html[data-theme="dark"] .battle-result .res-review summary{color:#A5B4FC}
 </style>
+  <style>
+  /* E5-02 横屏紧凑舞台（844x390 / 640x360 等矮横屏）：#battleCard 左右两栏（左题干 >=14px、右 2x2 选项），不新增 arena-train.css 的 !important */
+  @media (max-height: 520px) and (orientation: landscape) {
+    body.md-arena-on #battleStage .battle-top{margin:4px auto 0;width:calc(100% - 16px);padding:3px 10px;border-radius:14px;top:4px;gap:6px}
+    body.md-arena-on #battleStage .battle-top .battle-back,
+    body.md-arena-on #battleStage .battle-top #kbdHelpBtn,
+    body.md-arena-on #battleStage .battle-top #arenaSfxBtn,
+    body.md-arena-on #battleStage .battle-top #arenaMoreBtn{width:40px;height:40px;min-height:40px}
+    body.md-arena-on #arenaHintSlot.arena-hint-slot{height:44px !important;min-height:44px;margin:2px 0 0;padding:0 8px;justify-content:flex-end}
+    body.md-arena-on #arenaHintSlot .battle-hint{min-height:40px;height:40px;padding:6px 14px}
+    body.md-arena-on #battleCard.battle-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);column-gap:10px;row-gap:4px;align-items:start;width:calc(100% - 16px);max-width:none;margin:4px auto 8px;padding:8px 10px;border-radius:16px}
+    body.md-arena-on #battleCard .battle-scores{grid-column:1;grid-row:1;margin:0;gap:6px}
+    body.md-arena-on #battleCard .battle-scores .score-card{padding:4px 8px;gap:4px}
+    body.md-arena-on #battleCard .battle-scores .av{width:22px;height:22px;font-size:12px}
+    body.md-arena-on #battleCard .battle-scores .score-val{font-size:15px}
+    body.md-arena-on #battleQuestion.battle-question{grid-column:1;grid-row:2;height:auto;min-height:0;max-height:60px;margin:0;font-size:15px;line-height:1.25}
+    body.md-arena-on #battleCard #battleBotThinking.battle-bot-thinking{grid-column:1;grid-row:3;height:20px;min-height:20px;padding:2px 4px;font-size:11px;line-height:1.2}
+    body.md-arena-on #battleOptions.battle-options{grid-column:2;grid-row:1 / span 3;gap:6px;align-self:start}
+    body.md-arena-on #battleOptions .battle-opt{height:48px;min-height:48px;padding:4px 8px;border-radius:12px;font-size:13px;gap:6px}
+    body.md-arena-on #battleCard #battleExplain{grid-column:1 / -1;grid-row:4;margin:0}
+    body.md-arena-on #battleCard #battleActions{grid-column:1 / -1;grid-row:5;margin:0}
+  }
+  </style>
 </head>
 <body>
 
