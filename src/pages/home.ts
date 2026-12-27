@@ -1,4 +1,6 @@
 import { initViewTransitions } from '../shared/view-transition';
+import { createHomeRankLoader, localizeRankName } from './home-rank.ts';
+import type { RankRow, RankSession, RankViewState } from './home-rank.ts';
 /**
  * MemoryDuel 首页 · 暖纸皮肤装配层
  * ---------------------------------------------------------------------------
@@ -9,7 +11,7 @@ import { initViewTransitions } from '../shared/view-transition';
  *   · 对战逻辑（模式切换 / 分类 / 匹配 / 房间）由 public/assets/js/home.mjs 负责，
  *     本文件不重复实现，只做皮肤层的三件事：
  *       1. 抽屉导航 + 侧栏收窄
- *       2. 真实排行榜（POST /api/md/session → GET /api/md/rank）
+ *       2. 真实排行榜（只读公开周榜，匿名绝不请求需登录的 /api/md/rank）
  *       3. 发布阶段兜底（防 CDN 缓存住带 beta 入口的旧 HTML）
  *
  * 关于 API 基址：本站 CSP 的 connect-src 只有 'self'，account/Quiz 都在同源
@@ -75,18 +77,8 @@ function bindNav(): void {
   if (mq.matches) close();
 }
 
-/* ── 3. 真实排行榜 ──────────────────────────────────────────────────── */
-interface Session {
-  pid: string;
-  token: string;
-}
-
-interface RankRow {
-  name?: string;
-  rating?: number;
-  tier?: string;
-  points?: number;
-}
+/* ── 3. 真实排行榜（E1-08：公开周榜直读，匿名绝不回退需登录的 /rank） ────────────────── */
+type Session = RankSession;
 
 const SESSION_KEY = 'md_session';
 
@@ -101,11 +93,38 @@ function readCachedSession(): Session | null {
   return null;
 }
 
-function localizeGuestName(name: string | undefined | null, lang: string): string {
-  const raw = String(name || '');
-  const m = raw.match(/^玩家(\d{4})$/);
-  if (m && lang.toLowerCase().slice(0, 2) !== 'zh') return `Player${m[1]}`;
-  return raw || 'Player';
+interface I18nLike {
+  t?: (key: string, vars?: Record<string, unknown>, lang?: unknown, fallback?: string) => string;
+  getLang?: () => string;
+}
+
+function tr(key: string, fallback: string): string {
+  const i18n = (window as unknown as { i18n?: I18nLike }).i18n;
+  try {
+    if (i18n && typeof i18n.t === 'function') {
+      const v = i18n.t(key, {}, null, fallback);
+      if (v && v !== key) return v;
+    }
+  } catch { /* noop */ }
+  return fallback;
+}
+
+function currentLang(): string {
+  const i18n = (window as unknown as { i18n?: I18nLike }).i18n;
+  try {
+    if (i18n && typeof i18n.getLang === 'function') {
+      const l = String(i18n.getLang() || '').toLowerCase().slice(0, 2);
+      if (l) return l;
+    }
+  } catch { /* noop */ }
+  return (document.documentElement.lang || 'en').toLowerCase().slice(0, 2);
+}
+
+function setBoardLabel(key: string, fallback: string): void {
+  const el = document.getElementById('lbBoardLabel');
+  if (!el) return;
+  el.setAttribute('data-i18n', key);
+  el.textContent = tr(key, fallback);
 }
 
 function rowHtml(i: number, p: RankRow): string {
@@ -124,94 +143,68 @@ function rowHtml(i: number, p: RankRow): string {
   );
 }
 
-function setBoardLabel(key: string, fallback: string): void {
-  const el = document.getElementById('lbBoardLabel');
-  if (!el) return;
-  el.setAttribute('data-i18n', key);
-  const winT = (window as unknown as { t?: (k: string, v?: unknown, l?: unknown, f?: string) => string }).t;
-  const text = typeof winT === 'function' ? winT(key, undefined, undefined, fallback) : fallback;
-  el.textContent = text || fallback;
-}
+const rankLoader = createHomeRankLoader({
+  fetchImpl: (input, init) => fetch(input, init),
+  readSession: () => readCachedSession(),
+  clearSession: () => { try { localStorage.removeItem(SESSION_KEY); } catch { /* noop */ } },
+  sleep: (ms) => new Promise((r) => setTimeout(r, ms)),
+  translate: (key, fallback) => tr(key, fallback),
+  lang: () => currentLang(),
+  onBoardLabel: (key, fallback) => setBoardLabel(key, fallback),
+  weeklyUrl: '/api/md/leaderboard/weekly?scope=global&limit=6',
+  render: (view: RankViewState) => {
+    const list = $('topRankList');
+    if (!list) return;
+    const head = document.querySelector<HTMLElement>('.ar-board-head');
 
-async function loadRank(): Promise<void> {
-  const list = $('topRankList');
-  if (!list) return;
+    if (view.kind === 'rows') {
+      if (head) head.hidden = false;
+      list.hidden = false;
+      list.innerHTML = view.rows.map((p, i) => rowHtml(i, p)).join('');
+      list.setAttribute('aria-busy', 'false');
+      list.querySelectorAll<HTMLElement>('.rank-row').forEach((el, i) => {
+        const name = localizeRankName(view.rows[i]?.name, currentLang()) || `Player ${i + 1}`;
+        const nm = el.querySelector('.rank-nm');
+        const av = el.querySelector('.rank-av');
+        if (nm) nm.textContent = name;
+        if (av) av.textContent = name.slice(0, 1).toUpperCase();
+      });
+      return;
+    }
 
-  const empty = (text: string) => {
+    // login（需登录/空榜引导）或 error（非 401 真实网络/5xx 故障）：均显示本地化文本
+    list.hidden = false;
     list.innerHTML = '';
     const div = document.createElement('div');
     div.className = 'rank-empty';
-    div.textContent = text;
+    const span = document.createElement('span');
+    span.className = view.kind === 'login' ? 'rank-login-text' : 'rank-error-text';
+    span.textContent = view.text;
+    div.appendChild(span);
+    if (view.kind === 'login') {
+      setBoardLabel('home_v3.board_weekly_label', "This week's leaders");
+      if (head) head.hidden = false;
+      const a = document.createElement('a');
+      a.className = 'btn btn-ghost rank-login-cta';
+      a.href = '/me/';
+      a.style.marginLeft = '10px';
+      a.style.padding = '4px 10px';
+      a.style.fontSize = '12px';
+      a.textContent = tr('home_v2.sign_in', 'Sign in');
+      div.appendChild(a);
+    }
     list.appendChild(div);
     list.setAttribute('aria-busy', 'false');
-  };
+  },
+});
 
-  /* W0-3 + G0-4：自动昵称名单不放首屏社会证明位；有真实自定义昵称才展示。 */
-  const isAutoName = (n: unknown) => /^(?:Player|玩家)[\s_-]?\d{3,6}$/.test(String(n || '').trim());
-  const hideEmptyBoard = () => {
-    list.hidden = true;
-    list.innerHTML = '';
-    list.setAttribute('aria-busy', 'false');
-    const head = document.querySelector<HTMLElement>('.ar-board-head');
-    if (head) head.hidden = true;
-    return true;
-  };
-
-  try {
-    const s = readCachedSession();
-    const headers: Record<string, string> = { Accept: 'application/json' };
-    if (s) {
-      headers['X-Player-ID'] = s.pid;
-      headers['X-Player-Token'] = s.token;
-    }
-    const lang = (document.documentElement.lang || 'en').slice(0, 2);
-
-    // 优先周榜（G0-1 上线后返回 entries[{name, points}]）；未上线或无真实昵称数据时回退原 rating 榜。
-    let rows: RankRow[] = [];
-    let isWeekly = false;
-    try {
-      const wRes = await fetch('/api/md/leaderboard/weekly?scope=global&limit=6', { headers });
-      if (wRes.ok) {
-        const wj = (await wRes.json()) as { ok?: boolean; data?: { entries?: RankRow[] } };
-        const entries = wj && wj.data && Array.isArray(wj.data.entries) ? wj.data.entries.slice(0, 6) : [];
-        if (entries.length && !entries.every((p) => isAutoName(p.name))) {
-          rows = entries;
-          isWeekly = true;
-        }
-      }
-    } catch {
-      /* 周榜接口未上线或网络失败：静默回退既有榜 */
-    }
-
-    if (!isWeekly) {
-      const res = await fetch('/api/md/rank?limit=6&lang=' + encodeURIComponent(lang), { headers });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const json = (await res.json()) as { ok?: boolean; data?: { list?: RankRow[] } };
-      rows = json.ok && Array.isArray(json.data?.list) ? json.data!.list!.slice(0, 6) : [];
-    }
-
-    if (!rows.length || rows.every((p) => isAutoName(p.name))) {
-      hideEmptyBoard();
-      return;
-    }
-    const head = document.querySelector<HTMLElement>('.ar-board-head');
-    if (head) head.hidden = false;
-    list.hidden = false;
-    setBoardLabel(isWeekly ? 'home_v3.board_weekly_label' : 'home_v3.board_alltime_label', isWeekly ? "This week's leaders" : 'Top by rating');
-
-    list.innerHTML = rows.map((p, i) => rowHtml(i, p)).join('');
-    list.setAttribute('aria-busy', 'false');
-    list.querySelectorAll<HTMLElement>('.rank-row').forEach((el, i) => {
-      const name = localizeGuestName(rows[i]?.name, lang) || `Player ${i + 1}`;
-      const nm = el.querySelector('.rank-nm');
-      const av = el.querySelector('.rank-av');
-      if (nm) nm.textContent = name;
-      if (av) av.textContent = name.slice(0, 1).toUpperCase();
-    });
-  } catch {
-    empty('Rankings unavailable right now.');
-  }
+async function loadRank(): Promise<void> {
+  await rankLoader.load();
 }
+
+// 语言切换/字典就绪只重绘已缓存文案，绝不重复发请求（防 E1-08 请求瀑布回归）
+window.addEventListener('i18n:change', () => rankLoader.rerenderLocalized());
+window.addEventListener('i18n:ready', () => rankLoader.rerenderLocalized());
 
 /* ── 4. Online 模式钩子（重设计交付包 README §1 的 ?mode=online 契约） ──
  * 深链 ?mode=online 预激活 Online tab；「Find an online match」CTA 点击也切到 Online。
