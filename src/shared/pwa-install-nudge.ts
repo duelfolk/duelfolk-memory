@@ -2,8 +2,21 @@
  * pwa-install-nudge.ts · T9 结算页非阻断 PWA 安装提示（MemoryDuel）
  */
 
-export const PWA_INSTALL_DISMISS_KEY = 'arena-pwa-install-dismissed-at';
-export const PWA_INSTALL_DISMISS_MS = 30 * 24 * 60 * 60 * 1000;
+import {
+  PWA_DISMISS_STORAGE_KEY,
+  PWA_DISMISS_WINDOW_MS,
+  isDismissedRecently as sharedIsDismissedRecently,
+  shouldShowInstallPrompt as sharedShouldShowInstallPrompt,
+  isIosDevice as sharedIsIosDevice,
+  isStandaloneEnv as sharedIsStandaloneEnv,
+  isProtectedInviteLanding as sharedIsProtectedInviteLanding,
+  readDismissedTimestamp as sharedReadDismissedTimestamp,
+  writeDismissedTimestamp as sharedWriteDismissedTimestamp,
+  createInstallPromptStore,
+} from '../../public/shared/install-prompt-store.ts';
+
+export const PWA_INSTALL_DISMISS_KEY = PWA_DISMISS_STORAGE_KEY;
+export const PWA_INSTALL_DISMISS_MS = PWA_DISMISS_WINDOW_MS;
 
 export type InstallLang = 'en' | 'zh' | 'ja' | 'es' | 'fr' | 'de';
 
@@ -13,31 +26,19 @@ export function normalizeInstallLang(raw: unknown): InstallLang {
 }
 
 export function isIosDevice(nav: { userAgent?: string; platform?: string; maxTouchPoints?: number } | null | undefined): boolean {
-  if (!nav) return false;
-  if (/iphone|ipad|ipod/i.test(String(nav.userAgent || ''))) return true;
-  return String(nav.platform || '') === 'MacIntel' && Number(nav.maxTouchPoints || 0) > 1;
+  return sharedIsIosDevice(nav);
 }
 
 export function isStandaloneMode(win: any): boolean {
-  if (!win) return false;
-  try { if (win.navigator && win.navigator.standalone === true) return true; } catch { /* noop */ }
-  try { return typeof win.matchMedia === 'function' && Boolean(win.matchMedia('(display-mode: standalone)').matches); } catch { return false; }
+  return sharedIsStandaloneEnv(win);
 }
 
 export function isProtectedInviteLanding(loc: { search?: string; pathname?: string } | null | undefined): boolean {
-  if (!loc) return true;
-  try {
-    const q = new URLSearchParams(String(loc.search || ''));
-    if (q.has('room') || q.has('c')) return true;
-    if (String(loc.pathname || '').startsWith('/j/')) return true;
-    if (q.get('arena') === '0') return true;
-    return false;
-  } catch { return true; }
+  return sharedIsProtectedInviteLanding(loc);
 }
 
 export function isDismissedRecently(dismissedAt: number | null | undefined, now: number, windowMs = PWA_INSTALL_DISMISS_MS): boolean {
-  if (typeof dismissedAt !== 'number' || !Number.isFinite(dismissedAt) || dismissedAt <= 0) return false;
-  return (now - dismissedAt) < windowMs;
+  return sharedIsDismissedRecently(dismissedAt, now, windowMs);
 }
 
 export interface ShouldShowInstallInput {
@@ -50,10 +51,7 @@ export interface ShouldShowInstallInput {
 }
 
 export function shouldShowInstallPrompt(input: ShouldShowInstallInput): boolean {
-  if (input.standalone || input.protectedLanding || input.installedThisSession) return false;
-  if (!(input.completedGames >= 1)) return false;
-  if (isDismissedRecently(input.dismissedAt, input.now)) return false;
-  return true;
+  return sharedShouldShowInstallPrompt(input);
 }
 
 export interface InstallNudgeCopy { message: string; actionLabel: string; closeLabel: string; regionLabel: string; }
@@ -103,26 +101,16 @@ export function getInstallNudgeCopy(langRaw: unknown, canPrompt: boolean, ios: b
 }
 
 export function readDismissedAt(storage: { getItem(k: string): string | null } | null | undefined): number | null {
-  try {
-    const raw = storage ? storage.getItem(PWA_INSTALL_DISMISS_KEY) : null;
-    if (!raw) return null;
-    const n = Number(raw);
-    return Number.isFinite(n) && n > 0 ? n : null;
-  } catch { return null; }
+  return sharedReadDismissedTimestamp(storage, PWA_INSTALL_DISMISS_KEY);
 }
 
 export function writeDismissedAt(storage: { setItem(k: string, v: string): void } | null | undefined, now: number): void {
-  try { if (storage) storage.setItem(PWA_INSTALL_DISMISS_KEY, String(now)); } catch { /* ignore */ }
+  sharedWriteDismissedTimestamp(storage, now, PWA_INSTALL_DISMISS_KEY);
 }
 
 export interface PwaResultHost { container: HTMLElement; appendTarget: HTMLElement; }
 export interface PwaInstallNudgeOptions { win?: Window; doc?: Document; variant?: 'dark' | 'light'; resolveHost?: (doc: Document) => PwaResultHost | null; }
 export interface PwaInstallNudgeHandle { refresh(): void; isShown(): boolean; hasDeferredPrompt(): boolean; destroy(): void; }
-
-interface DeferredInstallPrompt extends Event {
-  prompt(): Promise<unknown> | unknown;
-  userChoice?: Promise<{ outcome?: string }>;
-}
 
 const instanceMap = new WeakMap<Window, PwaInstallNudgeHandle>();
 
@@ -195,13 +183,12 @@ export function initPwaInstallNudge(opts: PwaInstallNudgeOptions = {}): PwaInsta
 
   const variant = opts.variant || 'dark';
   const resolveHost = opts.resolveHost || ((d: Document) => defaultMResolveHost(d, win));
-  let deferred: DeferredInstallPrompt | null = null;
+  const store = createInstallPromptStore();
   let installedThisSession = false;
   let completedGames = 0;
   let banner: HTMLElement | null = null;
   let msgEl: HTMLElement | null = null;
   let installBtn: HTMLButtonElement | null = null;
-  let promptBusy = false;
   let destroyed = false;
   let scheduled = false;
   let lastAppendTarget: HTMLElement | null = null;
@@ -222,7 +209,7 @@ export function initPwaInstallNudge(opts: PwaInstallNudgeOptions = {}): PwaInsta
 
   const syncTexts = (): void => {
     if (!banner || !msgEl) return;
-    const copy = getInstallNudgeCopy(currentLang(), Boolean(deferred), isIosDevice(win.navigator));
+    const copy = getInstallNudgeCopy(currentLang(), store.hasDeferred(), isIosDevice(win.navigator));
     if (msgEl.textContent !== copy.message) msgEl.textContent = copy.message;
     if (banner.getAttribute('aria-label') !== copy.regionLabel) banner.setAttribute('aria-label', copy.regionLabel);
     if (installBtn && installBtn.textContent !== copy.actionLabel) installBtn.textContent = copy.actionLabel;
@@ -231,15 +218,14 @@ export function initPwaInstallNudge(opts: PwaInstallNudgeOptions = {}): PwaInsta
   };
 
   const runInstall = async (): Promise<void> => {
-    if (!deferred || promptBusy || destroyed) return;
-    promptBusy = true;
-    const ev = deferred;
-    deferred = null;
+    if (destroyed) return;
+    const ev = store.consume();
+    if (!ev) return;
     try {
       await ev.prompt();
       if (ev.userChoice) await ev.userChoice;
     } catch { /* ignore */ } finally {
-      promptBusy = false;
+      store.release();
       removeBanner();
       refreshWithCompletion();
     }
@@ -253,7 +239,7 @@ export function initPwaInstallNudge(opts: PwaInstallNudgeOptions = {}): PwaInsta
     const msg = doc!.createElement('span');
     msg.className = 'pwa-nudge-msg';
     root.appendChild(msg);
-    if (deferred) {
+    if (store.hasDeferred()) {
       const btn = doc!.createElement('button');
       btn.type = 'button';
       btn.className = 'pwa-nudge-install';
@@ -292,7 +278,7 @@ export function initPwaInstallNudge(opts: PwaInstallNudgeOptions = {}): PwaInsta
     });
     if (!show) { if (banner) removeBanner(); return; }
     if (banner && banner.isConnected && lastAppendTarget === host.appendTarget && msgEl) {
-      const needBtn = Boolean(deferred);
+      const needBtn = store.hasDeferred();
       if (needBtn === Boolean(installBtn)) { syncTexts(); return; }
     }
     removeBanner();
@@ -314,8 +300,8 @@ export function initPwaInstallNudge(opts: PwaInstallNudgeOptions = {}): PwaInsta
     refresh();
   };
 
-  const onBeforeInstall = (e: Event): void => { e.preventDefault(); deferred = e as DeferredInstallPrompt; schedule(); };
-  const onAppInstalled = (): void => { installedThisSession = true; deferred = null; schedule(); };
+  const onBeforeInstall = (e: Event): void => { try { e.preventDefault(); } catch { /* noop */ } store.capture(e); schedule(); };
+  const onAppInstalled = (): void => { installedThisSession = true; store.markInstalled(); schedule(); };
   const onLang = (): void => { syncTexts(); schedule(); };
 
   win.addEventListener('beforeinstallprompt', onBeforeInstall);
@@ -339,7 +325,7 @@ export function initPwaInstallNudge(opts: PwaInstallNudgeOptions = {}): PwaInsta
   const handle: PwaInstallNudgeHandle = {
     refresh: refreshWithCompletion,
     isShown: () => Boolean(banner && banner.isConnected),
-    hasDeferredPrompt: () => Boolean(deferred),
+    hasDeferredPrompt: () => store.hasDeferred(),
     destroy: () => {
       if (destroyed) return;
       destroyed = true;
