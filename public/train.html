@@ -177,7 +177,9 @@
   .score-card.bot{flex-direction:row-reverse; text-align:right}
   .score-card .av{width:42px; height:42px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:700; color:#fff; font-size:16px; font-family:var(--disp); flex:none}
   .score-card .av.you{background:var(--indigo)}
-  .score-card .av.ai{background:var(--rival); font-size:20px}
+  .score-card .av.ai{background:rgba(56,189,248,.14); color:#7DD3FC; font-size:20px; border:1px solid rgba(56,189,248,.38)}
+  .score-card .av.ai svg{width:22px; height:22px; display:block}
+  .bot-think-dot{display:inline-block; width:8px; height:8px; border-radius:50%; background:#38BDF8; margin-right:8px; vertical-align:middle}
   .score-meta{min-width:0}
   .score-name{font-size:13px; color:var(--mute); font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
   .score-val{font-family:var(--mono); font-weight:700; font-size:24px; color:var(--ink); line-height:1.1}
@@ -206,9 +208,14 @@
   .battle-opt.wrong .opt-letter{background:var(--red); color:#fff}
   /* 2026-11-04 服务端权威对决：逐题不泄题，只标「你的选择 / 对手选择」 */
   .battle-opt.picked{border-color:var(--indigo); background:var(--indigo-soft)}
-  .battle-opt.bot-pick{box-shadow:inset 0 0 0 2px var(--rival)}
+  .battle-opt.bot-pick{border:1.5px dashed rgba(56,189,248,.85); background:rgba(14,165,233,.10); box-shadow:none}
+  .bot-pick-tag{position:absolute; top:-8px; right:10px; z-index:2; display:inline-flex; align-items:center; font:800 10px/1 var(--mono, monospace); letter-spacing:.05em; color:#7DD3FC; background:#0B2B40; border:1px dashed rgba(56,189,248,.75); border-radius:6px; padding:4px 6px; pointer-events:none}
   .battle-opt.hint-excluded{opacity:.38; text-decoration:line-through}
-  .battle-hint{background:transparent; color:var(--indigo-deep); border:1px dashed var(--indigo); font-size:13px; padding:10px 14px}
+  .battle-hint{min-height:44px; background:transparent; color:var(--indigo-deep); border:1px solid var(--indigo); border-radius:12px; font-size:13px; padding:6px 14px}
+  .battle-hint:focus-visible{outline:3px solid var(--indigo); outline-offset:2px}
+  .battle-hint-copy{display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:1px; line-height:1.15}
+  .battle-hint-main{font-weight:700}
+  .battle-hint-sub{font-size:10.5px; font-weight:600; opacity:.85}
   .battle-hint:disabled{opacity:.45; cursor:default}
   .battle-result .res-meta{display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin:12px 0}
   .battle-result .res-chip{background:var(--indigo-soft); color:var(--indigo-deep); border-radius:999px; padding:6px 12px; font-size:13px; font-weight:700}
@@ -452,13 +459,13 @@
             <div class="score-name" id="battleBotName">AI</div>
             <div class="score-val" id="battleBotScore">0</div>
           </div>
-          <span class="av ai">🤖</span>
+          <span class="av ai" aria-hidden="true"><svg class="ai-avatar-svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="16" height="13" rx="3.5"/><path d="M12 7V3.5M9 3.5h6M8.5 13h.01M15.5 13h.01M9.5 16.5h5"/></svg></span>
         </div>
       </div>
       <div class="battle-question" id="battleQuestion"><span class="sk-qline"></span><span class="sk-qline"></span><span class="sk-qline sk-w60"></span></div>
       <div class="battle-options" id="battleOptions"><button type="button" class="battle-opt sk-opt" disabled aria-hidden="true" tabindex="-1"><span class="opt-letter sk-letter"></span><kbd class="opt-num" aria-hidden="true">1</kbd><span class="sk-opt-text"></span></button><button type="button" class="battle-opt sk-opt" disabled aria-hidden="true" tabindex="-1"><span class="opt-letter sk-letter"></span><kbd class="opt-num" aria-hidden="true">2</kbd><span class="sk-opt-text"></span></button><button type="button" class="battle-opt sk-opt" disabled aria-hidden="true" tabindex="-1"><span class="opt-letter sk-letter"></span><kbd class="opt-num" aria-hidden="true">3</kbd><span class="sk-opt-text"></span></button><button type="button" class="battle-opt sk-opt" disabled aria-hidden="true" tabindex="-1"><span class="opt-letter sk-letter"></span><kbd class="opt-num" aria-hidden="true">4</kbd><span class="sk-opt-text"></span></button></div>
       <div class="battle-explain" id="battleExplain" role="status" aria-live="polite"></div>
-      <div class="battle-bot-thinking" id="battleBotThinking" data-i18n="train.bot_thinking">🤖 Bot is thinking…</div>
+      <div class="battle-bot-thinking" id="battleBotThinking"><span class="bot-think-dot" aria-hidden="true"></span><span class="bot-think-label" id="battleBotThinkingText">Bot is thinking…</span></div>
       <div class="battle-actions" id="battleActions"></div>
     </div>
   </div>
