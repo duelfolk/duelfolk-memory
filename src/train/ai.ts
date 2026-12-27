@@ -14,6 +14,7 @@ import { mdApi } from './net.ts';
 import { renderOptionsHtml, bindOptionButtons, showError, showStreakToast, revealHeadFor } from './render.ts';
 import { buildResultActionsHtml, bindResultActions, closeResultCardModal } from './result.ts';
 import { botThinkingLabel, buildHintLabels } from './battle-visuals.ts';
+import { setTrainPhase } from './phase.ts';
 import type { BattleState, BotStep, QuestionItem, StartBattleCfg } from './types.ts';
 
 let B: BattleState = createBattleState();
@@ -45,7 +46,7 @@ function setBotThinkingVisible(on: boolean): void {
   syncBotThinkingLabel();
   const el = document.getElementById('battleBotThinking');
   if (!el) return;
-  el.style.display = on ? 'block' : 'none';
+  // E2-02：仅切 class，由 CSS（arena visibility 轨道 / 非 arena display）接管显隐
   el.classList.toggle('is-on', on);
 }
 
@@ -202,6 +203,7 @@ function questionTextAndOptions(q: QuestionItem, lang: string): { text: string; 
 }
 
 function renderSkeletonIntoCard(): void {
+  setTrainPhase('loading');
   const card = document.getElementById('battleCard');
   if (card) { card.classList.add('is-skeleton'); card.setAttribute('aria-busy', 'true'); }
   $id('battleQuestion').innerHTML = SKELETON_QUESTION_HTML;
@@ -297,6 +299,7 @@ function nextQuestion(): void {
     void refillLangQueue(lang);
   }
 
+  setTrainPhase('question');
   const q = B.questions[B.idx];
   const { text, options } = questionTextAndOptions(q, lang);
   const card = document.getElementById('battleCard');
@@ -327,7 +330,7 @@ function startTimer(): void {
     const elapsed = Date.now() - timerStart;
     const left = Math.max(0, PER_QUESTION_MS - elapsed);
     const pct = (left / PER_QUESTION_MS) * 100;
-    fill.style.width = pct + '%';
+    fill.style.setProperty('--progress', pct + '%');
     val.textContent = String(Math.ceil(left / 1000));
     if (left <= 0) {
       if (battleTimer) clearInterval(battleTimer);
@@ -420,6 +423,7 @@ function paintReveal(r: any): void {
   ex.innerHTML = head + (r.explain
     ? '<div class="ex-text">' + escHtml(String(r.explain)) + '</div>' : '');
   ex.classList.add('show');
+  setTrainPhase('reveal');
 
   /* P1-10：连对 3 题起飘火，服务端揭晓与本地降级共用同一入口 */
   const stk = Number(r.streak) || 0;
@@ -445,10 +449,7 @@ function renderHintButton(): void {
   const btn = document.createElement('button');
   btn.className = 'btn battle-hint';
   btn.setAttribute('type', 'button');
-  btn.style.display = 'inline-flex';
-  btn.style.alignItems = 'center';
-  btn.style.justifyContent = 'center';
-  btn.style.gap = '8px';
+  // E2-02：布局（inline-flex / 居中 / 8px 间距）统一由 CSS .battle-hint.btn 提供
   btn.innerHTML = '<svg class="hint-svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>';
   const labels = buildHintLabels(T('duel.hint', 'Hint'), T('duel.coins', 'coins'), Number(B.hintCost) || 0, Math.max(0, B.hintMax - B.hintUsed));
   btn.setAttribute('aria-label', labels.aria);
@@ -598,6 +599,7 @@ function renderResult(r: any): void {
     });
   }
   B = battleReducer(B, { type: 'SHOW_RESULT' });
+  setTrainPhase('result');
   const title = outcome === 'win' ? T('battle.you_win', '🎉 You win!') :
                 outcome === 'lose' ? T('battle.you_lose', '😔 You lose. Try again!') :
                 T('battle.draw', '🤝 Draw!');
@@ -641,7 +643,7 @@ export function restartAiBattle(): void {
   const fb = document.getElementById('battleFinalBadge');
   if (fb) fb.classList.remove('on');
   const tf = document.getElementById('battleTimerFill');
-  if (tf) tf.style.width = '100%';
+  if (tf) tf.style.setProperty('--progress', '100%');
   const tv = document.getElementById('battleTimerVal');
   if (tv) tv.textContent = String(Math.ceil(PER_QUESTION_MS / 1000));
   setBotThinkingVisible(false);

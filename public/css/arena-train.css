@@ -14,9 +14,9 @@ body.md-arena-on {
   margin: 0 !important;
   padding: 0 !important;
   background: #0B0E1E !important;
-  overflow: hidden;
-  -webkit-tap-highlight-color: transparent;
-  overscroll-behavior: none;
+  overflow: hidden !important;
+  -webkit-tap-highlight-color: transparent !important;
+  overscroll-behavior: none !important;
 }
 
 /* 对局沉浸态隐藏外围站点导航与侧栏，舞台聚焦答题 */
@@ -28,87 +28,87 @@ body.md-arena-on .sb-mask,
 body.md-arena-on .sb-edge-handle,
 body.md-arena-on #lang-switcher,
 body.md-arena-on .mobile-topbar {
-  display: none !important;
+  display: none;
 }
 
 body.md-arena-on .sb-main {
-  margin: 0 !important;
-  padding: 0 !important;
-  width: 100% !important;
-  min-height: 0 !important;
-  transform: none !important;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 0;
+  transform: none;
 }
 
 /* ---------- 舞台画布 ---------- */
 body.md-arena-on #battleStage.battle-stage {
-  position: fixed !important;
-  inset: 0 !important;
-  z-index: 1000 !important;
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
   display: none;
-  flex-direction: column !important;
-  align-items: center !important;
-  background-color: #0B0E1E !important;
+  flex-direction: column;
+  align-items: center;
+  background-color: #0B0E1E;
   background-image:
     radial-gradient(circle at 18% 12%, rgba(99, 102, 241, .22) 0, transparent 46%),
-    radial-gradient(circle at 86% 82%, rgba(255, 107, 92, .11) 0, transparent 42%) !important;
-  background-size: 100% 100%, 100% 100% !important;
+    radial-gradient(circle at 86% 82%, rgba(255, 107, 92, .11) 0, transparent 42%);
+  background-size: 100% 100%, 100% 100%;
   background-attachment: scroll;
-  color: #F1F5FF !important;
-  font-family: var(--md-ui, 'Sora', system-ui, sans-serif) !important;
-  overflow-y: auto !important;
-  overflow-x: hidden !important;
-  min-height: 100vh !important;
-  min-height: 100dvh !important;
-  padding: 0 env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px) !important;
+  color: #F1F5FF;
+  font-family: var(--md-ui, 'Sora', system-ui, sans-serif);
+  overflow-y: auto;
+  overflow-x: hidden;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 0 env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
   -webkit-overflow-scrolling: touch;
   color-scheme: dark;
 }
 
 body.md-arena-on #battleStage.battle-stage.active {
-  display: flex !important;
+  display: flex;
 }
 
 /* E3-01：底部始终预留固定 80px 槽位，不再用 :has(.duel-consent) 随胶囊挂载/移除切换内边距引起位移 */
 body.md-arena-on #battleStage.battle-stage {
-  padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px)) !important;
+  padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px));
 }
 
 /* ---------- 顶部 HUD 条（sticky 毛玻璃） ---------- */
 body.md-arena-on .battle-top {
-  position: sticky !important;
-  top: calc(8px + env(safe-area-inset-top, 0px)) !important;
-  z-index: 10 !important;
-  width: calc(100% - 24px) !important;
-  max-width: 920px !important;
-  margin: calc(8px + env(safe-area-inset-top, 0px)) auto 0 !important;
-  padding: 9px 12px !important;
-  gap: 8px !important;
-  flex-wrap: nowrap !important;
-  background: rgba(22, 27, 52, .82) !important;
-  border: 1px solid rgba(148, 163, 255, .2) !important;
-  border-radius: 20px !important;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, .32) !important;
+  position: sticky;
+  top: calc(8px + env(safe-area-inset-top, 0px));
+  z-index: 10;
+  width: calc(100% - 24px);
+  max-width: 920px;
+  margin: calc(8px + env(safe-area-inset-top, 0px)) auto 0;
+  padding: 9px 12px;
+  gap: 8px;
+  flex-wrap: nowrap;
+  background: rgba(22, 27, 52, .82);
+  border: 1px solid rgba(148, 163, 255, .2);
+  border-radius: 20px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, .32);
   /* E3-02：保留顶栏唯一轻量毛玻璃锚点，半径降为 12px */
   backdrop-filter: blur(12px) !important;
-  -webkit-backdrop-filter: blur(12px) !important;
-  color: #EEF2FF !important;
+  -webkit-backdrop-filter: blur(12px);
+  color: #EEF2FF;
 }
 
 body.md-arena-on .battle-top .battle-back {
   flex: none;
   width: 36px;
   height: 36px;
-  padding: 0 !important;
-  border-radius: 12px !important;
+  padding: 0;
+  border-radius: 12px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 24px !important;
-  line-height: 1 !important;
-  color: #E0E7FF !important;
+  font-size: 24px;
+  line-height: 1;
+  color: #E0E7FF;
   background: rgba(255, 255, 255, .06);
   border: 1px solid rgba(148, 163, 255, .22);
-  text-decoration: none !important;
+  text-decoration: none;
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
 }
@@ -120,13 +120,13 @@ body.md-arena-on .battle-top .battle-back:hover {
 }
 
 body.md-arena-on .battle-top .battle-pill {
-  background: rgba(99, 102, 241, .18) !important;
-  color: #C7D2FE !important;
-  border: 1px solid rgba(129, 140, 248, .3) !important;
-  border-radius: 999px !important;
-  font-size: 12.5px !important;
-  font-weight: 600 !important;
-  padding: 5px 11px !important;
+  background: rgba(99, 102, 241, .18);
+  color: #C7D2FE;
+  border: 1px solid rgba(129, 140, 248, .3);
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 5px 11px;
   max-width: min(38vw, 280px);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -134,9 +134,9 @@ body.md-arena-on .battle-top .battle-pill {
 }
 
 body.md-arena-on .battle-top #classroomPill {
-  background: rgba(16, 185, 129, .16) !important;
-  color: #6EE7B7 !important;
-  border-color: rgba(16, 185, 129, .35) !important;
+  background: rgba(16, 185, 129, .16);
+  color: #6EE7B7;
+  border-color: rgba(16, 185, 129, .35);
 }
 
 body.md-arena-on .battle-top .battle-spacer {
@@ -147,12 +147,12 @@ body.md-arena-on .battle-top .battle-spacer {
 body.md-arena-on .kbd-help-btn,
 body.md-arena-on .arena-sfx-btn {
   flex: none;
-  width: 36px !important;
-  height: 36px !important;
-  border-radius: 12px !important;
-  border: 1px solid rgba(148, 163, 255, .22) !important;
-  background: rgba(255, 255, 255, .06) !important;
-  color: #E0E7FF !important;
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  border: 1px solid rgba(148, 163, 255, .22);
+  background: rgba(255, 255, 255, .06);
+  color: #E0E7FF;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -170,51 +170,51 @@ body.md-arena-on .arena-sfx-btn:hover {
 }
 
 body.md-arena-on .arena-sfx-btn[aria-pressed="false"] {
-  color: #94A3B8 !important;
+  color: #94A3B8;
 }
 
 body.md-arena-on .battle-top .battle-round {
-  font-family: var(--mono, 'JetBrains Mono', monospace) !important;
-  color: #B6C2E2 !important;
-  font-size: 12.5px !important;
+  font-family: var(--mono, 'JetBrains Mono', monospace);
+  color: #B6C2E2;
+  font-size: 12.5px;
   white-space: nowrap;
 }
 
 body.md-arena-on .battle-top .battle-round b {
-  color: #A5B4FC !important;
-  font-size: 16px !important;
+  color: #A5B4FC;
+  font-size: 16px;
 }
 
 body.md-arena-on .battle-top .battle-final {
-  color: #FFF7ED !important;
-  background: linear-gradient(135deg, #D97706, #EA580C) !important;
+  color: #FFF7ED;
+  background: linear-gradient(135deg, #D97706, #EA580C);
 }
 
 body.md-arena-on .battle-timer {
-  gap: 8px !important;
+  gap: 8px;
 }
 
 body.md-arena-on .battle-timer .timer-val {
-  color: #FCD34D !important;
-  font-size: 15px !important;
-  font-weight: 700 !important;
+  color: #FCD34D;
+  font-size: 15px;
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
-  min-width: 24px !important;
+  min-width: 24px;
 }
 
 body.md-arena-on .battle-timer .timer-bar {
-  width: 84px !important;
-  height: 7px !important;
-  background: rgba(255, 255, 255, .12) !important;
-  border-radius: 999px !important;
+  width: 84px;
+  height: 7px;
+  background: rgba(255, 255, 255, .12);
+  border-radius: 999px;
 }
 
 body.md-arena-on .battle-timer .timer-fill {
-  background: linear-gradient(90deg, #F59E0B, #818CF8) !important;
+  background: linear-gradient(90deg, #F59E0B, #818CF8);
 }
 
 body.md-arena-on .battle-timer .timer-fill.warn {
-  background: #EF4444 !important;
+  background: #EF4444;
 }
 
 /* ---------- 提示按钮专用槽（远离 2×2 选项，位于记分板上方） ---------- */
@@ -226,8 +226,8 @@ body.md-arena-on #arenaHintSlot.arena-hint-slot {
   width: 100%;
   max-width: 920px;
   height: 48px !important;
-  min-height: 48px !important;
-  margin: 8px auto 0 !important;
+  min-height: 48px;
+  margin: 8px auto 0;
   padding: 0 12px;
   box-sizing: border-box;
   flex: none;
@@ -238,16 +238,16 @@ body.md-arena-on #arenaHintSlot[hidden] {
 }
 
 body.md-arena-on #arenaHintSlot .battle-hint {
-  background: rgba(251, 191, 36, .10) !important;
-  color: #FCD34D !important;
-  border: 1px solid rgba(251, 191, 36, .34) !important;
-  border-radius: 999px !important;
-  font-size: 12.5px !important;
-  font-weight: 600 !important;
-  line-height: 1.3 !important;
-  min-height: 36px !important;
-  padding: 7px 14px !important;
-  box-shadow: none !important;
+  background: rgba(251, 191, 36, .10);
+  color: #FCD34D;
+  border: 1px solid rgba(251, 191, 36, .34);
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.3;
+  min-height: 36px;
+  padding: 7px 14px;
+  box-shadow: none;
   touch-action: manipulation;
 }
 
@@ -266,151 +266,151 @@ body.md-arena-on #arenaHintSlot .battle-hint:disabled {
 body.md-arena-on #battleCard.battle-card {
   /* E3-02：移除大卡片 20px 毛玻璃重采样，改用 0.95 深靛底 + 径向光晕 + 1px 内边框高光 */
   background-color: rgba(20, 25, 49, .95) !important;
-  background-image: radial-gradient(120% 90% at 50% 0%, rgba(99, 102, 241, .10), rgba(99, 102, 241, 0) 62%) !important;
-  border: 1px solid rgba(255, 255, 255, .08) !important;
-  border-radius: 26px !important;
-  box-shadow: 0 24px 64px rgba(0, 0, 0, .42), inset 0 1px 0 rgba(255, 255, 255, .08) !important;
+  background-image: radial-gradient(120% 90% at 50% 0%, rgba(99, 102, 241, .10), rgba(99, 102, 241, 0) 62%);
+  border: 1px solid rgba(255, 255, 255, .08);
+  border-radius: 26px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, .42), inset 0 1px 0 rgba(255, 255, 255, .08);
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
-  color: #F1F5FF !important;
-  width: calc(100% - 24px) !important;
-  max-width: 920px !important;
-  margin: 12px auto 26px !important;
-  padding: 20px 22px 22px !important;
+  color: #F1F5FF;
+  width: calc(100% - 24px);
+  max-width: 920px;
+  margin: 12px auto 26px;
+  padding: 20px 22px 22px;
   box-sizing: border-box;
 }
 
 body.md-arena-on #olWaitingCard.battle-card {
-  background: rgba(20, 25, 49, .92) !important;
-  border: 1px solid rgba(148, 163, 255, .18) !important;
-  border-radius: 26px !important;
-  box-shadow: 0 24px 64px rgba(0, 0, 0, .42) !important;
-  color: #F1F5FF !important;
-  width: calc(100% - 24px) !important;
-  max-width: 920px !important;
-  margin: 12px auto 26px !important;
-  padding: 20px 22px 22px !important;
+  background: rgba(20, 25, 49, .92);
+  border: 1px solid rgba(148, 163, 255, .18);
+  border-radius: 26px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, .42);
+  color: #F1F5FF;
+  width: calc(100% - 24px);
+  max-width: 920px;
+  margin: 12px auto 26px;
+  padding: 20px 22px 22px;
   box-sizing: border-box;
 }
 
 body.md-arena-on #olWaitingCard h2,
 body.md-arena-on #olWaitingCard h3,
 body.md-arena-on #olWaitingCard p {
-  color: #EEF2FF !important;
+  color: #EEF2FF;
 }
 
 /* 内联浅底文字色（错误说明 #5b6079 / 错误标题 #dc2626）在深玻璃底提亮到 AA */
 body.md-arena-on #battleCard p[style*="#5b6079"] {
-  color: #CBD5E1 !important;
+  color: #CBD5E1;
 }
 body.md-arena-on #battleCard h2[style*="#dc2626"] {
-  color: #F87171 !important;
+  color: #F87171;
 }
 
 /* ---------- 比分板（纯 JS 更新数字，无 data-i18n） ---------- */
 body.md-arena-on .battle-scores {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) !important;
-  gap: 10px !important;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 10px;
   align-items: center;
-  margin-bottom: 14px !important;
+  margin-bottom: 14px;
 }
 
 body.md-arena-on .score-card {
-  background: rgba(255, 255, 255, .045) !important;
-  border: 1px solid rgba(255, 255, 255, .09) !important;
-  border-radius: 18px !important;
-  padding: 10px 14px !important;
+  background: rgba(255, 255, 255, .045);
+  border: 1px solid rgba(255, 255, 255, .09);
+  border-radius: 18px;
+  padding: 10px 14px;
   min-width: 0;
-  gap: 10px !important;
+  gap: 10px;
 }
 
 body.md-arena-on .score-card.you {
-  background: rgba(79, 70, 229, .2) !important;
-  border-color: rgba(129, 140, 248, .42) !important;
+  background: rgba(79, 70, 229, .2);
+  border-color: rgba(129, 140, 248, .42);
 }
 
 body.md-arena-on .score-card.bot {
-  background: rgba(255, 107, 92, .13) !important;
-  border-color: rgba(255, 107, 92, .3) !important;
+  background: rgba(255, 107, 92, .13);
+  border-color: rgba(255, 107, 92, .3);
 }
 
 body.md-arena-on .score-card .av {
-  width: 38px !important;
-  height: 38px !important;
-  font-size: 15px !important;
+  width: 38px;
+  height: 38px;
+  font-size: 15px;
 }
 
 body.md-arena-on .score-card .av.you {
-  background: #4F46E5 !important;
-  color: #FFFFFF !important;
+  background: #4F46E5;
+  color: #FFFFFF;
 }
 
 body.md-arena-on .score-card .av.ai {
-  background: #E2493B !important;
-  color: #FFFFFF !important;
+  background: #E2493B;
+  color: #FFFFFF;
 }
 
 body.md-arena-on .score-name {
-  color: #B6C2E2 !important;
-  font-size: 12.5px !important;
+  color: #B6C2E2;
+  font-size: 12.5px;
 }
 
 body.md-arena-on .score-val {
-  color: #FFFFFF !important;
-  font-size: 25px !important;
-  font-weight: 700 !important;
+  color: #FFFFFF;
+  font-size: 25px;
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
 
 body.md-arena-on .vs-badge {
-  background: rgba(99, 102, 241, .24) !important;
-  color: #E0E7FF !important;
+  background: rgba(99, 102, 241, .24);
+  color: #E0E7FF;
   border: 1px solid rgba(129, 140, 248, .35);
-  padding: 7px 13px !important;
-  font-size: 12px !important;
+  padding: 7px 13px;
+  font-size: 12px;
 }
 
 body.md-arena-on .battle-bot-thinking {
-  color: #A5B4FC !important;
-  font-style: normal !important;
+  color: #A5B4FC;
+  font-style: normal;
 }
 
 /* E3-01：AI 思考提示常驻固定高度轨道，仅用 visibility 显隐，避免 41px 卡片高度突变 */
 body.md-arena-on #battleCard .battle-bot-thinking {
-  display: block !important;
+  display: block;
   visibility: hidden;
-  height: 40px !important;
-  min-height: 40px !important;
-  box-sizing: border-box !important;
-  padding: 10px 12px !important;
-  margin: 0 !important;
-  font-size: 13px !important;
-  line-height: 20px !important;
-  white-space: nowrap !important;
-  overflow: hidden !important;
-  text-overflow: ellipsis !important;
+  height: 40px;
+  min-height: 40px;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  margin: 0;
+  font-size: 13px;
+  line-height: 20px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 body.md-arena-on #battleCard .battle-bot-thinking.is-on {
-  visibility: visible !important;
+  visibility: visible;
 }
 
 /* ---------- 题干 ---------- */
 /* E3-01：题干恒定预留 3 行轨道（line-height 1.32），超长题在固定高度内裁切，骨架与实题外框同高 */
 body.md-arena-on .battle-question {
-  color: #F8FAFF !important;
-  font-family: var(--disp, 'Space Grotesk', sans-serif) !important;
-  font-weight: 700 !important;
-  font-size: clamp(19px, 2.5vw, 27px) !important;
-  line-height: 1.32 !important;
+  color: #F8FAFF;
+  font-family: var(--disp, 'Space Grotesk', sans-serif);
+  font-weight: 700;
+  font-size: clamp(19px, 2.5vw, 27px);
+  line-height: 1.32;
   letter-spacing: -.01em;
-  margin: 4px 0 18px !important;
-  min-height: calc(3 * 1.32em) !important;
-  height: calc(3 * 1.32em) !important;
-  max-height: calc(3 * 1.32em) !important;
+  margin: 4px 0 18px;
+  min-height: calc(3 * 1.32em);
+  height: calc(3 * 1.32em);
+  max-height: calc(3 * 1.32em);
   text-align: left;
-  overflow: hidden !important;
+  overflow: hidden;
   overflow-wrap: anywhere;
 }
 
@@ -442,7 +442,7 @@ body.md-arena-on .sk-opt.sk-opt:disabled {
   pointer-events: none;
 }
 body.md-arena-on .sk-letter {
-  background: rgba(99, 102, 241, .16) !important;
+  background: rgba(99, 102, 241, .16);
 }
 body.md-arena-on .sk-opt-text::after {
   content: "";
@@ -463,79 +463,79 @@ body.md-arena-on #battleCard.q-swap .battle-options {
 
 /* ---------- 核心：A–D 2×2 大按钮网格（覆盖窄屏单列媒体查询） ---------- */
 body.md-arena-on .battle-options {
-  display: grid !important;
+  display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-  gap: 12px !important;
-  width: 100% !important;
-  margin: 0 !important;
+  gap: 12px;
+  width: 100%;
+  margin: 0;
 }
 
 body.md-arena-on .battle-opt {
-  position: relative !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: flex-start !important;
-  gap: 12px !important;
-  width: 100% !important;
-  min-height: 88px !important;
-  height: 88px !important;
-  box-sizing: border-box !important;
-  padding: 16px 18px !important;
-  border-radius: 20px !important;
-  border: 1.5px solid rgba(148, 163, 255, .24) !important;
-  background: rgba(255, 255, 255, .055) !important;
-  color: #F8FAFF !important;
-  font-family: var(--ui, 'Sora', system-ui, sans-serif) !important;
-  font-size: 16px !important;
-  font-weight: 600 !important;
-  line-height: 1.35 !important;
-  text-align: left !important;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  width: 100%;
+  min-height: 88px;
+  height: 88px;
+  box-sizing: border-box;
+  padding: 16px 18px;
+  border-radius: 20px;
+  border: 1.5px solid rgba(148, 163, 255, .24);
+  background: rgba(255, 255, 255, .055);
+  color: #F8FAFF;
+  font-family: var(--ui, 'Sora', system-ui, sans-serif);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: left;
   cursor: pointer;
-  box-shadow: 0 4px 0 rgba(0, 0, 0, .26), inset 0 1px 0 rgba(255, 255, 255, .06) !important;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, .26), inset 0 1px 0 rgba(255, 255, 255, .06);
   transition: transform .12s ease, border-color .14s ease, background-color .14s ease, box-shadow .14s ease !important;
-  touch-action: manipulation !important;
-  -webkit-tap-highlight-color: transparent !important;
-  -webkit-user-select: none !important;
-  user-select: none !important;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
 }
 
 body.md-arena-on .battle-opt > span:last-child {
-  flex: 1 1 auto !important;
-  min-width: 0 !important;
+  flex: 1 1 auto;
+  min-width: 0;
   overflow-wrap: anywhere;
   word-break: break-word;
-  display: -webkit-box !important;
-  -webkit-line-clamp: 2 !important;
-  -webkit-box-orient: vertical !important;
-  overflow: hidden !important;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 body.md-arena-on .battle-opt .opt-letter {
-  order: 0 !important;
-  flex: none !important;
-  width: 34px !important;
-  height: 34px !important;
-  border-radius: 50% !important;
-  background: rgba(99, 102, 241, .28) !important;
-  color: #E0E7FF !important;
-  font-family: var(--mono, monospace) !important;
-  font-weight: 800 !important;
-  font-size: 15px !important;
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
+  order: 0;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(99, 102, 241, .28);
+  color: #E0E7FF;
+  font-family: var(--mono, monospace);
+  font-weight: 800;
+  font-size: 15px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 body.md-arena-on .battle-opt .opt-num {
-  order: 3 !important;
-  margin-left: auto !important;
-  flex: none !important;
-  color: #A5B4FC !important;
-  border: 1px solid rgba(148, 163, 255, .25) !important;
-  border-radius: 6px !important;
-  padding: 2px 6px !important;
-  font-size: 11px !important;
-  background: rgba(255, 255, 255, .03) !important;
+  order: 3;
+  margin-left: auto;
+  flex: none;
+  color: #A5B4FC;
+  border: 1px solid rgba(148, 163, 255, .25);
+  border-radius: 6px;
+  padding: 2px 6px;
+  font-size: 11px;
+  background: rgba(255, 255, 255, .03);
 }
 
 body.md-arena-on .battle-opt:hover:not(:disabled) {
@@ -564,39 +564,39 @@ body.md-arena-on .battle-opt:disabled:not(.correct):not(.wrong):not(.picked):not
 }
 
 body.md-arena-on .battle-opt.picked {
-  border-color: #818CF8 !important;
-  background: rgba(99, 102, 241, .30) !important;
-  box-shadow: 0 0 0 3px rgba(99, 102, 241, .26) !important;
-  opacity: 1 !important;
+  border-color: #818CF8;
+  background: rgba(99, 102, 241, .30);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, .26);
+  opacity: 1;
 }
 
 body.md-arena-on .battle-opt.correct {
-  border-color: #34D399 !important;
-  background: rgba(16, 185, 129, .22) !important;
-  box-shadow: 0 0 0 3px rgba(52, 211, 153, .18) !important;
-  color: #ECFDF5 !important;
-  opacity: 1 !important;
+  border-color: #34D399;
+  background: rgba(16, 185, 129, .22);
+  box-shadow: 0 0 0 3px rgba(52, 211, 153, .18);
+  color: #ECFDF5;
+  opacity: 1;
 }
 
 body.md-arena-on .battle-opt.correct .opt-letter {
-  background: #10B981 !important;
-  color: #052E22 !important;
+  background: #10B981;
+  color: #052E22;
 }
 
 body.md-arena-on .battle-opt.wrong {
-  border-color: #F87171 !important;
-  background: rgba(239, 68, 68, .22) !important;
-  color: #FEE2E2 !important;
-  opacity: 1 !important;
+  border-color: #F87171;
+  background: rgba(239, 68, 68, .22);
+  color: #FEE2E2;
+  opacity: 1;
 }
 
 body.md-arena-on .battle-opt.wrong .opt-letter {
-  background: #EF4444 !important;
-  color: #FFFFFF !important;
+  background: #EF4444;
+  color: #FFFFFF;
 }
 
 body.md-arena-on .battle-opt.bot-pick {
-  box-shadow: inset 0 0 0 2px rgba(255, 138, 126, .65) !important;
+  box-shadow: inset 0 0 0 2px rgba(255, 138, 126, .65);
 }
 
 body.md-arena-on .battle-opt.hint-excluded,
@@ -608,61 +608,61 @@ body.md-arena-on .battle-opt:disabled.hint-excluded {
 
 /* ---------- 解析与操作按钮 ---------- */
 body.md-arena-on .battle-explain {
-  margin-top: 14px !important;
-  padding: 13px 15px !important;
-  background: rgba(99, 102, 241, .13) !important;
-  border: 1px solid rgba(129, 140, 248, .24) !important;
-  border-radius: 16px !important;
-  color: #DCE4FF !important;
-  font-size: 13.5px !important;
-  line-height: 1.55 !important;
+  margin-top: 14px;
+  padding: 13px 15px;
+  background: rgba(99, 102, 241, .13);
+  border: 1px solid rgba(129, 140, 248, .24);
+  border-radius: 16px;
+  color: #DCE4FF;
+  font-size: 13.5px;
+  line-height: 1.55;
 }
 
 body.md-arena-on .battle-explain.show {
-  display: block !important;
+  display: block;
 }
 
 body.md-arena-on .battle-explain b {
-  color: #C7D2FE !important;
+  color: #C7D2FE;
 }
 
 body.md-arena-on .battle-explain b.ex-ok {
-  color: #4ADE80 !important;
+  color: #4ADE80;
 }
 
 body.md-arena-on .battle-explain b.ex-bad {
-  color: #F87171 !important;
+  color: #F87171;
 }
 
 body.md-arena-on .battle-explain .ex-text {
-  color: #DCE4FF !important;
+  color: #DCE4FF;
 }
 
 body.md-arena-on .battle-explain .ex-x2,
 body.md-arena-on .battle-explain .ex-streak {
-  color: #FFFFFF !important;
+  color: #FFFFFF;
 }
 
 body.md-arena-on .battle-actions {
-  display: flex !important;
-  justify-content: center !important;
-  align-items: center !important;
+  display: flex;
+  justify-content: center;
+  align-items: center;
   flex-wrap: wrap;
-  gap: 10px !important;
-  margin-top: 16px !important;
+  gap: 10px;
+  margin-top: 16px;
 }
 
 body.md-arena-on #battleCard .btn:not(.battle-hint),
 body.md-arena-on #olWaitingCard .btn:not(.btn.ghost) {
-  background: linear-gradient(135deg, #4F46E5, #6366F1) !important;
-  color: #FFFFFF !important;
-  border: 1px solid rgba(129, 140, 248, .4) !important;
-  border-radius: 16px !important;
-  min-height: 50px !important;
-  padding: 12px 28px !important;
-  font-size: 15.5px !important;
-  font-weight: 700 !important;
-  box-shadow: 0 10px 26px rgba(79, 70, 229, .32) !important;
+  background: linear-gradient(135deg, #4F46E5, #6366F1);
+  color: #FFFFFF;
+  border: 1px solid rgba(129, 140, 248, .4);
+  border-radius: 16px;
+  min-height: 50px;
+  padding: 12px 28px;
+  font-size: 15.5px;
+  font-weight: 700;
+  box-shadow: 0 10px 26px rgba(79, 70, 229, .32);
   cursor: pointer;
   touch-action: manipulation;
 }
@@ -676,123 +676,123 @@ body.md-arena-on #olWaitingCard .btn:not(.btn.ghost):hover {
 
 body.md-arena-on #battleCard .btn.ghost,
 body.md-arena-on #olWaitingCard .btn.ghost {
-  background: rgba(255, 255, 255, .05) !important;
-  color: #E0E7FF !important;
-  border: 1px solid rgba(148, 163, 255, .3) !important;
-  box-shadow: none !important;
+  background: rgba(255, 255, 255, .05);
+  color: #E0E7FF;
+  border: 1px solid rgba(148, 163, 255, .3);
+  box-shadow: none;
 }
 
 body.md-arena-on #olSyncNote {
-  color: #FCD34D !important;
+  color: #FCD34D;
 }
 
 /* ---------- 结算与复盘（覆盖内联深色文字低对比，AA 提亮） ---------- */
 body.md-arena-on .battle-result h2 {
-  font-size: clamp(24px, 4vw, 32px) !important;
-  margin-bottom: 8px !important;
-  color: #F8FAFF !important;
+  font-size: clamp(24px, 4vw, 32px);
+  margin-bottom: 8px;
+  color: #F8FAFF;
 }
 
 body.md-arena-on .battle-result.win h2 {
-  color: #4ADE80 !important;
+  color: #4ADE80;
 }
 
 body.md-arena-on .battle-result.lose h2 {
-  color: #F87171 !important;
+  color: #F87171;
 }
 
 body.md-arena-on .battle-result.draw h2 {
-  color: #E2E8F0 !important;
+  color: #E2E8F0;
 }
 
 body.md-arena-on .battle-result .score-big {
-  color: #FFFFFF !important;
-  font-size: clamp(38px, 7vw, 54px) !important;
+  color: #FFFFFF;
+  font-size: clamp(38px, 7vw, 54px);
   font-variant-numeric: tabular-nums;
 }
 
 body.md-arena-on .battle-result p {
-  color: #C7D2FE !important;
+  color: #C7D2FE;
 }
 
 body.md-arena-on .battle-result .res-meta {
-  display: flex !important;
+  display: flex;
   flex-wrap: wrap;
-  justify-content: center !important;
-  gap: 8px !important;
-  margin: 12px 0 !important;
+  justify-content: center;
+  gap: 8px;
+  margin: 12px 0;
 }
 
 body.md-arena-on .battle-result .res-chip {
-  background: rgba(99, 102, 241, .22) !important;
-  color: #C7D2FE !important;
+  background: rgba(99, 102, 241, .22);
+  color: #C7D2FE;
   border: 1px solid rgba(129, 140, 248, .3);
-  border-radius: 999px !important;
-  padding: 5px 12px !important;
-  font-size: 12.5px !important;
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 12.5px;
 }
 
 body.md-arena-on .battle-result .res-review {
-  max-height: min(50vh, 460px) !important;
-  text-align: left !important;
-  margin-top: 16px !important;
+  max-height: min(50vh, 460px);
+  text-align: left;
+  margin-top: 16px;
 }
 
 body.md-arena-on .battle-result .res-review summary {
-  color: #A5B4FC !important;
-  font-weight: 700 !important;
-  padding: 8px 2px !important;
+  color: #A5B4FC;
+  font-weight: 700;
+  padding: 8px 2px;
   cursor: pointer;
 }
 
 body.md-arena-on .battle-result .rv-item {
-  background: rgba(255, 255, 255, .045) !important;
-  border: 1px solid rgba(148, 163, 255, .16) !important;
-  border-radius: 14px !important;
-  color: #EEF2FF !important;
+  background: rgba(255, 255, 255, .045);
+  border: 1px solid rgba(148, 163, 255, .16);
+  border-radius: 14px;
+  color: #EEF2FF;
 }
 
 body.md-arena-on .battle-result .rv-head {
-  color: #B6C2E2 !important;
+  color: #B6C2E2;
 }
 
 body.md-arena-on .battle-result .rv-q {
-  color: #F8FAFF !important;
+  color: #F8FAFF;
 }
 
 body.md-arena-on .battle-result .rv-row {
-  color: #B6C2E2 !important;
+  color: #B6C2E2;
 }
 
 body.md-arena-on .battle-result .rv-row b {
-  color: #EEF2FF !important;
+  color: #EEF2FF;
 }
 
 body.md-arena-on .battle-result .rv-badge.ok {
-  color: #4ADE80 !important;
-  background: rgba(52, 211, 153, .14) !important;
+  color: #4ADE80;
+  background: rgba(52, 211, 153, .14);
 }
 
 body.md-arena-on .battle-result .rv-badge.bad {
-  color: #F87171 !important;
-  background: rgba(248, 113, 113, .14) !important;
+  color: #F87171;
+  background: rgba(248, 113, 113, .14);
 }
 
 body.md-arena-on .battle-result .rv-row.is-bad b {
-  color: #FCA5A5 !important;
+  color: #FCA5A5;
 }
 
 body.md-arena-on .battle-result .rv-row.rv-ans b {
-  color: #6EE7B7 !important;
+  color: #6EE7B7;
 }
 
 body.md-arena-on .battle-result .rv-ex {
-  color: #B6C2E2 !important;
-  border-top: 1px dashed rgba(148, 163, 255, .2) !important;
+  color: #B6C2E2;
+  border-top: 1px dashed rgba(148, 163, 255, .2);
 }
 
 body.md-arena-on .battle-result .res-share-note {
-  color: #A5B4FC !important;
+  color: #A5B4FC;
 }
 
 /* ---------- 自建返回守卫确认弹层（绝不使用原生 confirm） ---------- */
@@ -924,146 +924,146 @@ body.md-arena-on .arena-allow-select,
 body.md-arena-on .invite-code,
 body.md-arena-on .room-code,
 body.md-arena-on .idt-in {
-  -webkit-user-select: text !important;
+  -webkit-user-select: text;
   user-select: text !important;
 }
 
 /* ---------- 响应式（全断点仍 2×2，靠紧凑徽标与留白保证可读性） ---------- */
 @media (max-width: 720px) {
   body.md-arena-on .battle-opt .opt-num {
-    display: none !important;
+    display: none;
   }
 }
 
 @media (max-width: 560px) {
   body.md-arena-on .battle-top {
-    width: calc(100% - 20px) !important;
-    padding: 8px 10px !important;
-    gap: 6px !important;
-    margin-top: calc(6px + env(safe-area-inset-top, 0px)) !important;
-    top: calc(6px + env(safe-area-inset-top, 0px)) !important;
+    width: calc(100% - 20px);
+    padding: 8px 10px;
+    gap: 6px;
+    margin-top: calc(6px + env(safe-area-inset-top, 0px));
+    top: calc(6px + env(safe-area-inset-top, 0px));
   }
 
   body.md-arena-on .battle-top .battle-pill {
-    font-size: 11.5px !important;
-    padding: 4px 9px !important;
+    font-size: 11.5px;
+    padding: 4px 9px;
     max-width: 36vw;
   }
 
   body.md-arena-on .battle-top .battle-round {
-    font-size: 11.5px !important;
+    font-size: 11.5px;
   }
 
   body.md-arena-on .battle-timer .timer-bar {
-    width: 54px !important;
+    width: 54px;
   }
 
   body.md-arena-on .kbd-help-btn,
   body.md-arena-on .arena-sfx-btn {
-    width: 34px !important;
-    height: 34px !important;
+    width: 34px;
+    height: 34px;
   }
 
   body.md-arena-on #arenaHintSlot.arena-hint-slot {
-    margin-top: 8px !important;
+    margin-top: 8px;
   }
 
   body.md-arena-on #battleCard.battle-card {
-    width: calc(100% - 20px) !important;
-    max-width: none !important;
-    margin: 10px auto 18px !important;
-    padding: 14px 13px 16px !important;
-    border-radius: 22px !important;
+    width: calc(100% - 20px);
+    max-width: none;
+    margin: 10px auto 18px;
+    padding: 14px 13px 16px;
+    border-radius: 22px;
   }
 
   body.md-arena-on .battle-scores {
-    gap: 6px !important;
-    margin-bottom: 11px !important;
+    gap: 6px;
+    margin-bottom: 11px;
   }
 
   body.md-arena-on .score-card {
-    padding: 8px 9px !important;
-    border-radius: 14px !important;
-    gap: 7px !important;
+    padding: 8px 9px;
+    border-radius: 14px;
+    gap: 7px;
   }
 
   body.md-arena-on .score-card .av {
-    width: 30px !important;
-    height: 30px !important;
-    font-size: 13px !important;
+    width: 30px;
+    height: 30px;
+    font-size: 13px;
   }
 
   body.md-arena-on .score-card .av.ai {
-    font-size: 14px !important;
+    font-size: 14px;
   }
 
   body.md-arena-on .score-name {
-    font-size: 11px !important;
+    font-size: 11px;
   }
 
   body.md-arena-on .score-val {
-    font-size: 20px !important;
+    font-size: 20px;
   }
 
   body.md-arena-on .vs-badge {
-    padding: 6px 9px !important;
-    font-size: 11px !important;
+    padding: 6px 9px;
+    font-size: 11px;
   }
 
   body.md-arena-on .battle-question {
-    font-size: 18px !important;
-    margin: 2px 0 13px !important;
-    line-height: 1.32 !important;
+    font-size: 18px;
+    margin: 2px 0 13px;
+    line-height: 1.32;
   }
 
   body.md-arena-on .battle-options {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 9px !important;
+    gap: 9px;
   }
 
   body.md-arena-on .battle-opt {
-    min-height: 76px !important;
-    height: 76px !important;
-    padding: 12px 10px !important;
-    border-radius: 16px !important;
-    gap: 8px !important;
-    font-size: 14.5px !important;
-    line-height: 1.32 !important;
+    min-height: 76px;
+    height: 76px;
+    padding: 12px 10px;
+    border-radius: 16px;
+    gap: 8px;
+    font-size: 14.5px;
+    line-height: 1.32;
   }
 
   body.md-arena-on .battle-opt .opt-letter {
-    width: 27px !important;
-    height: 27px !important;
-    font-size: 13px !important;
+    width: 27px;
+    height: 27px;
+    font-size: 13px;
   }
 
   body.md-arena-on .battle-explain {
-    padding: 11px 12px !important;
-    font-size: 12.5px !important;
-    margin-top: 11px !important;
+    padding: 11px 12px;
+    font-size: 12.5px;
+    margin-top: 11px;
   }
 
   body.md-arena-on #battleCard .btn:not(.battle-hint),
 body.md-arena-on #olWaitingCard .btn:not(.btn.ghost) {
     width: 100%;
-    min-height: 48px !important;
-    padding: 11px 18px !important;
+    min-height: 48px;
+    padding: 11px 18px;
   }
 }
 
 @media (max-width: 360px) {
   body.md-arena-on .battle-opt {
-    padding: 10px 8px !important;
-    font-size: 13.5px !important;
-    min-height: 72px !important;
-    height: 72px !important;
-    gap: 6px !important;
+    padding: 10px 8px;
+    font-size: 13.5px;
+    min-height: 72px;
+    height: 72px;
+    gap: 6px;
   }
 
   body.md-arena-on .battle-opt .opt-letter {
-    width: 24px !important;
-    height: 24px !important;
-    font-size: 12px !important;
+    width: 24px;
+    height: 24px;
+    font-size: 12px;
   }
 }
 
@@ -1079,12 +1079,12 @@ body.md-arena-on #olWaitingCard .btn:not(.btn.ghost) {
 body.md-arena-on .arena-more-btn {
   position: relative;
   flex: none;
-  width: 36px !important;
-  height: 36px !important;
-  border-radius: 12px !important;
-  border: 1px solid rgba(148, 163, 255, .22) !important;
-  background: rgba(255, 255, 255, .06) !important;
-  color: #E0E7FF !important;
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  border: 1px solid rgba(148, 163, 255, .22);
+  background: rgba(255, 255, 255, .06);
+  color: #E0E7FF;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1180,65 +1180,65 @@ html[data-motion="reduced"] body.md-arena-on .battle-final {
 
 /* ---------- E3-01：顶栏单行固定轨道，杜绝 i18n 注入/折行触发的横向回流（CLS） ---------- */
 body.md-arena-on .battle-top {
-  flex-wrap: nowrap !important;
-  align-items: center !important;
+  flex-wrap: nowrap;
+  align-items: center;
 }
 body.md-arena-on .battle-top .battle-back {
-  flex: 0 0 36px !important;
-  width: 36px !important;
-  margin: 0 !important;
+  flex: 0 0 36px;
+  width: 36px;
+  margin: 0;
 }
 body.md-arena-on .battle-top #battleTitle {
-  flex: 0 1 auto !important;
-  min-width: 0 !important;
-  margin: 0 !important;
-  overflow: hidden !important;
-  text-overflow: ellipsis !important;
-  white-space: nowrap !important;
+  flex: 0 1 auto;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 body.md-arena-on .battle-top .battle-spacer {
-  flex: 1 1 0px !important;
-  min-width: 0 !important;
+  flex: 1 1 0px;
+  min-width: 0;
 }
 body.md-arena-on .battle-top .battle-round {
-  flex: none !important;
-  white-space: nowrap !important;
-  letter-spacing: 0 !important;
+  flex: none;
+  white-space: nowrap;
+  letter-spacing: 0;
 }
 body.md-arena-on .battle-top .battle-timer {
-  flex: none !important;
-  margin: 0 !important;
+  flex: none;
+  margin: 0;
 }
 body.md-arena-on .battle-top .arena-sfx-btn,
 body.md-arena-on .battle-top .arena-more-btn {
-  flex: 0 0 36px !important;
-  margin: 0 !important;
+  flex: 0 0 36px;
+  margin: 0;
 }
 /* 窄屏与触屏隐藏纯键盘快捷键帮助入口，桌面 ≥1024 且精确指针保留 */
 @media (max-width: 1023px), (hover: none) and (pointer: coarse) {
   body.md-arena-on .battle-top .kbd-help-btn {
-    display: none !important;
+    display: none;
   }
 }
 /* 平板/小桌面区间：标题定宽、右侧按钮吸右，i18n 文案变化不改变任何兄弟位置 */
 @media (min-width: 561px) and (max-width: 1023px) {
   body.md-arena-on .battle-top #battleTitle {
-    width: 150px !important;
-    flex: 0 0 150px !important;
-    max-width: 150px !important;
+    width: 150px;
+    flex: 0 0 150px;
+    max-width: 150px;
   }
 }
 /* ≤560px：所有子项宽度全部钉死（合计 280px + 5×6px gap = 310px ≤ 360px 下 320px 内宽），
  * 无论标题/回合文案如何本地化都不再横向位移或折成两行。 */
 @media (max-width: 560px) {
   body.md-arena-on .battle-top {
-    flex-wrap: nowrap !important;
-    gap: 6px !important;
+    flex-wrap: nowrap;
+    gap: 6px;
   }
   body.md-arena-on .battle-top .battle-pill,
   body.md-arena-on .battle-top #battleTitle {
-    width: 72px !important;
-    flex: 0 0 72px !important;
+    width: 72px;
+    flex: 0 0 72px;
     max-width: 72px !important;
     min-width: 0 !important;
     padding: 4px 8px !important;
@@ -1598,6 +1598,30 @@ html[data-motion="reduced"] .arena-sheet-switch-thumb {
   .arena-sheet-switch-thumb {
     transition: none !important;
   }
+}
+
+/* E2-02：相位（data-phase）与进度（--progress）状态驱动，替代内联 style.display/width */
+body[data-phase="waiting"] #battleCard,
+body #battleCard[hidden] {
+  display: none;
+}
+body:not(.md-arena-on) #battleCard .battle-bot-thinking:not(.is-on) {
+  display: none;
+}
+body .battle-timer .timer-fill {
+  width: var(--progress, 100%);
+}
+.battle-hint.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+body #classroomPill.is-room-pill {
+  display: inline-block;
+}
+body:not(.md-arena-on) .arena-more-menu .arena-more-item.arena-sheet-row[hidden] {
+  display: none;
 }
 
 /* E2-06：/train 视觉净化 —— AI 冷青识别色、≥44px 提示工具条、bot-pick/玩家选中/键盘焦点三态分离 ---------- */

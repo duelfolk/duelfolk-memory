@@ -316,7 +316,6 @@ function isElementVisibleForShortcut(el: HTMLElement | null): boolean {
   let cur: HTMLElement | null = el;
   while (cur) {
     if (cur.hidden || cur.getAttribute('hidden') !== null) return false;
-    if (cur.style && cur.style.display === 'none') return false;
     try {
       const cs = window.getComputedStyle(cur);
       if (cs.display === 'none') return false;

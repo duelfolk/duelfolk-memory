@@ -102,7 +102,6 @@ let prevFocus: HTMLElement | null = null;
 
 function isElementShown(el: HTMLElement | null): boolean {
   if (!el || el.hidden || el.getAttribute('hidden') !== null) return false;
-  if (el.style && el.style.display === 'none') return false;
   try {
     const cs = window.getComputedStyle(el);
     if (cs && cs.display === 'none') return false;
@@ -120,7 +119,7 @@ function computeGuard(): { guard: boolean; reason: ArenaGuardReason } {
     arenaOn: arenaEnabled,
     allowLeave,
     stageActive: !!(stage && stage.classList.contains('active')),
-    cardVisible: !!card && card.style.display !== 'none',
+    cardVisible: isElementShown(card),
     cardHasResult: !!(card && card.querySelector('.battle-result')),
     onlineMode,
     onlineQuestions: OL.questions ? OL.questions.length : 0,
