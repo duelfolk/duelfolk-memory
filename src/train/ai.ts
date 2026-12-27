@@ -13,6 +13,7 @@ import { createBattleState, battleReducer, flushTiers, markTier, resetTiers } fr
 import { mdApi } from './net.ts';
 import { renderOptionsHtml, bindOptionButtons, showError, showStreakToast, revealHeadFor } from './render.ts';
 import { buildResultActionsHtml, bindResultActions, closeResultCardModal } from './result.ts';
+import { botThinkingLabel, buildHintLabels } from './battle-visuals.ts';
 import type { BattleState, BotStep, QuestionItem, StartBattleCfg } from './types.ts';
 
 let B: BattleState = createBattleState();
@@ -33,11 +34,36 @@ export const SKELETON_OPTIONS_HTML = [0, 1, 2, 3].map((i) =>
   '<span class="opt-letter sk-letter"></span><kbd class="opt-num" aria-hidden="true">' + (i + 1) + '</kbd><span class="sk-opt-text"></span></button>'
 ).join('');
 
+function syncBotThinkingLabel(): void {
+  const label = document.getElementById('battleBotThinkingText');
+  if (!label) return;
+  const next = botThinkingLabel(getLang());
+  if (label.textContent !== next) label.textContent = next;
+}
+
 function setBotThinkingVisible(on: boolean): void {
+  syncBotThinkingLabel();
   const el = document.getElementById('battleBotThinking');
   if (!el) return;
   el.style.display = on ? 'block' : 'none';
   el.classList.toggle('is-on', on);
+}
+
+try {
+  window.addEventListener('i18n:ready', syncBotThinkingLabel);
+  window.addEventListener('i18n:change', syncBotThinkingLabel);
+} catch (e) { /* ignore */ }
+
+function markBotPick(opt: Element | undefined): void {
+  if (!opt) return;
+  opt.classList.add('bot-pick');
+  if (!opt.querySelector('.bot-pick-tag')) {
+    const tag = document.createElement('b');
+    tag.className = 'bot-pick-tag';
+    tag.setAttribute('aria-hidden', 'true');
+    tag.textContent = 'AI';
+    opt.insertBefore(tag, opt.firstChild);
+  }
 }
 
 export function getBattleSnapshot(): BattleState {
@@ -320,7 +346,7 @@ function scheduleBotAnswer(): void {
     setBotThinkingVisible(false);
     B = battleReducer(B, { type: 'BOT_ANSWER', gained: Number(plan.gained) || 0 });
     const btns = document.querySelectorAll('.battle-opt');
-    if (btns[plan.option]) btns[plan.option].classList.add('bot-pick');
+    markBotPick(btns[plan.option]);
     updateScores();
     maybeAdvance();
   }, plan.thinkMs);
@@ -418,15 +444,26 @@ function renderHintButton(): void {
   if (B.practiceMode || B.hintUsed >= B.hintMax || B.phase !== 'question' || B.answered) return;
   const btn = document.createElement('button');
   btn.className = 'btn battle-hint';
+  btn.setAttribute('type', 'button');
   btn.style.display = 'inline-flex';
   btn.style.alignItems = 'center';
   btn.style.justifyContent = 'center';
-  btn.style.gap = '6px';
-  btn.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>';
-  const hintLabel = document.createElement('span');
-  hintLabel.textContent = T('duel.hint', 'Hint') + ' −' + B.hintCost + ' ' +
-    T('duel.coins', 'coins') + ' (' + (B.hintMax - B.hintUsed) + ')';
-  btn.appendChild(hintLabel);
+  btn.style.gap = '8px';
+  btn.innerHTML = '<svg class="hint-svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>';
+  const labels = buildHintLabels(T('duel.hint', 'Hint'), T('duel.coins', 'coins'), Number(B.hintCost) || 0, Math.max(0, B.hintMax - B.hintUsed));
+  btn.setAttribute('aria-label', labels.aria);
+  btn.title = labels.aria;
+  const copyWrap = document.createElement('span');
+  copyWrap.className = 'battle-hint-copy';
+  const mainLabel = document.createElement('span');
+  mainLabel.className = 'battle-hint-main';
+  mainLabel.textContent = labels.main;
+  const subLabel = document.createElement('span');
+  subLabel.className = 'battle-hint-sub';
+  subLabel.textContent = labels.sub;
+  copyWrap.appendChild(mainLabel);
+  copyWrap.appendChild(subLabel);
+  btn.appendChild(copyWrap);
   btn.addEventListener('click', () => {
     if (B.answered || B.phase !== 'question' || btn.disabled || !B.duelId) return;
     btn.disabled = true;
