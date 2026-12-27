@@ -76,7 +76,7 @@ test('G1-3: 六语 challenge.rc_* 与 RC_FALLBACK 完全一致，i18n 版本 94 
   const src = read('public/js/recall-mode.mjs') + read('public/js/challenge-report.mjs');
   assert.ok(!src.includes('color-duel') && !src.includes('memory-match'));
   assert.ok(!fs.existsSync(path.join(ROOT, 'src/pages/daily-game.ts')), 'E4-05: 已删除的旧 daily-game.ts 不得复活');
-  const liveDaily = read('public/daily/index.html');
+  const liveDaily = read('daily/index.html') + read('src/pages/daily-today.ts');
   assert.ok(!liveDaily.includes('recall-mode') && !liveDaily.includes('mode=recall'));
 });
 

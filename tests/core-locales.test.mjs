@@ -24,7 +24,7 @@ const PAGES = [
   { src: 'battle.html', out: 'battle.html', url: '/battle' },
   { src: 'games/knowledge-duel/lobby/index.html', out: 'games/knowledge-duel/lobby/index.html', url: '/games/knowledge-duel/lobby/' },
   { src: 'public/train.html', out: 'train.html', url: '/train' },
-  { src: 'public/daily/index.html', out: 'daily/index.html', url: '/daily/' },
+  { src: 'daily/index.html', out: 'daily/index.html', url: '/daily/' },
   { src: 'public/me/index.html', out: 'me/index.html', url: '/me/' },
   { src: 'public/about/index.html', out: 'about/index.html', url: '/about/' },
   { src: 'public/contact/index.html', out: 'contact/index.html', url: '/contact/' },
@@ -178,7 +178,7 @@ test('教师端已下线：无 /teacher/ 页面源文件、sitemap 无 teacher�
 });
 
 test('daily 动态文案节点用 data-i18n-static，避免被运行时 applyToDOM 覆盖', () => {
-  const html = fs.readFileSync(path.join(ROOT, 'public/daily/index.html'), 'utf8');
+  const html = fs.readFileSync(path.join(ROOT, 'daily/index.html'), 'utf8');
   assert.ok(/id="kdDate"[^>]*data-i18n-static="daily\.today"/.test(html), 'kdDate 应是 data-i18n-static');
   assert.ok(/id="kdVerdict"[^>]*data-i18n-static="daily\.verdict_init"/.test(html), 'kdVerdict 应是 data-i18n-static');
   // i18n.js 的 applyToDOM 不应处理 data-i18n-static（否则 MutationObserver 60ms 后会冲掉 JS 写入的动态文本）

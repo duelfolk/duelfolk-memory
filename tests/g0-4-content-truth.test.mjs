@@ -108,7 +108,7 @@ test('全站 G0-4 范围内无矛盾承诺残留：all-time no weekly reset / �
   assert.ok(!/href="\/how-to-play\/memory-match/.test(home), '首页页脚仍链接旧玩法 URL');
   assert.ok(home.includes('id="lbBoardLabel"'), '首页榜单标签容器缺失');
 
-  const dailyHtml = read('public/daily/index.html');
+  const dailyHtml = read('daily/index.html');
   const en = JSON.parse(read('public/i18n/en.json'));
   assert.ok(en.daily.rule4.includes('5–15 points') && en.daily.rule4.includes('150'), 'daily.rule4 未改为真实计分');
   assert.ok(!dailyHtml.includes('pays 15&ndash;60 coins') && !dailyHtml.includes('Earn coins.</b>'), 'daily 页仍有旧金币承诺');

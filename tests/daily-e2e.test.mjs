@@ -8,9 +8,13 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { JSDOM, VirtualConsole } from 'jsdom';
+import { loadDailyBundle, dailyJsdomeHtml, dailyHtmlWithoutScripts } from './helpers/daily-bundle.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const HTML = fs.readFileSync(path.join(ROOT, 'public/daily/index.html'), 'utf8');
+const BUNDLE = loadDailyBundle();
+const HTML = BUNDLE.html;
+const TPL = BUNDLE.templateHtml;
+const TS = BUNDLE.tsSource;
 const N = 10;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -32,10 +36,9 @@ const SUBMIT_RESULT = {
   replayed: false,
 };
 
-// 从 HTML 抽出主 inline script（含 boot/startRun/finish 的那段，跳过短的配置/主题脚本）
-function mainInlineScript(html) {
-  const blocks = [...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)].map((m) => m[1]);
-  return blocks.filter((s) => s.includes('function boot()') && s.includes('kdaily/submit')).join('\n');
+// E1-07：主逻辑已收编至 src/pages/daily-today.ts，测试直接驱动 Vite 编译后的 hash bundle
+function mainInlineScript() {
+  return BUNDLE.code;
 }
 
 async function until(fn, ms = 8000, step = 20) {
@@ -48,11 +51,13 @@ async function until(fn, ms = 8000, step = 20) {
 function stripScriptsToMain(html) {
   const main = mainInlineScript(html);
   assert.ok(main, '应在 daily/index.html 找到主 inline script（含 boot 与 kdaily/submit）');
-  return html.replace(/<script(?:\s[^>]*)?>[\s\S]*?<\/script>/g, '') + `<script>${main}</script>`;
+  return dailyJsdomeHtml(BUNDLE);
 }
 
-test('P0-3 daily 页存在可测的 inline script 与 3 个 API 端点', () => {
-  const main = mainInlineScript(HTML);
+test('P0-3 daily 页产物引用 hash module bundle 与 3 个 API 端点', () => {
+  assert.match(BUNDLE.src, /^\/assets\/daily-[A-Za-z0-9_-]+\.js$/);
+  assert.ok(!HTML.includes('function boot()'), '构建产物 HTML 不再内联主逻辑');
+  const main = mainInlineScript();
   assert.ok(main.includes('/api/md/session'), '应调用 session');
   assert.ok(main.includes('/api/md/kdaily/today'), '应调用 today');
   assert.ok(main.includes('/api/md/kdaily/submit'), '应调用 submit');
@@ -175,17 +180,19 @@ test('P2-1 daily 分享回流闭环：首方 UV 像素 + 分享卡 PNG + 回流�
   assert.match(HTML, /<script src="\/shared\/analytics\.js\?v=[^"]+" defer><\/script>/, 'daily 应加载 /shared/analytics.js（/__uv 计数）');
   assert.ok(HTML.includes('/shared/consent.css'), 'daily 应配 consent.css 样式');
   // 2) 分享卡：加载共用引擎、按钮、隐藏 canvas、memory 站点品牌
-  assert.match(HTML, /<script src="\/shared\/share-card\.js\?v=[^"]+"><\/script>/, 'daily 应加载 /shared/share-card.js');
-  assert.ok(HTML.includes('id="kdCard"') && HTML.includes('id="kdCardCanvas"'), '应存在分享卡按钮与 canvas');
-  assert.ok(HTML.indexOf('/shared/share-card.js') < HTML.indexOf('function shareText()'), 'share-card 引擎需在主脚本前加载');
-  assert.ok(HTML.includes("window.ShareCard.renderCard(cv, buildShareCard(), 'memory')"), '分享卡应使用 memory 站点品牌渲染');
-  assert.ok(HTML.includes("window.ShareCard.downloadCard(cv, 'memoryduel-daily-'"), '分享卡应导出 PNG 文件');
+  assert.match(TPL, /<script src="\/shared\/share-card\.js\?v=[^"]+"><\/script>/, 'daily 应加载 /shared/share-card.js');
+  assert.ok(TPL.includes('id="kdCard"') && TPL.includes('id="kdCardCanvas"'), '应存在分享卡按钮与 canvas');
+  // share-card.js 为同步经典脚本（解析时立即执行），Vite 注入的模块 bundle 为 type="module"（延迟到文档解析后执行），运行时仍在 ShareCard 就绪后执行
+  assert.match(HTML, new RegExp('<script type="module" crossorigin src="' + BUNDLE.src.replace('/', '\\/') + '"><\\/script>'), '产物引用外链 module bundle');
+  assert.ok(HTML.includes('src="/shared/share-card.js?v=1"'), '产物保留 share-card.js 同步外链脚本');
+  assert.ok(TS.includes("window.ShareCard.renderCard(cv, buildShareCard(), 'memory')"), '分享卡应使用 memory 站点品牌渲染');
+  assert.ok(TS.includes("window.ShareCard.downloadCard(cv, 'memoryduel-daily-'"), '分享卡应导出 PNG 文件');
   // 3) 回流路径带 ref=share，便于区分分享带来的访问
-  assert.ok(HTML.includes('https://www.memoryduel.com/daily/?ref=share'), '分享链接应带 ref=share 回流参数');
-  assert.ok(HTML.includes("$('kdCard').addEventListener('click', doCard)"), '分享卡按钮需绑定点击');
+  assert.ok(TS.includes('https://www.memoryduel.com/daily/?ref=share'), '分享链接应带 ref=share 回流参数');
+  assert.ok(TS.includes("$('kdCard').addEventListener('click', doCard)"), '分享卡按钮需绑定点击');
   // 4) 构建分享卡数据的关键字段存在（标题比分、连胜/fire、日期）
   for (const needle of ['buildShareCard', 'metaLines', 'DAY STREAK', 'card_cta']) {
-    assert.ok(HTML.includes(needle), 'buildShareCard 应包含 ' + needle);
+    assert.ok(TS.includes(needle), 'buildShareCard 应包含 ' + needle);
   }
 });
 

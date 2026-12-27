@@ -13,6 +13,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { JSDOM, VirtualConsole } from 'jsdom';
+import { loadDailyBundle, dailyJsdomeHtml } from './helpers/daily-bundle.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
@@ -302,12 +303,12 @@ test('G1-2P2 jsdom /r/ 整局：真实 funnel-track 产生同 session_id 的 vis
 });
 
 test('G1-2P2 jsdom /daily/ 整局：start_duel 补齐 + 同 session_id 四段贯通 + 平台按钮上下文与复制', async () => {
-  const HTML = read('public/daily/index.html');
-  assert.ok(HTML.includes("bindPlatformButtons(document.getElementById('kdPlatformRow')"), 'daily 内联 module 绑定平台按钮');
+  const HTML = read('daily/index.html');
+  assert.ok(HTML.includes("bindPlatformButtons(document.getElementById('kdPlatformRow')"), 'daily 模板 module 绑定平台按钮');
 
-  const blocks = [...HTML.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)].map((m) => m[1]);
-  const main = blocks.filter((s) => s.includes('function boot()') && s.includes('kdaily/submit')).join('\n');
-  const stripped = HTML.replace(/<script(?:\s[^>]*)?>[\s\S]*?<\/script>/g, '') + `<script>${main}</script>`;
+  const BUNDLE = loadDailyBundle();
+  assert.ok(BUNDLE.code.includes('function') && BUNDLE.code.includes('kdaily/submit'));
+  const stripped = dailyJsdomeHtml(BUNDLE);
 
   const QUESTIONS = Array.from({ length: 10 }, (_, i) => ({
     qid: `q${i + 1}`, cat: 'science', q: `Q${i + 1}?`, options: ['A', 'B', 'C', 'D'], answer: 0, explain: 'e',
@@ -366,16 +367,11 @@ test('G1-2P2 jsdom /daily/ 整局：start_duel 补齐 + 同 session_id 四段贯
     }
     assert.ok(await until(() => $('viewResult').hidden === false && !$('kdCard').disabled), '交卷完成');
 
-    // 绑定生产导出的同一套 binding（内联 module 在 jsdom 不执行，这里用同一函数与生产 ctx/copy hook 驱动）
+    // E1-07：编译后的 bundle 已合并并真实执行平台按钮绑定模块（生产行为一致），此处验证 4 按钮已绑定且重复绑定幂等
     const { bindPlatformButtons: bindFn } = await import(pathToFileURL(path.join(ROOT, 'public/js/share-platform-copy.mjs')).href);
-    // 注意测试模块作用域 window 需指向当前 w，保证 benchmarkLine 读到相同 window
-    const bound = bindFn($('kdPlatformRow'), () => w.__kdPlatformData(), {
-      copy: (text) => new Promise((resolve) => w.__kdCopyText(text, () => resolve(true))),
-      onTrack: (pf, ok) => {
-        if (ok && typeof w.MD_FUNNEL_TRACK === 'function') w.MD_FUNNEL_TRACK('share', { surface: 'daily', type: 'platform_copy', platform: pf });
-      },
-    });
-    assert.equal(bound, 4, '绑定 4 个平台按钮');
+    const boundAgain = bindFn($('kdPlatformRow'), () => w.__kdPlatformData(), { copy: () => Promise.resolve(true) });
+    assert.equal(boundAgain, 0, 'bundle 已绑定平台按钮，二次绑定幂等返回 0');
+    assert.equal(w.document.querySelectorAll('#kdPlatformRow [data-platform]').length, 4, 'kdPlatformRow 含 4 个平台按钮');
     w.document.querySelector('#kdPlatformRow [data-platform="discord"]').click();
     assert.ok(await until(() => clipboard.length >= 1), '平台按钮复制文本');
     assert.ok(clipboard[0].includes('**') && clipboard[0].includes('utm_source=discord'));

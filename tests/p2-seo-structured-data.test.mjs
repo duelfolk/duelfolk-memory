@@ -18,7 +18,7 @@ test('P2-4: /quiz/ hub has CollectionPage JSON-LD', () => {
 });
 
 test('P2-4: /daily/ has WebPage JSON-LD', () => {
-  const b = ldBlocks(read('public/daily/index.html'));
+  const b = ldBlocks(read('daily/index.html'));
   assert.ok(b.length >= 1);
   const w = b.find((x) => x['@type'] === 'WebPage');
   assert.ok(w, 'WebPage missing');

@@ -118,7 +118,7 @@ test('W7-2: 归档页 UI 共享层合规 + /daily/ 归档入口六语齐全', ()
     assert.ok(s.indexOf('/shared/ui-kit.css?v=v1') < s.indexOf('</head>'));
     assert.doesNotMatch(s, /#(?:ea580c|c2410c|ff8a3d|ffb27a|fff7ed|faf6f1|f5f1ea)\b/i, `${f}: 遗留暖色`);
   }
-  assert.ok(read('public/daily/index.html').includes('<a href="/daily/archive/" data-i18n="daily.foot_archive">'),
+  assert.ok(read('daily/index.html').includes('<a href="/daily/archive/" data-i18n="daily.foot_archive">'),
     '/daily/ 应有归档入口');
   for (const l of ['en', 'zh', 'ja', 'es', 'fr', 'de']) {
     assert.ok(JSON.parse(read(`public/i18n/${l}.json`)).daily.foot_archive, `${l}: 缺 daily.foot_archive`);

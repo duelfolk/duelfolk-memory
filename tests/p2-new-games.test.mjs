@@ -336,7 +336,7 @@ test('六语字典顶层不得残留 dc.* 扁平键（写错命名空间 = 运�
 
 test('六语 dictVersion 一致且与 VERSION 文件相符', () => {
   const ver = fs.readFileSync(path.join(ROOT, 'public/i18n/VERSION'), 'utf8').trim();
-  const htmls = ['index.html', 'public/daily/index.html', 'games/knowledge-duel/lobby/index.html'];
+  const htmls = ['index.html', 'daily/index.html', 'games/knowledge-duel/lobby/index.html'];
   for (const h of htmls) {
     const s = fs.readFileSync(path.join(ROOT, h), 'utf8');
     assert.ok(s.includes(`dictVersion:${ver}`), `${h} 的 dictVersion 与 VERSION 不符`);

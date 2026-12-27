@@ -16,7 +16,7 @@ const UTIL = await import(pathToFileURL(path.join(ROOT, 'scripts/utm-link.mjs'))
 
 const HOME = read('index.html');
 const PLAY = read('public/play/index.html');
-const DAILY = read('public/daily/index.html');
+const DAILY = read('daily/index.html');
 const FUNNEL = read('public/js/home-funnel.mjs');
 
 test('W1-6: 三入口共用归因模块，/play/ 三卡带开局埋点', () => {

@@ -86,7 +86,7 @@ test('W9-2: 六语字典均含 me.* 键且主要文案已翻译', () => {
 });
 
 test('W9-2: 站内活跃页面/路径映射不再指向 /membership/', () => {
-  for (const p of ['index.html', 'public/daily/index.html', 'public/js/chrome-mem.js', 'public/js/coins-bar.js']) {
+  for (const p of ['index.html', 'daily/index.html', 'public/js/chrome-mem.js', 'public/js/coins-bar.js']) {
     assert.ok(!read(p).includes('href="/membership/"'), `${p} 仍链到 /membership/`);
   }
 });

@@ -85,7 +85,7 @@ test('public/_redirects 模拟请求：7 个路径根/尾斜杠/子路由/查询
 });
 
 test('首页与知识对决大厅 HTML 中没有任何指向 7 个死游戏路由的 <a href>', () => {
-  const pages = ['index.html', 'games/knowledge-duel/lobby/index.html', 'public/daily/index.html'];
+  const pages = ['index.html', 'games/knowledge-duel/lobby/index.html', 'daily/index.html'];
   for (const rel of pages) {
     const html = fs.readFileSync(path.join(ROOT, rel), 'utf8');
     for (const m of html.matchAll(/<a\b[^>]*\bhref=["']([^"']+)["'][^>]*>/gi)) {
