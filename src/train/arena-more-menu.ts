@@ -265,7 +265,6 @@ export function initArenaMoreMenu(): void {
     if (h) {
       const canH = canUseHaptics(window);
       h.hidden = !canH;
-      h.style.display = canH ? '' : 'none';
       setSwitch('arenaMoreHaptics', s.haptics, isHapticsEnabled(window));
     }
 
@@ -273,7 +272,6 @@ export function initArenaMoreMenu(): void {
     if (f) {
       const canF = canUseArenaFullscreen(document);
       f.hidden = !canF;
-      f.style.display = canF ? '' : 'none';
       setActionLabel('arenaMoreFullscreen', document.fullscreenElement ? s.exitFullscreen : s.fullscreen);
     }
 

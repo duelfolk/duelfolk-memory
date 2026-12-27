@@ -354,7 +354,7 @@ test('T7 E2E bundle：?room=（/j/ 落地形态）等待室零延迟零弹窗，
   try {
     window.eval(BUNDLE.code);
     assert.ok(await until(() => $('olStart'), 8000), 'room 立即启动并直达等待室 #olStart');
-    assert.equal($('battleCard').style.display, 'none', '等待室隐藏答题卡');
+    assert.equal($('battleCard').hidden, true, '等待室隐藏答题卡');
     assert.ok(!$('arenaLeaveModal') || $('arenaLeaveModal').hidden, '落地与等待室无任何弹窗');
     assert.equal(!(window.history.state && window.history.state.mdArenaSentinel), true, '落地/等待室零历史哨兵');
 
@@ -364,7 +364,7 @@ test('T7 E2E bundle：?room=（/j/ 落地形态）等待室零延迟零弹窗，
     // 关掉可能自动弹出的邀请浮层，点击开始进题
     doc.querySelectorAll('.fc-invite-overlay').forEach((n) => n.remove());
     $('olStart').click();
-    assert.ok(await until(() => doc.querySelectorAll('#battleOptions .battle-opt').length === 4 && $('battleCard').style.display !== 'none'), 8000, '在线开局进入题目');
+    assert.ok(await until(() => doc.querySelectorAll('#battleOptions .battle-opt').length === 4 && !$('battleCard').hidden), 8000, '在线开局进入题目');
     await sleep(450); // 让守卫哨兵轮询完成压栈
 
     doc.querySelectorAll('.fc-invite-overlay').forEach((n) => n.remove());

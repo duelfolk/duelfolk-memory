@@ -24,7 +24,8 @@ tierRuntime.getOnlineCategory = () => getOnlineState().category || 'general';
 if (room) {
   const pill = document.getElementById('classroomPill');
   if (pill) {
-    pill.style.display = 'inline-block';
+    pill.hidden = false;
+    pill.classList.add('is-room-pill');
     pill.textContent = '🏫 ' + ((window as any).t ? (window as any).t('md_teacher.classroom_pill', 'Classroom') : 'Classroom') + ' · ' + room;
   }
 }

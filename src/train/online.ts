@@ -7,6 +7,7 @@ import { arenaEnabled, cat } from './config.ts';
 import { playSfx } from '../shared/sfx.ts';
 import { PER_QUESTION_MS } from './score.ts';
 import { markTier, flushTiers } from './state.ts';
+import { setTrainPhase } from './phase.ts';
 import { mdApi, ensureSession, getPid, setPid } from './net.ts';
 import { showError, renderOptionsHtml, bindOptionButtons } from './render.ts';
 import { buildResultActionsHtml, bindResultActions, runtimeImport } from './result.ts';
@@ -82,7 +83,8 @@ function olCleanup(): void {
   const wc = document.getElementById('olWaitingCard');
   if (wc && wc.parentNode) wc.parentNode.removeChild(wc);
   const bc = document.getElementById('battleCard') as HTMLElement | null;
-  if (bc) bc.style.display = '';
+  if (bc) bc.hidden = false;
+  if (document.body.getAttribute('data-phase') === 'waiting') setTrainPhase('idle');
 }
 
 /** T7 守卫确认离开在线对局时停轮询与计时器（不清未确认作答队列，留给下次进房补交） */
@@ -129,7 +131,8 @@ function showWaiting(room: any): void {
   const stage = $id('battleStage');
   stage.classList.add('active');
   // 隐藏对战面板(其子元素是渲染必需的,不能销毁),等待室用独立卡片
-  ($id('battleCard') as HTMLElement).style.display = 'none';
+  ($id('battleCard') as HTMLElement).hidden = true;
+  setTrainPhase('waiting');
   let waitEl = document.getElementById('olWaitingCard');
   if (!waitEl) {
     waitEl = document.createElement('div');
@@ -242,7 +245,8 @@ function beginOnlineBattle(questions: QuestionItem[]): void {
   // 收起等待室,恢复对战面板
   const wc = document.getElementById('olWaitingCard');
   if (wc && wc.parentNode) wc.parentNode.removeChild(wc);
-  ($id('battleCard') as HTMLElement).style.display = '';
+  ($id('battleCard') as HTMLElement).hidden = false;
+  setTrainPhase('question');
   OL.questions = questions;
   OL.idx = 0; OL.myScore = 0; OL.oppScore = 0; OL.answered = false;
   OL.settling = false;
@@ -251,7 +255,7 @@ function beginOnlineBattle(questions: QuestionItem[]): void {
   $id('battleTotal').textContent = String(questions.length);
   $id('battleYouName').textContent = T('train.you_label', 'You');
   $id('battleBotName').textContent = OL.oppName || 'Opponent';
-  ($id('battleBotThinking') as HTMLElement).style.display = 'none';
+  ($id('battleBotThinking') as HTMLElement).classList.remove('is-on');
   updateOnlineScores();
   if (arenaEnabled) playSfx('start');
   renderOnlineQuestion();
@@ -267,12 +271,13 @@ function updateOnlineScores(): void {
 function renderOnlineQuestion(): void {
   if (OL.idx >= OL.questions.length) { finishOnline(false); return; }
   OL.answered = false;
+  setTrainPhase('question');
   const q = OL.questions[OL.idx];
   const options: string[] = (q.options as string[]) || [];
   $id('battleQuestion').textContent = q.q || '';
   $id('battleExplain').classList.remove('show');
   $id('battleExplain').innerHTML = '';
-  ($id('battleBotThinking') as HTMLElement).style.display = 'none';
+  ($id('battleBotThinking') as HTMLElement).classList.remove('is-on');
   $id('battleActions').innerHTML = '';
   $id('battleOptions').innerHTML = renderOptionsHtml(options);
   bindOptionButtons(onOnlineAnswer);
@@ -286,7 +291,7 @@ function startOnlineTimer(): void {
   const val = $id('battleTimerVal');
   OL.timer = setInterval(() => {
     const left = Math.max(0, PER_QUESTION_MS - (Date.now() - OL.timerStart));
-    fill.style.width = (left / PER_QUESTION_MS * 100) + '%';
+    fill.style.setProperty('--progress', (left / PER_QUESTION_MS * 100) + '%');
     val.textContent = String(Math.ceil(left / 1000));
     if (left <= 0) { clearInterval(OL.timer); if (!OL.answered) onOnlineTimeout(); }
   }, 100);
@@ -430,6 +435,7 @@ function setSyncNote(text: string): void {
 function onOnlineAnswer(idx: number): void {
   if (OL.answered) return;
   OL.answered = true;
+  setTrainPhase('reveal');
   if (arenaEnabled) playSfx('place');
   clearInterval(OL.timer);
   const ms = Date.now() - OL.timerStart;
@@ -445,6 +451,7 @@ function onOnlineAnswer(idx: number): void {
 
 function onOnlineTimeout(): void {
   OL.answered = true;
+  setTrainPhase('reveal');
   if (OL.timer) { clearInterval(OL.timer); OL.timer = null; }
   /* G0-2：超时向服务端上报 timeout:true（0 分占位），闭合全员完成判定。 */
   markTier(OL.idx, false);
@@ -673,6 +680,7 @@ function finishOnlineShowResult(finishErr: any, finishData: any): void {
       chips = '<div class="res-meta"><span class="res-chip">' + T('duel.rating', 'Rating') + ' ' + meInfo.rating + '</span></div>';
     }
     const card = $id('battleCard');
+    setTrainPhase('result');
     card.innerHTML =
       '<div class="battle-result ' + outcome + '">' +
         '<h2>' + title + '</h2>' +
