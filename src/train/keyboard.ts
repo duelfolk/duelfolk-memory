@@ -9,6 +9,18 @@
  */
 import { escHtml, getLang } from './i18n.ts';
 
+/* 由组合根 main.ts 注入：AI 对局已排程 Next 按钮但 450ms 计时未到时提前刷出按钮（保持本模块无 ai.ts DOM 副作用依赖） */
+let advanceFlusher: (() => HTMLButtonElement | null) | null = null;
+export function registerAdvanceFlusher(fn: (() => HTMLButtonElement | null) | null): void {
+  advanceFlusher = fn;
+}
+
+function isRevealShown(): boolean {
+  if (typeof document === 'undefined') return false;
+  const ex = document.getElementById('battleExplain');
+  return !!(ex && ex.classList.contains('show'));
+}
+
 export interface KeyEventLike {
   key: string;
   code?: string;
@@ -358,7 +370,7 @@ function buildDomContext(eTarget: EventTarget | null): KeyContext {
     battleCardVisible,
     canPickOption: stageActive && battleCardVisible && enabledOpts.length > 0,
     optionCount: allOpts.length,
-    canAdvance: !!(stageActive && battleCardVisible && findAdvanceButton()),
+    canAdvance: !!(stageActive && battleCardVisible && (findAdvanceButton() || isRevealShown())),
     canRestart: !!(stageActive && battleCardVisible && findRestartButton()),
     targetIsTextEntry: isTextEntryTarget(t),
     targetIsEnabledControl: isEnabledControlTarget(t),
@@ -398,7 +410,7 @@ export function initTrainKeyboard(): void {
       return;
     }
     if (intent.type === 'advance') {
-      const btn = findAdvanceButton();
+      const btn = findAdvanceButton() || (advanceFlusher ? advanceFlusher() : null);
       if (btn) { e.preventDefault(); btn.click(); }
       return;
     }

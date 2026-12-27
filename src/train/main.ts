@@ -5,9 +5,11 @@
 import { mode, room, cat } from './config.ts';
 import { tierRuntime } from './state.ts';
 import { homeUrl } from './i18n.ts';
-import { startAiBattle } from './ai.ts';
+import { startAiBattle, flushPendingNextButton } from './ai.ts';
 import { startOnlineRoom, getOnlineState, initOnlineResync } from './online.ts';
-import { initTrainKeyboard } from './keyboard.ts';
+import { initTrainKeyboard, registerAdvanceFlusher } from './keyboard.ts';
+
+registerAdvanceFlusher(flushPendingNextButton);
 import { initArenaTrain } from './arena.ts';
 import { initArenaMoreMenu } from './arena-more-menu.ts';
 import { initPwaInstallNudge } from '../shared/pwa-install-nudge.ts';

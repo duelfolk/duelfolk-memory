@@ -68,7 +68,8 @@ body.md-arena-on #battleStage.battle-stage.active {
   display: flex !important;
 }
 
-body.md-arena-on:has(.duel-consent) #battleStage.battle-stage {
+/* E3-01：底部始终预留固定 80px 槽位，不再用 :has(.duel-consent) 随胶囊挂载/移除切换内边距引起位移 */
+body.md-arena-on #battleStage.battle-stage {
   padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px)) !important;
 }
 
@@ -216,19 +217,23 @@ body.md-arena-on .battle-timer .timer-fill.warn {
 }
 
 /* ---------- 提示按钮专用槽（远离 2×2 选项，位于记分板上方） ---------- */
+/* E3-01：提示槽固定外框高度，hidden 仅隐藏可见性（visibility）而非移出布局，首题渲染提示按钮不再推挤卡片 */
 body.md-arena-on #arenaHintSlot.arena-hint-slot {
   display: flex;
   justify-content: center;
   align-items: center;
   width: 100%;
   max-width: 920px;
-  margin: 10px auto 0 !important;
+  height: 48px !important;
+  min-height: 48px !important;
+  margin: 8px auto 0 !important;
   padding: 0 12px;
   box-sizing: border-box;
+  flex: none;
 }
 
 body.md-arena-on #arenaHintSlot[hidden] {
-  display: none !important;
+  visibility: hidden !important;
 }
 
 body.md-arena-on #arenaHintSlot .battle-hint {
@@ -368,7 +373,28 @@ body.md-arena-on .battle-bot-thinking {
   font-style: normal !important;
 }
 
+/* E3-01：AI 思考提示常驻固定高度轨道，仅用 visibility 显隐，避免 41px 卡片高度突变 */
+body.md-arena-on #battleCard .battle-bot-thinking {
+  display: block !important;
+  visibility: hidden;
+  height: 40px !important;
+  min-height: 40px !important;
+  box-sizing: border-box !important;
+  padding: 10px 12px !important;
+  margin: 0 !important;
+  font-size: 13px !important;
+  line-height: 20px !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+body.md-arena-on #battleCard .battle-bot-thinking.is-on {
+  visibility: visible !important;
+}
+
 /* ---------- 题干 ---------- */
+/* E3-01：题干恒定预留 3 行轨道（line-height 1.32），超长题在固定高度内裁切，骨架与实题外框同高 */
 body.md-arena-on .battle-question {
   color: #F8FAFF !important;
   font-family: var(--disp, 'Space Grotesk', sans-serif) !important;
@@ -377,9 +403,59 @@ body.md-arena-on .battle-question {
   line-height: 1.32 !important;
   letter-spacing: -.01em;
   margin: 4px 0 18px !important;
-  min-height: 0 !important;
+  min-height: calc(3 * 1.32em) !important;
+  height: calc(3 * 1.32em) !important;
+  max-height: calc(3 * 1.32em) !important;
   text-align: left;
+  overflow: hidden !important;
   overflow-wrap: anywhere;
+}
+
+/* 骨架条与真实题干/选项共享完全相同的行轨道几何（无英文占位文案，配合 E1-01 语言等待） */
+body.md-arena-on #battleCard.is-skeleton .battle-question,
+body.md-arena-on .sk-qline {
+  display: block;
+}
+body.md-arena-on .sk-qline {
+  height: 1.32em;
+  line-height: 1.32;
+  position: relative;
+}
+body.md-arena-on .sk-qline::after {
+  content: "";
+  display: block;
+  width: 88%;
+  height: 0.62em;
+  margin-top: 0.35em;
+  border-radius: 999px;
+  background: rgba(148, 163, 255, .16);
+}
+body.md-arena-on .sk-qline.sk-w60::after {
+  width: 56%;
+}
+body.md-arena-on .sk-opt.sk-opt:disabled {
+  opacity: 1 !important;
+  cursor: default;
+  pointer-events: none;
+}
+body.md-arena-on .sk-letter {
+  background: rgba(99, 102, 241, .16) !important;
+}
+body.md-arena-on .sk-opt-text::after {
+  content: "";
+  display: block;
+  width: 78%;
+  height: 14px;
+  border-radius: 999px;
+  background: rgba(148, 163, 255, .16);
+}
+@keyframes md-q-fade {
+  from { opacity: .3; }
+  to { opacity: 1; }
+}
+body.md-arena-on #battleCard.q-swap .battle-question,
+body.md-arena-on #battleCard.q-swap .battle-options {
+  animation: md-q-fade .18s ease-out;
 }
 
 /* ---------- 核心：A–D 2×2 大按钮网格（覆盖窄屏单列媒体查询） ---------- */
@@ -399,6 +475,7 @@ body.md-arena-on .battle-opt {
   gap: 12px !important;
   width: 100% !important;
   min-height: 88px !important;
+  height: 88px !important;
   box-sizing: border-box !important;
   padding: 16px 18px !important;
   border-radius: 20px !important;
@@ -424,6 +501,10 @@ body.md-arena-on .battle-opt > span:last-child {
   min-width: 0 !important;
   overflow-wrap: anywhere;
   word-break: break-word;
+  display: -webkit-box !important;
+  -webkit-line-clamp: 2 !important;
+  -webkit-box-orient: vertical !important;
+  overflow: hidden !important;
 }
 
 body.md-arena-on .battle-opt .opt-letter {
@@ -939,6 +1020,7 @@ body.md-arena-on .idt-in {
 
   body.md-arena-on .battle-opt {
     min-height: 76px !important;
+    height: 76px !important;
     padding: 12px 10px !important;
     border-radius: 16px !important;
     gap: 8px !important;
@@ -971,6 +1053,7 @@ body.md-arena-on #olWaitingCard .btn:not(.btn.ghost) {
     padding: 10px 8px !important;
     font-size: 13.5px !important;
     min-height: 72px !important;
+    height: 72px !important;
     gap: 6px !important;
   }
 

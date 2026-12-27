@@ -437,7 +437,7 @@
     </div>
     <!-- T7：提示按钮专用宿主，位于 #battleCard 外（重开 innerHTML 还原不销毁），远离 2×2 选项防误触 -->
     <div class="arena-hint-slot" id="arenaHintSlot" hidden></div>
-    <div class="battle-card" id="battleCard">
+    <div class="battle-card is-skeleton" id="battleCard" aria-busy="true">
       <div class="battle-scores">
         <div class="score-card you">
           <span class="av you">Y</span>
@@ -455,10 +455,10 @@
           <span class="av ai">🤖</span>
         </div>
       </div>
-      <div class="battle-question" id="battleQuestion"><span data-i18n="train.loading">Loading…</span></div>
-      <div class="battle-options" id="battleOptions"></div>
+      <div class="battle-question" id="battleQuestion"><span class="sk-qline"></span><span class="sk-qline"></span><span class="sk-qline sk-w60"></span></div>
+      <div class="battle-options" id="battleOptions"><button type="button" class="battle-opt sk-opt" disabled aria-hidden="true" tabindex="-1"><span class="opt-letter sk-letter"></span><kbd class="opt-num" aria-hidden="true">1</kbd><span class="sk-opt-text"></span></button><button type="button" class="battle-opt sk-opt" disabled aria-hidden="true" tabindex="-1"><span class="opt-letter sk-letter"></span><kbd class="opt-num" aria-hidden="true">2</kbd><span class="sk-opt-text"></span></button><button type="button" class="battle-opt sk-opt" disabled aria-hidden="true" tabindex="-1"><span class="opt-letter sk-letter"></span><kbd class="opt-num" aria-hidden="true">3</kbd><span class="sk-opt-text"></span></button><button type="button" class="battle-opt sk-opt" disabled aria-hidden="true" tabindex="-1"><span class="opt-letter sk-letter"></span><kbd class="opt-num" aria-hidden="true">4</kbd><span class="sk-opt-text"></span></button></div>
       <div class="battle-explain" id="battleExplain" role="status" aria-live="polite"></div>
-      <div class="battle-bot-thinking" id="battleBotThinking" style="display:none" data-i18n="train.bot_thinking">🤖 Bot is thinking…</div>
+      <div class="battle-bot-thinking" id="battleBotThinking" data-i18n="train.bot_thinking">🤖 Bot is thinking…</div>
       <div class="battle-actions" id="battleActions"></div>
     </div>
   </div>

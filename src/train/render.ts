@@ -11,7 +11,7 @@ export function renderOptionsHtml(options: string[]): string {
   let optsHtml = '';
   for (let i = 0; i < options.length; i++) {
     optsHtml +=
-      '<button class="battle-opt" data-idx="' + i + '"' + (i < 4 ? ' aria-keyshortcuts="' + (i + 1) + '"' : '') + '>' +
+      '<button class="battle-opt" data-idx="' + i + '" title="' + escHtml(options[i]) + '"' + (i < 4 ? ' aria-keyshortcuts="' + (i + 1) + '"' : '') + '>' +
         '<span class="opt-letter">' + (letters[i] || '?') + '</span>' +
         (i < 4 ? '<kbd class="opt-num" aria-hidden="true">' + (i + 1) + '</kbd>' : '') +
         '<span>' + escHtml(options[i]) + '</span>' +
@@ -35,6 +35,7 @@ export function showError(msg: string): void {
   const hintSlot = document.getElementById('arenaHintSlot') as HTMLElement | null;
   if (hintSlot) { hintSlot.hidden = true; hintSlot.innerHTML = ''; }
   const card = $id('battleCard');
+  card.classList.remove('is-skeleton');
   /* 安全：msg 可能拼自 URL 参数（如 ?cat=），必须统一 escHtml 防反射型 DOM XSS */
   card.innerHTML =
     '<div style="text-align:center;padding:40px 20px">' +
