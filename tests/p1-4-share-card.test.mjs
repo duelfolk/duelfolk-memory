@@ -4,7 +4,7 @@
  * 覆盖三件事：
  *  1. 引擎：card.icon / gameName / metaLines 覆盖生效，且 numeri 存量路径逐字不变
  *  2. 一致性：toSVG 与 renderCard 取同一套映射（防「PNG 和 SVG 显示不同游戏名」）
- *  3. 降级：daily-game.ts 在引擎缺失 / Canvas 不可用时确实降级，而不是崩掉
+ *  3. 降级：线上 /daily/ 页在 ShareCard 引擎缺失 / 渲染抛错时真实降级为文本分享（JSDOM 打完 10 题实测）
  *
  * 🔴 为什么要用 vm 加载而不是 require：
  *   memoryduel-web/package.json 声明了 "type": "module"，ESM 里 `module` 未定义，
@@ -24,7 +24,6 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '..');
 const SHARE_CARD = path.join(ROOT, 'public/shared/share-card.js');
-const DAILY_TS = path.join(ROOT, 'src/pages/daily-game.ts');
 
 /* ═══════════════════════════════════════════════════════════════
    工具：把 IIFE 脚本塞进一个仿浏览器的 vm 沙箱
@@ -218,13 +217,6 @@ test('徽章右对齐到内容右边界（宽度随文字变化也不越界）',
   assert.ok(!/cardW - 40 - 220/.test(src), '不得再写死「右边 -220px」的徽章偏移');
 });
 
-test('每日挑战在有亮点时给分享卡挂徽章', () => {
-  const shareFn = dailySrc.slice(dailySrc.indexOf('function buildShareCard'));
-  assert.ok(/badge_perfect/.test(shareFn), '满分时应给 PERFECT 徽章');
-  assert.ok(/badge_streak/.test(shareFn), '连胜时应给连胜徽章');
-  assert.ok(/\n\s*badge,/.test(shareFn), 'buildShareCard 必须把 badge 放进返回值');
-});
-
 test('六语字典都有徽章文案', () => {
   for (const lg of LANGS) {
     const d = JSON.parse(fs.readFileSync(path.join(ROOT, `public/i18n/${lg}.json`), 'utf8'));
@@ -326,131 +318,140 @@ test('大数字走千分位格式化', () => {
     meta: { solutions_count: 12345, score: 12000 },
   }, 'math');
   assert.ok(svg.includes('12,345'), 'meta 数值应带千分位');
-  // 每日挑战侧也必须走千分位
-  assert.ok(/function fmtNum/.test(dailySrc), 'daily-game.ts 必须有 fmtNum');
-  assert.ok(/fmtNum\(sum\)/.test(dailySrc), '分数必须走 fmtNum');
-  assert.ok(/fmtNum\(state\.streak\)/.test(dailySrc), '连胜必须走 fmtNum');
 });
 
-test('share-card.js 的缓存版本已升（内容变了必须让用户拿到新文件）', () => {
-  // 🔴 /shared/ 是 stale-while-revalidate：首次访问会先吐旧缓存。
-  //   分享卡是**分享出去**的东西，旧橙卡发出去就是品牌事故，
-  //   所以 SW 版本号 + script 查询串都要一起升。
-  const html = fs.readFileSync(path.join(ROOT, 'games/daily-challenge/index.html'), 'utf8');
-  const m = html.match(/\/shared\/share-card\.js\?v=(\d+)/);
-  assert.ok(m, 'script 必须带 ?v= 查询串做 cache-buster');
-  assert.ok(Number(m[1]) >= 2, `script 版本号应 ≥2（内容已改），实际 ${m[1]}`);
+test('share-card.js 在存活页面均带 cache-buster 查询串且 SW 版本非 v1', () => {
+  // /shared/ 是 stale-while-revalidate：线上存活入口（/daily/ 与 battle.html）必须带 ?v= 查询串
+  for (const rel of ['public/daily/index.html', 'battle.html']) {
+    const html = fs.readFileSync(path.join(ROOT, rel), 'utf8');
+    const m = html.match(/\/shared\/share-card\.js\?v=(\d+)/);
+    assert.ok(m, rel + ' script 必须带 ?v= 查询串做 cache-buster');
+    assert.ok(Number(m[1]) >= 1, rel + ' script 版本号应 ≥1，实际 ' + m[1]);
+  }
   const sw = fs.readFileSync(path.join(ROOT, 'public/sw.js'), 'utf8');
   const v = sw.match(/const V = '([^']+)'/);
   assert.ok(v, 'sw.js 必须定义缓存版本 V');
-  assert.ok(!/mdusw-v1/.test(v[1]), `SW 缓存版本应已升级（当前 ${v[1]}）`);
+  assert.ok(!/mdusw-v1/.test(v[1]), 'SW 缓存版本应已升级（当前 ' + v[1] + '）');
 });
 
 /* ═══════════════════════════════════════════════════════════════
-   3. 接入层：daily-game.ts 的降级路径
+   3. 接入层行为测试：线上存活 /daily/ 页分享卡渲染、徽章与降级
+   （E4-05：原测试锁死已下线的旧版每日挑战页 HTML 与离线 TS 内核，
+    现改为对真实存活的 public/daily/index.html 跑完 10 题交卷后点击 #kdCard 的行为测试）
    ═══════════════════════════════════════════════════════════════ */
+import { JSDOM, VirtualConsole } from 'jsdom';
 
-const dailySrc = fs.readFileSync(DAILY_TS, 'utf8');
-
-test('每日挑战页加载了分享卡引擎', () => {
-  const html = fs.readFileSync(path.join(ROOT, 'games/daily-challenge/index.html'), 'utf8');
-  assert.ok(/<script src="\/shared\/share-card\.js[^"]*"><\/script>/.test(html),
-    '页面必须引入 /shared/share-card.js');
-  // 顺序很重要：普通 script 先于 type=module，模块执行时才拿得到 window.ShareCard
-  const plainIdx = html.indexOf('/shared/share-card.js');
-  const modIdx = html.indexOf('src="/src/pages/daily-game.ts"');
-  assert.ok(plainIdx > -1 && modIdx > -1 && plainIdx < modIdx,
-    'share-card.js 必须排在 daily-game.ts 之前');
-});
-
-test('引擎缺失时降级为文本摘要，而不是抛错', () => {
-  assert.ok(/const cv = renderShareCanvas\(card\);\s*\n\s*if \(!sc \|\| !cv\)/.test(dailySrc),
-    '必须同时判 sc 与 cv，任一缺失都走文本降级');
-  assert.ok(/dc-share-text/.test(dailySrc), '降级路径要有可复制的文本区');
-});
-
-/* 🔴 这条是 2026-10-13 L3 真机验收抓出来的产品 bug，锁死防止回归：
- *
- * 降级分支里写的是
- *     box.innerHTML = '<textarea id="shareText">…';
- *     const ta = document.getElementById('shareText');   // ← 此时 box 还没进 DOM
- *     if (ta) ta.value = shareFallbackText(card);
- *     host.appendChild(box);
- *
- * getElementById 只在 document 上查，box 此刻是游离节点 → ta 恒为 null →
- * 赋值被静默跳过 → 玩家看到的是一个**空白**文本框，复制不到任何成绩。
- *
- * 为什么单测测不出来：这条分支只在引擎缺失 / Canvas 不可用时才走，
- * 正常路径永远碰不到。必须先 appendChild 再取值。 */
-test('降级文本区必须先挂载再赋值（空白文本框回归防护）', () => {
-  const s = dailySrc.slice(dailySrc.indexOf('function mountShare'));
-  const body = s.slice(0, s.indexOf('\nfunction bindNativeShare'));
-
-  const textIdx = body.indexOf('dc-share-text');
-  const getIdx = body.indexOf("getElementById('shareText')");
-  const appendIdx = body.indexOf('host.appendChild(box)');
-
-  assert.ok(textIdx > -1 && getIdx > -1 && appendIdx > -1, '降级分支应包含文本框、取值与挂载三步');
-  assert.ok(appendIdx < getIdx,
-    `host.appendChild(box) 必须早于 getElementById('shareText')（实际 append@${appendIdx} vs get@${getIdx}）`);
-
-  // 赋值必须在取值之后 —— 这才是「空白文本框」的唯一成因。
-  // 允许保留 if (ta) 这类 null guard：它防的是 DOM 被别处搬走，
-  // 与「先查后挂载导致恒为 null」是两回事，硬禁反而会把安全检查判成缺陷。
-  const assignIdx = body.indexOf('ta.value = shareFallbackText(card)');
-  assert.ok(assignIdx > getIdx, '赋值必须在查到元素之后');
-
-  // 但如果真的取不到元素，必须留痕，不能静默走人 —— 否则空白框又会变成
-  // 「看起来正常但没有内容」的无声故障。
-  const hasGuard = /if \(ta\)/.test(body);
-  assert.ok(!hasGuard || /ta\)\s*\{?[\s\S]{0,160}?(console\.(warn|error))/.test(body),
-    '保留了 if (ta) 守卫时，取不到元素必须 console 留痕，不能静默跳过');
-});
-
-test('Canvas 上下文不可用时先探测再交给引擎', () => {
-  // 🔴 关键：getContext('2d') 返回 null 时，引擎内 ctx.fillStyle=... 会抛
-  //    TypeError。所以必须在调用 renderCard 之前探测。
-  const probeIdx = dailySrc.indexOf("if (!cv.getContext('2d')) return null;");
-  const callIdx = dailySrc.indexOf('sc.renderCard(cv, card,');
-  assert.ok(probeIdx > -1, 'renderShareCanvas 必须探测 2d 上下文');
-  assert.ok(probeIdx < callIdx, '探测必须发生在 renderCard 之前');
-  assert.ok(renderShareCanvasIsWrapped(), 'renderShareCanvas 整体要用 try/catch 包住');
-});
-
-function renderShareCanvasIsWrapped() {
-  const s = dailySrc.slice(dailySrc.indexOf('function renderShareCanvas'));
-  const body = s.slice(0, s.indexOf('\n}'));
-  return /try\s*{/.test(body) && /catch\s*\(\s*_\s*\)/.test(body);
+const LIVE_DAILY_HTML = fs.readFileSync(path.join(ROOT, 'public/daily/index.html'), 'utf8');
+const DAILY_QS = Array.from({ length: 10 }, (_, i) => ({
+  qid: 'q' + (i + 1), cat: 'science', q: 'Question ' + (i + 1) + '?',
+  options: ['A0', 'B1', 'C2', 'D3'], answer: 0, explain: 'e' + (i + 1),
+}));
+const sleepMs = (ms) => new Promise((r) => setTimeout(r, ms));
+async function untilTrue(fn, ms = 8000) {
+  const end = Date.now() + ms;
+  while (Date.now() < end) { if (fn()) return true; await sleepMs(25); }
+  return false;
 }
 
-test('分享区挂载失败不影响成绩展示与「再来一次」', () => {
-  const s = dailySrc.slice(dailySrc.indexOf('async function showFinal'));
-  const mountIdx = s.indexOf('mountShare(card, buildShareCard())');
-  const againIdx = s.indexOf("document.getElementById('againBtn')");
-  assert.ok(mountIdx > -1, '终局页必须挂载分享区');
-  assert.ok(s.includes('try {'), '挂载必须包在 try 里');
-  assert.ok(mountIdx < againIdx, '分享区挂在按钮绑定之前，但不能阻断它');
-  // mountShare 之前的 innerHTML 已经写好了成绩，放后面不影响
-  assert.ok(s.indexOf('dc-result-score') < mountIdx, '成绩先渲染，分享后挂载');
-});
+async function runLiveDailyShareScenario(mode) {
+  const dateIso = new Date().toISOString().slice(0, 10);
+  const renders = [];
+  const downloads = [];
+  const copied = [];
+  const errors = [];
+  const vc = new VirtualConsole();
+  vc.on('jsdomError', (e) => errors.push(e.message));
+  const blocks = [...LIVE_DAILY_HTML.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)].map((m) => m[1]);
+  const mainScript = blocks.filter((s) => s.includes('function boot()') && s.includes('kdaily/submit')).join('\n');
+  assert.ok(mainScript.length > 1000, '应抽取到 /daily/ 主内联脚本');
+  const html = LIVE_DAILY_HTML.replace(/<script(?:\s[^>]*)?>[\s\S]*?<\/script>/g, '') + '<script>' + mainScript + '</script>';
 
-test('复制动作对图片失败有文本兜底', () => {
-  assert.ok(/copyToClipboard[\s\S]*?catch[\s\S]*?copyTextFallback/.test(dailySrc),
-    '剪贴板写图片失败后必须退到文本复制');
-  assert.ok(/function copyTextFallback/.test(dailySrc), '必须有文本复制实现');
-  assert.ok(/execCommand\('copy'\)/.test(dailySrc), '非 HTTPS 环境需要 execCommand 兜底');
-});
+  const dom = new JSDOM(html, {
+    runScripts: 'dangerously', pretendToBeVisual: true,
+    url: 'https://www.memoryduel.com/daily/?lang=en',
+    virtualConsole: vc,
+    beforeParse(window) {
+      window.scrollTo = () => {};
+      window.document.execCommand = () => true;
+      Object.defineProperty(window.navigator, 'clipboard', {
+        configurable: true,
+        value: { writeText: (t) => { copied.push(String(t)); return Promise.resolve(); } },
+      });
+      if (mode !== 'missing-engine') {
+        window.ShareCard = {
+          renderCard(cv, card, site) {
+            if (mode === 'throw-engine') throw new Error('simulated canvas failure');
+            renders.push({
+              tag: cv && cv.tagName, title: card.title, game: card.game, site,
+              badge: card.badge ? String(card.badge.text || '') : '',
+            });
+          },
+          downloadCard(cv, name) { downloads.push(String(name)); },
+        };
+      }
+      window.fetch = async (u) => {
+        const url = String(u);
+        let data = {};
+        if (url.includes('/api/md/session')) data = { ok: true, data: { pid: 'p1', token: 't1' } };
+        else if (url.includes('/api/md/kdaily/today')) {
+          data = { ok: true, data: { date: dateIso, questions: DAILY_QS, windowMs: 15000, streak: 2, players: 10, top: [] } };
+        } else if (url.includes('/api/md/kdaily/submit')) {
+          data = {
+            ok: true,
+            data: {
+              correct: 8, score: 115, ms: 4321, streak: 3, players: 11, rank: 4,
+              marks: DAILY_QS.map((q, i) => ({ qid: q.qid, pick: i < 8 ? 0 : 1, answer: 0, ok: i < 8, explain: 'e' })),
+              top: [],
+            },
+          };
+        }
+        return { ok: true, status: 200, headers: { get: () => null }, json: async () => data };
+      };
+    },
+  });
+  const win = dom.window;
+  const doc = win.document;
+  try {
+    assert.ok(await untilTrue(() => doc.getElementById('kdDate')?.textContent === dateIso && doc.getElementById('kdTotal')?.textContent === '10'), 'boot 完成');
+    doc.getElementById('kdStart').click();
+    assert.ok(await untilTrue(() => doc.querySelectorAll('#kdOpts button:not([disabled])').length >= 4), '第 1 题选项出现');
+    for (let i = 0; i < 10; i++) {
+      const btn = doc.querySelector('#kdOpts button:not([disabled])');
+      assert.ok(btn, '第 ' + (i + 1) + ' 题有可点击选项');
+      btn.click();
+      if (i < 9) {
+        assert.ok(await untilTrue(() => doc.querySelectorAll('#kdOpts button:not([disabled])').length >= 4), '第 ' + (i + 2) + ' 题选项渲染');
+      }
+    }
+    assert.ok(await untilTrue(() => !doc.getElementById('kdCard').disabled && doc.getElementById('kdScore').textContent === '115'), '10 题交卷结算完成');
+    doc.getElementById('kdCard').click();
 
-test('分享链接不含答案，也不本地拼日期', () => {
-  // 🔴 红线：日期串只能来自服务端 today.date
-  assert.ok(/if \(state\.date\)/.test(dailySrc), '日期行应由服务端日期驱动');
-  assert.ok(!/toISOString\(\)|Date\.now\(\).*slice.*date/i.test(dailySrc),
-    '不得用本地时间构造日期串（会与服务端差一天）');
-});
+    if (mode === 'ok') {
+      assert.ok(await untilTrue(() => downloads.length === 1), '正常引擎分支触发下载');
+      assert.equal(renders.length, 1, 'renderCard 调用一次');
+      assert.equal(renders[0].tag, 'CANVAS');
+      assert.equal(renders[0].title, '8 / 10');
+      assert.equal(renders[0].site, 'memory');
+      assert.ok(renders[0].badge.length > 0, '连胜时 buildShareCard 必须产出非空徽章');
+      assert.match(downloads[0], /^memoryduel-daily-.+\.png$/);
+      assert.equal(copied.length, 0, '正常出卡不需要文本兜底');
+    } else {
+      assert.ok(await untilTrue(() => copied.length === 1), mode + ' 应降级为文本复制');
+      assert.ok(copied[0].includes('memoryduel.com/daily/'), '兜底文本含分享链接');
+      assert.equal(downloads.length, 0, '降级路径不得继续触发 PNG 下载');
+    }
+    assert.deepEqual(errors, [], mode + ' 不得产生未捕获 jsdomError');
+  } finally {
+    dom.window.close();
+  }
+}
 
-test('下载文件名含服务端日期，便于按日归档', () => {
-  assert.ok(/memoryduel-daily-\$\{state\.date \|\| 'today'\}\.png/.test(dailySrc),
-    '文件名应带 state.date');
+test('线上 /daily/ 分享卡：引擎正常出 PNG 与徽章、引擎缺失或抛错时降级为文本分享（真实 JSDOM 流程）', { timeout: 25000 }, async () => {
+  await Promise.all([
+    runLiveDailyShareScenario('ok'),
+    runLiveDailyShareScenario('missing-engine'),
+    runLiveDailyShareScenario('throw-engine'),
+  ]);
 });
 
 /* ═══════════════════════════════════════════════════════════════
@@ -513,86 +514,30 @@ test('全站 dictVersion 统一，避免字典缓存碎片', () => {
     `dictVersion=${versions[0]} 与 public/i18n/VERSION=${want} 不一致 —— 改了字典必须升版并同步 VERSION`);
 });
 
-test('share-card.d.ts 是类型声明而非运行时模块', () => {
+test('share-card.d.ts 是类型声明而非运行时模块，且 src/ 内无值导入 share-card', () => {
   // 🔴 Vite 会把 .ts 当模块处理；d.ts 只能被 import type 引用
   const dts = fs.readFileSync(path.join(ROOT, 'src/shared/share-card.d.ts'), 'utf8');
   assert.ok(dts.includes('declare global'), '必须是全局声明');
   assert.ok(dts.includes('ShareCardInput'), '应声明输入契约');
-  assert.ok(
-    /import type \{\} from '\.\.\/shared\/share-card'/.test(dailySrc),
-    'daily-game.ts 必须用 import type 引入',
-  );
-  // 🔴 反向断言要排除 `import type` 前缀，否则会把正确写法也判成值导入：
-  //    值导入的形态是 `import x from`（x 非空且 type 不在关键字位置）。
-  const valueImports = dailySrc.split('\n').filter((l) =>
-    /^\s*import\s+(?!type\b)[^;]*from\s+['"][^'"]*share-card['"]/.test(l));
-  assert.deepEqual(valueImports, [], `不得用值导入（会触发运行时解析）: ${valueImports.join(' | ')}`);
+  // 遍历当前 src/ 下所有 .ts 源文件：任何引用 share-card 的 import 语句都只能是 import type
+  const tsFiles = [];
+  const walkTs = (dir) => {
+    for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+      const p = path.join(dir, e.name);
+      if (e.isDirectory()) walkTs(p);
+      else if (e.name.endsWith('.ts')) tsFiles.push(p);
+    }
+  };
+  walkTs(path.join(ROOT, 'src'));
+  const valueImports = [];
+  for (const f of tsFiles) {
+    for (const l of fs.readFileSync(f, 'utf8').split('\n')) {
+      if (/^\s*import\s+(?!type\b)[^;]*from\s+['"][^'"]*\/shared\/share-card(?:\.js)?['"]/.test(l)) valueImports.push(path.relative(ROOT, f) + ': ' + l.trim());
+    }
+  }
+  assert.deepEqual(valueImports, [], 'src/ 下不得值导入 share-card: ' + valueImports.join(' | '));
 });
 
 test('pathToFileURL 被引用（审计器需识别动态 import 测试）', () => {
   assert.ok(pathToFileURL, '确保 node:url 已引入');
-});
-/* ═══════════════════════════════════════════════════════════════
-   单关模式（?mode=number/sequence/color）不得混用三关范围
-   ────────────────────────────────────────────────────────────────
-   🔴 2026-10-13 页面核查实测：单关模式下顶栏进度条、终局成绩行、
-      分享卡满分全部按 GAME_ORDER（三关）渲染 —— 玩家只玩一关却看到
-      另外两关 0/12 与「of 74」，会以为成绩被算错。
-      根因：renderSteps / showFinal / buildShareCard 无条件取 GAME_ORDER。
-   ═══════════════════════════════════════════════════════════════ */
-test('进度条 / 终局 / 分享卡的范围都必须跟随本局 queue，不得写死 GAME_ORDER', () => {
-  const src = fs.readFileSync(DAILY_TS, 'utf8');
-
-  // 1) renderSteps：必须按 state.queue 取关卡，回落 GAME_ORDER 只能是 queue 为空时
-  const stepsFn = src.slice(src.indexOf('function renderSteps'));
-  assert.ok(/state\.queue/.test(stepsFn.slice(0, 1200)),
-    'renderSteps 必须按 state.queue 渲染（单关模式只能画 1 个 step）');
-  assert.ok(!/host\.innerHTML\s*=\s*c\.GAME_ORDER\.map/.test(stepsFn.slice(0, 1200)),
-    'renderSteps 不得无条件 map GAME_ORDER');
-
-  // 2) 入口处必须先落 queue 再画进度条（顺序反了首帧仍会画出全量关卡）
-  //    🔴 2026-10-13 P2：每日队列改为服务端 today.queue 下发（seeded 抽 3 关），
-  //    入口不再直接用 mode.queue —— 但「先赋值、后画条」的顺序红线不变，
-  //    否则首帧会按 GAME_ORDER 画出兜底三关。
-  const entryIdx = src.indexOf('state.queue = queue');
-  assert.ok(entryIdx > 0, '入口处必须把本局队列落进 state.queue');
-  const afterEntry = src.slice(entryIdx);
-  assert.ok(/renderSteps\(queue\[0\]\)/.test(afterEntry.slice(0, 300)),
-    'state.queue 赋值之后才调用 renderSteps');
-  // 🔴 每日模式的队列必须以服务端下发为准，否则客户端硬编码三关
-  //    与后端「seeded 抽 3 关」不一致：进度条画的和实际判分的不是同一批。
-  assert.ok(/today\.queue/.test(src), '每日队列必须以服务端 today.queue 为准');
-
-  // 3) 终局成绩行与满分：不得再用 GAME_ORDER
-  const finalFn = src.slice(src.indexOf('async function showFinal'));
-  const finalHead = finalFn.slice(0, 2200);
-  assert.ok(/const rows = games\.map/.test(finalHead),
-    '终局成绩行必须按 games（= state.queue）渲染，不得无条件 GAME_ORDER');
-  assert.ok(/const max = games\.reduce/.test(finalHead),
-    '终局满分必须按 games 计算（单关模式应为 12/12/50，不是 74）');
-  assert.ok(!/const rows = c\.GAME_ORDER\.map/.test(finalHead),
-    '终局成绩行不得写死 GAME_ORDER');
-  assert.ok(!/const max = c\.GAME_ORDER\.reduce/.test(finalHead),
-    '终局满分不得写死 GAME_ORDER');
-
-  // 4) 分享卡：同样不得按三关算满分
-  const shareFn = src.slice(src.indexOf('function buildShareCard'));
-  const shareHead = shareFn.slice(0, 1600);
-  assert.ok(!/const max = c\.GAME_ORDER\.reduce/.test(shareHead),
-    '分享卡满分不得写死 GAME_ORDER（否则单关模式会写出「x / 74」）');
-  assert.ok(!/c\.GAME_ORDER\.filter\(\(g\) => \(state\.totals/.test(shareHead),
-    '分享卡满分关数统计不得写死 GAME_ORDER');
-
-  // 5) 单关终局标题/满分文案必须分流
-  assert.ok(/final_title_single/.test(src), '单关终局应有专属标题键 dc.final_title_single');
-  assert.ok(/final_perfect_single/.test(src), '单关满分应有专属文案键 dc.final_perfect_single');
-
-  // 6) 六语都必须有这两个键（少一个页面会直接显示 key 原文）
-  for (const lg of ['en', 'zh', 'ja', 'es', 'fr', 'de']) {
-    const d = JSON.parse(fs.readFileSync(path.join(ROOT, 'public/i18n', lg + '.json'), 'utf8'));
-    for (const k of ['final_title_single', 'final_perfect_single']) {
-      assert.ok(typeof d.dc?.[k] === 'string' && d.dc[k].trim(),
-        `${lg} 缺 dc.${k}`);
-    }
-  }
 });

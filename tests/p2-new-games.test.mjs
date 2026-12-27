@@ -3,8 +3,8 @@
  * ────────────────────────────────────────────────────────────────
  * 覆盖四层契约，任何一层漂移都会导致「线上点了没反应 / 进度条对不上」：
  *   1. 契约层 LEVELS / roundMax / roundLen / resolveMode 的数值与后端一致
- *   2. 每日队列以服务端 today.queue 为准（不再硬编码三关）
- *   3. runLevel 的玩法分发覆盖全部 6 关，且 word-recall 走带 lang 的取题/提交
+ *   2. 契约层 fetchPuzzle / fetchPuzzleInLang / submitAnswer 的请求 URL 与 body 参数（mock fetch 实测）
+ *   3. 契约层 fetchAnswerLang 与错误不静默吞（网络失败 / AbortError 显性抛错）
  *   4. 六语文案齐全 + 侧栏不再写死三关
  *
  * 🔴 为什么必须和 worker 侧对照测：
@@ -22,7 +22,6 @@ import { fileURLToPath } from 'node:url';
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '..');
 const CLIENT_JS = path.join(ROOT, 'public/shared/daily-client.js');
-const DAILY_TS = path.join(ROOT, 'src/pages/daily-game.ts');
 const LOBBY_TS = path.join(ROOT, 'src/pages/daily-lobby.ts');
 const LOBBY_HTML = path.join(ROOT, 'games/daily-challenge/lobby/index.html');
 const WORKER_DAILY = 'D:/GAME/tri-sites/worker/src/sites/memoryduel/routes/daily.js';
@@ -47,7 +46,6 @@ function loadClient() {
 }
 
 const c = loadClient();
-const dailyTs = fs.readFileSync(DAILY_TS, 'utf8');
 const lobbyTs = fs.readFileSync(LOBBY_TS, 'utf8');
 const lobbyHtml = fs.readFileSync(LOBBY_HTML, 'utf8');
 
@@ -153,73 +151,72 @@ test('轮换池每一关都在 LEVELS 里有定义', () => {
   for (const g of c.ROTATION_POOL) assert.ok(c.LEVELS[g], g);
 });
 
-/* ═══════════ 5. 每日队列以服务端为准 ═══════════ */
-test('main() 用 today.queue，不再硬编码本地三关', () => {
-  assert.ok(dailyTs.includes('today.queue'), '未读取 today.queue');
-  assert.ok(dailyTs.includes('Array.isArray(today.queue)'), '未校验 queue 是数组');
+/* ═══════════ 5–7. 契约层取题/提交/语言参数行为测试（E4-05：用真实 fetch 录制替代对已删除旧 TS 内核的字符串匹配） ═══════════ */
+function loadClientWithMockedFetch(fetchImpl) {
+  const src = fs.readFileSync(CLIENT_JS, 'utf8');
+  const store = { md_session: JSON.stringify({ pid: 'p1', token: 'tok' }) };
+  const ls = {
+    getItem: (k) => (Object.prototype.hasOwnProperty.call(store, k) ? store[k] : null),
+    setItem: (k, v) => { store[k] = String(v); },
+    removeItem: (k) => { delete store[k]; },
+  };
+  const sandbox = {
+    localStorage: ls, sessionStorage: ls,
+    document: { documentElement: { getAttribute: () => 'en' } },
+    fetch: fetchImpl,
+    AbortController, setTimeout, clearTimeout, console, URLSearchParams,
+  };
+  sandbox.window = sandbox;
+  sandbox.globalThis = sandbox;
+  vm.createContext(sandbox);
+  vm.runInContext(src, sandbox);
+  return sandbox.window.DailyClient;
+}
+
+test('fetchPuzzleInLang 发起带 lang 的 /puzzle 请求，practice 参数透传', async () => {
+  const calls = [];
+  const dc = loadClientWithMockedFetch(async (url, opts) => {
+    calls.push({ url: String(url), opts });
+    return { ok: true, status: 200, json: async () => ({ ok: true, data: { puzzle: { words: ['a'] } } }) };
+  });
+  const r = await dc.fetchPuzzleInLang('word-recall', 4, 'zh', { practice: true });
+  assert.strictEqual(r.puzzle.words[0], 'a');
+  assert.strictEqual(calls.length, 1);
+  const u = new URL(calls[0].url, 'https://www.memoryduel.com');
+  assert.strictEqual(u.pathname, '/api/md/daily/puzzle');
+  assert.strictEqual(u.searchParams.get('game'), 'word-recall');
+  assert.strictEqual(u.searchParams.get('round'), '4');
+  assert.strictEqual(u.searchParams.get('lang'), 'zh');
+  assert.strictEqual(u.searchParams.get('practice'), '1');
 });
 
-test('服务端下发未知关卡时显性报错，不让页面在 undefined.icon 上崩', () => {
-  assert.ok(dailyTs.includes('unknown'), '缺少未知关卡防护');
-  assert.ok(/unknown.*关卡|未知关卡/i.test(dailyTs), '缺少未知关卡提示文案');
+test('普通 fetchPuzzle 不拼 lang 参数；submitAnswer 带/不带 lang 的 body 结构精确', async () => {
+  const posts = [];
+  let puzzleUrl = '';
+  const dc = loadClientWithMockedFetch(async (url, opts) => {
+    if (String(url).includes('/puzzle')) {
+      puzzleUrl = String(url);
+      return { ok: true, status: 200, json: async () => ({ ok: true, data: { puzzle: { seq: [3, 1] } } }) };
+    }
+    posts.push(JSON.parse(opts.body));
+    return { ok: true, status: 200, json: async () => ({ ok: true, data: { score: 10, correct: true } }) };
+  });
+  await dc.fetchPuzzle('number-recall', 1);
+  assert.ok(!puzzleUrl.includes('lang='), '非 lang 取题不得带 lang: ' + puzzleUrl);
+
+  await dc.submitAnswer('number-recall', 1, [3, 1]);
+  await dc.submitAnswer('word-recall', 2, [true, false], 'ZH');
+  assert.deepStrictEqual(posts[0], { game: 'number-recall', round: 1, answer: [3, 1] });
+  assert.strictEqual(posts[1].game, 'word-recall');
+  assert.strictEqual(posts[1].lang, 'zh');
+  assert.deepStrictEqual(posts[1].answer, [true, false]);
 });
 
-test('状态队列落库后才画进度条', () => {
-  const iAssign = dailyTs.indexOf('state.queue = queue');
-  const iRender = dailyTs.indexOf('renderSteps(queue[0])');
-  assert.ok(iAssign > 0 && iRender > iAssign, 'queue 必须在 renderSteps 之前赋值');
-});
-
-/* ═══════════ 6. 玩法分发覆盖 6 关 ═══════════ */
-test('runLevel 分发覆盖全部 6 关', () => {
-  for (const [game, fn] of [
-    ['number-recall', 'playNumber'],
-    ['sequence-memory', 'playSequence'],
-    ['color-recall', 'playColor'],
-    ['emoji-ghost', 'playEmojiGhost'],
-    ['chimp-test', 'playChimp'],
-    ['word-recall', 'playWordRecall'],
-  ]) {
-    assert.ok(
-      new RegExp(`game === '${game}'\\)\\s+played = await ${fn}\\(`).test(dailyTs),
-      `${game} 未分发到 ${fn}`
-    );
-  }
-});
-
-test('分发有 else 兜底（未知关卡不静默落到最后一关）', () => {
-  assert.ok(/else \{ renderError\(`unknown game:/.test(dailyTs),
-    '未知关卡会静默落到 playColor');
-});
-
-test('三款新玩法函数均已实现', () => {
-  for (const fn of ['playEmojiGhost', 'playChimp', 'playWordRecall']) {
-    assert.ok(new RegExp(`async function ${fn}\\(`).test(dailyTs), `${fn} 未实现`);
-  }
-});
-
-test('返回的是玩家实际作答，不是正确答案', () => {
-  // emoji：选项下标
-  assert.ok(/answer: pick/.test(dailyTs), 'emoji 未回传玩家所选下标');
-  // chimp：点击的格子数组
-  assert.ok(/return \{ answer: picked \}/.test(dailyTs), 'chimp 未回传点击格子');
-  // word：逐词判断数组
-  assert.ok(/answer: answers\.map/.test(dailyTs), 'word 未回传逐词判断');
-});
-
-/* ═══════════ 7. 语言一致性红线 ═══════════ */
-test('word-recall 取题与提交都带 lang', () => {
-  assert.ok(dailyTs.includes('fetchPuzzleInLang(game, round, c.fetchAnswerLang())'),
-    'word-recall 取题未带 lang');
-  assert.ok(dailyTs.includes('submitAnswer(game, round, played.answer, c.fetchAnswerLang())'),
-    'word-recall 提交未带 lang');
-});
-
-test('非 word-recall 关卡不传 lang（其余语言无关）', () => {
-  // 取题
-  assert.ok(dailyTs.includes(': (await c.fetchPuzzle(game, round)).puzzle'), '普通取题路径缺失');
-  // 提交
-  assert.ok(dailyTs.includes(': await c.submitAnswer(game, round, played.answer)'), '普通提交路径缺失');
+test('网络失败与超时 AbortError 均显性抛错（不静默吞错）', async () => {
+  const offline = loadClientWithMockedFetch(async () => { throw new Error('offline'); });
+  await assert.rejects(() => offline.fetchPuzzle('number-recall', 1), /网络失败/);
+  const aborter = loadClientWithMockedFetch(async () => { const e = new Error('aborted'); e.name = 'AbortError'; throw e; });
+  await assert.rejects(() => aborter.fetchPuzzle('number-recall', 1), /网络失败|请求超时/);
 });
 
 test('契约层提供 fetchAnswerLang 与 fetchPuzzleInLang', () => {
@@ -339,7 +336,7 @@ test('六语字典顶层不得残留 dc.* 扁平键（写错命名空间 = 运�
 
 test('六语 dictVersion 一致且与 VERSION 文件相符', () => {
   const ver = fs.readFileSync(path.join(ROOT, 'public/i18n/VERSION'), 'utf8').trim();
-  const htmls = ['index.html', 'games/daily-challenge/index.html', 'games/daily-challenge/lobby/index.html'];
+  const htmls = ['index.html', 'public/daily/index.html', 'games/knowledge-duel/lobby/index.html'];
   for (const h of htmls) {
     const s = fs.readFileSync(path.join(ROOT, h), 'utf8');
     assert.ok(s.includes(`dictVersion:${ver}`), `${h} 的 dictVersion 与 VERSION 不符`);

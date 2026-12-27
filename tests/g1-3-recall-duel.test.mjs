@@ -75,8 +75,9 @@ test('G1-3: 六语 challenge.rc_* 与 RC_FALLBACK 完全一致，i18n 版本 94 
   assert.ok(!fs.existsSync(path.join(ROOT, 'public/recall-duel')));
   const src = read('public/js/recall-mode.mjs') + read('public/js/challenge-report.mjs');
   assert.ok(!src.includes('color-duel') && !src.includes('memory-match'));
-  const retired = read('src/pages/daily-game.ts');
-  assert.ok(!retired.includes('recall-mode') && !retired.includes('mode=recall'));
+  assert.ok(!fs.existsSync(path.join(ROOT, 'src/pages/daily-game.ts')), 'E4-05: 已删除的旧 daily-game.ts 不得复活');
+  const liveDaily = read('public/daily/index.html');
+  assert.ok(!liveDaily.includes('recall-mode') && !liveDaily.includes('mode=recall'));
 });
 
 test('G1-3: cardsOf 8–10 张边界与字段校验、studyHtml 全量 HTML 转义防 XSS', () => {
