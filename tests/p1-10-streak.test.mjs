@@ -107,7 +107,7 @@ test('P1-10 dictVersion 与 VERSION 全站一致', () => {
 
 test('P1-10 日挑战前端未被引入连击乘数', () => {
   // 服务端 kdaily.js 不在前端仓库；这里锁「前端日挑战没有加连击」的契约
-  for (const f of ['public/js/daily-teaser.mjs', 'public/daily/index.html']) {
+  for (const f of ['public/js/daily-teaser.mjs', 'daily/index.html', 'src/pages/daily-today.ts']) {
     const dc = read(f);
     assert.ok(!/streakMult|STREAK_MULT/.test(dc), `${f} 不应引入连击乘数`);
   }

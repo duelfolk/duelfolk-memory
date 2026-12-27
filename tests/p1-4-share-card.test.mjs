@@ -322,7 +322,7 @@ test('大数字走千分位格式化', () => {
 
 test('share-card.js 在存活页面均带 cache-buster 查询串且 SW 版本非 v1', () => {
   // /shared/ 是 stale-while-revalidate：线上存活入口（/daily/ 与 battle.html）必须带 ?v= 查询串
-  for (const rel of ['public/daily/index.html', 'battle.html']) {
+  for (const rel of ['daily/index.html', 'battle.html']) {
     const html = fs.readFileSync(path.join(ROOT, rel), 'utf8');
     const m = html.match(/\/shared\/share-card\.js\?v=(\d+)/);
     assert.ok(m, rel + ' script 必须带 ?v= 查询串做 cache-buster');
@@ -340,8 +340,10 @@ test('share-card.js 在存活页面均带 cache-buster 查询串且 SW 版本非
     现改为对真实存活的 public/daily/index.html 跑完 10 题交卷后点击 #kdCard 的行为测试）
    ═══════════════════════════════════════════════════════════════ */
 import { JSDOM, VirtualConsole } from 'jsdom';
+import { loadDailyBundle, dailyJsdomeHtml } from './helpers/daily-bundle.mjs';
 
-const LIVE_DAILY_HTML = fs.readFileSync(path.join(ROOT, 'public/daily/index.html'), 'utf8');
+const DAILY_BUNDLE = loadDailyBundle();
+const LIVE_DAILY_HTML = DAILY_BUNDLE.html;
 const DAILY_QS = Array.from({ length: 10 }, (_, i) => ({
   qid: 'q' + (i + 1), cat: 'science', q: 'Question ' + (i + 1) + '?',
   options: ['A0', 'B1', 'C2', 'D3'], answer: 0, explain: 'e' + (i + 1),
@@ -361,10 +363,9 @@ async function runLiveDailyShareScenario(mode) {
   const errors = [];
   const vc = new VirtualConsole();
   vc.on('jsdomError', (e) => errors.push(e.message));
-  const blocks = [...LIVE_DAILY_HTML.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)].map((m) => m[1]);
-  const mainScript = blocks.filter((s) => s.includes('function boot()') && s.includes('kdaily/submit')).join('\n');
-  assert.ok(mainScript.length > 1000, '应抽取到 /daily/ 主内联脚本');
-  const html = LIVE_DAILY_HTML.replace(/<script(?:\s[^>]*)?>[\s\S]*?<\/script>/g, '') + '<script>' + mainScript + '</script>';
+  const mainScript = DAILY_BUNDLE.code;
+  assert.ok(mainScript.length > 1000, '应加载编译后的 /daily/ bundle');
+  const html = dailyJsdomeHtml(DAILY_BUNDLE);
 
   const dom = new JSDOM(html, {
     runScripts: 'dangerously', pretendToBeVisual: true,

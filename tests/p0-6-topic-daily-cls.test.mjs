@@ -58,7 +58,7 @@ test('P0-6: package.json 构建链与测试列表已接入，dictVersion 未动'
     assert.ok(vi >= 0 && pi > vi, `${key}: prepare-topic-cta 必须在 vite build 之后执行`);
   }
   assert.ok(((pkg.scripts['test:static'] || '') + ' ' + (pkg.scripts['test:behavior'] || '')).includes('tests/p0-6-topic-daily-cls.test.mjs'));
-  assert.ok(read('public/daily/index.html').includes('dictVersion:94,'), 'dictVersion 保持 94');
+  assert.ok(read('daily/index.html').includes('dictVersion:94,'), 'dictVersion 保持 94');
 });
 
 test('P0-6: public/ 源专题页未被预渲染污染，topic-cta.mjs?v=1 引用保持 1 次', () => {
@@ -147,7 +147,7 @@ test('P0-6: 静态 CTA hydrate 后试玩/双入口/同分类链接正常且幂�
 });
 
 test('P0-6: Daily 预渲染主题按钮、optional 字体、chips 常驻与骨架预留', () => {
-  const html = read('public/daily/index.html');
+  const html = read('daily/index.html');
   assert.ok(html.includes('<div class="kd-chips" id="kdChips">'), 'kdChips 初始不得带 hidden');
   assert.match(html, /<nav class="kd-nav">[\s\S]*?class="md-theme"[\s\S]*?Switch to dark[\s\S]*?<\/nav>/, 'nav 内须预渲染 md-theme 按钮');
   assert.ok(html.includes('M20 13A8 8 0 1 1 11 4a6.5 6.5 0 0 0 9 9z'), '预渲染图标须与 theme.js ICON_MOON 一致');

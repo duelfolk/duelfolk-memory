@@ -5,9 +5,12 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { JSDOM, VirtualConsole } from 'jsdom';
+import { loadDailyBundle, dailyJsdomeHtml } from './helpers/daily-bundle.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const HTML = fs.readFileSync(path.join(ROOT, 'public/daily/index.html'), 'utf8');
+const BUNDLE = loadDailyBundle();
+const HTML = BUNDLE.html;
+const TS = BUNDLE.tsSource;
 const N = 10;
 
 const EXPECTED_SUB = {
@@ -24,14 +27,12 @@ const QUESTIONS = Array.from({ length: N }, (_, i) => ({
   options: ['A0', 'B1', 'C2', 'D3'], answer: 0, explain: `e${i + 1}`,
 }));
 
-function mainInlineScript(html) {
-  const blocks = [...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)].map((m) => m[1]);
-  return blocks.filter((s) => s.includes('function boot()') && s.includes('kdaily/submit')).join('\n');
+function mainInlineScript() {
+  return BUNDLE.code;
 }
-function stripScriptsToMain(html) {
-  const main = mainInlineScript(html);
-  assert.ok(main, 'main inline script found');
-  return html.replace(/<script(?:\s[^>]*)?>[\s\S]*?<\/script>/g, '') + `<script>${main}</script>`;
+function stripScriptsToMain() {
+  assert.ok(BUNDLE.code.length > 1000, 'compiled daily bundle loaded');
+  return dailyJsdomeHtml(BUNDLE);
 }
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 async function until(fn, ms = 4000, step = 20) {
@@ -87,9 +88,10 @@ test('E1-06 MD static red lines: dictVersion:94, data-i18n-static, dayNo, p0-6 n
   assert.ok(HTML.includes('dictVersion:94,'), 'dictVersion stays 94');
   assert.match(HTML, /id="kdDate"[^>]*data-i18n-static="daily\.today"/);
   assert.ok(HTML.includes('id="kdSub" data-i18n-static="daily.sub"'), 'kdSub keeps data-i18n-static');
-  assert.ok(!HTML.includes("$('kdSub').textContent ="), 'p0-6 guard respected');
-  assert.ok(HTML.includes("var base = Date.UTC(2026, 0, 1);"), 'dayNo base formula unchanged');
-  assert.ok(HTML.includes('function boot()') && HTML.includes('kdaily/submit'));
+  assert.ok(!TS.includes("$('kdSub').textContent ="), 'p0-6 guard respected');
+  assert.ok(TS.includes("var base = Date.UTC(2026, 0, 1);"), 'dayNo base formula unchanged');
+  assert.ok(TS.includes('function boot()') && TS.includes('kdaily/submit'));
+  assert.ok(!HTML.includes('function boot()'), '主逻辑已移出 HTML');
 });
 
 test('E1-06 MD zh on /daily/?lang=zh has Chinese subtitle and exact ISO API date, survives dict-late i18n events', { timeout: 15000 }, async () => {

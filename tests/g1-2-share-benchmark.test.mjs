@@ -17,6 +17,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { JSDOM, VirtualConsole } from 'jsdom';
+import { loadDailyBundle, dailyJsdomeHtml } from './helpers/daily-bundle.mjs';
 import {
   benchmarkLine, benchmarkCardLine, benchmarkBadge,
   BENCHMARK_FALLBACK, MIN_SAMPLE,
@@ -144,7 +145,7 @@ test('G1-2 前端二次硬校验：伪造小样本 percent / 空分位字段 / �
 
 test('G1-2 六语词典：bm_* 与内置兜底逐字一致、键集一致、VERSION/dictVersion=94', () => {
   assert.equal(read('public/i18n/VERSION').trim(), '94');
-  assert.ok(read('public/daily/index.html').includes('dictVersion:94'));
+  assert.ok(read('daily/index.html').includes('dictVersion:94'));
   const en = JSON.parse(read('public/i18n/en.json'));
   const enKeys = Object.keys(en.challenge).sort();
   for (const lang of LANGS) {
@@ -264,11 +265,9 @@ test('G1-2 jsdom 战报页：N=0/5/100 页面行、复制文案、PNG 卡 metaLi
 });
 
 test('G1-2 jsdom /daily/ 结算页：N=100 出 Top 分位与徽章、N=5 只出真实计数（卡片 metaLines[0] 与文案）', async () => {
-  const HTML = read('public/daily/index.html');
-  const blocks = [...HTML.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)].map((m) => m[1]);
-  const main = blocks.filter((s) => s.includes('function boot()') && s.includes('kdaily/submit')).join('\n');
-  assert.ok(main);
-  const stripped = HTML.replace(/<script(?:\s[^>]*)?>[\s\S]*?<\/script>/g, '') + `<script>${main}</script>`;
+  const BUNDLE = loadDailyBundle();
+  assert.ok(BUNDLE.code.length > 1000);
+  const stripped = dailyJsdomeHtml(BUNDLE);
 
   const QUESTIONS = Array.from({ length: 10 }, (_, i) => ({
     qid: `q${i + 1}`, cat: 'science', q: `Q${i + 1}?`,

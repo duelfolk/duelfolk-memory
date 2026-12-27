@@ -80,7 +80,7 @@ test('三处入口挂载战书且版本同步', () => {
   const battle = read('battle.html');
   assert.ok(battle.includes('/js/challenge-report.mjs?v=1'));
   assert.ok(battle.includes('id="bd-challenge"'));
-  const daily = read('public/daily/index.html');
+  const daily = read('daily/index.html');
   assert.ok(daily.includes('/js/challenge-report.mjs?v=1'));
   assert.ok(daily.includes('id="kdChallenge"'));
   for (const s of [play, battle, daily]) {

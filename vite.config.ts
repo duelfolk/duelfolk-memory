@@ -56,9 +56,13 @@ export default defineConfig({
     emptyOutDir: true,
     manifest: true,
     rollupOptions: {
+      // E1-07：daily 模板底部平台分享绑定模块引用 public/ 下原生 ESM，保持浏览器原样外链（不打包进主 bundle）
+      external: (id: string) => id === '/js/share-benchmark.mjs?v=1' || id === '/js/share-platform-copy.mjs?v=1',
       input: {
         main: resolve(here, 'index.html'),
         battle: resolve(here, 'battle.html'),
+        // E1-07：/daily/ 每日挑战模板 + TS 主逻辑入口（产出 dist/daily/index.html 与带 hash 外链模块）
+        daily: resolve(here, 'daily/index.html'),
         // 知识对决大厅：当前唯一主推的落地页（选分类 + 四模式，全部真实可用）。
         // ⚠️ key 即产物名：knowledgeLobby → assets/knowledgeLobby-<hash>.js
         knowledgeLobby: resolve(here, 'games/knowledge-duel/lobby/index.html'),

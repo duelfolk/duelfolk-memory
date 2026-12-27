@@ -19,7 +19,7 @@ test('W1-1: 统一发射器复用 /api/md/track，不建会话、不阻塞', () 
   assert.ok(code.includes('/api/md/track'), '必须走既有 /api/md/track');
   assert.ok(!code.includes('/api/md/session'), '禁止建会话');
   assert.ok(code.includes('sendBeacon') && code.includes('keepalive'), '必须非阻塞上报');
-  for (const p of ['battle.html', 'public/train.html', 'public/daily/index.html', 'public/me/index.html']) {
+  for (const p of ['battle.html', 'public/train.html', 'daily/index.html', 'public/me/index.html']) {
     assert.ok(read(p).includes('/js/funnel-track.mjs?v=1'), `${p} 未加载统一发射器`);
   }
 });
@@ -27,9 +27,9 @@ test('W1-1: 统一发射器复用 /api/md/track，不建会话、不阻塞', () 
 test('W1-1: 四个完局/分享/注册表面均已挂载事件', () => {
   assert.ok(read('src/pages/battle.ts').includes("'finish_duel'"), 'battle 缺 finish_duel');
   assert.ok(read('src/train/ai.ts').includes("'finish_duel'"), 'train 缺 finish_duel');
-  assert.ok(read('public/daily/index.html').includes("'daily_done'"), 'daily 缺 daily_done');
-  assert.ok(read('public/daily/index.html').includes("'finish_duel'"), 'daily 缺 finish_duel');
-  assert.ok(read('src/pages/battle.ts').includes("'share'") && read('public/daily/index.html').includes("'share'"),
+  assert.ok(read('src/pages/daily-today.ts').includes("'daily_done'"), 'daily 缺 daily_done');
+  assert.ok(read('src/pages/daily-today.ts').includes("'finish_duel'"), 'daily 缺 finish_duel');
+  assert.ok(read('src/pages/battle.ts').includes("'share'") && read('src/pages/daily-today.ts').includes("'share'"),
     '缺 share 事件');
   assert.ok(read('public/me/index.html').includes("'signup'"), 'me 缺 signup');
 });
