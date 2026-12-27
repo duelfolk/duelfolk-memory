@@ -59,7 +59,7 @@ test('P0-4 静态契约：内联事件属性与 javascript: 协议清零，选�
     assert.ok(!s.includes('javascript:'), `${f} 不得含 javascript: URL`);
     assert.ok(!/\son\w+\s*=\s*["']/i.test(s), `${f} 不得含内联事件属性`);
   }
-  assert.ok(HTML.includes('/js/sidebar.js?v=sb36'), 'train.html 引用新版 sidebar');
+  assert.ok(!/<script\b[^>]*\bsrc="\/js\/sidebar\.js/.test(HTML), 'train.html 不再 parser 加载旧侧栏 sidebar.js（E3-03）');
   assert.ok(read('public/terms/index.html').includes('/js/sidebar.js?v=sb36'), 'terms 引用 bump 后的 sidebar');
 
   // 全站 public/ 兜底门禁：防任何后续回潮。
