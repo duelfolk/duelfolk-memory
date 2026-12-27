@@ -2,7 +2,7 @@
  * arena-more-menu.ts · E2-05 /train 顶栏 ⋯ 原生 Bottom Sheet「对局设置」
  * - Sheet 与遮罩 portal 到 document.body 直接子级，打开时兄弟节点 inert（控制器 bottom-sheet.ts）
  * - 全屏项仅在 Fullscreen API 可用时展示；触感项在无 navigator.vibrate 平台隐藏（不做点了没反应的项）
- * - 行高 ≥52px；开关使用 role="switch"，开启态轨道背景为品牌主色 var(--brand)（#4F46E5）
+ * - 行高 ≥52px；开关使用 role="switch"，开启态轨道背景为对局交互强调色 var(--arena-interactive, #4F46E5)
  * - 竞技公平规则（代码与 UI 双重明示）：菜单打开期间不暂停对局倒计时与 AI 出招计时，
  *   与在线对局保持一致的计时语义，Sheet 底部固定文案提示「对局计时持续进行」。
  */

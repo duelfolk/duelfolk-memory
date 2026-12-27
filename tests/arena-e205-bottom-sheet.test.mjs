@@ -32,7 +32,7 @@ test('E2-05 Bottom Sheet 结构契约：portal body、inert、焦点圈定、品
 
   assert.ok(css.includes('.arena-more-item.arena-sheet-row'), 'Sheet 行样式存在');
   assert.ok(css.includes('min-height: 56px !important;'), '行高 ≥52px（56px）');
-  assert.ok(css.includes('background-color: var(--brand, #4F46E5) !important;'), '开关打开态品牌主色 var(--brand)');
+  assert.ok(css.includes('background-color: var(--arena-interactive, #4F46E5) !important;'), '开关打开态交互家族色 var(--arena-interactive)');
   const bdIdx = css.indexOf('.md-sheet-backdrop {');
   const bdCss = css.slice(bdIdx, css.indexOf('}', bdIdx));
   assert.ok(bdCss.includes('position: fixed') && bdCss.includes('inset: 0') && bdCss.includes('rgba(5, 8, 22, 0.62)'), '全屏半透明遮罩');

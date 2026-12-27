@@ -72,7 +72,7 @@ test('E2-02 arena-train.css !important 预算 <=270 且全部红线/静态锚点
   assert.ok(css.includes('grid-template-columns: repeat(2, minmax(0, 1fr)) !important'), '2x2 网格 !important 保留');
   assert.ok(css.includes('user-select: text !important'), 'user-select text !important 保留');
   assert.ok(css.includes('min-height: 56px !important;'), 'sheet 56px !important 保留');
-  assert.ok(css.includes('background-color: var(--brand, #4F46E5) !important;'), 'switch brand !important 保留');
+  assert.ok(css.includes('background-color: var(--arena-interactive, #4F46E5) !important;'), 'switch interactive token !important 保留');
   const slotRules = css.match(/[^{}]*#arenaHintSlot[^{}]*\{[^}]*\}/g) || [];
   assert.ok(slotRules.length > 0 && slotRules.every((r) => !/(?<![-\w])bottom\s*:/.test(r)), '提示槽无 bottom 规则');
 });
