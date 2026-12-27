@@ -84,6 +84,22 @@ jobs:
       - name: Type check + build
         run: pnpm build
 
+      # E0-03：真实 Chromium CDP 冷启动语言一致性 + CLS(<=0.1) + 核心热区(>=44px) 门禁。
+      # 脚本内置动态空闲端口静态服务 dist（避免固定 preview 端口冲突），自动探测
+      # CHROME_BIN / google-chrome-stable / chromium（ubuntu-latest 预装 Chrome）。
+      # 无论通过或失败均落盘 e2e-report.json，并由下一步上传 artifact。
+      - name: Arena cold-start browser gate (E0-03)
+        run: node scripts/check-arena-e2e.mjs --out=e2e-report.json
+
+      - name: Upload e2e-report.json (E0-03)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-report
+          path: e2e-report.json
+          if-no-files-found: error
+          retention-days: 14
+
       - name: i18n chrome gate (E1-04)
         run: node scripts/check-i18n-chrome.mjs
 
