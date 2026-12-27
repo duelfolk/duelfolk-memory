@@ -84,6 +84,9 @@ jobs:
       - name: Type check + build
         run: pnpm build
 
+      - name: i18n chrome gate (E1-04)
+        run: node scripts/check-i18n-chrome.mjs
+
       # 5 个可跑单测（纯 fs/node:assert 型，不含 live 探针 b-m3-battle-page —— 它要 fetch 线上，
       # 会因网络抖动假红，故留在本地手动跑；红线 RULES-FE-G「假失败比真 bug 费时间」）
       - name: Unit tests
