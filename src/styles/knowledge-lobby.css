@@ -376,3 +376,7 @@ html[data-theme="dark"]{
 /* P1-4 暗色对比度收尾：预置暗色实测 h1 em 2.93:1、is-gold 标签 3.98:1，提至 >=6:1 */
 html[data-theme="dark"] .kb-hero h1 em{color:#818CF8}
 html[data-theme="dark"] .kb-tag.is-gold{color:#A5B4FC}
+
+/* E2-14: 独立导航 logo 与大厅操作链接 >=44x44 热区 */
+.kb-page .nav-in .logo { min-height: 44px; }
+.kb-hero > p > a { display: inline-flex; align-items: center; box-sizing: border-box; min-height: 44px; }

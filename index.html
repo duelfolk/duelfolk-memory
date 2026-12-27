@@ -285,6 +285,13 @@
   /* W2-1：真实局数/参与计数（0 时隐藏，绝不留空态）。内联不碰三站共用皮肤。 */
   .ar-games-today{margin:14px 0 0;font-size:13px;font-weight:600;color:var(--md-text-muted,var(--text-muted));display:inline-flex;align-items:center;gap:7px}
   .ar-games-today::before{content:"";width:7px;height:7px;border-radius:50%;background:#22C55E;flex:0 0 auto}
+
+  /* E2-14: Apple HIG 非豁免触控热区 >=44x44（页面局部覆盖，不动共享 home-arena.css） */
+  body.home-arena .ar-logo{min-height:44px}
+  body.home-arena .ar-friend-link{display:inline-flex;align-items:center;min-height:44px;padding:4px 0}
+  body.home-arena .qz-entry-all{display:inline-flex;align-items:center;min-height:44px;margin-bottom:8px}
+  body.home-arena .qz-more summary{min-height:44px}
+  body.home-arena .ar-footer .foot-links a{min-width:44px;justify-content:center}
 </style>
 <section class="ar-daily" id="daily" aria-label="Daily challenge">
   <a class="ar-daily-in" href="/daily/" id="arDaily" data-track="start_duel" data-entry="home_daily" data-mode="daily">
