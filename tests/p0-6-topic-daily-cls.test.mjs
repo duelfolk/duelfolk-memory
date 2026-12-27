@@ -57,7 +57,7 @@ test('P0-6: package.json 构建链与测试列表已接入，dictVersion 未动'
     const pi = s.indexOf('node scripts/quiz/prepare-topic-cta.mjs');
     assert.ok(vi >= 0 && pi > vi, `${key}: prepare-topic-cta 必须在 vite build 之后执行`);
   }
-  assert.ok(pkg.scripts.test.includes('tests/p0-6-topic-daily-cls.test.mjs'));
+  assert.ok(((pkg.scripts['test:static'] || '') + ' ' + (pkg.scripts['test:behavior'] || '')).includes('tests/p0-6-topic-daily-cls.test.mjs'));
   assert.ok(read('public/daily/index.html').includes('dictVersion:94,'), 'dictVersion 保持 94');
 });
 

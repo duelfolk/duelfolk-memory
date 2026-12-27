@@ -149,5 +149,5 @@ test('G0-5：大厅 MD_QUIZ_LAZY=true 在 quiz-data 之前且测试已注册进 
   const dataPos = lobby.indexOf('/assets/quiz-data.v9.js');
   assert.ok(lazyPos > 0 && dataPos > lazyPos, 'MD_QUIZ_LAZY 必须位于 quiz-data 脚本之前');
   const pkg = JSON.parse(read('package.json'));
-  assert.ok(pkg.scripts.test.includes('tests/g0-2-room-ai-isolation.test.mjs'), '新测试未注册进 pnpm test');
+  assert.ok(((pkg.scripts['test:static'] || '') + ' ' + (pkg.scripts['test:behavior'] || '')).includes('tests/g0-2-room-ai-isolation.test.mjs'), '新测试未注册进 pnpm test');
 });

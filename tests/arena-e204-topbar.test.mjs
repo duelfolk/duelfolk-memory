@@ -41,5 +41,5 @@ test('E2-04 短标题词条：ai.ts 走短 i18n 键、去多段点串联与 emoj
 
 test('E2-04 package.json test 链已包含本测试', () => {
   const pkg = JSON.parse(read('package.json'));
-  assert.ok(pkg.scripts.test.includes('tests/arena-e204-topbar.test.mjs'));
+  assert.ok(((pkg.scripts['test:static'] || '') + ' ' + (pkg.scripts['test:behavior'] || '')).includes('tests/arena-e204-topbar.test.mjs'));
 });

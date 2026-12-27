@@ -79,5 +79,5 @@ test('E2-02 arena-train.css !important 预算 <=270 且全部红线/静态锚点
 
 test('E2-02 package.json test 挂载本测试', () => {
   const pkg = JSON.parse(read('package.json'));
-  assert.ok(pkg.scripts.test.includes('tests/arena-e202-train-state-css.test.mjs'));
+  assert.ok(((pkg.scripts['test:static'] || '') + ' ' + (pkg.scripts['test:behavior'] || '')).includes('tests/arena-e202-train-state-css.test.mjs'));
 });

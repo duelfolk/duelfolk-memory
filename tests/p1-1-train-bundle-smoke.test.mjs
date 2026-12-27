@@ -67,8 +67,8 @@ test('P1-1 静态产物：引擎 hash chunk + immutable 缓存 + 薄壳内联引
 
   // package.json 注册检查
   const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
-  assert.ok(pkg.scripts.test.includes('tests/p1-1-train-state-machine.test.mjs'));
-  assert.ok(pkg.scripts.test.includes('tests/p1-1-train-bundle-smoke.test.mjs'));
+  assert.ok(((pkg.scripts['test:static'] || '') + ' ' + (pkg.scripts['test:behavior'] || '')).includes('tests/p1-1-train-state-machine.test.mjs'));
+  assert.ok(((pkg.scripts['test:static'] || '') + ' ' + (pkg.scripts['test:behavior'] || '')).includes('tests/p1-1-train-bundle-smoke.test.mjs'));
   assert.ok(pkg.scripts.build.indexOf('prepare-train-engine.mjs') > pkg.scripts.build.indexOf('vite build') &&
     pkg.scripts.build.indexOf('prepare-train-engine.mjs') < pkg.scripts.build.indexOf('gen-core-locales.mjs'),
   'prepare-train-engine 必须在 vite build 之后、gen-core-locales 之前');
