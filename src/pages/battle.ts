@@ -22,10 +22,10 @@
 import '../styles/battle.css';
 import {
   isClassroom,
-  urlRoomCode,
   reportRound,
   ensureStudentCode,
 } from '../shared/teacher-track';
+import { resolveBattleEntry } from './battle-route';
 
 declare global {
   interface Window {
@@ -449,7 +449,7 @@ function finish() {
 }
 
 /* W0-5：结果页「复制战绩 + 挑战链接」与 PNG 分享卡（复用 /shared/share-card.js） */
-const CHALLENGE_URL = 'https://www.memoryduel.com/battle?ref=challenge';
+const CHALLENGE_URL = 'https://www.memoryduel.com/games/knowledge-duel/lobby/';
 
 async function copyText(text: string): Promise<boolean> {
   try {
@@ -514,7 +514,7 @@ function bindShare(n: number, total: number, pct: number): void {
           badge: { icon: '⚡', text: `${pct}%` },
           cta: T('bd.share_card_cta', undefined, 'Can you beat my score?'),
           metaLines: [T('bd.score', { n, total }, `${n} / ${total} correct`)],
-          url: 'www.memoryduel.com/battle?ref=challenge',
+          url: 'www.memoryduel.com/games/knowledge-duel/lobby/',
         }, 'memory');
         sc.downloadCard(cv, 'memoryduel-battle.png', 'memory');
         (window as any).MD_FUNNEL_TRACK?.('share', { surface: 'battle', type: 'card' });
@@ -529,37 +529,134 @@ function bindShare(n: number, total: number, pct: number): void {
   });
 }
 
+
+/* E1-02：原生深色空态文案（TS 内置六语，不改动字典版本锁 dictVersion:94） */
+interface BattleEmptyCopy {
+  missingTitle: string;
+  missingDesc: string;
+  roomParamTitle: string;
+  roomParamDesc: string;
+  primaryCta: string;
+  secondaryCta: string;
+}
+
+const BATTLE_EMPTY_COPY: Record<string, BattleEmptyCopy> = {
+  zh: {
+    missingTitle: '房间号缺失或已结束',
+    missingDesc: '这个对战入口需要课堂邀请链接中的房间号。你可以直接进入知识对战大厅开始新一局，或先做单机 AI 练习。',
+    roomParamTitle: '房间链接无法识别',
+    roomParamDesc: '链接中的房间参数无效或已过期。请进入知识对战大厅重新开局，或前往训练页输入房间码加入实时对战。',
+    primaryCta: '进入知识对战大厅',
+    secondaryCta: '单人 AI 练习',
+  },
+  en: {
+    missingTitle: 'Room code missing or expired',
+    missingDesc: 'This battle link needs a classroom room code. Head to the Knowledge Duel lobby to start a new match, or practice solo against AI.',
+    roomParamTitle: 'Room link not recognized',
+    roomParamDesc: 'The room parameter in this link is invalid or expired. Start a fresh match in the lobby or join a live room from the training page.',
+    primaryCta: 'Enter Knowledge Duel Lobby',
+    secondaryCta: 'Solo AI Practice',
+  },
+  ja: {
+    missingTitle: 'ルーム番号がないか終了しています',
+    missingDesc: 'この対戦リンクにはクラスルームのルーム番号が必要です。ロビーで新しい対戦を始めるか、AI 練習をプレイできます。',
+    roomParamTitle: 'ルームリンクを認識できません',
+    roomParamDesc: 'リンクのルームパラメータが無効か期限切れです。ロビーで新規対戦するか、トレーニングページから参加してください。',
+    primaryCta: '知識対戦ロビーへ',
+    secondaryCta: 'ソロ AI 練習',
+  },
+  es: {
+    missingTitle: 'Código de sala ausente o finalizado',
+    missingDesc: 'Este enlace necesita un código de sala de clase. Entra al lobby de Knowledge Duel para jugar o practica en solitario contra la IA.',
+    roomParamTitle: 'Enlace de sala no reconocido',
+    roomParamDesc: 'El parámetro de sala del enlace no es válido o ha caducado. Abre una partida nueva en el lobby o únete desde la página de entrenamiento.',
+    primaryCta: 'Entrar al lobby de Knowledge Duel',
+    secondaryCta: 'Práctica individual con IA',
+  },
+  fr: {
+    missingTitle: 'Code de salle manquant ou terminé',
+    missingDesc: 'Ce lien de bataille nécessite un code de salle de classe. Rejoignez le lobby Knowledge Duel pour une nouvelle partie ou entraînez-vous contre l’IA.',
+    roomParamTitle: 'Lien de salle non reconnu',
+    roomParamDesc: 'Le paramètre de salle de ce lien est invalide ou expiré. Lancez une partie depuis le lobby ou rejoignez une salle depuis la page d’entraînement.',
+    primaryCta: 'Entrer dans le lobby Knowledge Duel',
+    secondaryCta: 'Entraînement solo contre l’IA',
+  },
+  de: {
+    missingTitle: 'Raumcode fehlt oder ist abgelaufen',
+    missingDesc: 'Dieser Battle-Link benötigt einen Klassenzimmer-Raumcode. Starte eine neue Runde in der Wissens-Duell-Lobby oder übe allein gegen die KI.',
+    roomParamTitle: 'Raumlink nicht erkannt',
+    roomParamDesc: 'Der Raumparameter in diesem Link ist ungültig oder abgelaufen. Starte eine neue Runde in der Lobby oder tritt über die Trainingsseite bei.',
+    primaryCta: 'Zur Wissens-Duell-Lobby',
+    secondaryCta: 'Solo-KI-Training',
+  },
+};
+
+function battleUiLang(): string {
+  const w = window as any;
+  try {
+    const fromI18n = w.i18n && typeof w.i18n.getLang === 'function' ? w.i18n.getLang() : '';
+    const fromUrl = new URLSearchParams(location.search).get('lang') || '';
+    const raw = String(fromI18n || fromUrl || document.documentElement.lang || navigator.language || 'en').toLowerCase();
+    if (raw.startsWith('zh')) return 'zh';
+    for (const l of ['ja', 'es', 'fr', 'de']) if (raw.startsWith(l)) return l;
+  } catch { /* fallback en */ }
+  return 'en';
+}
+
+function withLangParam(base: string, lang: string): string {
+  if (lang === 'en') return base;
+  const sep = base.indexOf('?') >= 0 ? '&' : '?';
+  return `${base}${sep}lang=${encodeURIComponent(lang)}`;
+}
+
+function renderBattleEmpty(kind: 'empty-missing' | 'empty-room-param' | 'load-failed', roomParam?: string): void {
+  clearTimer();
+  const lang = battleUiLang();
+  const c = BATTLE_EMPTY_COPY[lang] || BATTLE_EMPTY_COPY.en;
+  const titleEl = $('bd-empty-title');
+  const descEl = $('bd-empty-desc');
+  const lobbyA = $<HTMLAnchorElement>('bd-empty-lobby');
+  const trainA = $<HTMLAnchorElement>('bd-empty-train');
+  if (titleEl) titleEl.textContent = kind === 'empty-missing' ? c.missingTitle : c.roomParamTitle;
+  if (descEl) {
+    descEl.textContent = kind === 'empty-room-param' && roomParam
+      ? `${c.roomParamDesc}（${roomParam.slice(0, 16)}）`
+      : c.missingDesc;
+  }
+  if (lobbyA) {
+    lobbyA.textContent = c.primaryCta;
+    lobbyA.setAttribute('href', withLangParam('/games/knowledge-duel/lobby/', lang));
+  }
+  if (trainA) {
+    trainA.textContent = c.secondaryCta;
+    trainA.setAttribute('href', withLangParam('/train?mode=ai', lang));
+  }
+  const roomEl = $('bd-room');
+  if (roomEl) roomEl.textContent = titleEl ? titleEl.textContent : c.missingTitle;
+  const codeEl = $('bd-code');
+  if (codeEl) codeEl.textContent = roomParam ? roomParam.slice(0, 12) : '—';
+  show('bd-empty');
+}
+
 async function bootstrap() {
   await whenI18nReady();
-  const ic = urlRoomCode();
-  /* 2026-10-14：房码改为**可选**。
-   * 原来没有 ?c= 就直接跳终局并提示「从教师邀请链接进入」—— 那是课堂场景的设计，
-   * 但 Knowledge Duel 卡片在首页面向所有访客导流到本页，无码进入就变成死页面，
-   * 广告点进来 0 转化。现在无码 = **公开自由练习**：照常出题、计时、判分、结算，
-   * 只是不调用 reportRound（下面所有上报本来就由 if (roomCode) 守着）。 */
-  roomCode = ic || '';
-
-  if (roomCode) {
-    const codeEl = $<HTMLSpanElement>('bd-code');
-    if (codeEl) codeEl.textContent = roomCode;
-    const roomEl = $<HTMLSpanElement>('bd-room');
-    if (roomEl) roomEl.textContent = T('bd.room_label', undefined, 'Room — ');
-  } else {
-    const roomEl = $<HTMLSpanElement>('bd-room');
-    if (roomEl) roomEl.textContent = T('bd.free_play', undefined, 'Free play');
+  const decision = resolveBattleEntry(location.search);
+  /* E1-02：裸 /battle、?room= 旧参数、非法 ?c= 一律立即渲染原生空态，
+   * 绝不启动 12 分类串行拉题（旧实现 ensureLoaded 全分类串行拉取导致 >5.5s 无限 spinner）。 */
+  if (decision.mode !== 'classroom') {
+    renderBattleEmpty(decision.mode, decision.mode === 'empty-room-param' ? decision.roomParam : undefined);
+    return;
   }
 
-  // M3（2026-10-01）：classroom 邀请链接先弹代号（无房码的公开局不需要）
-  if (roomCode && isClassroom()) {
-    await ensureStudentCode(roomCode);   // 代号落 localStorage，后续 reportRound 自动取
-  }
+  roomCode = decision.classroomCode;
+  const codeEl = $<HTMLSpanElement>('bd-code');
+  if (codeEl) codeEl.textContent = roomCode;
+  const roomEl = $<HTMLSpanElement>('bd-room');
+  if (roomEl) roomEl.textContent = T('bd.room_label', undefined, 'Room — ');
 
-  // 等题目加载；同步 URL/站点语言（本页无 i18n，chrome 为英文，题库须跟 ?lang / storage）
   const Q = window.MemoryDuelQuiz;
   if (!Q) {
-    show('bd-result');
-    const s = $<HTMLParagraphElement>('bd-result-score');
-    if (s) s.textContent = T('bd.quiz_fail', undefined, 'Quiz data failed to load — please refresh.');
+    renderBattleEmpty('load-failed');
     return;
   }
   try {
@@ -567,19 +664,36 @@ async function bootstrap() {
     if (want && Q.setLang) Q.setLang(want);
     else if (Q.detectLang && Q.setLang) Q.setLang(Q.detectLang());
   } catch { /* ignore */ }
+
+  /* 题库与课堂代号并行：不再等弹完代号才串行拉 12 个分类 */
+  const loadPromise = Promise.resolve().then(() => Q.ensureLoaded()).catch(() => null);
+  const slowTimer = window.setTimeout(() => {
+    const sp = document.querySelector<HTMLElement>('.bd-spinner');
+    if (sp) sp.classList.add('bd-stalled');
+    const slowActs = $('bd-slow-acts');
+    if (slowActs) slowActs.hidden = false;
+    const lang = battleUiLang();
+    const c = BATTLE_EMPTY_COPY[lang] || BATTLE_EMPTY_COPY.en;
+    const lobby = $<HTMLAnchorElement>('bd-slow-lobby');
+    const train = $<HTMLAnchorElement>('bd-slow-train');
+    if (lobby) { lobby.textContent = c.primaryCta; lobby.setAttribute('href', withLangParam('/games/knowledge-duel/lobby/', lang)); }
+    if (train) { train.textContent = c.secondaryCta; train.setAttribute('href', withLangParam('/train?mode=ai', lang)); }
+  }, 5000);
+
+  // M3：classroom 邀请链接先确认代号（无 tid=1 的 ?c= 直达局不弹窗）
+  if (isClassroom()) {
+    await ensureStudentCode(roomCode);
+  }
+
   try {
-    await Q.ensureLoaded();
-  } catch {
-    /* 加载失败 → finish() 会因 questions=[] 自动跳终局 */
+    await loadPromise;
+  } finally {
+    window.clearTimeout(slowTimer);
   }
 
   questions = pickQuestions();
   if (questions.length < TOTAL) {
-    show('bd-result');
-    const s = $<HTMLParagraphElement>('bd-result-score');
-    if (s) s.textContent = roomCode
-      ? T('bd.pool_short_class', { n: questions.length, total: TOTAL }, `Question pool is short (${questions.length}/${TOTAL}) — please ask your teacher.`)
-      : T('bd.pool_short_free', { n: questions.length, total: TOTAL }, `Question pool is short (${questions.length}/${TOTAL}) — please try again later.`);
+    renderBattleEmpty('load-failed');
     return;
   }
 

@@ -335,3 +335,125 @@ body.battle-v2 {
   .bd-question { font-size: 1.05rem; }
   .bd-result-score { font-size: 2rem; }
 }
+
+/* === E1-02：原生深色空态与顶栏主题按钮归位 === */
+body.battle-v2 .bd-meta {
+  align-items: center;
+}
+
+body.battle-v2 .bd-meta .md-theme {
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid var(--bd-line);
+  background: var(--bd-paper);
+  color: var(--bd-ink);
+  cursor: pointer;
+  padding: 0;
+}
+
+/* 兜底：即便外部脚本仍把主题按钮直接塞进 body，也固定到右上角，绝不压返回按钮 */
+body.battle-v2 > .md-theme {
+  position: fixed !important;
+  left: auto !important;
+  right: 14px !important;
+  top: 10px !important;
+  bottom: auto !important;
+  width: 36px !important;
+  height: 36px !important;
+  z-index: 40 !important;
+  margin: 0 !important;
+}
+
+.bd-card.bd-empty {
+  background: #121830;
+  color: #E7E9F3;
+  border: 1px solid rgba(148, 163, 255, 0.2);
+  box-shadow: 0 18px 44px rgba(10, 14, 34, 0.28);
+  padding: 32px 24px 28px;
+}
+
+.bd-empty-title {
+  margin: 0 0 12px;
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #F4F6FF;
+}
+
+.bd-empty-desc {
+  margin: 0 auto 24px;
+  max-width: 460px;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: #B9C2E2;
+}
+
+.bd-empty-acts,
+.bd-slow-acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+  align-items: center;
+  margin-top: 12px;
+}
+
+.bd-empty-acts {
+  margin-top: 0;
+}
+
+.bd-slow-acts[hidden] {
+  display: none !important;
+}
+
+.bd-card.bd-empty .bd-empty-link,
+.bd-slow-acts .bd-empty-link {
+  min-height: 46px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 22px;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  line-height: 1.2;
+  text-decoration: none;
+  box-sizing: border-box;
+}
+
+.bd-card.bd-empty .bd-btn-prim,
+.bd-slow-acts .bd-btn-prim {
+  background: #4F46E5;
+  color: #FFFFFF;
+  border: 1px solid #6366F1;
+}
+
+.bd-card.bd-empty .bd-btn-prim:hover,
+.bd-slow-acts .bd-btn-prim:hover {
+  background: #4338CA;
+}
+
+.bd-card.bd-empty .bd-btn-ghost,
+.bd-slow-acts .bd-btn-ghost {
+  background: rgba(255, 255, 255, 0.06);
+  color: #E0E7FF;
+  border: 1px solid rgba(148, 163, 255, 0.38);
+  opacity: 1;
+}
+
+.bd-card.bd-empty .bd-btn-ghost:hover,
+.bd-slow-acts .bd-btn-ghost:hover {
+  background: rgba(99, 102, 241, 0.18);
+  opacity: 1;
+}
+
+.bd-spinner.bd-stalled {
+  animation: none !important;
+  border-top-color: var(--bd-line);
+}

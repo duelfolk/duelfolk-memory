@@ -83,7 +83,7 @@ body.md-arena-on .battle-top {
   margin: calc(8px + env(safe-area-inset-top, 0px)) auto 0 !important;
   padding: 9px 12px !important;
   gap: 8px !important;
-  flex-wrap: wrap;
+  flex-wrap: nowrap !important;
   background: rgba(22, 27, 52, .82) !important;
   border: 1px solid rgba(148, 163, 255, .2) !important;
   border-radius: 20px !important;
@@ -1172,4 +1172,114 @@ html[data-motion="reduced"] body.md-arena-on .battle-final {
   animation-duration: 0.01ms !important;
   animation-iteration-count: 1 !important;
   transition-duration: 0.01ms !important;
+}
+
+
+/* ---------- E3-01：顶栏单行固定轨道，杜绝 i18n 注入/折行触发的横向回流（CLS） ---------- */
+body.md-arena-on .battle-top {
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+}
+body.md-arena-on .battle-top .battle-back {
+  flex: 0 0 36px !important;
+  width: 36px !important;
+  margin: 0 !important;
+}
+body.md-arena-on .battle-top #battleTitle {
+  flex: 0 1 auto !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+body.md-arena-on .battle-top .battle-spacer {
+  flex: 1 1 0px !important;
+  min-width: 0 !important;
+}
+body.md-arena-on .battle-top .battle-round {
+  flex: none !important;
+  white-space: nowrap !important;
+  letter-spacing: 0 !important;
+}
+body.md-arena-on .battle-top .battle-timer {
+  flex: none !important;
+  margin: 0 !important;
+}
+body.md-arena-on .battle-top .arena-sfx-btn,
+body.md-arena-on .battle-top .arena-more-btn {
+  flex: 0 0 36px !important;
+  margin: 0 !important;
+}
+/* 窄屏与触屏隐藏纯键盘快捷键帮助入口，桌面 ≥1024 且精确指针保留 */
+@media (max-width: 1023px), (hover: none) and (pointer: coarse) {
+  body.md-arena-on .battle-top .kbd-help-btn {
+    display: none !important;
+  }
+}
+/* 平板/小桌面区间：标题定宽、右侧按钮吸右，i18n 文案变化不改变任何兄弟位置 */
+@media (min-width: 561px) and (max-width: 1023px) {
+  body.md-arena-on .battle-top #battleTitle {
+    width: 150px !important;
+    flex: 0 0 150px !important;
+    max-width: 150px !important;
+  }
+}
+/* ≤560px：所有子项宽度全部钉死（合计 280px + 5×6px gap = 310px ≤ 360px 下 320px 内宽），
+ * 无论标题/回合文案如何本地化都不再横向位移或折成两行。 */
+@media (max-width: 560px) {
+  body.md-arena-on .battle-top {
+    flex-wrap: nowrap !important;
+    gap: 6px !important;
+  }
+  body.md-arena-on .battle-top .battle-pill,
+  body.md-arena-on .battle-top #battleTitle {
+    width: 72px !important;
+    flex: 0 0 72px !important;
+    max-width: 72px !important;
+    min-width: 0 !important;
+    padding: 4px 8px !important;
+    margin: 0 !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+  }
+  body.md-arena-on .battle-top #arenaSfxBtn,
+  body.md-arena-on .battle-top .arena-sfx-btn,
+  body.md-arena-on .battle-top #arenaMoreBtn,
+  body.md-arena-on .battle-top .arena-more-btn {
+    flex: 0 0 34px !important;
+    width: 34px !important;
+    height: 34px !important;
+    margin: 0 !important;
+  }
+  body.md-arena-on .battle-top .battle-round {
+    width: 78px !important;
+    flex: 0 0 78px !important;
+    min-width: 0 !important;
+    overflow: hidden !important;
+    white-space: nowrap !important;
+    text-align: center !important;
+    font-size: 11px !important;
+    margin: 0 !important;
+  }
+  body.md-arena-on .battle-top .battle-round b {
+    font-size: 13px !important;
+  }
+  body.md-arena-on .battle-top .battle-timer {
+    width: 26px !important;
+    flex: 0 0 26px !important;
+    min-width: 0 !important;
+  }
+  body.md-arena-on .battle-timer .timer-val {
+    min-width: 0 !important;
+    width: 26px !important;
+    text-align: center !important;
+  }
+  body.md-arena-on .battle-timer .timer-bar {
+    display: none !important;
+  }
+  body.md-arena-on .battle-top #classroomPill {
+    display: none !important;
+  }
 }
