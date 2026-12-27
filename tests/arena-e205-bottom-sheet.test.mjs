@@ -42,7 +42,7 @@ test('E2-05 Bottom Sheet 结构契约：portal body、inert、焦点圈定、品
 test('E2-05 arena.ts 导出 requestArenaLeave 且 package.json 挂载本测试', () => {
   assert.ok(read('src/train/arena.ts').includes('export function requestArenaLeave()'));
   const pkg = JSON.parse(read('package.json'));
-  assert.ok(pkg.scripts.test.includes('tests/arena-e205-bottom-sheet.test.mjs'));
+  assert.ok(((pkg.scripts['test:static'] || '') + ' ' + (pkg.scripts['test:behavior'] || '')).includes('tests/arena-e205-bottom-sheet.test.mjs'));
   const pubTrain = read('public/train.html');
   assert.ok(pubTrain.includes('dictVersion:94,'), 'dictVersion 保持 94');
 });
