@@ -341,7 +341,7 @@ const MIME = {
   '.webmanifest': 'application/manifest+json', '.txt': 'text/plain; charset=utf-8', '.xml': 'application/xml',
 };
 
-function startStaticServer(distDir) {
+export function startStaticServer(distDir) {
   const server = http.createServer((req, res) => {
     try {
       const u = new URL(req.url || '/', 'http://127.0.0.1');
@@ -422,7 +422,7 @@ class TouchCdp {
   close() { try { this.ws.close(); } catch {} }
 }
 
-async function launchChrome(chromeBin) {
+export async function launchChrome(chromeBin) {
   const bin = findChrome(chromeBin);
   const userDir = fs.mkdtempSync(path.join(os.tmpdir(), 'arena-tt-chrome-'));
   const proc = spawn(bin, [
@@ -453,7 +453,7 @@ async function launchChrome(chromeBin) {
   };
 }
 
-function enQuizPayload() {
+export function enQuizPayload() {
   const questions = Array.from({ length: 12 }, (_, i) => ({
     qid: `tt-en-${i}`, category: 'general', difficulty: 'medium',
     q: `Question ${i + 1}: Which ocean is the largest on planet Earth?`,
@@ -470,7 +470,7 @@ function enQuizPayload() {
   };
 }
 
-async function openTouchPage(cdp, { viewport, mockMdApi }) {
+export async function openTouchPage(cdp, { viewport, mockMdApi }) {
   const { browserContextId } = await cdp.send('Target.createBrowserContext');
   const { targetId } = await cdp.send('Target.createTarget', { url: 'about:blank', browserContextId });
   const { sessionId } = await cdp.send('Target.attachToTarget', { targetId, flatten: true });
@@ -514,7 +514,7 @@ async function openTouchPage(cdp, { viewport, mockMdApi }) {
   return { sessionId, evaluate, close };
 }
 
-async function waitForExpr(evaluate, expr, timeoutMs) {
+export async function waitForExpr(evaluate, expr, timeoutMs) {
   const t0 = Date.now();
   while (Date.now() - t0 < timeoutMs) {
     try { if (await evaluate(expr)) return true; } catch { /* navigation in progress */ }
@@ -523,7 +523,7 @@ async function waitForExpr(evaluate, expr, timeoutMs) {
   return false;
 }
 
-function readinessExprFor(site, route) {
+export function readinessExprFor(site, route) {
   if (site === 'md' && route.startsWith('/train')) {
     return `document.readyState === 'complete' && document.querySelectorAll('#battleOptions .battle-opt[data-idx]').length >= 4 && !document.getElementById('battleCard').classList.contains('is-skeleton')`;
   }

@@ -39,6 +39,7 @@ import path from 'node:path';
 import { spawn, execSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { runTouchTargetsCli } from './touch-targets-core.mjs';
+import { runFontScaleLandscapeCli } from './font-scale-landscape-core.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const IS_MD = fs.existsSync(path.join(ROOT, 'public/train.html')) && fs.existsSync(path.join(ROOT, 'src/train/main.ts'));
@@ -781,7 +782,12 @@ async function main() {
   process.exit(0);
 }
 
-if (args['check-touch-targets']) {
+if (args['suite'] === 'font-scale-landscape') {
+  runFontScaleLandscapeCli({
+    defaultSite: SITE,
+    defaultDistDir: path.join(ROOT, 'dist'),
+  }).then((code) => process.exit(code)).catch((e) => { console.error('[font-scale-landscape] fatal:', e); process.exit(1); });
+} else if (args['check-touch-targets']) {
   runTouchTargetsCli({
     defaultSite: SITE,
     defaultDistDir: path.join(ROOT, 'dist'),

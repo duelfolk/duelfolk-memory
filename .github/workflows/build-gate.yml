@@ -115,6 +115,9 @@ jobs:
       - name: Touch targets browser gate (E2-14)
         run: node scripts/check-arena-e2e.mjs --check-touch-targets --out=touch-targets-report.json
 
+      - name: Font-scale & landscape stress gate (E5-02)
+        run: node scripts/check-arena-e2e.mjs --suite=font-scale-landscape --out=font-scale-landscape-report.json
+
       - name: i18n chrome gate (E1-04)
         run: node scripts/check-i18n-chrome.mjs
 
