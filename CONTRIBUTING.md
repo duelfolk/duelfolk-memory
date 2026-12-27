@@ -31,3 +31,13 @@
 - `--arena-accent` 若保留（如 BD 的青色），仅限状态灯、环境光晕或装饰性强调，**不得**再用于开关 on 态、选项选中描边或键盘焦点环。
 - 旋钮统一白色系：白旋钮在 `#4F46E5` 上对比度约 6.3:1（`#E9ECFF` 为 5.36:1），满足 ≥3:1 非文本对比度。
 - 变量级收敛，不改 DOM 类名与布局；回归验证除 `pnpm build && pnpm test` 外，用真实 Chromium 打开对局 Bottom Sheet 比对 `getComputedStyle`。
+
+## Arena 组件「显式状态属性 + data-action 事件委托」规范（E4-07）
+
+适用范围：**新写或重构的 Arena HUD / Sheet / 舞台组件强制遵守**；目录级 CI 门禁 `node scripts/check-arena-component-contract.mjs` 只对指定新目录 `src/arena/` 启用，存量老控制器（如 ND `24-game/index.ts` 的 `$("id").onclick`、`src/train/ai.ts` 历史显隐写法）**不强改、不一次性重写**，由 E4-03 / E4-04 按「存量随改随迁」渐进迁移。
+
+1. **状态显式可推导**：组件状态放根节点 `data-*` 属性（如 `data-sheet="open|closed"`、`data-phase="loading|question|reveal"`）或原生语义属性 `aria-expanded` / `aria-pressed`；视觉显隐由 CSS 属性选择器（`[data-sheet="closed"] ...` 等）驱动。组件内部**禁止** `el.style.display` 赋值切状态。
+2. **事件统一委托**：使用 `src/arena/component-core.ts` 的 `delegate(root, actionMap)` 在容器上挂唯一原生监听，子节点通过 `data-action="..."` 声明意图；**禁止** `onclick=` 模板字符串、`.onclick =` 属性赋值和 HTML 内联 `on*` 属性（三站 HTML 内联 `on*` 计数保持为 0），禁止每次 render 对子节点重复 `addEventListener`。
+3. **幂等与可清理**：`setPhase(el, phase)` 与组件状态变更在值未变化时不重复写 DOM、不重复派发变更回调；`delegate` 对同一 `(root, eventType)` 重复初始化只更新 handlers 不叠加原生监听，返回的 `dispose()` 可安全重复调用。
+4. **零 innerHTML 拼接优先**：新增组件优先用 `createElement` + `textContent` 构建 DOM，降低 XSS 与事件属性注入面。
+5. **测试与门禁**：行为契约测试放 `test:behavior`（覆盖重复点击幂等、嵌套子元素 `closest('[data-action]')` 匹配、禁用态忽略与 dispose 清理），CSS 属性选择器与目录静态契约由 `check-arena-component-contract.mjs` 守护。参考实现：`src/arena/arena-sheet.ts` + `src/arena/arena-sheet.css`。
