@@ -96,13 +96,17 @@ test('构建链已接入 gen-core-locales.mjs，且覆盖 13 个核心页 × 5 �
   }
 });
 
-test('sitemap.xml：13 页 × 6 语言 = 78 条，每条带 7 行 xhtml:link 互链', () => {
+test('sitemap.xml：12 个可索引落地页 × 6 语言 = 72 条（裸 /battle 空态入口已移出），每条带 7 行互链', () => {
+  const SITEMAP_PAGES = PAGES.filter((p) => p.url !== '/battle');
   const sm = fs.readFileSync(path.join(ROOT, 'public/sitemap.xml'), 'utf8');
   assert.ok(sm.includes('xmlns:xhtml="http://www.w3.org/1999/xhtml"'), 'sitemap 缺 xhtml 命名空间');
   const clean = sm.replace(/<!--[\s\S]*?-->/g, '');
   const blocks = [...clean.matchAll(/<url>[\s\S]*?<\/url>/g)].map((m) => m[0]);
-  assert.equal(blocks.length, PAGES.length * 6, `应有 78 个 <url>，实际 ${blocks.length}`);
-  for (const p of PAGES) {
+  assert.equal(blocks.length, SITEMAP_PAGES.length * 6, `应有 72 个 <url>，实际 ${blocks.length}`);
+  for (const prefix of ['', '/de', '/es', '/fr', '/zh', '/ja']) {
+    assert.ok(!blocks.some((b) => b.includes(`<loc>${ORIGIN + prefix}/battle</loc>`)), `sitemap 不应再收录裸 ${prefix}/battle`);
+  }
+  for (const p of SITEMAP_PAGES) {
     for (const [, prefix] of RING.slice(0, 6)) {
       const loc = ORIGIN + prefix + p.url;
       assert.ok(blocks.some((b) => b.includes(`<loc>${loc}</loc>`)), `sitemap 缺 <loc>${loc}</loc>`);

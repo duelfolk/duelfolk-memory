@@ -75,6 +75,7 @@
   <div class="bd-meta">
     <span class="bd-room" id="bd-room" data-i18n="bd.room_label">Room — </span>
     <span class="bd-code" id="bd-code">—</span>
+    <button type="button" class="md-theme" aria-label="Switch to dark" title="Switch to dark"></button>
   </div>
 </header>
 
@@ -84,6 +85,20 @@
   <section id="bd-loading" class="bd-card bd-center">
     <div class="bd-spinner"></div>
     <p class="bd-hint" data-i18n="bd.loading">Loading questions…</p>
+    <div class="bd-slow-acts" id="bd-slow-acts" hidden>
+      <a class="bd-btn-prim bd-empty-link" id="bd-slow-lobby" href="/games/knowledge-duel/lobby/">进入知识对战大厅</a>
+      <a class="bd-btn-ghost bd-empty-link" id="bd-slow-train" href="/train?mode=ai">单人 AI 练习</a>
+    </div>
+  </section>
+
+  <!-- E1-02：无房号 / 无效房号原生深色空态（不启动题库加载，杜绝无限 spinner） -->
+  <section id="bd-empty" class="bd-card bd-center bd-empty" hidden>
+    <h1 class="bd-empty-title" id="bd-empty-title">房间号缺失或已结束</h1>
+    <p class="bd-empty-desc" id="bd-empty-desc">请从课堂邀请链接进入，或前往知识对战大厅开始新一局。</p>
+    <div class="bd-empty-acts">
+      <a class="bd-btn-prim bd-empty-link" id="bd-empty-lobby" href="/games/knowledge-duel/lobby/">进入知识对战大厅</a>
+      <a class="bd-btn-ghost bd-empty-link" id="bd-empty-train" href="/train?mode=ai">单人 AI 练习</a>
+    </div>
   </section>
 
   <!-- 答题阶段 -->

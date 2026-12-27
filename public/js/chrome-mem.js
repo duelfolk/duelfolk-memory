@@ -180,7 +180,7 @@
       + '<button class="mc-collapse" id="mcCollapse" type="button" title="Collapse" aria-label="Collapse sidebar">«</button>'
       + '<a class="mc-brand" href="/"><span class="mk"></span>Memory<b>Duel</b></a>'
       + '<div class="mc-toprow">'
-      + '  <a class="mc-play" href="/battle.html">' + t('play') + '</a>'
+      + '  <a class="mc-play" href="/games/knowledge-duel/lobby/">' + t('play') + '</a>'
       + '  <button class="mc-theme" type="button" aria-label="Toggle theme">' + (isDark() ? '☀️' : '🌙') + '</button>'
       + '</div>'
       + '<a class="mc-item' + (active('/') ? ' active' : '') + '" href="/"><span class="ico">🏠</span><span class="lbl">' + t('home') + '</span></a>'

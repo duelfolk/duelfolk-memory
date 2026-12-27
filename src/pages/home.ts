@@ -247,5 +247,5 @@ void loadRank();
   if (p.get('mode') !== 'battle') return;
   if (!p.get('c')) return;                  // 无房间码 → 不跳
   // 一次性跳转，跳完把 URL 改成 /battle/ 让刷新行为一致
-  location.replace('/battle/' + location.search);
+  location.replace('/battle' + location.search);
 })();
