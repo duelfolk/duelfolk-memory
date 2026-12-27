@@ -13,6 +13,7 @@ registerAdvanceFlusher(flushPendingNextButton);
 import { initArenaTrain } from './arena.ts';
 import { initArenaMoreMenu } from './arena-more-menu.ts';
 import { initPwaInstallNudge } from '../shared/pwa-install-nudge.ts';
+import { initTrainStageChrome } from './stage-chrome.ts';
 
 // 注入运行时上下文，避免 state.ts 反向依赖 config.ts / online.ts（纯状态机保持无 DOM 依赖）
 tierRuntime.getMode = () => mode;
@@ -45,6 +46,7 @@ initTrainKeyboard();
 
 /* T7 Arena 舞台与返回守卫增强：try/catch 隔离，异常绝不阻断 AI / ?room= 对局启动 */
 try { initArenaTrain(); } catch (e) { console.warn('[arena] init skipped', e); }
+try { initTrainStageChrome(); } catch (e) { console.warn('[arena] stage chrome skipped', e); }
 try { initArenaMoreMenu(); } catch (e) { console.warn('[arena] more menu skipped', e); }
 try { initPwaInstallNudge({ win: window, doc: document, variant: 'dark' }); } catch (e) { console.warn('[arena] install nudge skipped', e); }
 
