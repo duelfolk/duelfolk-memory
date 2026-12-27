@@ -10,9 +10,8 @@ import { arenaEnabled } from './config.ts';
 import { getLang } from './i18n.ts';
 import { sfxOn, setSfx, unlockSfx, playSfx } from '../shared/sfx.ts';
 import {
-  canUseArenaFullscreen,
+  getDeviceCapabilitySnapshot,
   toggleArenaFullscreen,
-  canUseHaptics,
   isHapticsEnabled,
   setHapticsEnabled,
   hapticTick,
@@ -261,17 +260,16 @@ export function initArenaMoreMenu(): void {
     setSwitch('arenaMoreSound', ex.sound, sfxOn());
     setSwitch('arenaMoreMotion', s.motion, isSiteMotionReduced());
 
+    const caps = getDeviceCapabilitySnapshot(window, document);
     const h = document.getElementById('arenaMoreHaptics');
     if (h) {
-      const canH = canUseHaptics(window);
-      h.hidden = !canH;
-      setSwitch('arenaMoreHaptics', s.haptics, isHapticsEnabled(window));
+      h.hidden = !caps.canVibrate;
+      setSwitch('arenaMoreHaptics', s.haptics, caps.hapticsEnabled);
     }
 
     const f = document.getElementById('arenaMoreFullscreen');
     if (f) {
-      const canF = canUseArenaFullscreen(document);
-      f.hidden = !canF;
+      f.hidden = !caps.canFullscreen;
       setActionLabel('arenaMoreFullscreen', document.fullscreenElement ? s.exitFullscreen : s.fullscreen);
     }
 

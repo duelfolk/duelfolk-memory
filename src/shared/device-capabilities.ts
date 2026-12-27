@@ -1,23 +1,34 @@
 /**
- * device-capabilities.ts · T9 Fullscreen / Haptics 能力检测与受控调用（无顶层 DOM 副作用）
+ * device-capabilities.ts · T9 Fullscreen / Haptics 能力检测与受控调用（薄适配层，委托共享 capabilities-core）
  */
 
-export const HAPTICS_STORAGE_KEY = 'arena-haptics';
-export const MOTION_PREF_STORAGE_KEY = 'arena-motion';
+import {
+  CAP_HAPTICS_STORAGE_KEY,
+  CAP_MOTION_STORAGE_KEY,
+  detectCanFullscreen,
+  detectCanVibrate,
+  detectPrefersReducedMotion,
+  parseHapticsEnabled,
+  formatHapticsStoredValue,
+  clampHapticDurationMs,
+  shouldFireHaptic,
+  snapshotCapabilities,
+  collectCapabilityEnv,
+  type CapabilitySnapshot,
+} from '../../public/shared/capabilities-core.ts';
+
+export const HAPTICS_STORAGE_KEY = CAP_HAPTICS_STORAGE_KEY;
+export const MOTION_PREF_STORAGE_KEY = CAP_MOTION_STORAGE_KEY;
 
 type WinLike = (Window & typeof globalThis) | Record<string, any> | null | undefined;
 type DocLike = Document | Record<string, any> | null | undefined;
 
+export interface DeviceCapabilitySnapshot extends CapabilitySnapshot {
+  hapticsEnabled: boolean;
+}
+
 export function canUseArenaFullscreen(doc: DocLike): boolean {
-  try {
-    if (!doc || !doc.documentElement) return false;
-    const el = doc.documentElement as Element & { requestFullscreen?: unknown };
-    if (!('requestFullscreen' in el) || typeof el.requestFullscreen !== 'function') return false;
-    if (doc.fullscreenEnabled === false) return false;
-    return true;
-  } catch {
-    return false;
-  }
+  return detectCanFullscreen(doc);
 }
 
 export function toggleArenaFullscreen(doc: DocLike): void {
@@ -39,44 +50,48 @@ export function toggleArenaFullscreen(doc: DocLike): void {
 
 export function canUseHaptics(win: WinLike, nav?: Navigator | Record<string, any> | null): boolean {
   try {
-    const n: any = nav !== undefined ? nav : win?.navigator;
-    if (!n) return false;
-    return 'vibrate' in n && typeof n.vibrate === 'function';
+    return detectCanVibrate(nav !== undefined ? nav : win?.navigator);
   } catch {
     return false;
   }
 }
 
 export function isHapticsEnabled(win: WinLike): boolean {
-  try { return win?.localStorage?.getItem(HAPTICS_STORAGE_KEY) !== 'off'; } catch { return true; }
+  try { return parseHapticsEnabled(win?.localStorage?.getItem(HAPTICS_STORAGE_KEY) ?? null); } catch { return true; }
 }
 
 export function setHapticsEnabled(win: WinLike, enabled: boolean): void {
-  try { win?.localStorage?.setItem(HAPTICS_STORAGE_KEY, enabled ? 'on' : 'off'); } catch { /* ignore */ }
+  try { win?.localStorage?.setItem(HAPTICS_STORAGE_KEY, formatHapticsStoredValue(enabled)); } catch { /* ignore */ }
 }
 
 export function isReducedMotionForHaptics(win: WinLike, doc?: DocLike): boolean {
   try {
     const d: any = doc ?? win?.document;
-    if (d?.documentElement?.dataset?.motion === 'reduced') return true;
-  } catch { /* ignore */ }
-  try {
-    if (win?.localStorage?.getItem(MOTION_PREF_STORAGE_KEY) === 'reduced') return true;
-  } catch { /* ignore */ }
-  try {
-    if (typeof win?.matchMedia === 'function' && win.matchMedia('(prefers-reduced-motion: reduce)').matches) return true;
-  } catch { /* ignore */ }
-  return false;
+    const el: any = d?.documentElement;
+    const attrMotion = el && typeof el.getAttribute === 'function' ? el.getAttribute('data-motion') : null;
+    const dataMotion = el?.dataset?.motion || null;
+    let lsMotion: string | null = null;
+    try { lsMotion = win?.localStorage?.getItem(MOTION_PREF_STORAGE_KEY) ?? null; } catch { lsMotion = null; }
+    let mediaReduce = false;
+    try { mediaReduce = typeof win?.matchMedia === 'function' && Boolean(win.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch { mediaReduce = false; }
+    return detectPrefersReducedMotion({ attrMotion, dataMotion, lsMotion, mediaReduce });
+  } catch { return false; }
 }
 
 export function hapticTick(win: WinLike, ms = 12, doc?: DocLike): boolean {
-  if (!canUseHaptics(win) || !isHapticsEnabled(win) || isReducedMotionForHaptics(win, doc)) return false;
   try {
-    const dur = Math.max(10, Math.min(15, Math.round(ms)));
-    return Boolean(win?.navigator?.vibrate(dur));
+    if (!shouldFireHaptic({ canVibrate: canUseHaptics(win), hapticsEnabled: isHapticsEnabled(win), reducedMotion: isReducedMotionForHaptics(win, doc) })) return false;
+    return Boolean(win?.navigator?.vibrate(clampHapticDurationMs(ms)));
   } catch {
     return false;
   }
+}
+
+export function getDeviceCapabilitySnapshot(win: WinLike, doc?: DocLike): DeviceCapabilitySnapshot {
+  return {
+    ...snapshotCapabilities(collectCapabilityEnv(win, doc ?? win?.document)),
+    hapticsEnabled: isHapticsEnabled(win as Window),
+  };
 }
 
 export type CapLang = 'en' | 'zh' | 'ja' | 'es' | 'fr' | 'de';
