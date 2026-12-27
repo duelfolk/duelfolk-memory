@@ -245,6 +245,13 @@ function confirmLeave(): void {
   try { location.replace(homeUrl()); } catch (e) { /* noop */ }
 }
 
+/** E2-05：供 Bottom Sheet「退出对局」调用——复用既有离开守卫确认层或确定性回大厅。 */
+export function requestArenaLeave(): void {
+  if (computeGuard().guard) { openLeaveModal(); return; }
+  allowLeave = true;
+  try { location.replace(homeUrl()); } catch (e) { try { location.href = homeUrl(); } catch (e2) { /* noop */ } }
+}
+
 function mountSfxButton(): void {
   const top = document.querySelector('.battle-top') as HTMLElement | null;
   if (!top || document.getElementById('arenaSfxBtn')) return;

@@ -33,21 +33,25 @@ test('T9 M manifest 保持 #F4F5F9 且未改 theme-color / dictVersion', () => {
   assert.ok(!arenaTs.includes('data-i18n'));
 });
 
-test('T9 M 静态接线契约：train 单 chunk 静态 import、菜单非模态且无 blur', () => {
+test('T9/E2-05 M 静态接线契约：train 单 chunk 静态 import、Bottom Sheet 模态且无全屏 blur', () => {
   const mainTs = fs.readFileSync('src/train/main.ts', 'utf8');
   assert.ok(mainTs.includes("import { initArenaMoreMenu } from './arena-more-menu.ts'"));
   assert.ok(mainTs.includes("import { initPwaInstallNudge } from '../shared/pwa-install-nudge.ts'"));
   assert.ok(!mainTs.includes("import('./arena-more-menu"));
   const menuTs = fs.readFileSync('src/train/arena-more-menu.ts', 'utf8');
+  const sheetTs = fs.readFileSync('src/train/ui/bottom-sheet.ts', 'utf8');
   assert.ok(!menuTs.includes('data-i18n'));
-  assert.ok(!menuTs.includes("role', 'dialog'"));
-  assert.ok(menuTs.includes("setAttribute('role', 'menu')"));
-  assert.ok(menuTs.includes('stopImmediatePropagation'));
+  assert.ok(menuTs.includes("setAttribute('role', 'dialog')"));
+  assert.ok(sheetTs.includes('stopImmediatePropagation'));
+  assert.ok(sheetTs.includes('document.body.appendChild(panel)'));
   const css = fs.readFileSync('public/css/arena-train.css', 'utf8');
   const menuStart = css.indexOf('.arena-more-menu {');
   const menuCss = css.slice(menuStart, css.indexOf('}', menuStart) + 1);
   assert.ok(!menuCss.includes('backdrop-filter'));
   assert.ok(!menuCss.includes('backdropFilter'));
+  const sheetStart = css.indexOf('.arena-more-menu.arena-sheet,');
+  const sheetCss = css.slice(sheetStart, css.indexOf('}', sheetStart) + 1);
+  assert.ok(!sheetCss.includes('backdrop-filter'));
 });
 
 test('T9 M Fullscreen 特性检测与异常静默', async () => {
