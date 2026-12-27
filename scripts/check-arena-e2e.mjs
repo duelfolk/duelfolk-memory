@@ -38,6 +38,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawn, execSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { runTouchTargetsCli } from './touch-targets-core.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const IS_MD = fs.existsSync(path.join(ROOT, 'public/train.html')) && fs.existsSync(path.join(ROOT, 'src/train/main.ts'));
@@ -780,4 +781,11 @@ async function main() {
   process.exit(0);
 }
 
-main();
+if (args['check-touch-targets']) {
+  runTouchTargetsCli({
+    defaultSite: SITE,
+    defaultDistDir: path.join(ROOT, 'dist'),
+  }).then((code) => process.exit(code)).catch((e) => { console.error('[touch-targets] fatal:', e); process.exit(1); });
+} else {
+  main();
+}

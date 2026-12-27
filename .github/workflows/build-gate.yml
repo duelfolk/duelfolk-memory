@@ -112,6 +112,9 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
+      - name: Touch targets browser gate (E2-14)
+        run: node scripts/check-arena-e2e.mjs --check-touch-targets --out=touch-targets-report.json
+
       - name: i18n chrome gate (E1-04)
         run: node scripts/check-i18n-chrome.mjs
 
