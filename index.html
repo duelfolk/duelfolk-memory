@@ -87,6 +87,7 @@
 <link rel="stylesheet" href="/src/styles/home.css">
 <!-- 竞技场首页皮肤（body.home-arena 作用域，不影响其它页面） -->
 <link rel="stylesheet" href="/src/styles/home-arena.css">
+<link rel="stylesheet" href="/src/styles/matrix-discovery.css">
 <!-- 三站对齐层：--md-* 别名桥接 fe-shared 真相源，绕开 --ink/--paper 语义反转。
      变量是运行时解析，加载顺序不影响消费；放在最后只为暗色块优先级稳定。 -->
 <link rel="stylesheet" href="/shared/align.css?v=1">
@@ -149,6 +150,9 @@
     <a href="#how" data-i18n="home_v2.nav_how">How to play</a>
     <a href="#globalTop" data-i18n="home_v2.nav_leaderboard">Leaderboard</a>
     <a href="/me/" data-i18n="home_v2.sign_in">Sign in</a>
+    <div class="mx-drawer-label" data-mx-drawer-group data-i18n="brand.explore_more">Explore More</div>
+    <a class="mx-drawer-link mx-drawer-board" data-mx-link="board" data-mx-drawer-link="board" data-mx-source="memoryduel.com" href="https://www.boardduel.com/?utm_source=memoryduel.com&amp;utm_medium=cross_site&amp;utm_campaign=arena_discovery&amp;lang=en" rel="noopener"><span class="mx-drawer-pip" style="background:#2FC4C9" aria-hidden="true"></span>BoardDuel</a>
+    <a class="mx-drawer-link mx-drawer-math" data-mx-link="math" data-mx-drawer-link="math" data-mx-source="memoryduel.com" href="https://www.numeriduel.com/?utm_source=memoryduel.com&amp;utm_medium=cross_site&amp;utm_campaign=arena_discovery&amp;lang=en" rel="noopener"><span class="mx-drawer-pip" style="background:#F59E0B" aria-hidden="true"></span>NumeriDuel</a>
   </div>
 </div>
 
@@ -295,6 +299,20 @@
   </a>
 </section>
 
+<section class="mx-strip" data-mx-strip aria-labelledby="mxStripTitle">
+    <div class="mx-head"><h2 class="mx-title" id="mxStripTitle" data-i18n="brand.explore_more">Explore More</h2></div>
+    <div class="mx-grid">
+        <a class="mx-card mx-card-board" data-mx-link="board" data-mx-source="memoryduel.com" href="https://www.boardduel.com/?utm_source=memoryduel.com&amp;utm_medium=cross_site&amp;utm_campaign=arena_discovery&amp;lang=en" rel="noopener">
+          <span class="mx-thumb" aria-hidden="true"><img src="/assets/matrix/boardduel-poster.svg" alt="" width="96" height="120" loading="eager" decoding="async"><span class="mx-badge" style="background:#2FC4C9"></span></span>
+          <span class="mx-body"><span class="mx-name">BoardDuel</span><span class="mx-desc" data-i18n="brand.board_desc">Real-time board game battles</span><span class="mx-cta"><span data-i18n="brand.explore_more">Explore More</span><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+        </a>
+        <a class="mx-card mx-card-math" data-mx-link="math" data-mx-source="memoryduel.com" href="https://www.numeriduel.com/?utm_source=memoryduel.com&amp;utm_medium=cross_site&amp;utm_campaign=arena_discovery&amp;lang=en" rel="noopener">
+          <span class="mx-thumb" aria-hidden="true"><img src="/assets/matrix/numeriduel-poster.svg" alt="" width="96" height="120" loading="eager" decoding="async"><span class="mx-badge" style="background:#F59E0B"></span></span>
+          <span class="mx-body"><span class="mx-name">NumeriDuel</span><span class="mx-desc" data-i18n="brand.math_desc">Math puzzle games</span><span class="mx-cta"><span data-i18n="brand.explore_more">Explore More</span><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+        </a>
+    </div>
+  </section>
+
 <!-- ═══════ HOW IT WORKS（复用 home_v2 三步键） ═══════ -->
 <section class="ar-section wrap" id="how" aria-label="How to play">
   <div class="ar-sec-head">
@@ -437,5 +455,6 @@
 <!-- 🔴 2026-11-04：首页不再加载 /js/chrome-mem.js。
      旧 chrome 会注入 body.mc-on（桌面右移 236px）、隐藏新顶栏，
      并在侧栏继续展示 7 款已软下线的游戏。大厅页早已移除且验证正常。 -->
+<script src="/js/matrix-discovery.js?v=1" defer></script>
 </body>
 </html>
