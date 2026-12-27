@@ -2,7 +2,7 @@
  * P1-1：AI 对决与本地降级练习编排（DOM / 定时器 / 网络副作用层）。
  * 所有纯状态迁移委托给 state.ts 的 battleReducer；计分与降级结算委托给 score.ts 纯函数。
  */
-import { $id, T, zhOnly, getLang, shuffleArr, escHtml } from './i18n.ts';
+import { $id, T, zhOnly, getLang, awaitI18nLang, shuffleArr, escHtml } from './i18n.ts';
 import { arenaEnabled, cat, params } from './config.ts';
 import { playSfx } from '../shared/sfx.ts';
 import {
@@ -20,6 +20,25 @@ let battleTimer: ReturnType<typeof setInterval> | null = null;
 let botThinkTimer: ReturnType<typeof setTimeout> | null = null;
 let revealPending: Promise<unknown> | null = null;
 let timerStart = 0;
+/* E1-01：开局代际令牌，防止语言等待/补拉/重开时过期异步回调污染新一局 */
+let battleGen = 0;
+let currentCat = 'general';
+let langRefilling = false;
+let langRefillAttempts = 0;
+
+export const SKELETON_QUESTION_HTML =
+  '<span class="sk-qline"></span><span class="sk-qline"></span><span class="sk-qline sk-w60"></span>';
+export const SKELETON_OPTIONS_HTML = [0, 1, 2, 3].map((i) =>
+  '<button type="button" class="battle-opt sk-opt" disabled aria-hidden="true" tabindex="-1">' +
+  '<span class="opt-letter sk-letter"></span><kbd class="opt-num" aria-hidden="true">' + (i + 1) + '</kbd><span class="sk-opt-text"></span></button>'
+).join('');
+
+function setBotThinkingVisible(on: boolean): void {
+  const el = document.getElementById('battleBotThinking');
+  if (!el) return;
+  el.style.display = on ? 'block' : 'none';
+  el.classList.toggle('is-on', on);
+}
 
 export function getBattleSnapshot(): BattleState {
   return B;
@@ -60,9 +79,12 @@ function pickBotName(): string {
    module script 天然在 HTML 解析完成后执行，此处快照时机与原版内联脚本一致。 */
 const BATTLE_CARD_INITIAL_HTML = (document.getElementById('battleCard') as HTMLElement | null)?.innerHTML || '';
 
+let advanceBtnTimer: ReturnType<typeof setTimeout> | null = null;
+
 function clearBattleHandles(): void {
   if (battleTimer) { clearInterval(battleTimer); battleTimer = null; }
   if (botThinkTimer) { clearTimeout(botThinkTimer); botThinkTimer = null; }
+  if (advanceBtnTimer) { clearTimeout(advanceBtnTimer); advanceBtnTimer = null; }
 }
 
 function startBattle(cfg: StartBattleCfg): void {
@@ -110,31 +132,149 @@ function updateScores(): void {
   $id('battleCur').textContent = String(B.idx + 1);
 }
 
+export function hasQuestionLang(q: QuestionItem | undefined, lang: string): boolean {
+  if (!q) return false;
+  const hasOpts = (arr: string[] | undefined): boolean => Array.isArray(arr) && arr.length > 0;
+  if (q._rawLang && q._rawLang === lang && q.q) return hasOpts(q.options) || hasOpts(q.op && q.op[lang]);
+  if (q.qn && q.qn[lang] && String(q.qn[lang]).trim()) return hasOpts(q.op && q.op[lang]) || hasOpts(q.options);
+  if (lang === 'en' && q.q) return true;
+  return false;
+}
+
+/* 本地练习池或测试桩返回的裸 {q, options}（未带 _rawLang/qn）：
+   其语言等于当前题库语言 curLang，入库前显式标注来源语言，避免被 hasQuestionLang 误判为异语言而丢弃。 */
+function withSourceLang(q: QuestionItem, lang: string): QuestionItem {
+  if (!q) return q;
+  if (q._rawLang || (q.qn && Object.keys(q.qn).length)) return q;
+  if (!q.q || !String(q.q).trim()) return q;
+  return { ...q, _rawLang: lang, qn: { [lang]: q.q }, op: { ...(q.op || {}), [lang]: q.options || [] } };
+}
+
+function questionTextAndOptions(q: QuestionItem, lang: string): { text: string; options: string[] } {
+  // Prefer raw q/options when the bundle was fetched for this UI lang (_rawLang).
+  // E1-01：非 en 绝不静默回落 qn.en；无目标语言文本时由调用方先切换/补拉。
+  if (q._rawLang && q._rawLang === lang && q.q) {
+    return { text: q.q, options: q.options || (q.op && q.op[lang]) || [] };
+  }
+  if (q.qn && q.qn[lang]) {
+    const opts = (q.op && q.op[lang]) || (q._rawLang === lang ? q.options : undefined) || (lang === 'en' ? q.options : undefined) || [];
+    return { text: q.qn[lang], options: opts };
+  }
+  if (lang === 'en') return { text: q.q || '', options: q.options || [] };
+  return { text: '', options: [] };
+}
+
+function renderSkeletonIntoCard(): void {
+  const card = document.getElementById('battleCard');
+  if (card) { card.classList.add('is-skeleton'); card.setAttribute('aria-busy', 'true'); }
+  $id('battleQuestion').innerHTML = SKELETON_QUESTION_HTML;
+  $id('battleOptions').innerHTML = SKELETON_OPTIONS_HTML;
+  $id('battleExplain').classList.remove('show');
+  $id('battleExplain').innerHTML = '';
+  setBotThinkingVisible(false);
+  $id('battleActions').innerHTML = '';
+}
+
+function makeFallbackBotStep(): BotStep {
+  const tier = botTier();
+  return { thinkMs: Math.round(tier.min + Math.random() * (tier.max - tier.min)), option: -1, gained: 0, correct: false, streak: 0 };
+}
+
+/* 后台补拉目标语言题库并替换未作答队列尾部；绝不因重拉造成 B.idx 越界或覆盖已作答复盘历史 */
+async function refillLangQueue(targetLang: string): Promise<void> {
+  const Q = (window as any).MemoryDuelQuiz;
+  if (!Q || !Q.fetchBundle || langRefilling) return;
+  if (langRefillAttempts >= 4) return;
+  langRefillAttempts++;
+  langRefilling = true;
+  try { if (Q.setLang) Q.setLang(targetLang); } catch (e) { /* ignore */ }
+  const curItem = B.questions[B.idx];
+  const catId = String((curItem && (curItem.cn as string)) || currentCat || 'general');
+  const seenIdx = B.idx;
+  try {
+    const arr = await Q.fetchBundle(catId, 1) as QuestionItem[];
+    if (!Array.isArray(arr) || !arr.length) return;
+    if (B.phase !== 'question' || B.idx !== seenIdx) return; // 过期回调直接丢弃
+    const fresh = arr.filter((q) => hasQuestionLang(q, targetLang));
+    if (!fresh.length) return;
+
+    if (Q.QUESTIONS && Array.isArray(Q.QUESTIONS)) {
+      const have = new Set((Q.QUESTIONS as QuestionItem[]).map((q) => q._qid).filter(Boolean));
+      for (const q of fresh) {
+        if (!q._qid || !have.has(q._qid)) { Q.QUESTIONS.push(q); if (q._qid) have.add(q._qid); }
+      }
+    }
+
+    const head = B.questions.slice(0, B.idx);
+    const keepCur = B.answered ? [B.questions[B.idx]] : [];
+    const poolTail = B.questions.slice(B.idx + (B.answered ? 1 : 0)).filter((q) => hasQuestionLang(q, targetLang));
+    const seenQid = new Set<string>();
+    const seenRef = new Set<QuestionItem>();
+    for (const q of head.concat(keepCur)) { seenRef.add(q); if (q._qid) seenQid.add(q._qid); }
+    const tail: QuestionItem[] = [];
+    for (const q of fresh.concat(poolTail)) {
+      if (seenRef.has(q) || (q._qid && seenQid.has(q._qid))) continue;
+      seenRef.add(q); if (q._qid) seenQid.add(q._qid);
+      tail.push(q);
+    }
+    const targetLen = Math.max(TOTAL_ROUNDS, B.questions.length);
+    const merged = head.concat(keepCur, tail).slice(0, Math.max(B.idx + 1, targetLen));
+    if (merged.length <= B.idx) return;
+    const oldPlan = B.botPlan;
+    const oldAns = B.answers;
+    B.questions = merged;
+    B.botPlan = merged.map((_, i) => oldPlan[i] || makeFallbackBotStep());
+    B.answers = merged.map((_, i) => oldAns[i]);
+    langRefillAttempts = 0;
+    $id('battleTotal').textContent = String(merged.length);
+    if (!B.answered) {
+      clearBattleHandles();
+      nextQuestion();
+    }
+  } catch (e) {
+    console.warn('[MD lang refill]', (e as Error)?.message || e);
+  } finally {
+    langRefilling = false;
+  }
+}
+
 function nextQuestion(): void {
   if (B.idx >= B.questions.length) { submitResult(); return; }
 
-  const q = B.questions[B.idx];
   const lang = getLang();
-  // Prefer raw q/options when the bundle was fetched for this UI lang (_rawLang).
-  // Avoid qn[lang]||qn.en falling through to a poisoned/mismatched slot.
-  let text: string, options: string[];
-  if (q._rawLang && q._rawLang === lang && q.q) {
-    text = q.q;
-    options = q.options || [];
-  } else {
-    text = (q.qn && (q.qn[lang] || q.qn.en)) || q.q || '';
-    options = (q.op && (q.op[lang] || q.op.en)) || q.options || [];
+  let matchIdx = -1;
+  for (let i = B.idx; i < B.questions.length; i++) {
+    if (hasQuestionLang(B.questions[i], lang)) { matchIdx = i; break; }
   }
+  if (matchIdx === -1) {
+    /* 非 en 队列耗尽也不展示英文：保持同高骨架（零英文题面），后台拉对语言后原地刷新本题 */
+    clearBattleHandles();
+    renderSkeletonIntoCard();
+    void refillLangQueue(lang);
+    return;
+  }
+  if (matchIdx > B.idx) {
+    const tmp = B.questions[B.idx];
+    B.questions[B.idx] = B.questions[matchIdx];
+    B.questions[matchIdx] = tmp;
+    void refillLangQueue(lang);
+  }
+
+  const q = B.questions[B.idx];
+  const { text, options } = questionTextAndOptions(q, lang);
+  const card = document.getElementById('battleCard');
+  if (card) { card.classList.remove('is-skeleton'); card.setAttribute('aria-busy', 'false'); }
   $id('battleQuestion').textContent = text;
   $id('battleExplain').classList.remove('show');
   $id('battleExplain').innerHTML = '';
-  $id('battleBotThinking').style.display = 'none';
+  setBotThinkingVisible(false);
   $id('battleActions').innerHTML = '';
   const finalBadge = document.getElementById('battleFinalBadge');
   if (finalBadge) finalBadge.classList.toggle('on', isFinalRound(B.idx, B.questions.length));
 
   $id('battleOptions').innerHTML = renderOptionsHtml(options);
   bindOptionButtons(onUserAnswer);
+  if (card) { card.classList.remove('q-swap'); void card.offsetWidth; card.classList.add('q-swap'); }
 
   startTimer();
   scheduleBotAnswer();   // bot 按服务端预生成的节奏独立作答，不受玩家点击影响
@@ -163,11 +303,10 @@ function startTimer(): void {
 function scheduleBotAnswer(): void {
   if (botThinkTimer) clearTimeout(botThinkTimer);
   const plan = B.botPlan[B.idx] || { thinkMs: 1200, option: -1, gained: 0 };
-  const thinking = $id('battleBotThinking');
-  thinking.style.display = 'block';
+  setBotThinkingVisible(true);
   botThinkTimer = setTimeout(() => {
     botThinkTimer = null;
-    thinking.style.display = 'none';
+    setBotThinkingVisible(false);
     B = battleReducer(B, { type: 'BOT_ANSWER', gained: Number(plan.gained) || 0 });
     const btns = document.querySelectorAll('.battle-opt');
     if (btns[plan.option]) btns[plan.option].classList.add('bot-pick');
@@ -182,8 +321,13 @@ function maybeAdvance(): void {
   B = battleReducer(B, { type: 'SCHEDULE_ADVANCE' });
   // 揭晓请求没回来就先等它：保证玩家一定看到对错与解释
   const pending = revealPending || Promise.resolve();
-  pending.then(() => { setTimeout(showNextButton, 450); },
-               () => { setTimeout(showNextButton, 450); });
+  pending.then(() => {
+    if (advanceBtnTimer) clearTimeout(advanceBtnTimer);
+    advanceBtnTimer = setTimeout(() => { advanceBtnTimer = null; showNextButton(); }, 450);
+  }, () => {
+    if (advanceBtnTimer) clearTimeout(advanceBtnTimer);
+    advanceBtnTimer = setTimeout(() => { advanceBtnTimer = null; showNextButton(); }, 450);
+  });
 }
 
 function revealRound(option: number, ms: number): void {
@@ -331,7 +475,20 @@ function onUserTimeout(): void {
   maybeAdvance();   // bot 定时器照常跑完，不因玩家超时被取消
 }
 
+/* 键盘 Enter 抢先于 450ms 按钮动画计时：只允许把已排程的 Next 提前刷出，仍走同一按钮 click 业务路径 */
+export function hasPendingAiNextButton(): boolean {
+  return !!(B.answered && B.advanceScheduled && B.phase === 'question');
+}
+
+export function flushPendingNextButton(): HTMLButtonElement | null {
+  if (!hasPendingAiNextButton()) return null;
+  showNextButton();
+  return document.getElementById('battleNext') as HTMLButtonElement | null;
+}
+
 function showNextButton(): void {
+  if (advanceBtnTimer) { clearTimeout(advanceBtnTimer); advanceBtnTimer = null; }
+  if (!B.answered || B.phase !== 'question') return;
   const isLast = B.idx >= B.questions.length - 1;
   const label = isLast ? T('battle.see_result', 'See Result') : T('battle.next', 'Next →');
   $id('battleActions').innerHTML =
@@ -439,8 +596,7 @@ export function restartAiBattle(): void {
   if (tf) tf.style.width = '100%';
   const tv = document.getElementById('battleTimerVal');
   if (tv) tv.textContent = String(Math.ceil(PER_QUESTION_MS / 1000));
-  const bt = document.getElementById('battleBotThinking');
-  if (bt) bt.style.display = 'none';
+  setBotThinkingVisible(false);
   const be = document.getElementById('battleExplain');
   if (be) { be.classList.remove('show'); be.innerHTML = ''; }
   closeResultCardModal();
@@ -448,34 +604,53 @@ export function restartAiBattle(): void {
 }
 
 export function startAiBattle(category: string): void {
-  mdApi('POST', '/api/md/duel/start', {
-    category, difficulty: AI_DIFF, lang: getLang(),
-  }).then((d) => {
-    if (!d || !d.duelId || !d.questions || d.questions.length < TOTAL_ROUNDS) {
-      throw new Error('bad start payload');
-    }
-    const lang = getLang();
-    const questions: QuestionItem[] = d.questions.map((q: any) => ({
-      q: q.q, options: q.options, _qid: q.qid, _rawLang: lang,
-      diff: ({ easy: 1, medium: 2, hard: 3 } as Record<string, number>)[q.difficulty] || 2,
-      ans: -1, ex: null, explain: '',
-    }));
-    startBattle({
-      questions, bot: d.bot as BotStep[], duelId: d.duelId, practice: false,
-      hintMax: (d.hint && d.hint.maxPerDuel) || 2,
-      hintCost: (d.hint && d.hint.cost) || 20,
+  const gen = ++battleGen;
+  currentCat = category || 'general';
+  langRefillAttempts = 0;
+  awaitI18nLang(1500).then((lang) => {
+    if (gen !== battleGen) return;
+    try { const Q = (window as any).MemoryDuelQuiz; if (Q && Q.setLang) Q.setLang(lang); } catch (e) { /* ignore */ }
+    mdApi('POST', '/api/md/duel/start', {
+      category, difficulty: AI_DIFF, lang,
+    }).then((d) => {
+      if (gen !== battleGen) return;
+      if (!d || !d.duelId || !d.questions || d.questions.length < TOTAL_ROUNDS) {
+        throw new Error('bad start payload');
+      }
+      const questions: QuestionItem[] = d.questions
+        .filter((q: any) => q && q.q && Array.isArray(q.options) && q.options.length)
+        .map((q: any) => ({
+          q: q.q, options: q.options, _qid: q.qid, _rawLang: lang, cn: category,
+          diff: ({ easy: 1, medium: 2, hard: 3 } as Record<string, number>)[q.difficulty] || 2,
+          ans: -1, ex: null, explain: '',
+        }));
+      startBattle({
+        questions, bot: d.bot as BotStep[], duelId: d.duelId, practice: false,
+        hintMax: (d.hint && d.hint.maxPerDuel) || 2,
+        hintCost: (d.hint && d.hint.cost) || 20,
+      });
+    }).catch((err: any) => {
+      if (gen !== battleGen) return;
+      /* 降级路径：后端不可用绝不白屏，改成明确的「练习模式 · 不计战绩」，且沿用已确认的语言 */
+      console.warn('[MD duel] 服务端开局失败，降级练习模式：', err && err.message);
+      startPracticeBattle(category, lang);
     });
-  }).catch((err: any) => {
-    /* 降级路径：后端不可用绝不白屏，改成明确的「练习模式 · 不计战绩」。 */
-    console.warn('[MD duel] 服务端开局失败，降级练习模式：', err && err.message);
+  }).catch((e: any) => {
+    if (gen !== battleGen) return;
+    console.warn('[MD duel] 语言等待异常，转练习模式：', e && e.message);
     startPracticeBattle(category);
   });
 }
 
-export function startPracticeBattle(category: string): void {
+export function startPracticeBattle(category: string, presetLang?: string): void {
+  const gen = ++battleGen;
+  currentCat = category || 'general';
+  langRefillAttempts = 0;
   const Q = (window as any).MemoryDuelQuiz;
-  function build(rawPool: QuestionItem[]): void {
-    let pool = rawPool;
+  function build(rawPool: QuestionItem[], curLang: string): void {
+    const pool0 = rawPool.filter((q) => hasQuestionLang(q, curLang));
+    if (!pool0.length) return;
+    let pool = pool0;
     const tier = botTier();
     const filtered = pool.filter((q) => !q.diff || tier.diff.indexOf(q.diff) >= 0);
     if (filtered.length >= TOTAL_ROUNDS) pool = filtered;
@@ -502,25 +677,56 @@ export function startPracticeBattle(category: string): void {
   }
   if (!Q || !Q.fetchBundle) {
     window.addEventListener('memoryduel-quiz-ready', function once() {
-      startPracticeBattle(category);
+      if (gen !== battleGen) return;
+      startPracticeBattle(category, presetLang);
     }, { once: true });
     return;
   }
-  try { if (Q.setLang) Q.setLang(getLang()); } catch (e) { /* ignore */ }
-  const curLang = (Q.getLang && Q.getLang()) || 'en';
-  const pool = ((Q.byCategory && Q.byCategory(category)) || [])
-    .filter((q: QuestionItem) => !q._rawLang || q._rawLang === curLang);
-  if (pool.length >= TOTAL_ROUNDS) { build(pool); return; }
-  Q.fetchBundle(category, 1).then((arr: QuestionItem[]) => {
-    if (arr && arr.length && Q.QUESTIONS) {
-      for (let i = 0; i < arr.length; i++) Q.QUESTIONS.push(arr[i]);
-    }
-    const p2 = ((Q.byCategory && Q.byCategory(category)) || [])
-      .filter((q: QuestionItem) => !q._rawLang || q._rawLang === curLang);
-    if (p2.length) build(p2);
-    else showError('"' + category + '" ' + T('battle.quiz_empty_inline', 'Quiz bank is empty. Please choose another category.'));
-  }).catch((e: any) => {
-    console.error('[MD fetchBundle catch]', e);
-    showError(T('battle.load_failed', 'Failed to load quiz data. Please refresh and try again.'));
+
+  awaitI18nLang(1500).then((lang) => {
+    if (gen !== battleGen) return;
+    const curLang = presetLang || lang || getLang();
+    try { if (Q.setLang) Q.setLang(curLang); } catch (e) { /* ignore */ }
+    const pool = (((Q.byCategory && Q.byCategory(category)) || []) as QuestionItem[])
+      .map((q) => withSourceLang(q, curLang))
+      .filter((q: QuestionItem) => hasQuestionLang(q, curLang));
+    if (pool.length >= TOTAL_ROUNDS) { build(pool, curLang); return; }
+    Q.fetchBundle(category, 1).then((arr: QuestionItem[]) => {
+      if (gen !== battleGen) return; // 语言或开局已切换，丢弃过期拉题结果
+      if (Q.getLang && Q.getLang() !== curLang) return;
+      const taggedArr = (arr || []).map((q) => withSourceLang(q, curLang));
+      if (taggedArr.length && Q.QUESTIONS) {
+        const have = new Set((Q.QUESTIONS as QuestionItem[]).map((q) => q._qid).filter(Boolean));
+        for (let i = 0; i < taggedArr.length; i++) {
+          const q = taggedArr[i];
+          if (!q._qid || !have.has(q._qid)) { Q.QUESTIONS.push(q); if (q._qid) have.add(q._qid); }
+        }
+      }
+      const byCatNow = (((Q.byCategory && Q.byCategory(category)) || []) as QuestionItem[])
+        .map((q) => withSourceLang(q, curLang))
+        .filter((q: QuestionItem) => hasQuestionLang(q, curLang));
+      const p2 = byCatNow.length ? byCatNow : taggedArr.filter((q: QuestionItem) => hasQuestionLang(q, curLang));
+      if (p2.length) build(p2, curLang);
+      else if (curLang !== 'en') { renderSkeletonIntoCard(); void refillLangQueue(curLang); }
+      else showError('"' + category + '" ' + T('battle.quiz_empty_inline', 'Quiz bank is empty. Please choose another category.'));
+    }).catch((e: any) => {
+      if (gen !== battleGen) return;
+      console.error('[MD fetchBundle catch]', e);
+      showError(T('battle.load_failed', 'Failed to load quiz data. Please refresh and try again.'));
+    });
+  });
+}
+
+/* E1-01：i18n:ready 后若发现当前对局题面语言与最终 UI 语言不一致，setLang 重拉并原地替换当前题 */
+if (typeof window !== 'undefined') {
+  window.addEventListener('i18n:ready', () => {
+    try {
+      const fl = getLang();
+      const Q = (window as any).MemoryDuelQuiz;
+      if (Q && Q.setLang) Q.setLang(fl);
+      if (B.phase !== 'question' || !B.questions.length || B.idx >= B.questions.length) return;
+      if (hasQuestionLang(B.questions[B.idx], fl)) return;
+      void refillLangQueue(fl);
+    } catch (e) { /* ignore */ }
   });
 }

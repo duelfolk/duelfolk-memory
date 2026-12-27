@@ -381,7 +381,7 @@ function showMatchFallback(show: boolean): void {
   if (fb) fb.hidden = !show;
   if (show) {
     const ai = el<HTMLAnchorElement>('kbFbAi');
-    if (ai) ai.href = `${langPrefix()}/train?mode=ai&cat=${encodeURIComponent(selectedCat || 'general')}`;
+    if (ai) ai.href = `${langPrefix()}/train?mode=ai&cat=${encodeURIComponent(selectedCat || 'general')}&lang=${curLang()}`;
   }
 }
 
