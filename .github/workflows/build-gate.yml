@@ -122,3 +122,6 @@ jobs:
       # 会因网络抖动假红，故留在本地手动跑；红线 RULES-FE-G「假失败比真 bug 费时间」）
       - name: Unit tests
         run: pnpm test
+
+      - name: Arena component contract gate (E4-07)
+        run: node scripts/check-arena-component-contract.mjs
