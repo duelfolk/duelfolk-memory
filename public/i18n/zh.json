@@ -362,7 +362,8 @@
     "round": "回合",
     "loading": "加载中…",
     "bot_thinking": "🤖 机器人思考中…",
-    "back_aria": "返回大厅"
+    "back_aria": "返回大厅",
+    "pill_practice": "练习局"
   },
   "common": {
     "loading": "加载中…",

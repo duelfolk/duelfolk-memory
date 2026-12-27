@@ -96,7 +96,7 @@ test('G0-2：Next 只切本地题面；finish 先补交队列；expired 与结�
 
 test('G0-3：AI 标题与结算副标题兜底为练习局，不再承诺 rating/金币', () => {
   const html = read('src/train/ai.ts');
-  assert.ok(/T\('duel\.ranked_title',\s*'AI Duel · Practice'\)/.test(html), 'AI 标题兜底仍非练习局');
+  assert.ok(html.includes("T('home.value_ai', pillShortFallback('ai'))") && html.includes("T('train.pill_practice'"), 'AI 短标题未使用非排位短词条');
   assert.ok(!html.includes("'Ranked AI Duel'"), '仍残留 Ranked AI Duel 兜底');
   assert.ok(/T\('duel\.settling_sub',\s*'Saving practice result \(no rating or coins\)\.'\)/.test(html), '结算副标题仍承诺 rating/coins');
 });
