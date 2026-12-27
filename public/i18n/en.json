@@ -362,7 +362,8 @@
     "round": "Round",
     "loading": "Loading…",
     "bot_thinking": "🤖 Bot is thinking…",
-    "back_aria": "Back to lobby"
+    "back_aria": "Back to lobby",
+    "pill_practice": "Practice"
   },
   "common": {
     "loading": "Loading…",

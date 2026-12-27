@@ -106,11 +106,22 @@ function startBattle(cfg: StartBattleCfg): void {
   const youNameEl = $id('battleYouName');
   youNameEl.textContent = T('train.you_label', 'You');
   const pill = $id('battleTitle');
+  const pillShortFallback = (kind: 'ai' | 'practice'): string => {
+    const map: Record<string, { ai: string; practice: string }> = {
+      zh: { ai: 'AI 对决', practice: '练习局' },
+      en: { ai: 'AI Duel', practice: 'Practice' },
+      ja: { ai: 'AI デュエル', practice: '練習' },
+      es: { ai: 'Duelo IA', practice: 'Práctica' },
+      fr: { ai: 'Duel IA', practice: 'Pratique' },
+      de: { ai: 'KI-Duell', practice: 'Übung' },
+    };
+    return (map[getLang()] || map.en)[kind];
+  };
   function applyPillText(): void {
     if (!pill) return;
     pill.textContent = B.practiceMode
-      ? ('⚔️ ' + T('duel.practice_title', 'Practice · not ranked'))
-      : ('⚔️ ' + T('duel.ranked_title', 'AI Duel · Practice') + ' · ' + AI_DIFF);
+      ? T('train.pill_practice', pillShortFallback('practice'))
+      : T('home.value_ai', pillShortFallback('ai'));
   }
   applyPillText();
   /* P0-3：若开局早于字典就绪，pill 等 i18n:ready 后用目标语言重刷一次 */
