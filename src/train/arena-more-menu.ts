@@ -9,6 +9,7 @@
 import { arenaEnabled } from './config.ts';
 import { getLang } from './i18n.ts';
 import { sfxOn, setSfx, unlockSfx, playSfx } from '../shared/sfx.ts';
+import { formatSystemAudioNote } from '../shared/arena-audio-core.ts';
 import {
   getDeviceCapabilitySnapshot,
   toggleArenaFullscreen,
@@ -278,7 +279,7 @@ export function initArenaMoreMenu(): void {
     const title = document.getElementById('arenaSheetTitle');
     if (title) title.textContent = ex.title;
     const note = menu.querySelector('.arena-sheet-timer-note');
-    if (note) note.textContent = ex.timerNote;
+    if (note) note.textContent = ex.timerNote + ' · ' + formatSystemAudioNote(normLang(getLang()));
 
     btn.setAttribute('aria-label', s.more);
     btn.setAttribute('title', s.more);

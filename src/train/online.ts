@@ -5,6 +5,7 @@
 import { $id, T, getLang, escHtml } from './i18n.ts';
 import { arenaEnabled, cat } from './config.ts';
 import { playSfx } from '../shared/sfx.ts';
+import { emitArenaFeedback } from '../shared/arena-feedback.ts';
 import { PER_QUESTION_MS } from './score.ts';
 import { markTier, flushTiers } from './state.ts';
 import { setTrainPhase } from './phase.ts';
@@ -372,7 +373,7 @@ function applyAnswerConfirmed(r: any, item: OnlineAnswerItem): void {
   updateOnlineScores();
   if (OL.idx === item.round && r && !item.timeout) {
     markTier(OL.idx, r && r.correct);
-    if (arenaEnabled) playSfx(r.correct === true ? 'win' : 'lose');
+    if (arenaEnabled) emitArenaFeedback(r.correct === true ? 'success' : 'error', { targetEl: document.getElementById('battleCard') });
     const btns = document.querySelectorAll('#battleOptions .battle-opt');
     const key = (r.answerKey !== undefined && r.answerKey !== null) ? r.answerKey : -1;
     if (btns[key]) btns[key].classList.add('correct');

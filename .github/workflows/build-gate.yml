@@ -118,6 +118,9 @@ jobs:
       - name: Font-scale & landscape stress gate (E5-02)
         run: node scripts/check-arena-e2e.mjs --suite=font-scale-landscape --out=font-scale-landscape-report.json
 
+      - name: Event-level audio & haptics gate (E5-03)
+        run: node scripts/check-arena-feedback.mjs --site=md
+
       - name: i18n chrome gate (E1-04)
         run: node scripts/check-i18n-chrome.mjs
 

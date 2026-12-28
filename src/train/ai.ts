@@ -5,6 +5,7 @@
 import { $id, T, zhOnly, getLang, awaitI18nLang, shuffleArr, escHtml } from './i18n.ts';
 import { arenaEnabled, cat, params } from './config.ts';
 import { playSfx } from '../shared/sfx.ts';
+import { emitArenaFeedback } from '../shared/arena-feedback.ts';
 import {
   TOTAL_ROUNDS, PER_QUESTION_MS, STREAK_FIRE_AT, streakStep, scoreAt, isFinalRound,
   localStreakBefore, computePracticeResult, FINAL_MULT,
@@ -407,7 +408,11 @@ function paintReveal(r: any): void {
   /* P1-9：这里是对错唯一落点 —— 服务端揭晓与本地练习降级都汇到 paintReveal */
   markTier(r && r.round, r && r.correct);
   B = battleReducer(B, { type: 'APPLY_REVEAL', reveal: r });
-  if (arenaEnabled) playSfx(r && r.correct ? 'win' : 'lose');
+  if (arenaEnabled) {
+    const okAns = Boolean(r && r.correct);
+    const streakNow = Number(r && (r as { streak?: unknown }).streak) || 0;
+    emitArenaFeedback(!okAns ? 'error' : (streakNow >= 2 ? 'combo' : 'success'), { combo: streakNow, targetEl: document.getElementById('battleCard') });
+  }
   const btns = document.querySelectorAll('.battle-opt');
   const ci = Number(r.correctOption);
   const yi = Number(r.yourOption);
@@ -589,6 +594,7 @@ function localPracticeResult(answers: Array<{ option: number; ms: number }>): Re
 
 function renderResult(r: any): void {
   const outcome = r.outcome || 'draw';
+  if (arenaEnabled && outcome === 'win') emitArenaFeedback('win', { targetEl: document.getElementById('battleCard') });
   // W1-1：完局漏斗事件（训练/AI 对局主引擎）
   if (typeof (window as any).MD_FUNNEL_TRACK === 'function') {
     (window as any).MD_FUNNEL_TRACK('finish_duel', {
