@@ -17,7 +17,7 @@ export function setPid(v: string): void {
 // 会话(F-010): pid/token 由服务端签发并配对, 不再自造 Math.random 身份
 export function ensureSession(): Promise<SessionInfo> {
   if (sessionPromise) return sessionPromise;
-  sessionPromise = (() => {
+  const raw: Promise<SessionInfo> = (() => {
     let s: SessionInfo | null = null;
     try { s = JSON.parse(localStorage.getItem('md_session') || 'null'); } catch (e) { /* ignore */ }
     if (s && s.pid && s.token) return Promise.resolve(s);
@@ -32,6 +32,12 @@ export function ensureSession(): Promise<SessionInfo> {
         return s as SessionInfo;
       });
   })();
+  /* E7-08：签发失败必须释放缓存 Promise，否则本页后续所有请求永久拿同一个 rejected Promise */
+  const wrapped: Promise<SessionInfo> = raw.catch((err) => {
+    if (sessionPromise === wrapped) sessionPromise = null;
+    throw err;
+  });
+  sessionPromise = wrapped;
   return sessionPromise;
 }
 

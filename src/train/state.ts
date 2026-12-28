@@ -67,8 +67,15 @@ export function battleReducer(state: BattleState, action: BattleAction): BattleS
     case 'APPLY_REVEAL': {
       const r = action.reveal;
       if (!r || typeof r.round !== 'number') return state;
+      /* E7-08：同 round 揭晓幂等——重复 dispatch 不重复累加玩家/AI 分数 */
+      if (Object.prototype.hasOwnProperty.call(state.revealCache, r.round)) return state;
       const revealCache = { ...state.revealCache, [r.round]: r };
-      return { ...state, revealCache, youScore: state.youScore + (Number(r.yourGained) || 0) };
+      return {
+        ...state,
+        revealCache,
+        youScore: state.youScore + (Number(r.yourGained) || 0),
+        botScore: state.botScore + (Number(r.botGained) || 0),
+      };
     }
     case 'SCHEDULE_ADVANCE':
       if (!state.answered || !state.botAnswered || state.advanceScheduled) return state;
