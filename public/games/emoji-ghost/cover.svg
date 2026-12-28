@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-labelledby="tt dd">
+  <title id="tt">Emoji Ghost — MemoryDuel</title>
+  <desc id="dd">Deep violet square icon with a 2x2 set of bold tiles — smiley face, heart and star — and one dashed missing-ghost slot.</desc>
+  <rect width="512" height="512" fill="#5B21B6"/>
+  <rect x="56" y="56" width="188" height="188" rx="38" fill="#FFFFFF"/>
+  <circle cx="150" cy="150" r="58" fill="#F59E0B"/>
+  <circle cx="130" cy="134" r="10" fill="#3B0764"/>
+  <circle cx="170" cy="134" r="10" fill="#3B0764"/>
+  <path d="M 120 166 Q 150 194 180 166" fill="none" stroke="#3B0764" stroke-width="14" stroke-linecap="round"/>
+  <rect x="268" y="56" width="188" height="188" rx="38" fill="#FFFFFF" fill-opacity="0.14"/>
+  <path d="M 362 204 C 308 164 288 128 312 108 C 332 92 352 104 362 120 C 372 104 392 92 412 108 C 436 128 416 164 362 204 Z" fill="#FB7185"/>
+  <rect x="56" y="268" width="188" height="188" rx="38" fill="#FFFFFF" fill-opacity="0.14"/>
+  <path d="M 150 294 L 168 336 L 214 340 L 178 370 L 190 416 L 150 390 L 110 416 L 122 370 L 86 340 L 132 336 Z" fill="#67E8F9"/>
+  <rect x="268" y="268" width="188" height="188" rx="38" fill="#4C1D95" stroke="#C4B5FD" stroke-width="16" stroke-dasharray="28 20"/>
+  <circle cx="362" cy="362" r="26" fill="#C4B5FD" fill-opacity="0.65"/>
+</svg>

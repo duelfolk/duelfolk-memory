@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-labelledby="tt dd">
+  <title id="tt">Number Recall — MemoryDuel</title>
+  <desc id="dd">Deep violet square icon with three rounded number cards showing bold geometric 7, 4 and 2 strokes.</desc>
+  <rect width="512" height="512" fill="#4C1D95"/>
+  <rect x="46" y="146" width="128" height="220" rx="26" fill="#FFFFFF" fill-opacity="0.14"/>
+  <rect x="192" y="122" width="128" height="268" rx="26" fill="#FFFFFF" fill-opacity="0.96"/>
+  <rect x="338" y="146" width="128" height="220" rx="26" fill="#F59E0B"/>
+  <path d="M 74 200 L 146 200 L 104 312" fill="none" stroke="#E0E7FF" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 286 172 L 228 266 L 286 266 M 286 172 L 286 336" fill="none" stroke="#4C1D95" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 368 222 C 368 184 436 184 436 224 C 436 254 368 278 368 312 L 436 312" fill="none" stroke="#4C1D95" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

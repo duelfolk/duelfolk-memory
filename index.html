@@ -45,19 +45,22 @@
   })();
 })();
 </script>
-<title>MemoryDuel — Memory games, one daily mix</title>
-<meta name="description" content="Four fast memory games — Sequence Memory, Number Recall, Chimp Test and Emoji Recall — plus a 9-stage Daily Mix with personal bests and percentiles.">
-<meta name="keywords" content="memory games, sequence memory, number recall, chimp test, emoji recall, daily brain training">
+<script>window.__I18N_CONFIG__={supported:["en","zh","ja","es","fr","de"],dictVersion:95,defaultLang:"en"};</script>
+<script src="/i18n/i18n.js?v=95" defer></script>
+<script src="/i18n/lang-switcher.js?v=95" defer></script>
+<title>MemoryDuel — Memory games, 1v1 duels &amp; daily mix</title>
+<meta name="description" content="Four fast working-memory games — Sequence Memory, Number Recall, Chimp Test and Emoji Recall — plus 1v1 rooms, ranked Elo and a 9-stage Daily Mix.">
+<meta name="keywords" content="memory games, sequence memory, number recall, chimp test, emoji recall, memory duel">
 <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MemoryDuel">
-<meta property="og:title" content="MemoryDuel — Memory games, one daily mix">
-<meta property="og:description" content="Four fast memory games and a 9-stage Daily Mix. Free to play, no install.">
+<meta property="og:title" content="MemoryDuel — Memory games, 1v1 duels &amp; daily mix">
+<meta property="og:description" content="Four fast working-memory games — Sequence Memory, Number Recall, Chimp Test and Emoji Recall — plus 1v1 rooms, ranked Elo and a 9-stage Daily Mix.">
 <meta property="og:url" content="https://www.memoryduel.com/">
 <meta property="og:image" content="https://www.memoryduel.com/og-default.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="MemoryDuel — Memory games, one daily mix">
-<meta name="twitter:description" content="Four fast memory games and a 9-stage Daily Mix. Free to play.">
+<meta name="twitter:title" content="MemoryDuel — Memory games, 1v1 duels &amp; daily mix">
+<meta name="twitter:description" content="Four fast working-memory games — Sequence Memory, Number Recall, Chimp Test and Emoji Recall — plus 1v1 rooms, ranked Elo and a 9-stage Daily Mix.">
 <meta name="twitter:image" content="https://www.memoryduel.com/og-default.jpg">
 <link rel="canonical" href="https://www.memoryduel.com/">
   <link rel="alternate" hreflang="en" href="https://www.memoryduel.com/">
@@ -112,76 +115,187 @@
 </script>
 <link rel="stylesheet" href="/shared/tokens.css?v=v3">
 <link rel="stylesheet" href="/shared/ui-kit.css?v=v1">
+<link rel="stylesheet" href="/src/styles/arena-md-shell.css">
+<link rel="stylesheet" href="/src/styles/arena-md-home.css">
 <script type="module" src="/src/mem/home.js"></script>
 </head>
-<body class="mem-body">
-<div class="mem-wrap">
-  <header class="mem-top">
-    <a class="mem-brand" href="/">MemoryDuel</a>
-    <nav class="mem-nav" aria-label="Memory games">
-      <a href="/games/sequence-memory/" data-stage="live">Sequence Memory</a>
-      <a href="/games/number-recall/" data-stage="live">Number Recall</a>
-      <a href="/games/chimp-test/" data-stage="live">Chimp Test</a>
-      <a href="/games/emoji-ghost/" data-stage="live">Emoji Recall</a>
-      <a href="#daily-card">Daily Mix</a>
-      <a href="#pb-card">Personal Best</a>
-    </nav>
-  </header>
+<body class="home-v2" data-shell="arcade">
+<div class="topbar">
+  <button class="burger" id="burger" type="button" aria-label="Open navigation" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <a class="logo" href="/">Memory<b>Duel</b></a>
+  <a class="btn-login" href="/games/sequence-memory/lobby/"><span data-i18n="md2.play_now">Play now</span></a>
+  <div id="lang-switcher" class="topbar-lsw"></div>
+</div>
+<div class="overlay" id="overlay"></div>
 
-  <section class="mem-hero">
-    <h1>Train your memory, one stage at a time.</h1>
-    <p>Four classic working-memory games and a daily 9-stage mix. Free to play, no account needed — your personal bests and percentile follow your session.</p>
-  </section>
+<aside class="sidebar" id="sidebar" aria-label="Site navigation">
+  <div class="sb-top">
+    <a class="logo" href="/">Memory<b>Duel</b></a>
+    <button class="sb-collapse" id="collapse" type="button" title="Collapse navigation" aria-label="Collapse navigation">&laquo;</button>
+  </div>
+  <div class="sb-login">
+    <a class="btn-login" href="/games/sequence-memory/lobby/"><span data-i18n="md2.play_now">Play now</span></a>
+    <button class="sb-theme" type="button" title="Toggle theme" aria-label="Toggle theme" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13A8 8 0 1 1 11 4a6.5 6.5 0 0 0 9 9z"/></svg></button>
+    <div data-lang-switcher></div>
+  </div>
+  <div class="sb-me" id="sb-me"><span data-i18n="md2.sb_ready">Ready to duel</span></div>
+  <nav class="sb-nav" aria-label="Primary">
+    <a class="nav-item active" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg><label data-i18n="md2.nav_home">Home</label></a>
+    <a class="nav-item" href="/rank/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8m-4-4v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 5M17 6h3a3 3 0 0 1-3 5"/></svg><label data-i18n="md2.nav_leaderboard">Leaderboard</label></a>
+    <a class="nav-item" href="/games/sequence-memory/?mode=daily"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 5.5 13H12l-1 9 8.5-12H13z"/></svg><label data-i18n="md2.nav_daily">Daily Mix</label></a>
+    <a class="nav-item" href="/stats/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10m5 10V4m5 16v-7m5 7V8"/></svg><label data-i18n="md2.nav_stats">Stats</label></a>
 
-  <div class="mem-layout">
-    <div class="mem-stack">
-      <section class="mem-panel" aria-labelledby="games-title">
-        <h2 id="games-title">Pick a game and play</h2>
-        <p class="mem-sub">Endless levels ramp up automatically. Each pass unlocks the next stage.</p>
-        <div id="game-grid" class="mem-grid-cards"></div>
-      </section>
+    <div class="nav-group" data-i18n="md2.group_play">Play</div>
+    <a class="nav-item" href="/games/sequence-memory/lobby/" data-stage="live"><img class="mini" src="/games/sequence-memory/cover.svg" alt="" width="22" height="22" aria-hidden="true"><label data-i18n="md2.game_sequence_name">Sequence Memory</label></a>
+    <a class="nav-item" href="/games/number-recall/lobby/" data-stage="live"><img class="mini" src="/games/number-recall/cover.svg" alt="" width="22" height="22" aria-hidden="true"><label data-i18n="md2.game_number_name">Number Recall</label></a>
+    <a class="nav-item" href="/games/chimp-test/lobby/" data-stage="live"><img class="mini" src="/games/chimp-test/cover.svg" alt="" width="22" height="22" aria-hidden="true"><label data-i18n="md2.game_chimp_name">Chimp Test</label></a>
+    <a class="nav-item" href="/games/emoji-ghost/lobby/" data-stage="live"><img class="mini" src="/games/emoji-ghost/cover.svg" alt="" width="22" height="22" aria-hidden="true"><label data-i18n="md2.game_emoji_name">Emoji Recall</label></a>
 
-      <section id="mem-stage" class="mem-stage" aria-live="polite" aria-label="Game stage">
-        <p class="mem-muted">Choose a game above or start the Daily Mix to begin.</p>
-      </section>
-      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
-        <button id="btn-stop" type="button" class="mem-ghost" hidden>Stop run</button>
-        <p id="mem-status" class="mem-status" role="status"></p>
+    <div class="nav-group" data-i18n="md2.explore_more">Explore More</div>
+    <a class="nav-item" href="https://www.boardduel.com/?utm_source=memoryduel.com&utm_medium=cross_site&utm_campaign=arena_discovery" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><circle cx="9" cy="9" r="1"/><circle cx="15" cy="15" r="1"/></svg><label>BoardDuel</label></a>
+    <a class="nav-item" href="https://www.numeriduel.com/?utm_source=memoryduel.com&utm_medium=cross_site&utm_campaign=arena_discovery" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9h16M9 9v11"/></svg><label>NumeriDuel</label></a>
+    <a class="nav-item" href="https://www.recallduel.com/?utm_source=memoryduel.com&utm_medium=cross_site&utm_campaign=arena_discovery" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 4z"/></svg><label>RecallDuel</label></a>
+
+    <div class="nav-group" data-i18n="md2.group_help">Help</div>
+    <a class="nav-item" href="/how-to-play/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 1 2-2h13"/></svg><label data-i18n="md2.how_to_play">How to play</label></a>
+    <a class="nav-item" href="/about/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5m0-8h.01"/></svg><label data-i18n="md2.nav_about">About</label></a>
+  </nav>
+  <div class="nav-foot">
+    <span class="lang-pill"><b id="sb-lang-code">EN</b></span>
+    <span class="sb-copy">&copy; 2026</span>
+  </div>
+</aside>
+<main class="main">
+  <div class="wrap">
+    <section class="arena-feature" aria-label="Memory arena">
+      <div class="arena-feature-card">
+        <img class="arena-feature-bg" src="/assets/posters/featured-memory-800w.webp" srcset="/assets/posters/featured-memory-390w.webp 390w, /assets/posters/featured-memory-640w.webp 640w, /assets/posters/featured-memory-800w.webp 800w, /assets/posters/featured-memory-1200w.webp 1200w, /assets/posters/featured-memory-1600w.webp 1600w" sizes="(max-width: 1120px) 100vw, 1020px" width="1600" height="900" alt="" fetchpriority="high" decoding="async">
+        <div class="arena-feature-content">
+          <span class="arena-feature-eyebrow" data-i18n="md2.home_eyebrow">Memory arena · 4 games · 1v1 duels</span>
+          <h1 class="arena-feature-title" data-i18n="md2.home_title">Sharp memory. Head-to-head.</h1>
+          <p class="arena-feature-sub" data-i18n="md2.home_sub">Train sequence span, digit recall and visual recognition. Challenge friends in 5-round rooms, climb the Elo ladder, or beat today’s 9-stage Daily Mix.</p>
+          <div class="arena-feature-actions">
+            <a class="arena-cta-primary" href="/games/sequence-memory/?mode=daily"><span data-i18n="md2.home_cta_daily">Start Daily Mix</span></a>
+            <a class="arena-cta-ghost" href="#games"><span data-i18n="md2.home_cta_games">Browse games</span></a>
+          </div>
+        </div>
       </div>
-      <p id="mem-result" class="mem-result"></p>
+    </section>
+
+    <section class="wall arena-wall" id="games" aria-labelledby="wall-h">
+      <div class="arena-sec-head">
+        <h2 id="wall-h" data-i18n="md2.wall_title">Pick your memory game</h2>
+        <a href="/rank/" data-i18n="md2.view_all">View leaderboard</a>
+      </div>
+      <div class="wall-grid">
+        <a class="gcard" href="/games/sequence-memory/lobby/" data-stage="live">
+          <span class="gcard-art"><img src="/assets/posters/sequence-memory-640w.webp" srcset="/assets/posters/sequence-memory-390w.webp 390w, /assets/posters/sequence-memory-640w.webp 640w" sizes="(max-width: 640px) 46vw, 240px" width="640" height="640" alt="Sequence Memory" loading="lazy" decoding="async"></span>
+          <span class="gcard-body"><span class="gcard-name" data-i18n="md2.game_sequence_name">Sequence Memory</span><span class="gcard-tags"><i>1v1</i><i>Elo</i></span></span>
+        </a>
+        <a class="gcard" href="/games/number-recall/lobby/" data-stage="live">
+          <span class="gcard-art"><img src="/assets/posters/number-recall-640w.webp" srcset="/assets/posters/number-recall-390w.webp 390w, /assets/posters/number-recall-640w.webp 640w" sizes="(max-width: 640px) 46vw, 240px" width="640" height="640" alt="Number Recall" loading="lazy" decoding="async"></span>
+          <span class="gcard-body"><span class="gcard-name" data-i18n="md2.game_number_name">Number Recall</span><span class="gcard-tags"><i>1v1</i><i>Elo</i></span></span>
+        </a>
+        <a class="gcard" href="/games/chimp-test/lobby/" data-stage="live">
+          <span class="gcard-art"><img src="/assets/posters/chimp-test-640w.webp" srcset="/assets/posters/chimp-test-390w.webp 390w, /assets/posters/chimp-test-640w.webp 640w" sizes="(max-width: 640px) 46vw, 240px" width="640" height="640" alt="Chimp Test" loading="lazy" decoding="async"></span>
+          <span class="gcard-body"><span class="gcard-name" data-i18n="md2.game_chimp_name">Chimp Test</span><span class="gcard-tags"><i>1v1</i><i>Elo</i></span></span>
+        </a>
+        <a class="gcard" href="/games/emoji-ghost/lobby/" data-stage="live">
+          <span class="gcard-art"><img src="/assets/posters/emoji-ghost-640w.webp" srcset="/assets/posters/emoji-ghost-390w.webp 390w, /assets/posters/emoji-ghost-640w.webp 640w" sizes="(max-width: 640px) 46vw, 240px" width="640" height="640" alt="Emoji Recall" loading="lazy" decoding="async"></span>
+          <span class="gcard-body"><span class="gcard-name" data-i18n="md2.game_emoji_name">Emoji Recall</span><span class="gcard-tags"><i>1v1</i><i>Elo</i></span></span>
+        </a>
+      </div>
+    </section>
+
+    <div class="duo">
+      <section class="panel panel-daily" aria-labelledby="daily-h">
+        <div class="panel-head"><h2 class="panel-title" id="daily-h" data-i18n="md2.daily_title">Daily Mix</h2><span class="panel-meta">9 stages</span></div>
+        <div class="daily-tiles">
+          <a class="dtile" data-game="sequence-memory" href="/games/sequence-memory/" data-stage="live"><img src="/games/sequence-memory/cover.svg" alt="" width="40" height="40" loading="lazy"><span data-i18n="md2.game_sequence_name">Sequence Memory</span></a>
+          <a class="dtile" data-game="number-recall" href="/games/number-recall/" data-stage="live"><img src="/games/number-recall/cover.svg" alt="" width="40" height="40" loading="lazy"><span data-i18n="md2.game_number_name">Number Recall</span></a>
+          <a class="dtile" data-game="chimp-test" href="/games/chimp-test/" data-stage="live"><img src="/games/chimp-test/cover.svg" alt="" width="40" height="40" loading="lazy"><span data-i18n="md2.game_chimp_name">Chimp Test</span></a>
+          <a class="dtile" data-game="emoji-ghost" href="/games/emoji-ghost/" data-stage="live"><img src="/games/emoji-ghost/cover.svg" alt="" width="40" height="40" loading="lazy"><span data-i18n="md2.game_emoji_name">Emoji Recall</span></a>
+        </div>
+        <div class="progress"><i id="daily-bar" style="width:12%"></i></div>
+        <p class="daily-msg" id="daily-msg" data-i18n="md2.daily_loading">Checking today’s board…</p>
+        <a class="btn btn-violet" style="display:flex;width:100%;justify-content:center;box-sizing:border-box" href="/games/sequence-memory/?mode=daily"><span data-i18n="md2.daily_cta">Play today’s mix</span></a>
+        <p class="daily-msg" id="home-pb-line" style="margin:10px 0 0">3 games × 3 stages = 9 rounds. First finish counts on today’s board; free practice never affects your rank.</p>
+      </section>
+
+      <section class="panel" aria-labelledby="lb-h">
+        <div class="panel-head"><h2 class="panel-title" id="lb-h" data-i18n="md2.lb_title">Memory ladder</h2><a class="panel-meta" href="/rank/" data-i18n="md2.view_full_lb">Full leaderboard</a></div>
+        <p class="daily-msg" data-i18n="md2.lb_note">Rated 1v1 duels · starting Elo 1200</p>
+        <div id="home-lb-rows"></div>
+        <a class="btn btn-ghost" style="display:flex;width:100%;justify-content:center;box-sizing:border-box;margin-top:14px" href="/rank/"><span data-i18n="md2.view_all">View leaderboard</span></a>
+      </section>
     </div>
 
-    <aside class="mem-stack">
-      <section id="daily-card" class="mem-panel" aria-labelledby="daily-title">
-        <h2 id="daily-title">Daily Mix</h2>
-        <p class="mem-sub">3 games × 3 rounds = 9 stages. First finish counts — free practice never enters this board.</p>
-        <div id="daily-queue"></div>
-        <p id="daily-status" class="mem-muted"></p>
-        <button id="btn-daily" type="button" class="mem-primary">Start Daily Mix</button>
-        <h3 style="font-size:14px;margin:18px 0 6px">Today's board</h3>
-        <ul id="daily-rank" class="mem-list"></ul>
-      </section>
+    <section class="mx-strip" aria-labelledby="mx-h">
+      <div class="mx-head">
+        <span class="mx-eyebrow" data-i18n="md2.mx_eyebrow">DUEL GAME MATRIX</span>
+        <h2 class="mx-title" id="mx-h" data-i18n="md2.mx_title">One family. Three more arenas.</h2>
+      </div>
+      <div class="mx-grid">
+        <a class="mx-card" href="https://www.boardduel.com/?utm_source=memoryduel.com&utm_medium=cross_site&utm_campaign=arena_discovery" rel="noopener">
+          <span class="mx-thumb"><img src="/assets/matrix/boardduel-poster.svg" alt="" width="62" height="78" loading="lazy"><i class="mx-badge" style="background:#2FC4C9"></i></span>
+          <span class="mx-body"><span class="mx-name">BoardDuel</span><span class="mx-desc" data-i18n="md2.mx_board_desc">Chess, gomoku, reversi and classic board battles.</span><span class="mx-cta" data-i18n="md2.mx_cta">Play on partner site</span></span>
+        </a>
+        <a class="mx-card" href="https://www.numeriduel.com/?utm_source=memoryduel.com&utm_medium=cross_site&utm_campaign=arena_discovery" rel="noopener">
+          <span class="mx-thumb"><img src="/assets/matrix/numeriduel-poster.svg" alt="" width="62" height="78" loading="lazy"><i class="mx-badge" style="background:#F59E0B"></i></span>
+          <span class="mx-body"><span class="mx-name">NumeriDuel</span><span class="mx-desc" data-i18n="md2.mx_math_desc">Fast mental arithmetic 1v1 brain battles.</span><span class="mx-cta" data-i18n="md2.mx_cta">Play on partner site</span></span>
+        </a>
+      </div>
+    </section>
 
-      <section id="pb-card" class="mem-panel" aria-labelledby="pb-title">
-        <h2 id="pb-title">Personal best &amp; percentile</h2>
-        <p id="pb-summary" class="mem-muted"></p>
-        <ul id="pb-list" class="mem-list"></ul>
-        <p id="benchmark-line" class="mem-muted" style="margin-top:10px"></p>
-      </section>
+    <section class="ladder" aria-label="Elo ladder">
+      <div class="ladder-panel">
+        <div class="ladder-title"><span data-i18n="md2.ladder_title">Six ranks from Bronze to Master</span><small data-i18n="md2.ladder_note">Win rated 1v1 memory duels to earn Elo. Top tiers require consistent accuracy and speed.</small></div>
+        <div class="tiers"><div class="tier"><i style="height:16px"></i><span data-i18n="md2.tier_bronze">Bronze</span><small>0–1199</small></div><div class="tier"><i style="height:22px"></i><span data-i18n="md2.tier_silver">Silver</span><small>1200–1399</small></div><div class="tier"><i style="height:28px"></i><span data-i18n="md2.tier_gold">Gold</span><small>1400–1599</small></div><div class="tier"><i style="height:34px"></i><span data-i18n="md2.tier_platinum">Platinum</span><small>1600–1799</small></div><div class="tier"><i style="height:40px"></i><span data-i18n="md2.tier_diamond">Diamond</span><small>1800–1999</small></div><div class="tier master"><i style="height:48px"></i><span data-i18n="md2.tier_master">Master</span><small>2000+</small></div></div>
+      </div>
+    </section>
 
-      <section class="mem-panel mem-handoff" aria-labelledby="handoff-title">
-        <h2 id="handoff-title" style="font-size:16px">Looking for 1v1 knowledge duels?</h2>
-        <p>Those moved to RecallDuel. Your progress stays here — carry your session over only if you want to.</p>
-        <button type="button" class="mem-ghost" data-md-handoff>Continue on RecallDuel</button>
-        <p id="handoff-hint" style="margin-top:8px"></p>
-      </section>
-    </aside>
+    <section class="why" aria-labelledby="why-h">
+      <div class="why-card">
+        <div class="why-eyebrow" data-i18n="md2.why_eyebrow">WHY MEMORYDUEL</div>
+        <h2 class="why-title" id="why-h" data-i18n="md2.why_title">Built for memory, not trivia.</h2>
+        <p class="why-lead" data-i18n="md2.why_lead">Every board is seeded identically for both players in a duel. Pure recall, zero luck — plus personal bests and percentiles on solo runs.</p>
+        <div class="why-grid">
+          <div><b data-i18n="md2.why1b">Identical seeded boards</b><span data-i18n="md2.why1s">Same five boards for both rivals — wins come from recall and speed.</span></div>
+          <div><b data-i18n="md2.why2b">Six classic modes</b><span data-i18n="md2.why2s">Solo, friend rooms, ranked matchmaking, pass & play, AI master and Daily Mix.</span></div>
+          <div><b data-i18n="md2.why3b">Independent memory Elo</b><span data-i18n="md2.why3s">H2H wins update memory ratings only — quiz ratings stay untouched.</span></div>
+          <div><b data-i18n="md2.why4b">No install, no account wall</b><span data-i18n="md2.why4s">Play in your browser in seconds; a guest session tracks your progress automatically.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="feats" aria-label="Highlights">
+      <div class="feats-grid">
+        <div class="feat"><span class="fic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg></span><div><b data-i18n="md2.feat1b">4 launch games</b><span data-i18n="md2.feat1s">Sequence, digits, spatial numbers and emoji recognition.</span></div></div>
+        <div class="feat"><span class="fic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 5.5 13H12l-1 9 8.5-12H13z"/></svg></span><div><b data-i18n="md2.feat2b">5-round rooms</b><span data-i18n="md2.feat2s">Share a 6-character code or QR — games start when the room fills.</span></div></div>
+        <div class="feat"><span class="fic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 5.5 13H12l-1 9 8.5-12H13z"/></svg></span><div><b data-i18n="md2.feat3b">8s ranked matchmaking</b><span data-i18n="md2.feat3s">Never stuck in a lobby — a smart bot steps in if no rival queues.</span></div></div>
+        <div class="feat"><span class="fic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 1 2-2h13"/></svg></span><div><b data-i18n="md2.feat4b">Six languages</b><span data-i18n="md2.feat4s">Play in English, Chinese, Japanese, German, Spanish or French.</span></div></div>
+      </div>
+    </section>
   </div>
-
-  <footer class="mem-footer">
-    <span>MemoryDuel · pure memory games · 0 redirects</span>
-    <span><a href="https://www.recallduel.com" rel="noopener noreferrer">RecallDuel (knowledge duels)</a></span>
-  </footer>
-</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="sf-title" data-i18n="md2.footer_explore">Explore the Duel family</div>
+    <div class="sf-matrix">
+      <a class="sf-item" href="https://www.boardduel.com/?utm_source=memoryduel.com&utm_medium=cross_site&utm_campaign=arena_discovery" rel="noopener"><span class="pip" style="background:#2FC4C9"></span>BoardDuel</a>
+      <a class="sf-item" href="https://www.numeriduel.com/?utm_source=memoryduel.com&utm_medium=cross_site&utm_campaign=arena_discovery" rel="noopener"><span class="pip" style="background:#F59E0B"></span>NumeriDuel</a>
+      <a class="sf-item current" href="/" aria-current="page"><span class="pip" style="background:#4F46E5"></span>MemoryDuel</a>
+      <a class="sf-item" href="https://www.recallduel.com/?utm_source=memoryduel.com&utm_medium=cross_site&utm_campaign=arena_discovery" rel="noopener"><span class="pip" style="background:#EC4899"></span>RecallDuel</a>
+    </div>
+    <div class="sf-links">
+      <a href="/about/" data-i18n="md2.nav_about">About</a>
+      <a href="/contact/" data-i18n="md2.footer_contact">Contact</a>
+      <a href="/privacy/" data-i18n="md2.footer_privacy">Privacy</a>
+      <a href="/terms/" data-i18n="md2.footer_terms">Terms</a>
+      <a href="/how-to-play/" data-i18n="md2.how_to_play">How to play</a>
+    </div>
+    <div class="sf-copy" data-i18n="md2.footer_copy">© 2026 MemoryDuel · Memory games, 1v1 rooms and daily mix · Free to play in your browser</div>
+  </div>
+</footer>
 </body>
 </html>
