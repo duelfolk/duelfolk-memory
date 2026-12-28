@@ -92,7 +92,12 @@ function renderDailyCard(today, rank, controller) {
       }
     }
     if (rank && rank.me) {
-      list.appendChild(el('p', 'mem-muted', `You: #${rank.me.rank} of ${rank.totalPlayers} · ${rank.me.score} pts`));
+      // 样本不足（mode: 'none'）时 benchmark.rank 为 null，不能拼出 "#null"
+      const ranked = rank.me.rank !== null && rank.me.rank !== undefined;
+      const text = ranked
+        ? `You: #${rank.me.rank} of ${rank.totalPlayers ?? 0} · ${rank.me.score} pts`
+        : `You: ${rank.me.score} pts`;
+      list.appendChild(el('p', 'mem-muted', text));
     }
   }
   const btn = document.getElementById('btn-daily');

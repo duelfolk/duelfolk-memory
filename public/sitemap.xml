@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-  <!-- 核心页 14 张 × 6 语言（含 /quiz/ 题库索引）（en 默认无前缀；de/es/fr/zh/ja 由 scripts/gen-core-locales.mjs 在构建期生成）
+  <!-- 核心页 9 张 × 6 语言（/quiz/ 及旧知识页已退役，构建期由 scripts/prune-trivia-output.mjs 兜底剔除）（en 默认无前缀；de/es/fr/zh/ja 由 scripts/gen-core-locales.mjs 在构建期生成）
        每个条目都带完整 7 行 xhtml 互链，与页面 head 里的 hreflang 环一一对应。 -->
   <url>
     <loc>https://www.memoryduel.com/</loc>
