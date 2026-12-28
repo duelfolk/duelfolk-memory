@@ -2,7 +2,7 @@
  * P0-1 + P0-3 行为回归：
  * 1) /train 题库懒加载：quiz-data 脚本加载本身 0 fetch；按需 fetchBundle 只拉对应单分类。
  * 2) T(key, fallback) 在字典未就绪空窗期返回 fallback 文案而非裸 key；字典就绪后返回目标语言译文。
- * 3) battle.load_failed 在六种语言字典中均存在且非英文照抄；dictVersion/VERSION 仍为 94。
+ * 3) battle.load_failed 在六种语言字典中均存在且非英文照抄；dictVersion/VERSION 仍为95。
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -86,9 +86,9 @@ test('P0-3：T(key, fallback) 行为验证（字典空窗期不返回裸 key，�
   assert.equal(T('battle.load_failed', 'Load failed'), '题库加载失败');
 });
 
-test('P0-3：battle.load_failed 六语齐全且非英文照抄，dictVersion 与 VERSION 保持 94', () => {
-  assert.equal(read('public/i18n/VERSION').trim(), '94');
-  assert.ok(train.includes('dictVersion:94,'), 'train.html dictVersion 不应被改动');
+test('P0-3：battle.load_failed 六语齐全且非英文照抄，dictVersion 与 VERSION 保持95', () => {
+  assert.equal(read('public/i18n/VERSION').trim(), '95');
+  assert.ok(train.includes('dictVersion:95,'), 'train.html dictVersion 不应被改动');
   const vals = {};
   for (const l of LANGS) {
     const d = JSON.parse(read(`public/i18n/${l}.json`));

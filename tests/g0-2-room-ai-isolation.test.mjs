@@ -7,7 +7,7 @@
  * 2) G0-3：AI 练习文案如实标注「不影响 rating」，全站移除 +8/+15/+25 rating 难度承诺与 10+5 旧计分兜底，
  *    /play/ 注释与 how-to-play 透明说明与后端「真人完整 quiz 房才动 rating」一致。
  * 3) G0-5：大厅 MD_QUIZ_LAZY=true 位于 quiz-data 脚本之前，不预取 12 个分类包。
- * 4) i18n：未新增 key，dictVersion 与 VERSION 仍为 94 且一致，六种语言键齐全且译文非英文照抄。
+ * 4) i18n：未新增 key，dictVersion 与 VERSION 仍为95 且一致，六种语言键齐全且译文非英文照抄。
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -123,9 +123,9 @@ test('G0-3：大厅 HTML/TS、/play/、/how-to-play/ 无 +8/+15/+25 rating 与 1
 });
 
 test('G0-3：六种语言字典同步更新练习与计分口径、保留周榜规则句，dictVersion 不变', () => {
-  assert.equal(read('public/i18n/VERSION').trim(), '94');
+  assert.equal(read('public/i18n/VERSION').trim(), '95');
   const train = read('public/train.html');
-  assert.ok(train.includes('dictVersion:94,'), 'train.html dictVersion 被改动');
+  assert.ok(train.includes('dictVersion:95,'), 'train.html dictVersion 被改动');
 
   for (const l of LANGS) {
     const d = JSON.parse(read(`public/i18n/${l}.json`));

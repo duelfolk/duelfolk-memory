@@ -388,7 +388,7 @@ test('G1-2P2 jsdom /daily/ 整局：start_duel 补齐 + 同 session_id 四段贯
   }
 });
 
-test('G1-2P2 契约：train/battle 补齐开局与 visit、i18n 六语键集一致且 VERSION=94、按钮 HTML 安全', () => {
+test('G1-2P2 契约：train/battle 补齐开局与 visit、i18n 六语键集一致且 VERSION=95、按钮 HTML 安全', () => {
   const train = read('public/train.html');
   assert.ok(train.includes('/js/home-funnel.mjs?v=2'), 'train 加载 home-funnel 发 visit');
   const trainAi = read('src/train/ai.ts');
@@ -400,8 +400,8 @@ test('G1-2P2 契约：train/battle 补齐开局与 visit、i18n 六语键集一�
   const sets = LANGS.map((l) => Object.keys(JSON.parse(read(`public/i18n/${l}.json`)).challenge).sort().join(','));
   for (const s of sets) assert.equal(s, sets[0], '六语 challenge 键集完全一致');
   assert.ok(sets[0].includes('pf_label') && sets[0].includes('pf_wechat'));
-  assert.equal(read('public/i18n/VERSION').trim(), '94');
-  assert.ok(read('index.html').includes('dictVersion:94'));
+  assert.equal(read('public/i18n/VERSION').trim(), '95');
+  assert.ok(read('index.html').includes('dictVersion:95'));
 
   const h = platformButtonsHtml({ wechatLabel: '<b>W</b>' });
   assert.ok(!h.includes('<b>W</b>') && h.includes('&lt;b&gt;'), '按钮标签 HTML 转义');

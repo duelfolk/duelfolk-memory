@@ -55,7 +55,7 @@ test('E3-03 train.html 脚本预算：parser 外链 ≤11（原 15，减少 ≥4
 
 test('E3-03 train.html 不再含静态拉丁字体 preload，主题与版本红线不变', () => {
   assert.ok(!/<link\b[^>]*rel="preload"[^>]*as="font"/.test(HTML), '无静态字体 preload link');
-  assert.ok(HTML.includes('dictVersion:94,'), 'dictVersion:94 保持');
+  assert.ok(HTML.includes('dictVersion:95,'), 'dictVersion:95 保持');
   assert.ok(/<meta name="theme-color" content="#F4F5F9">/.test(HTML), '静态 theme-color #F4F5F9 保持');
 });
 

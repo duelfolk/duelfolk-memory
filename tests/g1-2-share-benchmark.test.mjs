@@ -7,7 +7,7 @@
  *     样本 >=30 且服务端 mode='percent' 才出 Top Y% 与 TOP 徽章。
  *  2. 前端二次硬校验：伪造 mode='percent' 但 sampleN=5、sufficient=false、topPercent=null
  *     一律降级，不出假百分位；完全同分同 ms 并列由服务端 beaten 字段原样传递不夸大。
- *  3. 六语 i18n challenge.bm_* 与 BENCHMARK_FALLBACK 逐字一致、六语键集一致、dictVersion/VERSION=94。
+ *  3. 六语 i18n challenge.bm_* 与 BENCHMARK_FALLBACK 逐字一致、六语键集一致、dictVersion/VERSION=95。
  *  4. jsdom 实跑 /r/ 战报页（N=0/5/100）：页面 #chBenchmark、分享文本、PNG 卡 metaLines[0]/badge 三处一致。
  *  5. jsdom 实跑 /daily/ 主脚本（N=100 与 N=5）：#kdBmLine、复制文案、PNG 分享卡均带真实锚点且无编造分位。
  */
@@ -143,9 +143,9 @@ test('G1-2 前端二次硬校验：伪造小样本 percent / 空分位字段 / �
   assert.equal(benchmarkBadge(null), null);
 });
 
-test('G1-2 六语词典：bm_* 与内置兜底逐字一致、键集一致、VERSION/dictVersion=94', () => {
-  assert.equal(read('public/i18n/VERSION').trim(), '94');
-  assert.ok(read('daily/index.html').includes('dictVersion:94'));
+test('G1-2 六语词典：bm_* 与内置兜底逐字一致、键集一致、VERSION/dictVersion=95', () => {
+  assert.equal(read('public/i18n/VERSION').trim(), '95');
+  assert.ok(read('daily/index.html').includes('dictVersion:95'));
   const en = JSON.parse(read('public/i18n/en.json'));
   const enKeys = Object.keys(en.challenge).sort();
   for (const lang of LANGS) {

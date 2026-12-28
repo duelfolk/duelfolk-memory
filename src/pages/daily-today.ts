@@ -20,6 +20,52 @@ declare global {
   }
 }
 
+/* ─── E8-05：kdSub 六语原文镜像（与 public/i18n/*.json 的 daily.sub 逐字一致，
+     用于字典延迟/未就绪或 ?lang=xx 根页时防英文兜底；随词典同步升 dictVersion） ─── */
+export const KD_SUB_COPY: Record<string, string> = {
+  zh: '十道题。每天一次机会。按所选语言出题，同语言榜排名。',
+  en: 'Ten questions. One attempt a day. Questions and rankings match your chosen language.',
+  ja: '10問。挑戦は1日1回。選んだ言語の問題で、同じ言語のランキングに参加します。',
+  es: 'Diez preguntas. Un intento al día. Las preguntas y la clasificación son en el idioma que elijas.',
+  fr: 'Dix questions. Une tentative par jour. Les questions et le classement correspondent à la langue choisie.',
+  de: 'Zehn Fragen. Ein Versuch pro Tag. Fragen und Rangliste richten sich nach deiner gewählten Sprache.'
+};
+
+/**
+ * 上报开局计时锚点：失败不阻塞玩家看题作答，resolve(null) 交由交卷前补调兜底。
+ */
+export function requestDailyStart(apiFn: any, lang: any): Promise<any> {
+  try {
+    return Promise.resolve(apiFn('POST', '/api/md/kdaily/start', { lang: lang }))
+      .catch(function () { return null; });
+  } catch (e) {
+    return Promise.resolve(null);
+  }
+}
+
+/**
+ * 交卷顺序保证：先等开局 /start 完成；若首次 /start 失败（null），补调一次 /start 并等其完成，
+ * 最后才发 /submit。避免 2 秒快交卷时补调的 serverElapsed 偏小而触发 wall_clock_mismatch。
+ */
+export function submitDailyWithStart(apiFn: any, lang: any, answers: any[], startPromise: any): Promise<any> {
+  var first = startPromise
+    ? Promise.resolve(startPromise).catch(function () { return null; })
+    : requestDailyStart(apiFn, lang);
+  return first.then(function (started: any) {
+    if (started) return started;
+    return requestDailyStart(apiFn, lang);
+  }).then(function () {
+    return apiFn('POST', '/api/md/kdaily/submit', { answers: answers, lang: lang });
+  });
+}
+
+export function classifyDailySubmitError(e: any): string {
+  if (e && e.code === 'BAD_PARAM' && e.message === 'wall_clock_mismatch') return 'wall_clock_mismatch';
+  if (e && e.code === 'BAD_PARAM' && e.message === 'invalid_ms') return 'invalid_ms';
+  if (e && e.code === 'UNAUTHORIZED') return 'session_expired';
+  return 'net_err_saved';
+}
+
 export function fmtPct(n: any) { return Math.max(0, Math.min(100, n)); }
 
 export function dayNo(dateStr: any) {
@@ -154,7 +200,7 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
   var V: Record<string, any> = { intro: $('viewIntro'), play: $('viewPlay'), result: $('viewResult') };
   var S: Record<string, any> = {
     date: '', no: 1, questions: [], idx: 0, answers: [], timer: null, t0: 0, elapsed: 0,
-    busy: false, result: null, windowMs: 15000, streak: 0, players: 0, rank: null, pendingDraft: null, benchmark: null
+    busy: false, result: null, windowMs: 15000, streak: 0, players: 0, rank: null, pendingDraft: null, benchmark: null, startPromise: null
   };
   var DRAFT_KEY = 'md_kdaily_draft';
 
@@ -169,16 +215,6 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
 
   /* 第几天：以 2026-01-01 为 #1，纯展示用（服务端只给日期，不给编号） */
 
-  /* ─── E1-06：kdSub 六语原文镜像（与 public/i18n/*.json 的 daily.sub 逐字一致，
-         用于字典延迟/未就绪或 ?lang=xx 根页时防英文兜底；不 bump dictVersion:94） ─── */
-  var KD_SUB_COPY: Record<string, string> = {
-    zh: '十道题。一次机会。全世界今天都是同一套题。',
-    en: 'Ten questions. One attempt. Everyone in the world gets the same set today.',
-    ja: '10問。1回限りの挑戦。世界中の全員が今日同じ問題セットに挑みます。',
-    es: 'Diez preguntas. Un intento. Todo el mundo recibe el mismo set hoy.',
-    fr: "Dix questions. Une seule tentative. Tout le monde reçoit la même série aujourd'hui.",
-    de: 'Zehn Fragen. Ein Versuch. Alle auf der Welt bekommen heute dasselbe Set.'
-  };
   var serverOffsetMs = 0;
   function noteServerDate(r: any) {
     try {
@@ -310,6 +346,8 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
   /* ══════════ 开局 ══════════ */
   function startRun(resumeFrom: any) {
     if (!S.questions.length) return;
+    /* E8-05：开局第一时间上报计时锚点（服务端首写胜出，草稿续玩重复调用无副作用） */
+    S.startPromise = requestDailyStart(api, lang);
     /* G1-2 后半段：每日挑战真实开局埋点（此前只有 finish_duel 没有 start_duel，漏斗断裂） */
     if (typeof window.MD_FUNNEL_TRACK === 'function') {
       window.MD_FUNNEL_TRACK('start_duel', {
@@ -406,7 +444,7 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
     $('kdBar').style.transform = 'scaleX(0)';
 
     var payload = { answers: S.answers.filter(Boolean), lang: lang };
-    api('POST', '/api/md/kdaily/submit', payload).then(function (d: any) {
+    submitDailyWithStart(api, lang, payload.answers, S.startPromise).then(function (d: any) {
       /* W1-1：每日完局漏斗事件（daily_done + finish_duel，复用 /api/md/track） */
       if (typeof window.MD_FUNNEL_TRACK === 'function') {
         window.MD_FUNNEL_TRACK('daily_done', {
@@ -432,9 +470,15 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
       show('result');
       $('kdScore').textContent = '!';
       $('kdVerdict').textContent = K('submit_failed', 'Could not submit');
-      $('kdSummary').textContent = (e && e.code === 'UNAUTHORIZED')
+      var errKind = classifyDailySubmitError(e);
+      $('kdSummary').textContent = errKind === 'session_expired'
         ? K('session_expired', 'Your session expired. Reload the page and try again.')
-        : K('net_err_saved', 'Network hiccup. Your answers are still saved in this browser — reload and submit again.');
+        : errKind === 'wall_clock_mismatch'
+          ? K('wall_clock_mismatch', "Time check didn't pass yet. Your answers are saved on this device — wait a few seconds and tap Retry submit.")
+          : errKind === 'invalid_ms'
+            ? K('invalid_ms', 'Timing data looks off. Please refresh the page and try again.')
+            : K('net_err_saved', 'Network hiccup. Your answers are still saved in this browser — reload and submit again.');
+      saveDraft();
       $('kdGrid').innerHTML = '';
       $('kdCoins').hidden = true;
       if ($('kdSignup')) $('kdSignup').hidden = true;

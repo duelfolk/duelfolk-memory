@@ -44,5 +44,5 @@ test('E2-05 arena.ts 导出 requestArenaLeave 且 package.json 挂载本测试',
   const pkg = JSON.parse(read('package.json'));
   assert.ok(((pkg.scripts['test:static'] || '') + ' ' + (pkg.scripts['test:behavior'] || '')).includes('tests/arena-e205-bottom-sheet.test.mjs'));
   const pubTrain = read('public/train.html');
-  assert.ok(pubTrain.includes('dictVersion:94,'), 'dictVersion 保持 94');
+  assert.ok(pubTrain.includes('dictVersion:95,'), 'dictVersion 保持95');
 });

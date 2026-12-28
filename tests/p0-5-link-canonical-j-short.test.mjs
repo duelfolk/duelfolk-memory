@@ -75,7 +75,7 @@ test('P0-5 源码契约：运行时对外链接统一 /train，不再产出 /tra
   assert.ok(read('src/train/result.ts').includes("location.origin + '/train?cat='"));
   assert.ok(read('src/train/online.ts').includes("url: location.origin + '/train?room='"));
   assert.ok(trainTs.includes('/train?room='), 'P1-1 房链保留 /train?room=');
-  assert.ok(train.includes('dictVersion:94,'), 'dictVersion 保持 94');
+  assert.ok(train.includes('dictVersion:95,'), 'dictVersion 保持95');
 });
 
 test('P0-5 jsdom sidebar.js：Solo Train 链接为 /train', () => {

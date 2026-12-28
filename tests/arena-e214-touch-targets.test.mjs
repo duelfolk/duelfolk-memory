@@ -138,7 +138,7 @@ test('E2-14: 本站核心页 CSS/路由红线与版本常量保持不变', () =>
     assert.ok(read('index.html').includes('dictVersion:72') || read('index.html').includes('__I18N_CONFIG__'));
     assert.ok(read('index.html').includes('<meta name="theme-color" content="#F4F5F9"'));
   } else {
-    assert.equal(read('public/i18n/VERSION').trim(), '94');
+    assert.equal(read('public/i18n/VERSION').trim(), '95');
     assert.ok(read('public/train.html').includes('arena-train.css?v=t7-1'));
     const trainCss = read('public/css/arena-train.css');
     assert.ok((trainCss.match(/!important/g) || []).length <= 270, 'arena-train.css !important 不得超过 270');

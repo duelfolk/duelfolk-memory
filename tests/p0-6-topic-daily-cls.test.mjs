@@ -58,7 +58,7 @@ test('P0-6: package.json 构建链与测试列表已接入，dictVersion 未动'
     assert.ok(vi >= 0 && pi > vi, `${key}: prepare-topic-cta 必须在 vite build 之后执行`);
   }
   assert.ok(((pkg.scripts['test:static'] || '') + ' ' + (pkg.scripts['test:behavior'] || '')).includes('tests/p0-6-topic-daily-cls.test.mjs'));
-  assert.ok(read('daily/index.html').includes('dictVersion:94,'), 'dictVersion 保持 94');
+  assert.ok(read('daily/index.html').includes('dictVersion:95,'), 'dictVersion 保持95');
 });
 
 test('P0-6: public/ 源专题页未被预渲染污染，topic-cta.mjs?v=1 引用保持 1 次', () => {

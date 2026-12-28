@@ -50,9 +50,9 @@ test('E2-02 arena-train.css !important 预算 <=270 且全部红线/静态锚点
   const impCount = (css.match(/!important/g) || []).length;
   assert.ok(impCount <= 270, 'arena-train.css !important 数量 ' + impCount + ' 应 <= 270');
   const th = read('public/train.html');
-  assert.ok(th.includes('dictVersion:94,'), 'dictVersion=94 不动');
+  assert.ok(th.includes('dictVersion:95,'), 'dictVersion=95 不动');
   assert.ok(th.includes('href="/css/arena-train.css?v=t7-1"'), 'arena-train.css?v=t7-1 不动');
-  assert.equal(read('public/i18n/VERSION').trim(), '94', 'public/i18n/VERSION=94 不动');
+  assert.equal(read('public/i18n/VERSION').trim(), '95', 'public/i18n/VERSION=95 不动');
 
   const cardStart = css.indexOf('body.md-arena-on #battleCard.battle-card {');
   const cardBlock = css.slice(cardStart, css.indexOf('}', cardStart) + 1);

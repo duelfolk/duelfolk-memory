@@ -37,7 +37,7 @@ test('E2-07 MD --arena-interactive 与 --arena-interactive-hi 声明且不触碰
   assert.equal(root['--arena-interactive-hi'].toUpperCase(), '#818CF8');
   assert.ok(!/--brand-(?:50|100|200|400|500|600|700|800|900)\s*:/.test(css));
   assert.ok(read('public/train.html').includes('arena-train.css?v=t7-1'), 'CSS 缓存串保持 t7-1');
-  assert.equal(read('public/i18n/VERSION').trim(), '94');
+  assert.equal(read('public/i18n/VERSION').trim(), '95');
 });
 
 test('E2-07 MD E2-05 Sheet 开关 on、焦点环与 accent-color 使用 var(--arena-interactive 家族 token', () => {

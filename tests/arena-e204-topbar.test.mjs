@@ -20,7 +20,7 @@ test('E2-04 静态契约：kbdHelpBtn 默认隐藏、桌面精确指针 ≥1024 
   const m = th.match(/<button[^>]*id="kbdHelpBtn"[^>]*>([\s\S]*?)<\/button>/);
   assert.ok(m, 'kbdHelpBtn 存在');
   assert.ok(!m[1].includes('⌨') && m[1].includes('<svg'), 'kbdHelpBtn 已改内联 SVG，无异体字');
-  assert.ok(th.includes('dictVersion:94,'), 'dictVersion 保持 94');
+  assert.ok(th.includes('dictVersion:95,'), 'dictVersion 保持95');
 });
 
 test('E2-04 短标题词条：ai.ts 走短 i18n 键、去多段点串联与 emoji，六语词条齐全非英文照抄', () => {

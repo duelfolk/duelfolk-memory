@@ -14,12 +14,12 @@ const TS = BUNDLE.tsSource;
 const N = 10;
 
 const EXPECTED_SUB = {
-  zh: '十道题。一次机会。全世界今天都是同一套题。',
-  en: 'Ten questions. One attempt. Everyone in the world gets the same set today.',
-  ja: '10問。1回限りの挑戦。世界中の全員が今日同じ問題セットに挑みます。',
-  es: 'Diez preguntas. Un intento. Todo el mundo recibe el mismo set hoy.',
-  fr: "Dix questions. Une seule tentative. Tout le monde reçoit la même série aujourd'hui.",
-  de: 'Zehn Fragen. Ein Versuch. Alle auf der Welt bekommen heute dasselbe Set.',
+  zh: '十道题。每天一次机会。按所选语言出题，同语言榜排名。',
+  en: 'Ten questions. One attempt a day. Questions and rankings match your chosen language.',
+  ja: '10問。挑戦は1日1回。選んだ言語の問題で、同じ言語のランキングに参加します。',
+  es: 'Diez preguntas. Un intento al día. Las preguntas y la clasificación son en el idioma que elijas.',
+  fr: 'Dix questions. Une tentative par jour. Les questions et le classement correspondent à la langue choisie.',
+  de: 'Zehn Fragen. Ein Versuch pro Tag. Fragen und Rangliste richten sich nach deiner gewählten Sprache.',
 };
 
 const QUESTIONS = Array.from({ length: N }, (_, i) => ({
@@ -84,8 +84,8 @@ function openDaily({ lang = 'zh', url, todayData, withHeaders = true, getLang })
   };
 }
 
-test('E1-06 MD static red lines: dictVersion:94, data-i18n-static, dayNo, p0-6 no boot literal overwrite', () => {
-  assert.ok(HTML.includes('dictVersion:94,'), 'dictVersion stays 94');
+test('E1-06 MD static red lines: dictVersion:95, data-i18n-static, dayNo, p0-6 no boot literal overwrite', () => {
+  assert.ok(HTML.includes('dictVersion:95,'), 'dictVersion stays95');
   assert.match(HTML, /id="kdDate"[^>]*data-i18n-static="daily\.today"/);
   assert.ok(HTML.includes('id="kdSub" data-i18n-static="daily.sub"'), 'kdSub keeps data-i18n-static');
   assert.ok(!TS.includes("$('kdSub').textContent ="), 'p0-6 guard respected');
