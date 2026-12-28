@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { extractTestFiles, extractNodeTestArgs, parseTapSummary, formatLayerSummary, allLayerScripts } from '../scripts/lib/test-layers.mjs';
+import { extractTestFiles, extractNodeTestArgs, parseTapSummary, formatLayerSummary, allLayerScripts, LIVE_PROBE_EXCLUDE } from '../scripts/lib/test-layers.mjs';
 import { runLayer } from '../scripts/run-test-layer.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
@@ -55,6 +55,11 @@ test('E0-04 本仓 package.json 分层注册完备且互斥，聚合 test 依次
   const overlap = sFiles.filter(f => bFiles.includes(f));
   assert.deepEqual(overlap, [], '同一测试文件不能同时出现在 static 与 behavior');
   for (const f of [...sFiles, ...bFiles]) assert.ok(fs.existsSync(path.join(ROOT, f)), '测试文件存在: ' + f);
+  for (const f of LIVE_PROBE_EXCLUDE) {
+    assert.ok(fs.existsSync(path.join(ROOT, f)), 'LIVE_PROBE_EXCLUDE 登记的 live 探针存在: ' + f);
+    assert.ok(!sFiles.includes(f) && !bFiles.includes(f), 'live 生产探针禁入 CI 分层测试清单: ' + f);
+    assert.ok(!pkg.scripts.test.includes(f), 'live 生产探针禁入聚合 pnpm test: ' + f);
+  }
   assert.ok(bFiles.includes('tests/arena-e004-test-layers.test.mjs'), 'E0-04 自身测试必须在 behavior 层');
   assert.ok(pkg.scripts.test.indexOf('run-test-layer.mjs static') >= 0 && pkg.scripts.test.indexOf('run-test-layer.mjs behavior') > pkg.scripts.test.indexOf('run-test-layer.mjs static'), '聚合 test 必须先 static 后 behavior');
   const combined = allLayerScripts(pkg);
