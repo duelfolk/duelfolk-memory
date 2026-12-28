@@ -191,6 +191,9 @@ async function openScenarioPage(cdp, { origin, cfg, mockMdApi, removeVibrate = f
       ? `${readinessExprFor('bd', cfg.route)} && document.querySelectorAll('.ttt-cell').length === 9`
       : readinessExprFor('md', cfg.route);
   await waitForExpr(page.evaluate, readyExtra, 20000);
+  // 线上跨主机 301（如 boardduel.com -> www.boardduel.com）或异步 chunk 下，sfx 安装晚于静态 DOM 就绪；
+  // 必须等共享反馈引擎挂到 window 且音效开关按钮就绪后再开始 A1（否则首击发生在监听器挂载前）。
+  await waitForExpr(page.evaluate, `typeof window.__arenaFeedback === 'object' && !!window.__arenaFeedback.getDiagnostics && !!document.querySelector(${JSON.stringify(cfg.soundSel)})`, 20000);
   await SLEEP(700);
   await cdp.send('Page.bringToFront', {}, page.sessionId).catch(() => {});
   return { ...page, audioConsole, exceptions };
@@ -227,8 +230,12 @@ async function runGate() {
         ok('A1-before-gesture 0 AudioContext & 0 oscillators', await p.evaluate(`window.__fbProbe.ctxs.length === 0 && window.__fbProbe.oscStarted === 0`), await p.evaluate(`({ ctx: window.__fbProbe.ctxs.length, osc: window.__fbProbe.oscStarted, initErr: window.__fbInitErr || '' })`));
         ok('A1-before-gesture 0 audio console warnings/errors', p.audioConsole.length === 0, p.audioConsole);
 
-        await unlockByNonGameClick(chrome.cdp, p.sessionId, p.evaluate);
-        await SLEEP(200);
+        for (let attempt = 0; attempt < 5; attempt++) {
+          await unlockByNonGameClick(chrome.cdp, p.sessionId, p.evaluate);
+          await SLEEP(250);
+          const running = await p.evaluate(`window.__fbProbe.ctxs.some(c => c.state === 'running') && typeof window.__arenaFeedback === 'object'`);
+          if (running) break;
+        }
         const st1 = await p.evaluate(`({ states: window.__fbProbe.ctxs.map(c => c.state), diag: window.__arenaFeedback.getDiagnostics() })`);
         ok('A1-first-gesture AudioContext created & running', st1.states.includes('running') && st1.diag.contextState === 'running', st1);
 
