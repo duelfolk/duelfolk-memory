@@ -36,18 +36,13 @@ function stripEnvPlaceholders() {
 }
 
 /**
- * 🔴 2026-11-04「真下线」：7 款记忆游戏（daily-challenge / sequence-memory /
- * number-recall / color-recall / emoji-ghost / chimp-test / word-recall）已从
- * rollupOptions.input 移除，生产 dist 不再产出这 14 个页面；旧 URL 由
- * public/_redirects 统一 301 到 /games/knowledge-duel/lobby/。
- *
- * 历史教训仍然成立：**Vite 未注册的 MPA 入口会被静默丢弃，不报错**，
- * 线上表现为落到 404 兜底。所以现在反过来——tests/p1-5-color-duel.test.mjs
- * 守卫「下线页不得注册、且必须有 301 规则」，避免有人误加回来。
- *
- * E4-05（2026-12-27）起，7 款下线页根 HTML、src/pages/duel-sequence.ts 与
- * src/pages/daily-game.ts 死源码已从仓库彻底删除（原本不进 dist，删除不改变产物）；
- * 各下线目录仅保留 lobby/index.html 供大厅契约测试引用，由 _redirects 统一 301 到大厅。
+ * MEM-REBOOT Wave 3（决策 A/B/C 甲）：memoryduel.com 回归纯记忆小游戏站。
+ * · public/_redirects 已清空全部 301/302，站内零跳转；
+ * · /games/<slug>/ 由本地 200 页面承载（4 款首发真实可玩 + 2 款二期说明页），
+ *   不再 301 到知识大厅；tests/p1-5-color-duel.test.mjs 已反转为正向注册契约；
+ * · /quiz/* 约 697 页由 functions/quiz/[[path]].js 返回 410 Gone + 推荐页；
+ * · 历史教训：**Vite 未注册的 MPA 入口会被静默丢弃，不报错**，因此每个
+ *   对外承诺的 /games/<slug>/ 都必须显式注册在下方 rollupOptions.input。
  */
 export default defineConfig({
   plugins: [filterStage(), stripEnvPlaceholders()],
@@ -63,17 +58,18 @@ export default defineConfig({
         battle: resolve(here, 'battle.html'),
         // E1-07：/daily/ 每日挑战模板 + TS 主逻辑入口（产出 dist/daily/index.html 与带 hash 外链模块）
         daily: resolve(here, 'daily/index.html'),
-        // 知识对决大厅：当前唯一主推的落地页（选分类 + 四模式，全部真实可用）。
-        // ⚠️ key 即产物名：knowledgeLobby → assets/knowledgeLobby-<hash>.js
+        // 知识对决大厅：改为本地 200 过渡页（含手动 RecallDuel 链接，绝不自动跳）
         knowledgeLobby: resolve(here, 'games/knowledge-duel/lobby/index.html'),
-        // P1-1：train 引擎模块化入口（独立目录 + 内容 hash，供 /assets/train/* immutable 缓存）
-        trainEngine: resolve(here, 'src/train/main.ts'),
-      },
-      output: {
-        entryFileNames: (chunkInfo) => {
-          if (chunkInfo.name === 'trainEngine') return 'assets/train/train-[hash].js';
-          return 'assets/[name]-[hash].js';
-        },
+        // MEM-REBOOT Wave 3：6 款记忆游戏的 /games/<slug>/ 200 落地页
+        // 4 款首发真实可玩；color-recall / word-recall 为二期说明页（不 301）
+        memSequenceMemory: resolve(here, 'games/sequence-memory/index.html'),
+        memNumberRecall: resolve(here, 'games/number-recall/index.html'),
+        memChimpTest: resolve(here, 'games/chimp-test/index.html'),
+        memEmojiGhost: resolve(here, 'games/emoji-ghost/index.html'),
+        memColorRecall: resolve(here, 'games/color-recall/index.html'),
+        memWordRecall: resolve(here, 'games/word-recall/index.html'),
+        // MEM-REBOOT Wave 3：train 引擎已随旧知识对战页退役，不再注册 trainEngine 入口
+        // （原 scripts/prepare-train-engine.mjs 注入步骤同步移出 build 链）
       },
     },
   },

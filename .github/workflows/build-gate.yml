@@ -89,42 +89,17 @@ jobs:
       - name: Battle empty-state & entry browser gate (E1-02)
         run: pnpm check:battle-e2e
 
-      # E0-03：真实 Chromium CDP 冷启动语言一致性 + CLS(<=0.1) + 核心热区(>=44px) 门禁。
-      # 脚本内置动态空闲端口静态服务 dist（避免固定 preview 端口冲突），自动探测
-      # CHROME_BIN / google-chrome-stable / chromium（ubuntu-latest 预装 Chrome）。
-      # 无论通过或失败均落盘 e2e-report.json，并由下一步上传 artifact。
-      - name: Arena cold-start browser gate (E0-03)
-        run: node scripts/check-arena-e2e.mjs --out=e2e-report.json
-
-      - name: Blur area budget browser gate (E3-02)
-        run: node scripts/check-blur-budget.mjs --out=blur-budget-report.json
-
-      - name: Upload e2e-report.json (E0-03)
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: e2e-report
-          path: e2e-report.json
-          if-no-files-found: error
-          retention-days: 14
-
-      - name: Upload blur-budget-report.json (E3-02)
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: blur-budget-report
-          path: blur-budget-report.json
-          if-no-files-found: error
-          retention-days: 14
-
-      - name: Touch targets browser gate (E2-14)
-        run: node scripts/check-arena-e2e.mjs --check-touch-targets --out=touch-targets-report.json
-
-      - name: Font-scale & landscape stress gate (E5-02)
-        run: node scripts/check-arena-e2e.mjs --suite=font-scale-landscape --out=font-scale-landscape-report.json
-
-      - name: Event-level audio & haptics gate (E5-03)
-        run: node scripts/check-arena-feedback.mjs --site=md
+      # ── MEM-REBOOT Wave 3（决策 A/B/C 甲）：退役的「知识问答竞技场」浏览器门禁已移出本 workflow ──
+      # 以下 5 个门禁原本都以 /train?mode=ai（旧知识答题运行时）为被测页：
+      #   · E0-03 Arena cold-start（node scripts/check-arena-e2e.mjs --out=e2e-report.json）
+      #   · E3-02 Blur area budget（node scripts/check-blur-budget.mjs --out=blur-budget-report.json）
+      #   · E2-14 Touch targets（node scripts/check-arena-e2e.mjs --check-touch-targets ...）
+      #   · E5-02 Font-scale & landscape stress（node scripts/check-arena-e2e.mjs --suite=font-scale-landscape ...）
+      #   · E5-03 Event-level audio & haptics（node scripts/check-arena-feedback.mjs --site=md）
+      # /train 自 Wave 3 起只是 200 过渡页（静态 HTML，无 trainEngine bundle），这些断言必然失败；
+      # 脚本本体仍保留在 scripts/ 以备参考。记忆站新运行时（src/mem/*）当前由 pnpm test 的
+      # tests/mem-* 与 tests/p1-5-color-duel.test.mjs 覆盖；「记忆站浏览器冒烟门禁」列为 Wave 4 待补。
+      # 原 e2e-report.json / blur-budget-report.json 上传步骤随之移除（if-no-files-found: error 会假红）。
 
       - name: i18n chrome gate (E1-04)
         run: node scripts/check-i18n-chrome.mjs

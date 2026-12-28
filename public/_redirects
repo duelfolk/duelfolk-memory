@@ -1,89 +1,15 @@
-# ── G0-4 玩法说明规范地址收口：/how-to-play/ 为唯一 canonical（2026-12-24）──
-# 旧模板名 memory-match 历史 URL 301 到新页；本地化路径一一对应，须放在 /en/* 规则之前。
-/how-to-play/memory-match    /how-to-play/    301
-/how-to-play/memory-match/   /how-to-play/    301
-/zh/how-to-play/memory-match    /zh/how-to-play/    301
-/zh/how-to-play/memory-match/   /zh/how-to-play/    301
-/ja/how-to-play/memory-match    /ja/how-to-play/    301
-/ja/how-to-play/memory-match/   /ja/how-to-play/    301
-/de/how-to-play/memory-match    /de/how-to-play/    301
-/de/how-to-play/memory-match/   /de/how-to-play/    301
-/es/how-to-play/memory-match    /es/how-to-play/    301
-/es/how-to-play/memory-match/   /es/how-to-play/    301
-/fr/how-to-play/memory-match    /fr/how-to-play/    301
-/fr/how-to-play/memory-match/   /fr/how-to-play/    301
-/en/how-to-play/memory-match    /how-to-play/    301
-/en/how-to-play/memory-match/   /how-to-play/    301
-/how-to-play   /how-to-play/   301
-
-# ── W9-2 会员中心迁移：/membership/ → /me/（2026-12-24）────────────
-# 旧金币/任务/邀请中心下线；301 到轻量个人空间，本地化路径一一对应保留语言前缀。
-# /en/membership/ 由下方 /en/* → /:splat 去前缀后再命中 /membership/ → /me/。
-/membership    /me/   301
-/membership/   /me/   301
-/zh/membership    /zh/me/   301
-/zh/membership/   /zh/me/   301
-/ja/membership    /ja/me/   301
-/ja/membership/   /ja/me/   301
-/de/membership    /de/me/   301
-/de/membership/   /de/me/   301
-/es/membership    /es/me/   301
-/es/membership/   /es/me/   301
-/fr/membership    /fr/me/   301
-/fr/membership/   /fr/me/   301
-
-# ── W2-2 合并大厅 /play/ 裸路径收敛（2026-12-23）─────────────────────
-# /play/ 是新的 3 卡开局面；/play 裸路径 301 到带斜杠规范地址。
-# 🔴 不动 /train（真实对局引擎，所有房码/AI/短链都指向它）与
-#    /games/knowledge-duel/lobby/（p1-13 测试与 sitemap 锁定的既有大厅）。
-/play   /play/  301
-
-# ── P0 知识对决裸父路径收敛（2026-12-22）──────────────────────────
-# /games/knowledge-duel/ 历史上只有 lobby 子页，裸父路径无静态文件 → 404。
-# 巡查脚本按旧 slug 探 /games/knowledge-duel/ 长期误判为未上线，
-# 老链接/手输地址也会落 404。统一 301 到唯一主推 lobby。
-# 精确路径（不带 * / :splat），不误伤 /games/knowledge-duel/lobby/。
-/games/knowledge-duel   /games/knowledge-duel/lobby/ 301
-/games/knowledge-duel/  /games/knowledge-duel/lobby/ 301
-
-# MemoryDuel 全站收敛 · 2026-11-04
-# 7 款游戏已于 2026-10-31 软下线（首页与导航撤卡），本轮改为真下线：
-# 旧链接 / 搜索引擎收录一律 301 到唯一主推的知识对决大厅，不再留可玩的空房间。
-# ⚠️ CF Pages 的 _redirects 先于静态文件系统匹配；源文件保留在仓库仅作归档，
-#    vite.config.ts 已移除这些 MPA 入口，生产 dist 不再产出对应 HTML。
-/games/color-recall*       /games/knowledge-duel/lobby/ 301
-/games/daily-challenge*    /games/knowledge-duel/lobby/ 301
-/games/emoji-ghost*        /games/knowledge-duel/lobby/ 301
-/games/number-recall*      /games/knowledge-duel/lobby/ 301
-/games/sequence-memory*    /games/knowledge-duel/lobby/ 301
-/games/chimp-test*         /games/knowledge-duel/lobby/ 301
-/games/word-recall*        /games/knowledge-duel/lobby/ 301
-
-# ── 教师端下线（2026-12-19）─────────────────────────────────────────
-# 三站教师控制台同步下线：/teacher/ 页面与 5 个本地化版本已移出构建（gen-core-locales
-# 的 PAGES 已删除 teacher），旧链接 / 搜索引擎收录一律 301 回各自语言首页。
-# 规则放在 /en/* 之前，避免 /en/teacher/ 被先去前缀再二次跳转。
-/teacher*                 / 301
-/zh/teacher*              /zh/ 301
-/ja/teacher*              /ja/ 301
-/de/teacher*              /de/ 301
-/es/teacher*              /es/ 301
-/fr/teacher*              /fr/ 301
-
-# 语言落地页（2026-12-19 第二步）：/de/ /zh/ /ja/ /es/ /fr/ 现在是真实本地化核心页
-# （构建期由 scripts/gen-core-locales.mjs 生成到 dist/<lang>/…），不再 301 到 ?lang=。
-# 英文仍是默认语言、无前缀；/en/… 一律 301 掉前缀，避免同一页两套 URL。
-/en/  / 301
-/en/*  /:splat 301
-
-# ── P1-12 知识对决「战书」邀请短链（2026-11-24；2026-12-25 P0-5 规范为一跳直达）──
-# 建房成功后分享出去的是 memoryduel.com/j/ABC123，不是那种 /train?room=ABC123 的长链
-# —— 短链才发得进微信群、才印得上图。
-# 接收方点开 302 → /train?room=ABC123 → 200（P0-5 起一跳直达，不再经 /train.html 二跳）。
-# 🔴 必须 302 而不是 301：房码是**按房间**变化的，同一个 /j/ 路径不同 code
-#    是不同目标；永久重定向会被浏览器长期缓存，房码就永远改不了。
-# 🔴 :splat 放在 query 里是有效的（/train?room=:splat）。
-# 🔴 全站 train 规范地址统一为 /train（裸路径无语言前缀时走 /train；带语言前缀如 /zh/train
-#    由本地化核心页直接 200 服务）。外部旧链接 /train.html?room=CODE 仍由 CF Pages 自动
-#    308 兼容到 /train?room=CODE（查询串原样保留，2026-12-25 线上实测验证）。
-/j/*  /train?room=:splat  302
+# ── MEM-REBOOT Wave 3：站内零 301 / 零 302（决策 B 甲）──────────────
+# 本文件刻意为空规则集。历史上此处有 7 条 /games/<slug>* 301 到知识大厅、
+# /how-to-play/memory-match 系列 301、/membership 301、/teacher 301、
+# /en/* 301 与 /j/* 302 —— 全部撤除，站内不再产生任何跨内容/跨域跳转。
+#
+# · 唯一允许的 301 是同域主机规范化 memoryduel.com → www.memoryduel.com，
+#   由仓库外的 Cloudflare zone 规则承担，不写在本文件。
+# · /quiz/* 旧知识页由 functions/quiz/[[path]].js 返回 410 Gone +
+#   记忆游戏推荐 HTML（不跳转，决策 C 甲）。
+# · /train、/play、/games/knowledge-duel/* 为本地 200 过渡页，
+#   含手动 RecallDuel 链接 https://www.recallduel.com，绝不自动跳。
+# · 4 款首发游戏（sequence-memory / number-recall / chimp-test /
+#   emoji-ghost）与 2 款二期游戏（color-recall / word-recall）的
+#   /games/<slug>/ 原 URL 由本地 200 页面承载，不 301、不跨域跳。
+# · 旧 /r/<id> 战报由 Worker SSR 200 只读页承载，前端不动。

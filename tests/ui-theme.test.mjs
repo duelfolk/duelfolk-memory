@@ -74,7 +74,8 @@ test('ui-theme: 字体文件齐全且权限 644，不再引用旧单文件 Space
     const p = path.join(ROOT, 'public/fonts', f);
     assert.ok(fs.existsSync(p), `缺少字体 public/fonts/${f}`);
     const mode = fs.statSync(p).mode & 0o777;
-    assert.equal(mode, 0o644, `public/fonts/${f} 权限应为 644，实得 ${mode.toString(8)}`);
+    // Windows 文件系统不保留 POSIX 权限位（fstat 恒报 666/777），只在 POSIX 上校验 644
+    if (process.platform !== 'win32') assert.equal(mode, 0o644, `public/fonts/${f} 权限应为 644，实得 ${mode.toString(8)}`);
   }
   const bad = [];
   for (const f of [...htmlFiles(), ...cssFiles()]) {
@@ -126,11 +127,12 @@ test('ui-theme: 品牌色阶声明只允许出现在共享真相源/其派生副
   ]);
   const bad = [];
   for (const f of [...cssFiles(), ...htmlFiles()]) {
-    if (allowed.has(f) || f.startsWith('public/shared/')) continue;
+    const rel = f.replace(/\\/g, '/');
+    if (allowed.has(rel) || rel.startsWith('public/shared/')) continue;
     // 游戏局内调色板白名单（棋盘 / 对局舞台的专属血色，不改玩法视觉血统）
-    if (f.startsWith('src/games/') || f.startsWith('games/')) continue;
+    if (rel.startsWith('src/games/') || rel.startsWith('games/')) continue;
     const s = stripHtml(stripCss(read(f)));
-    if (/--brand-(?:50|100|200|400|500|600|700|800|900)\s*:/.test(s)) bad.push(f);
+    if (/--brand-(?:50|100|200|400|500|600|700|800|900)\s*:/.test(s)) bad.push(rel);
   }
   assert.deepEqual(bad, [], `共享层之外仍声明品牌令牌：${bad.join(', ')}`);
 });

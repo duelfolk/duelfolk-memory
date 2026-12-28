@@ -27,16 +27,23 @@ test('E0-03: check-arena-e2e.mjs 具备原生 CDP 冷启动门禁核心要素', 
   }
 });
 
-test('E0-03: build-gate.yml 在 pnpm build 之后执行门禁并上传 e2e-report.json artifact', () => {
+test('E0-03: Wave 3 退役 /train?mode=ai 竞技场后，build-gate.yml 不再执行旧浏览器门禁与报告上传', () => {
   const yml = read('.github/workflows/build-gate.yml');
   const iBuild = yml.indexOf('run: pnpm build');
-  const iGate = yml.indexOf('node scripts/check-arena-e2e.mjs');
-  const iUpload = yml.indexOf('actions/upload-artifact@v4');
+  const iBattle = yml.indexOf('run: pnpm check:battle-e2e');
+  const iUnit = yml.indexOf('run: pnpm test');
   assert.ok(iBuild > 0, '缺少 pnpm build');
-  assert.ok(iGate > iBuild, 'E0-03 门禁必须位于 pnpm build 之后');
-  assert.ok(iUpload > iGate, '上传 e2e-report.json 步骤必须位于门禁之后');
-  assert.ok(yml.includes('if: always()'), '上传 artifact 需 if: always() 保证失败时也产出报告');
-  assert.ok(yml.includes('e2e-report.json'), 'workflow 缺少 e2e-report.json 路径');
+  assert.ok(iBattle > iBuild, 'E1-02 battle 门禁必须位于 pnpm build 之后');
+  assert.ok(iUnit > iBattle, '单元测试必须位于浏览器门禁之后');
+  // 旧门禁以 /train?mode=ai（已改 200 过渡页）为被测页，必须已从 workflow 移出（注释里保留说明不算）
+  for (const retired of [
+    'run: node scripts/check-arena-e2e.mjs',
+    'run: node scripts/check-blur-budget.mjs',
+    'run: node scripts/check-arena-feedback.mjs',
+  ]) {
+    assert.ok(!yml.includes(retired), `build-gate.yml 仍执行已退役门禁: ${retired}`);
+  }
+  assert.ok(!yml.includes('actions/upload-artifact@v4'), '旧门禁报告上传步骤（if-no-files-found: error）应一并移除');
 });
 
 test('E0-03: 卡片红线版本常量未被 bump（MD VERSION/dictVersion 或 BD dictVersion=91）', () => {

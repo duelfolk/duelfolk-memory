@@ -19,7 +19,7 @@ test('W1-1: 统一发射器复用 /api/md/track，不建会话、不阻塞', () 
   assert.ok(code.includes('/api/md/track'), '必须走既有 /api/md/track');
   assert.ok(!code.includes('/api/md/session'), '禁止建会话');
   assert.ok(code.includes('sendBeacon') && code.includes('keepalive'), '必须非阻塞上报');
-  for (const p of ['battle.html', 'public/train.html', 'daily/index.html', 'public/me/index.html']) {
+  for (const p of ['battle.html', 'daily/index.html', 'public/me/index.html']) {
     assert.ok(read(p).includes('/js/funnel-track.mjs?v=1'), `${p} 未加载统一发射器`);
   }
 });

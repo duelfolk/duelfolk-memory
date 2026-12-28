@@ -32,8 +32,13 @@
 
    ⚠️ 记录与成绩走 localStorage（无后端账号），离线可用性与 SW 无关；
       本 SW 只解决「断网时页面还能打开 + 静态资源秒开」。
+
+   🔴 MEM-REBOOT Wave 3：V 从 mdusw-v6 升到 mdusw-v7 ——
+      697 个 /quiz/* 知识页下线改由 Pages Function 410 承载，站内零 301/302，
+      首页与游戏控制器全面换新。升 V 一次性弃掉 mdusw-v6 全部旧缓存，
+      阻断旧 quiz 页面离线缓存复活；同时显式跳过 /quiz/ 与 /api/ 缓存。
    ═══════════════════════════════════════════════════════════════ */
-const V = 'mdusw-v6';
+const V = 'mdusw-v7';
 const ASSET_RE = /^\/(assets|fonts)\//;
 const ICON_RE = /^\/(favicon\.ico|apple-touch-icon\.png|icon-192\.png|icon-512\.png|icon-maskable-512\.png|manifest(\.[a-z]{2})?\.webmanifest)$/;
 
@@ -53,6 +58,8 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
   if (url.pathname.startsWith('/api/') || url.pathname === '/ws' || url.pathname.startsWith('/ws')) return;
+  // 旧知识页由 Pages Function 返回 410 Gone，绝不缓存
+  if (url.pathname === '/quiz' || url.pathname.startsWith('/quiz/')) return;
   // /__uv 匿名访问计数：绝不缓存、绝不离线回落（否则漏计 / 重复计数）
   if (url.pathname === '/__uv') return;
 

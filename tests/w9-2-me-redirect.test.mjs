@@ -45,16 +45,10 @@ test('W9-2: 金币诚实降级——无金币裂变/购买/加成卡，且明示
   assert.ok(!bar.includes('href="/membership/"'), 'coins-bar 不应再指向 /membership/');
 });
 
-test('W9-2: _redirects 覆盖 /membership 与五语本地化路径 301 → /me/', () => {
+test('W9-2: MEM-REBOOT Wave 3 零 301——_redirects 不再为 /membership 设跳转', () => {
   const rd = read('public/_redirects');
-  assert.ok(/^\/membership\s+\/me\/\s+301\s*$/m.test(rd));
-  assert.ok(/^\/membership\/\s+\/me\/\s+301\s*$/m.test(rd));
-  for (const l of ['zh', 'ja', 'de', 'es', 'fr']) {
-    assert.ok(new RegExp(`^/${l}/membership/\\s+/${l}/me/\\s+301\\s*$`, 'm').test(rd), `缺 /${l}/membership/ 301`);
-  }
-  // 既有关键 301 未被误删
-  assert.ok(/^\/play\s+\/play\/\s+301\s*$/m.test(rd), '/play 301 丢了');
-  assert.ok(/^\/j\/\*\s+\/train\?room=:splat\s+302\s*$/m.test(rd), '/j/* 302 丢了');
+  const rules = rd.split('\n').map((l) => l.trim()).filter((l) => l && !l.startsWith('#'));
+  assert.equal(rules.length, 0, `/membership 等历史 301 应已撤除，仍有：${rules.join(' | ')}`);
 });
 
 test('W9-2: sitemap.xml 用 /me/ 且无 /membership/，gen-core-locales 同步', () => {

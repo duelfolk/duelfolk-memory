@@ -10,8 +10,8 @@
  *   dist/index.html, dist/battle.html, dist/games/knowledge-duel/lobby/index.html
  *     —— Vite 产物，asset 路径已带 hash，绝不能在 public/ 里手抄
  *   dist/{train.html, daily/, me/, about/, contact/, privacy/, terms/,
- *         how-to-play/, blog/memory-training-games/, quiz/index.html}
- *     —— public/ 原样复制产物
+ *         how-to-play/, blog/memory-training-games/}
+ *     —— public/ 原样复制产物（MEM-REBOOT Wave 3：quiz/index.html 已移除）
  *   public/i18n/<lang>.json（6 语言字典，含 seo.* / daily.* / howto.* / quizidx.* 等新键）
  *   data/quiz-topic-l10n.json（172 个题库主题的六语短标题，供 data-quiz-label 节点用）
  *
@@ -30,16 +30,14 @@
  *      [data-i18n-alt] / [data-i18n-content] / meta[data-i18n] 用字典预渲染
  *      （运行时 i18n.js 仍会再套一遍同样的字典，结果一致；静态 HTML 直出
  *       让搜索引擎不执行 JS 也能看到本地语言内容）
- *   8. 站内链接改写成 /<lang>/…（只改已有本地化产物的路径；quiz 索引 /quiz/
- *      也已本地化，16 个精选题 slug 指向 /<lang>/quiz/<slug>/，其余题目页、
- *      /search/ 等保持英文）
+ *   8. 站内链接改写成 /<lang>/…（只改已有本地化产物的路径；其余保持英文）
  *   9. [data-quiz-label="slug"] 的题库 chip 文案用 quiz-topic-l10n.json 预渲染
- *      （quiz 索引 172 个主题名 + 16 个精选短标题）；缺翻译直接报错。
+ *      （历史兼容；Wave 3 核心页不再含题库 chip）；缺翻译直接报错。
  *
  * 幂等：每次构建重算覆盖 dist/<lang>/…；源码页只读不改。
  * 英文源页自己的 hreflang 环由 scripts 外部一次性维护（已在本仓库改好）。
  */
-import { readFile, writeFile, mkdir, readdir, stat } from 'node:fs/promises';
+import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { resolve, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -72,7 +70,7 @@ const HL_RING = [
 ];
 
 /**
- * 14 个核心页配置（2026-12-19 增补 quiz 索引页 /quiz/）。
+ * 12 个核心页配置（MEM-REBOOT Wave 3：移除 quiz 索引页 /quiz/）。
  * out   = dist 内相对路径（英文源）
  * path  = 英文 URL 路径（canonical / hreflang 用）
  * head  = 各 head 文案对应的字典键（必须 6 语言都存在）
@@ -88,16 +86,8 @@ const PAGES = [
     head: { title: 'seo.battle.title', desc: 'seo.battle.desc', ogTitle: 'seo.battle.title', ogDesc: 'seo.battle.desc', twTitle: 'seo.battle.title', twDesc: 'seo.battle.desc' },
   },
   {
-    out: 'train.html', path: '/train',
-    head: { title: 'train.title', desc: 'train.meta_desc', ogTitle: 'train.og_title', ogDesc: 'train.og_desc', twTitle: 'train.twitter_title', twDesc: 'train.twitter_desc' },
-  },
-  {
     out: 'daily/index.html', path: '/daily/',
     head: { title: 'seo.daily.title', desc: 'seo.daily.desc', ogTitle: 'seo.daily.title', ogDesc: 'seo.daily.og_desc', twTitle: 'seo.daily.title', twDesc: 'seo.daily.tw_desc' },
-  },
-  {
-    out: 'games/knowledge-duel/lobby/index.html', path: '/games/knowledge-duel/lobby/',
-    head: { title: 'seo.lobby.title', desc: 'seo.lobby.desc', ogTitle: 'seo.lobby.title', ogDesc: 'seo.lobby.og_desc', twTitle: 'seo.lobby.title', twDesc: 'seo.lobby.og_desc' },
   },
   {
     out: 'me/index.html', path: '/me/',
@@ -142,10 +132,6 @@ const PAGES = [
     out: 'blog/memory-training-games/index.html', path: '/blog/memory-training-games/',
     head: { title: 'seo.blog.title', desc: 'seo.blog.desc', ogTitle: 'seo.blog.title', ogDesc: 'seo.blog.desc', twTitle: 'seo.blog.title', twDesc: 'seo.blog.desc' },
   },
-  {
-    out: 'quiz/index.html', path: '/quiz/',
-    head: { title: 'quizidx.title', desc: 'quizidx.desc', ogTitle: 'quizidx.og_title', ogDesc: 'quizidx.desc', twTitle: 'quizidx.og_title', twDesc: 'quizidx.desc' },
-  },
 ];
 
 /** 站内路径 → 本地化后的路径（不含语言前缀） */
@@ -153,13 +139,8 @@ const LINK_MAP = {
   '/': '/',
   '/battle': '/battle',
   '/battle.html': '/battle',
-  '/train': '/train',
-  '/train.html': '/train',
-  '/train/': '/train',
   '/daily': '/daily/',
   '/daily/': '/daily/',
-  '/games/knowledge-duel/lobby': '/games/knowledge-duel/lobby/',
-  '/games/knowledge-duel/lobby/': '/games/knowledge-duel/lobby/',
   '/me': '/me/',
   '/me/': '/me/',
   '/about': '/about/',
@@ -172,12 +153,8 @@ const LINK_MAP = {
   '/terms/': '/terms/',
   '/how-to-play': '/how-to-play/',
   '/how-to-play/': '/how-to-play/',
-  '/how-to-play/memory-match': '/how-to-play/',
-  '/how-to-play/memory-match/': '/how-to-play/',
   '/blog/memory-training-games': '/blog/memory-training-games/',
   '/blog/memory-training-games/': '/blog/memory-training-games/',
-  '/quiz': '/quiz/',
-  '/quiz/': '/quiz/',
 };
 
 /* ────────────────────────── 通用工具 ────────────────────────── */
@@ -379,7 +356,7 @@ function buildMatchMap(toks) {
 
 /* ────────────────────────── 链接本地化 ────────────────────────── */
 
-function localizePath(href, code, quizSlugs) {
+function localizePath(href, code) {
   if (!href || href[0] !== '/' || href.startsWith('//')) return null;
   const m = /^([^?#]*)([?#].*)?$/.exec(href);
   const p = m[1] || '/';
@@ -390,8 +367,6 @@ function localizePath(href, code, quizSlugs) {
   if (Object.prototype.hasOwnProperty.call(LINK_MAP, p)) {
     return '/' + code + (LINK_MAP[p] === '/' ? '' : LINK_MAP[p]) + rest;
   }
-  const qm = /^\/quiz\/([a-z0-9-]+)\/$/.exec(p);
-  if (qm && quizSlugs.has(qm[1])) return '/' + code + p + rest;
   return null;
 }
 
@@ -502,7 +477,7 @@ function transformHead(html, page, locale, dict, missing) {
 
 /* ────────────────────────── 正文/属性 i18n 预渲染 ────────────────────────── */
 
-function transformBody(html, page, locale, dict, quizSlugs, missing, topicL10n) {
+function transformBody(html, page, locale, dict, missing, topicL10n) {
   const toks = tokenize(html);
   const matchMap = buildMatchMap(toks);
 
@@ -593,7 +568,7 @@ function transformBody(html, page, locale, dict, quizSlugs, missing, topicL10n) 
     if (p.name === 'a') {
       const href = attrOf(p, 'href');
       if (href) {
-        const np = localizePath(decodeEntities(href), locale.code, quizSlugs);
+        const np = localizePath(decodeEntities(href), locale.code);
         if (np) {
           setParsedAttr(p, 'href', np);
           changed = true;
@@ -636,15 +611,6 @@ function transformBody(html, page, locale, dict, quizSlugs, missing, topicL10n) 
 
 /* ────────────────────────── 主流程 ────────────────────────── */
 
-async function dirExists(p) {
-  try {
-    const st = await stat(p);
-    return st.isDirectory();
-  } catch {
-    return false;
-  }
-}
-
 async function main() {
   const onlyArg = process.argv.find((a) => a.startsWith('--langs='));
   const langs = onlyArg ? onlyArg.slice(8).split(',').filter(Boolean) : LOCALES.map((l) => l.code);
@@ -677,15 +643,6 @@ async function main() {
 
   for (const loc of locales) {
     const dict = dicts[loc.code];
-    const quizDir = join(root, 'public', loc.code, 'quiz');
-    const quizSlugs = new Set();
-    if (await dirExists(quizDir)) {
-      for (const ent of await readdir(quizDir, { withFileTypes: true })) {
-        if (ent.isDirectory()) quizSlugs.add(ent.name);
-      }
-    } else {
-      console.warn('[core-locales] 缺少本地化 quiz 目录: ' + quizDir);
-    }
 
     for (const page of PAGES) {
       const srcPath = join(distDir, page.out);
@@ -695,7 +652,7 @@ async function main() {
       }
       let html = await readFile(srcPath, 'utf8');
       html = transformHead(html, page, loc, dict, missing);
-      html = transformBody(html, page, loc, dict, quizSlugs, missing, topicL10n);
+      html = transformBody(html, page, loc, dict, missing, topicL10n);
       const outPath = join(distDir, loc.code, page.out);
       await mkdir(dirname(outPath), { recursive: true });
       await writeFile(outPath, html, 'utf8');

@@ -58,22 +58,18 @@ console.log('[sitemap] lastmod=' + today + (removed.length ? ' | 已移除未上
      · 以 / 结尾 /quiz/tech/                     → dist/quiz/tech/index.html
      · 无尾斜杠 /train /battle                   → dist/train.html
      · 语言页 /de/quiz/xxx/                      → dist/de/quiz/xxx/index.html
-     · /j/* 短链、/games/color-recall* 等 301 由 _redirects 处理 → 跳过
+     · MEM-REBOOT Wave 3：站内零 301/302，/quiz/* 由 Pages Function 410 承载，
+       sitemap-quiz.xml 与 /quiz/ URL 已在 prune-trivia-output.mjs 中清除。
    ───────────────────────────────────────────────────────────────────── */
 const VALIDATE = process.argv.includes('--validate') || process.env.SITEMAP_VALIDATE === '1';
 if (VALIDATE) {
   const distDir = resolve(root, 'dist');
   const maps = [
     { file: 'sitemap.xml', path: resolve(distDir, 'sitemap.xml') },
-    { file: 'sitemap-quiz.xml', path: resolve(distDir, 'sitemap-quiz.xml') },
     { file: 'sitemap-daily.xml', path: resolve(distDir, 'sitemap-daily.xml') },
   ];
-  // 这些路径由 _redirects / Worker 接管，或本来就是无文件的虚拟路由，不做产物校验。
-  const SKIP = [
-    /\/j\//,                    // 邀请短链 302
-    /\/games\/color-recall/, /\/games\/daily-challenge/, /\/games\/emoji-ghost/,
-    /\/games\/number-recall/, /\/games\/sequence-memory/, /\/games\/chimp-test/, /\/games\/word-recall/,
-  ];
+  // 站内零 301/302：不再因 _redirects 跳过任何游戏路径。
+  const SKIP = [];
 
   async function exists(p) {
     try { await access(p); return true; } catch { return false; }
