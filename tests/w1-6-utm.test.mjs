@@ -19,12 +19,9 @@ const PLAY = read('public/play/index.html');
 const DAILY = read('daily/index.html');
 const FUNNEL = read('public/js/home-funnel.mjs');
 
-test('W1-6: 三入口共用归因模块，/play/ 三卡带开局埋点', () => {
-  for (const [name, html] of [['首页', HOME], ['/play/', PLAY], ['/daily/', DAILY]]) {
+test('W1-6: 仍存活入口共用归因模块（新首页 / /play/ 过渡页不再挂旧漏斗）', () => {
+  for (const [name, html] of [['/daily/', DAILY], ['/battle', read('battle.html')]]) {
     assert.ok(html.includes('/js/home-funnel.mjs?v=2'), `${name} 未加载 v=2 归因模块`);
-  }
-  for (const entry of ['play_daily', 'play_friend', 'play_ai']) {
-    assert.ok(PLAY.includes(`data-entry="${entry}"`), `/play/ 缺 ${entry} 标记`);
   }
 });
 

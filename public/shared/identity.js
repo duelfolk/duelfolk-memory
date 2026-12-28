@@ -51,7 +51,8 @@
     {
       // memoryduel 走 D1 players 表，改名前必须先有 pid + token 会话
       id: 'memoryduel',
-      host: /(^|\.)memoryduel\.com$/,
+      // MEM-REBOOT Wave 3 本地副本：兼容移交目标域 recallduel.com（需同步 fe-shared 上游）
+      host: /(^|\.)(memoryduel\.com|recallduel\.com)$/,
       read: '/api/md/me',
       write: '/api/md/me/rename',
       field: 'name',
@@ -143,7 +144,10 @@
     var s = sess();
     return (s && s.token) || '';
   }
-  function ensureSession() {
+  /* MEM-REBOOT Wave 3 本地副本：跨域移交消费锁（需同步 fe-shared 上游 PR）。
+     等 __mdHandoffPromise 完成后再检查 token，防止并发 ensureSession 抢先
+     新建游客 pid 覆盖刚移交过来的 {pid, token}。 */
+  function ensureSessionInner() {
     if (!site.session) return Promise.resolve(true);
     if (token()) return Promise.resolve(true);
     return fetch(site.session, {
@@ -153,11 +157,20 @@
       .then(function (d) {
         var s = (d && d.data) || {};
         if (s.pid && s.token) {
+          // 二次检查：若并发请求或 handoff 已写入凭证，放弃覆盖
+          if (token()) return true;
           try { global.localStorage.setItem('md_session', JSON.stringify({ pid: s.pid, token: s.token })); } catch (e) {}
           return true;
         }
         return false;
       }).catch(function () { return false; });
+  }
+  function ensureSession() {
+    var lock = global.__mdHandoffPromise;
+    if (lock && typeof lock.then === 'function') {
+      return lock.then(function () { return ensureSessionInner(); }, function () { return ensureSessionInner(); });
+    }
+    return ensureSessionInner();
   }
 
   function headers(json) {

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en" data-site="memory" data-game="emoji-ghost">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#F4F5F9">
+<title>Emoji Recall — MemoryDuel</title>
+<meta name="description" content="Study an emoji set, then pick the one you saw from four lookalikes. Free to play, no account needed.">
+<link rel="canonical" href="https://www.memoryduel.com/games/emoji-ghost/">
+<link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+<script type="module" src="/src/mem/game.js"></script>
+<link rel="stylesheet" href="/shared/tokens.css?v=v3">
+<link rel="stylesheet" href="/shared/ui-kit.css?v=v1">
+</head>
+<body class="mem-body">
+<div class="mem-wrap">
+  <header class="mem-top"><a class="mem-brand" href="/">MemoryDuel</a><nav class="mem-nav"><a href="/">Home</a></nav></header>
+  <section class="mem-hero"><h1>Emoji Recall</h1><p>Study the emoji set, then pick the one that appeared from four lookalikes.</p></section>
+  <div id="game-links"></div>
+  <section class="mem-panel" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+    <button id="btn-play" type="button" class="mem-primary">Play Emoji Recall</button>
+    <button id="btn-stop" type="button" class="mem-ghost" hidden>Stop run</button>
+  </section>
+  <section id="mem-stage" class="mem-stage" aria-live="polite"><p class="mem-muted">Press Play to start.</p></section>
+  <p id="mem-status" class="mem-status" role="status"></p>
+  <p id="mem-result" class="mem-result"></p>
+  <section class="mem-panel mem-handoff">
+    <h2 style="font-size:16px">Looking for 1v1 knowledge duels?</h2>
+    <p>Those moved to RecallDuel. Your progress stays here — carry your session over only if you want to.</p>
+    <button type="button" class="mem-ghost" data-md-handoff>Continue on RecallDuel</button>
+    <p id="handoff-hint" style="margin-top:8px"></p>
+  </section>
+  <footer class="mem-footer"><span>MemoryDuel · pure memory games</span><span><a href="https://www.recallduel.com" rel="noopener noreferrer">RecallDuel (knowledge duels)</a></span></footer>
+</div>
+</body>
+</html>

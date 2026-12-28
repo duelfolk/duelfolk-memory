@@ -98,12 +98,12 @@ test('深色舞台带占比硬上限 ≤40% 视口', () => {
 });
 
 const PAGES = [
-  'index.html',
-  'games/knowledge-duel/lobby/index.html',
-  'public/train.html',
+  // MEM-REBOOT Wave 3：新首页 / 6 款记忆游戏页 / 过渡页自带 mem- 作用域样式，
+  // 仍消费 align.css 的存活页只剩每日挑战（旧知识与 bool 页已退役）。
+  'daily/index.html',
 ];
 
-test('首页 / 大厅 / 对战页都消费同一份对齐层', () => {
+test('仍消费对齐层的页面继续引入同一份 /shared/align.css', () => {
   for (const p of PAGES) {
     assert.match(read(p), /href="\/shared\/align\.css(?:\?[^"]*)?"/, `${p} 必须引入 /shared/align.css`);
   }
