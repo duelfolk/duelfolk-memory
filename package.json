@@ -17,7 +17,7 @@
     "build": "node scripts/quiz/gen-search-index.mjs && node scripts/quiz/gen-category-pages.mjs && tsc --noEmit && node scripts/check-css-comments.mjs && vite build && node scripts/prepare-train-engine.mjs && node scripts/quiz/prepare-topic-cta.mjs && node scripts/copy-legacy.mjs && node scripts/gen-core-locales.mjs && node scripts/filter-sitemap.mjs --validate",
     "build:beta": "node scripts/quiz/gen-search-index.mjs && node scripts/quiz/gen-category-pages.mjs && VITE_SHOW_BETA=1 tsc --noEmit && node scripts/check-css-comments.mjs && VITE_SHOW_BETA=1 vite build && node scripts/prepare-train-engine.mjs && node scripts/quiz/prepare-topic-cta.mjs && VITE_SHOW_BETA=1 node scripts/copy-legacy.mjs && VITE_SHOW_BETA=1 node scripts/gen-core-locales.mjs && VITE_SHOW_BETA=1 node scripts/filter-sitemap.mjs",
     "preview": "vite preview",
-    "test": "node scripts/run-test-layer.mjs static && node scripts/run-test-layer.mjs behavior && node scripts/check-battle-e2e.mjs",
+    "test": "node scripts/run-test-layer.mjs static && node scripts/run-test-layer.mjs behavior",
     "check:arena-e2e": "node scripts/check-arena-e2e.mjs",
     "check:battle-e2e": "node scripts/check-battle-e2e.mjs",
     "probe:live:battle": "node scripts/live-probe-battle-page.mjs",

@@ -129,7 +129,7 @@ jobs:
       - name: i18n chrome gate (E1-04)
         run: node scripts/check-i18n-chrome.mjs
 
-      # 分层单测 + 本地 dist 门禁（不含 live 生产探针：已迁至 scripts/live-probe-battle-page.mjs，
+      # 分层单测（E1-02 浏览器门禁走上方显式 CI step，不在此重复执行；不含 live 生产探针：已迁至 scripts/live-probe-battle-page.mjs，
       # 登记于 LIVE_PROBE_EXCLUDE，仅本地手动 `pnpm probe:live:battle` 执行，直连线上会因网络抖动假红 CI；
       # 红线 RULES-FE-G「假失败比真 bug 费时间」）
       - name: Unit tests
