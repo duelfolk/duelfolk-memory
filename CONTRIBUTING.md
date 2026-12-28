@@ -10,6 +10,7 @@
 | **behavior（行为层）** | `pnpm test:behavior` | 真实 import 并调用 `src/` / `public/js/` 模块函数、状态机/reducer，或用 VM / DOM mock 触发事件（click/键盘/dispatchEvent）、发起本地 HTTP/fetch 验证响应与路由跳转。混有行为断言的测试文件归入本层。 |
 
 - `pnpm test` 是**聚合入口**（CI 现有 `pnpm test` 调用方式保持不变），依次执行 static → behavior（以及本仓原有后置检查）。
+- 直连线上生产的 live 运维探针统一放在 `scripts/live-probe-*.mjs` 并登记在 `scripts/lib/test-layers.mjs` 的 `LIVE_PROBE_EXCLUDE` 白名单，仅通过 `package.json` 的 `probe:live:*` 脚本手动执行，**严禁**加入 `test:static` / `test:behavior` 清单。
 - `scripts/run-test-layer.mjs` 在 CI 日志末尾显式输出 `[test-layer] layer=static ... tests=N pass=P fail=F` 与 `layer=behavior ...` 用例统计，便于分层审查。
 - 测试文件**不强制移动物理目录**（保留相对 import 路径）；分层由 `package.json` 中 `test:static` / `test:behavior` 显式文件列表决定（参考命令形态 `node --test tests/...`）。新增测试文件时必须把文件名加入对应层的 script 列表，不能只加进聚合 `test`。
 

@@ -84,6 +84,11 @@ jobs:
       - name: Type check + build
         run: pnpm build
 
+      # E1-02：/battle 空态与入口收敛真实 Chromium 门禁（默认内置静态服务本地 dist、CDP 拦截 /api/md/*，不打生产；
+      # 浏览器路径自动探测 google-chrome-stable / chromium 及 CHROME_BIN / CHROMIUM_PATH）。
+      - name: Battle empty-state & entry browser gate (E1-02)
+        run: pnpm check:battle-e2e
+
       # E0-03：真实 Chromium CDP 冷启动语言一致性 + CLS(<=0.1) + 核心热区(>=44px) 门禁。
       # 脚本内置动态空闲端口静态服务 dist（避免固定 preview 端口冲突），自动探测
       # CHROME_BIN / google-chrome-stable / chromium（ubuntu-latest 预装 Chrome）。
@@ -124,8 +129,9 @@ jobs:
       - name: i18n chrome gate (E1-04)
         run: node scripts/check-i18n-chrome.mjs
 
-      # 5 个可跑单测（纯 fs/node:assert 型，不含 live 探针 b-m3-battle-page —— 它要 fetch 线上，
-      # 会因网络抖动假红，故留在本地手动跑；红线 RULES-FE-G「假失败比真 bug 费时间」）
+      # 分层单测（E1-02 浏览器门禁走上方显式 CI step，不在此重复执行；不含 live 生产探针：已迁至 scripts/live-probe-battle-page.mjs，
+      # 登记于 LIVE_PROBE_EXCLUDE，仅本地手动 `pnpm probe:live:battle` 执行，直连线上会因网络抖动假红 CI；
+      # 红线 RULES-FE-G「假失败比真 bug 费时间」）
       - name: Unit tests
         run: pnpm test
 

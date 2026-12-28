@@ -176,6 +176,7 @@ test('P1-1 产物 smoke：在线房间 join → hostStart → 作答队列确认
   const vc = new VirtualConsole();
   vc.on('jsdomError', (e) => errors.push(e.message));
   const answerBodies = [];
+  const joinBodies = [];
   let finished = false;
   let lastScore = 0;
 
@@ -199,6 +200,7 @@ test('P1-1 产物 smoke：在线房间 join → hostStart → 作答队列确认
         const okData = (d) => ({ ok: true, status: 200, json: async () => ({ ok: true, data: d }) });
         if (u.includes('/api/md/session')) return okData({ pid: 'me-pid', token: 'tok-me' });
         if (u.includes('/api/md/room/join')) {
+          joinBodies.push({ method, body });
           return okData({
             code: 'ABC234', status: 'waiting', category: 'general', rounds: 10,
             players: [{ pid: 'me-pid', name: 'MePlayer', host: true }, { pid: 'opp-pid', name: 'Rival' }],
@@ -254,6 +256,11 @@ test('P1-1 产物 smoke：在线房间 join → hostStart → 作答队列确认
     assert.ok(await until(() => $('battleCard').querySelector('.battle-result') && doc.querySelectorAll('#resReviewSlot .rv-item').length === 10),
       '在线结算页与 10 条复盘渲染');
     assert.equal($('battleCard').querySelector('.score-big').textContent, '150 : 30', '服务端权威比分渲染');
+    assert.equal(joinBodies.length, 1, '仅请求 1 次 /api/md/room/join');
+    assert.equal(joinBodies[0].method, 'POST', 'join 走 POST');
+    assert.equal(joinBodies[0].body.code, 'ABC234', 'join 携带房号 code');
+    assert.equal(joinBodies[0].body.name, 'MePlayer', 'join 携带昵称 name');
+    assert.equal(joinBodies[0].body.lang, 'zh', 'join 必须携带当前语言 lang（?lang=zh）');
     assert.equal(answerBodies.length, 10, '10 道题各上报 1 次 /answer');
     assert.equal(finished, true, '已请求服务端 finish 结算');
     assert.equal($('resPlayAgain'), null, '在线结算页不渲染 AI 再来一局按钮');

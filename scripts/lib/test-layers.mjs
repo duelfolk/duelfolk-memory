@@ -48,3 +48,9 @@ export function allLayerScripts(pkg) {
   const b = (pkg.scripts && pkg.scripts['test:behavior']) || '';
   return s + '\n' + b;
 }
+
+// 直连线上生产的 live 运维探针白名单（LIVE_PROBE_EXCLUDE）：仅手动执行（package.json probe:live:*），
+// 严禁加入 test:static / test:behavior / 聚合 test 的 node --test 文件清单（防生产网络抖动假红 CI）。
+export const LIVE_PROBE_EXCLUDE = [
+  'scripts/live-probe-battle-page.mjs', // 手动命令：pnpm probe:live:battle（原 tests/b-m3-battle-page.test.mjs）
+];

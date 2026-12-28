@@ -107,7 +107,7 @@ function mdName(): string {
 }
 
 function joinRoomFlow(): void {
-  mdApi('POST', '/api/md/room/join', { code: OL.code, name: mdName() })
+  mdApi('POST', '/api/md/room/join', { code: OL.code, name: mdName(), lang: getLang() })
     .then((r: any) => { showWaiting(r); })
     .catch((err: any) => {
       // join 失败 → 查状态:已开局则断线重连拉题;已在房间(预加入)则进等待室;否则报错

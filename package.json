@@ -19,6 +19,8 @@
     "preview": "vite preview",
     "test": "node scripts/run-test-layer.mjs static && node scripts/run-test-layer.mjs behavior",
     "check:arena-e2e": "node scripts/check-arena-e2e.mjs",
+    "check:battle-e2e": "node scripts/check-battle-e2e.mjs",
+    "probe:live:battle": "node scripts/live-probe-battle-page.mjs",
     "sync:shared": "node scripts/sync-shared.mjs memoryduel",
     "sync:shared:check": "node scripts/sync-shared.mjs memoryduel --check",
     "audit:bank:snapshot": "node scripts/quiz/snapshot-qbank.mjs",

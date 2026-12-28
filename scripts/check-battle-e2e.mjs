@@ -65,8 +65,17 @@ async function startStaticServer(distDir) {
 }
 
 function findChrome() {
-  const cands = [args.chrome, process.env.CHROME_BIN, '/usr/bin/chromium', '/usr/bin/chromium-browser', '/usr/bin/google-chrome', '/usr/bin/google-chrome-stable'].filter(Boolean);
-  for (const c of cands) if (fs.existsSync(c)) return c;
+  const cands = [
+    args.chrome,
+    process.env.CHROME_BIN,
+    process.env.CHROMIUM_PATH,
+    process.env.PUPPETEER_EXECUTABLE_PATH,
+    '/usr/bin/google-chrome-stable',
+    '/usr/bin/google-chrome',
+    '/usr/bin/chromium',
+    '/usr/bin/chromium-browser',
+  ].filter(Boolean);
+  for (const c of cands) if (fs.existsSync(String(c))) return String(c);
   return 'chromium';
 }
 

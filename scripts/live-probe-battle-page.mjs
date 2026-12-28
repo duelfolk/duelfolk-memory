@@ -1,3 +1,5 @@
+// 【手动运维探针｜LIVE_PROBE_EXCLUDE】直连线上生产 https://memoryduel.com，禁入 CI / pnpm test 自动分层。
+// 手动执行：pnpm probe:live:battle（原 tests/b-m3-battle-page.test.mjs）
 // B-M3 集成测试（2026-10-01）：memoryduel battle page 上线验证
 // 修订（2026-10-13）：
 //   ① BASE 改直连 www。apex→www 301 是 GET 安全的，但 fetch 跟随 301 时会把 POST 降级成 GET
