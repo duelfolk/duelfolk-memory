@@ -52,7 +52,7 @@ test('P0-4 静态契约：内联事件属性与 javascript: 协议清零，选�
   assert.ok(read('src/train/ai.ts').includes('renderOptionsHtml(options)'), '本地练习选项必须走 renderOptionsHtml');
   assert.ok(read('src/train/online.ts').includes('renderOptionsHtml(options)'), '在线选项必须走同一 renderOptionsHtml');
   assert.equal(BUNDLE.code.includes('onclick='), false, 'bundle 不得输出 onclick 属性');
-  assert.ok(HTML.includes('dictVersion:94,'), 'dictVersion 保持 94');
+  assert.ok(HTML.includes('dictVersion:95,'), 'dictVersion 保持95');
 
   for (const f of ['public/js/sidebar.js', 'public/css/js/sidebar.js', 'public/404.html']) {
     const s = read(f);

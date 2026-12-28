@@ -68,7 +68,7 @@ test('P0-2 纯函数：多源回退优先级 + XSS 全转义 + 四要素默认�
 test('P0-2 train.html 静态契约：aria-live、模块引入、复盘/重开无 reload、无重复战书属性', () => {
   assert.match(HTML, /id="battleExplain"[^>]*aria-live="polite"/);
   assert.ok(HTML.includes('/js/duel-result.mjs?v=1'));
-  assert.ok(HTML.includes('dictVersion:94,'));
+  assert.ok(HTML.includes('dictVersion:95,'));
   const src = readTrainSources();
   assert.ok(!src.includes('location.reload(') && !BUNDLE.code.includes('location.reload('), '引擎任何重开路径（含结算失败）均不得整页 reload');
   assert.ok(!/<button[^>]*data-challenge-create/.test(src), '动态加载 challenge-report 的按钮禁止加 data-challenge-create 属性防双绑');

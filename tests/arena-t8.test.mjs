@@ -149,7 +149,7 @@ test('M T8 manifest 删除 data-SVG emoji 图标，保留 3 个 PNG 与 start_ur
   }
 });
 
-test('M T8 铬层 emoji 换 SVG、AI 标题走既有 home.feat_ai、词典与 dictVersion=94 未动', () => {
+test('M T8 铬层 emoji 换 SVG、AI 标题走既有 home.feat_ai、词典与 dictVersion=95 未动', () => {
   const kb = read('games/knowledge-duel/lobby/index.html');
   const play = read('public/play/index.html');
   for (const h of [kb, play]) {
@@ -167,7 +167,7 @@ test('M T8 铬层 emoji 换 SVG、AI 标题走既有 home.feat_ai、词典与 di
     assert.ok(d.home && typeof d.home.feat_ai === 'string' && !EMOJI.test(d.home.feat_ai));
   }
   for (const f of ['index.html', 'games/knowledge-duel/lobby/index.html', 'public/play/index.html']) {
-    assert.ok(read(f).includes('dictVersion:94'), `${f} dictVersion 必须保持 94`);
+    assert.ok(read(f).includes('dictVersion:95'), `${f} dictVersion 必须保持95`);
   }
 });
 

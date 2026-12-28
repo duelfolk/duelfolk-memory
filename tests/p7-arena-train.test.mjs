@@ -3,7 +3,7 @@
  * ------------------------------------------------------------
  * 覆盖：
  *  1) 静态契约：arena-train.css 非锁 2×2 强制网格 / ios-feel 白名单 / 无品牌令牌声明 / CSS 注释合法；
- *     train.html 引入顺序、#arenaHintSlot 在 #battleCard 外、动态比分/计时无 data-i18n、dictVersion=94；
+ *     train.html 引入顺序、#arenaHintSlot 在 #battleCard 外、动态比分/计时无 data-i18n、dictVersion=95；
  *     _headers CSP 未改且支持同源 wav、_redirects /j/ 规则不变、4 个 wav 资源真实存在；
  *     manifest 配色与 start_url 首页冷纸底协调（不盲改 background_color 为深色）。
  *  2) decideArenaGuard 纯函数矩阵：AI / 在线对局 vs 等待室 / 结算复盘 / 离开态。
@@ -65,8 +65,8 @@ test('T7 静态：arena CSS 契约、ios-feel 白名单与无品牌变量污染'
 
   assert.ok(read('src/train/result.ts').includes('dl.focus({ preventScroll: true })'), '分享卡下载按钮 focus 必须 preventScroll');
   assert.ok(read('src/train/net.ts').includes("j.error.msg !== 'login_required'"), '匿名 login_required 不得清空会话换 pid（防 not_your_duel）');
-  assert.ok(th.includes('dictVersion:94,'), 'dictVersion 保持 94');
-  assert.equal(read('public/i18n/VERSION').trim(), '94', 'i18n VERSION 保持 94');
+  assert.ok(th.includes('dictVersion:95,'), 'dictVersion 保持95');
+  assert.equal(read('public/i18n/VERSION').trim(), '95', 'i18n VERSION 保持95');
 });
 
 test('T7 静态：CSP / _redirects / wav 懒加载资源 / manifest 配色协调', () => {
@@ -114,7 +114,7 @@ test('T7 构建产物：arena CSS 与 wav 拷贝进 dist，5 语本地化 train 
     const html = read('dist/' + p);
     assert.ok(html.includes('/css/arena-train.css?v=t7-1'), `${p} 带 arena CSS link`);
     assert.ok(html.includes('id="arenaHintSlot"'), `${p} 带 #arenaHintSlot`);
-    assert.ok(html.includes('dictVersion:94,'), `${p} dictVersion=94`);
+    assert.ok(html.includes('dictVersion:95,'), `${p} dictVersion=95`);
   }
 });
 

@@ -1,7 +1,7 @@
 /**
  * G1-3 Recall Duel 延时回忆小实验 · 前端单测与 jsdom 端到端契约
  * 覆盖：
- *  1. 六语 challenge.rc_* 与 RC_FALLBACK 逐字一致，VERSION / dictVersion=94 锁死，红线文件不改
+ *  1. 六语 challenge.rc_* 与 RC_FALLBACK 逐字一致，VERSION / dictVersion=95 锁死，红线文件不改
  *  2. cardsOf 8–10 张边界与 XSS 转义；recallEnabled 代码/运行时双开关
  *  3. runRecallStudy 倒计时归零真遮盖（DOM 无正反面文本）与提前遮盖单次回调
  *  4. jsdom /r/ 完整流程：intro → 学习 10 卡（不发 start_duel）→ 遮盖 → 10 题作答（发 mode=recall start/finish）→ 战报分享文案
@@ -58,10 +58,10 @@ test('G1-3: 六语 challenge.rc_* 与 RC_FALLBACK 完全一致，i18n 版本 94 
     for (const key of Object.keys(RC_FALLBACK)) {
       assert.equal(dict.challenge['rc_' + key], RC_FALLBACK[key][lang], `${lang} rc_${key} 与兜底表一致`);
     }
-    assert.equal(dict.dictVersion === undefined || dict.dictVersion === 94, true);
+    assert.equal(dict.dictVersion === undefined || dict.dictVersion === 95, true);
   }
-  assert.equal(read('public/i18n/VERSION').trim(), '94');
-  assert.ok(read('public/play/index.html').includes('dictVersion:94'));
+  assert.equal(read('public/i18n/VERSION').trim(), '95');
+  assert.ok(read('public/play/index.html').includes('dictVersion:95'));
 
   const play = read('public/play/index.html');
   assert.ok(play.includes('id="playRecallCard"') && play.includes('data-experiment="recall"'), '实验卡挂在 /play/');

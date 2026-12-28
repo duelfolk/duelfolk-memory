@@ -153,7 +153,7 @@ test('E5-02 site red lines: ND zero relaxation of default CASES; MD train cache 
     const html = read('public/train.html');
     assert.ok(html.includes('arena-train.css?v=t7-1'));
     assert.ok(html.includes('@media (max-height: 520px) and (orientation: landscape)'));
-    assert.equal(read('public/i18n/VERSION').trim(), '94');
+    assert.equal(read('public/i18n/VERSION').trim(), '95');
     const css = read('public/css/arena-train.css');
     const count = (css.match(/!important/g) || []).length;
     assert.ok(count <= 270, `arena-train.css !important count ${count} must be <=270`);

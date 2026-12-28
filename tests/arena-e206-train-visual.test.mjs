@@ -1,7 +1,7 @@
 /**
  * E2-06：MD /train 视觉净化门禁
  *  1) 纯函数：六语 botThinkingLabel 无 🤖/💡、buildHintLabels 主副标签与 aria 结构；
- *  2) 静态契约：.av.ai 内联 SVG、botThinking 去 data-i18n、dictVersion=94 与 arena-train.css?v=t7-1 不动、
+ *  2) 静态契约：.av.ai 内联 SVG、botThinking 去 data-i18n、dictVersion=95 与 arena-train.css?v=t7-1 不动、
  *     提示槽仍预留 48px 高度且无 bottom 贴底规则；
  *  3) 真实压缩 bundle JSDOM E2E：可见头像/思考提示/提示按钮/选项无 🤖💡 且含 SVG；
  *     点击提示按钮发起扣费请求、排除 2 项、副标签剩余次数刷新；bot-pick 带 AI 角标与玩家选中分离。
@@ -39,9 +39,9 @@ test('E2-06 纯函数：六语思考文案无 emoji、提示主/副/aria 标签�
   assert.ok(l.aria.includes('提示') && l.aria.includes('20'));
 });
 
-test('E2-06 静态契约：SVG 头像/无 🤖、提示槽防 CLS 与 ?v=t7-1 / dictVersion=94 红线', () => {
+test('E2-06 静态契约：SVG 头像/无 🤖、提示槽防 CLS 与 ?v=t7-1 / dictVersion=95 红线', () => {
   const th = read('public/train.html');
-  assert.ok(th.includes('dictVersion:94,'), 'dictVersion 保持 94');
+  assert.ok(th.includes('dictVersion:95,'), 'dictVersion 保持95');
   assert.ok(th.includes('/css/arena-train.css?v=t7-1'), 'arena CSS query 保持 t7-1');
   const avMatch = th.match(/<span class="av ai"[^>]*>([\s\S]*?)<\/span>/);
   assert.ok(avMatch, '.av.ai 节点存在');

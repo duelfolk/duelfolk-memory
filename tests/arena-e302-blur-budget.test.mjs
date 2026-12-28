@@ -76,7 +76,7 @@ test('E3-02 静态契约：#battleCard 移除 backdrop blur 并提升底色到 0
   assert.ok(css.includes('calc(3 * 1.32em)'), 'E1-01 题干轨道保留');
   assert.ok(css.includes('height: 48px !important'), '提示槽 48px 保留');
   const th = read('public/train.html');
-  assert.ok(th.includes('dictVersion:94,'), 'dictVersion:94 不动');
+  assert.ok(th.includes('dictVersion:95,'), 'dictVersion:95 不动');
   assert.ok(th.includes('href="/css/arena-train.css?v=t7-1"'), 'CSS 链接参数 ?v=t7-1 不动');
 });
 

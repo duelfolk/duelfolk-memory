@@ -1510,7 +1510,7 @@
     "nav_duel": "Duell →",
     "today": "HEUTE",
     "h1": "Tägliche <em>Herausforderung</em>",
-    "sub": "Zehn Fragen. Ein Versuch. Alle auf der Welt bekommen heute dasselbe Set.",
+    "sub": "Zehn Fragen. Ein Versuch pro Tag. Fragen und Rangliste richten sich nach deiner gewählten Sprache.",
     "rank": "Rang",
     "players": "Spieler",
     "day": "Tag",
@@ -1564,7 +1564,9 @@
     "signup_title": "Serie &amp; Wertung sichern",
     "signup_desc": "Melde dich an, um Serie und Wertung geräteübergreifend zu behalten.",
     "signup_btn": "Anmelden",
-    "foot_archive": "frühere Antworten"
+    "foot_archive": "frühere Antworten",
+    "wall_clock_mismatch": "Die Zeitprüfung ist noch nicht bestanden. Deine Antworten sind auf diesem Gerät gespeichert — warte ein paar Sekunden und tippe auf Übermittlung erneut versuchen.",
+    "invalid_ms": "Die Zeitmessdaten sind ungültig. Lade die Seite neu und versuche es erneut."
   },
   "lobby_ui": {
     "kicker": "Herausforderung",

@@ -1510,7 +1510,7 @@
     "nav_duel": "Duel →",
     "today": "TODAY",
     "h1": "Daily <em>Challenge</em>",
-    "sub": "Ten questions. One attempt. Everyone in the world gets the same set today.",
+    "sub": "Ten questions. One attempt a day. Questions and rankings match your chosen language.",
     "rank": "Rank",
     "players": "Players",
     "day": "day",
@@ -1564,7 +1564,9 @@
     "signup_title": "Save your streak &amp; rating",
     "signup_desc": "Sign in to keep your streak and rating across devices.",
     "signup_btn": "Sign in",
-    "foot_archive": "past answers"
+    "foot_archive": "past answers",
+    "wall_clock_mismatch": "Time check didn't pass yet. Your answers are saved on this device — wait a few seconds and tap Retry submit.",
+    "invalid_ms": "Timing data looks off. Please refresh the page and try again."
   },
   "lobby_ui": {
     "kicker": "Challenge",

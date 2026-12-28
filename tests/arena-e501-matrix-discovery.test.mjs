@@ -71,8 +71,8 @@ test('E5-01: all six-language copy keys exist in dict JSON without bumping dictV
     }
   }
   const html = read('index.html');
-  assert.ok(html.includes('dictVersion:94'), 'dictVersion 94 unchanged');
-  assert.equal(fs.readFileSync(path.join(ROOT, 'public/i18n/VERSION'), 'utf8').trim(), '94', 'VERSION=94 unchanged');
+  assert.ok(html.includes('dictVersion:95'), 'dictVersion 95 unchanged');
+  assert.equal(fs.readFileSync(path.join(ROOT, 'public/i18n/VERSION'), 'utf8').trim(), '95', 'VERSION=95 unchanged');
   assert.ok(html.includes('<meta name="theme-color" content="#F4F5F9">'), 'theme-color unchanged');
   assert.ok(read('public/train.html').includes('arena-train.css?v=t7-1'), 'arena-train.css?v=t7-1 unchanged');
 });

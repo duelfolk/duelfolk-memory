@@ -4,7 +4,7 @@
  * 覆盖：
  *  1. 首页第二主 CTA（异步挑战直达）与 QW-2 / P1-13 既有契约兼容（ar-btn-gold=1、ar-friend-link 原位）
  *  2. /play/ 大厅主推异步战书卡 + 房码实时约战明确区分，不再埋底部虚线小按钮
- *  3. 六语 challenge.* 新键齐集、home_v3.cta_challenge / play.room_* 齐全，dictVersion 保持 94
+ *  3. 六语 challenge.* 新键齐集、home_v3.cta_challenge / play.room_* 齐全，dictVersion 保持95
  *  4. jsdom 实跑 /r/ 报告页：首屏零建会话 → 点「用这 10 题回敬 TA」→ 带鉴权调 /revenge →
  *     展示新链接 + 一键复制链接 + 一键复制回敬文案；点击首页挑战按钮直接发起战书
  */
@@ -48,7 +48,7 @@ test('首页：新增第二主 CTA 直达异步挑战，且不破坏 QW-2 与 P1
   assert.ok(home.includes('/js/challenge-lazy.mjs?v=1'), '首页未挂载 challenge-lazy 懒加载器');
   assert.ok(home.includes('analytics.js?v=ph0-2'), 'analytics.js 版本串应统一为 ph0-2');
   assert.ok(/<script src="\/i18n\/i18n\.js\?v=84" defer><\/script>/.test(home), 'i18n.js 应 defer 非阻塞加载');
-  assert.ok(home.includes('dictVersion:94'), '首页 dictVersion 应为 94');
+  assert.ok(home.includes('dictVersion:95'), '首页 dictVersion 应为 95');
   // QW-2 / P1-13 回归锁
   const hero = home.slice(home.indexOf('ar-hero-grid'), home.indexOf('ar-stats'));
   assert.equal((hero.match(/class="btn ar-btn-gold"/g) || []).length, 1, 'hero 内 ar-btn-gold 仍应恰好 1 个');
@@ -65,11 +65,11 @@ test('/play/：异步战书卡在主卡片区主推，房码约战明确标为�
   assert.ok(play.includes('id="playFriend"') && play.includes('play.room_t') && play.includes('play.live_tag'), '房码实时卡未明确标注');
   assert.ok(play.includes('data-i18n="challenge.create"'), 'w3-4 契约 challenge.create 文本仍在');
   assert.ok(!play.includes('class="ch-cta"'), '底部虚线小按钮应已被主卡片取代');
-  assert.ok(play.includes('/js/challenge-report.mjs?v=1') && play.includes('dictVersion:94'), '版本号契约保持');
+  assert.ok(play.includes('/js/challenge-report.mjs?v=1') && play.includes('dictVersion:95'), '版本号契约保持');
 });
 
-test('六语 i18n：新键集完全一致，EN 兜底键在字典中均有定义，VERSION=94', () => {
-  assert.equal(read('public/i18n/VERSION').trim(), '94');
+test('六语 i18n：新键集完全一致，EN 兜底键在字典中均有定义，VERSION=95', () => {
+  assert.equal(read('public/i18n/VERSION').trim(), '95');
   const en = JSON.parse(read('public/i18n/en.json'));
   for (const k of NEW_CHALLENGE_KEYS) assert.ok(en.challenge[k] && typeof en.challenge[k] === 'string', `en 缺 challenge.${k}`);
   for (const k of ['share_invite', 'share_invite_reply']) assert.ok(en.challenge[k].includes('{score}'), `${k} 应含 {score} 占位`);

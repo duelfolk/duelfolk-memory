@@ -46,7 +46,7 @@ test('P1-1 静态产物：引擎 hash chunk + immutable 缓存 + 薄壳内联引
   }
   assert.ok(inlineScripts.length <= 4 && totalInlineBytes < 6000,
     `内联脚本仅剩首屏配置/防闪烁引导，实得 ${inlineScripts.length} 段共 ${totalInlineBytes} B`);
-  assert.ok(BUNDLE.html.includes('dictVersion:94,'), 'dictVersion 保持 94');
+  assert.ok(BUNDLE.html.includes('dictVersion:95,'), 'dictVersion 保持95');
   assert.ok(BUNDLE.html.includes('/js/category-tiers.mjs?v=1') && BUNDLE.html.includes('/js/duel-result.mjs?v=1'), '共享外链脚本保留');
 
   // 中文本地化 train 页引用同一个带 hash 引擎
