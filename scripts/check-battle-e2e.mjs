@@ -332,20 +332,20 @@ async function runEmptyEntry(origin) {
 }
 
 async function runRedirects(origin, isRemote) {
-  // /j/* 必须保持 302 到 /train?room=:splat，绝不 301，也不 301 裸 /battle
+  // MEM-REBOOT Wave 3（决策 B 甲）：memoryduel.com 站内零 301 / 零 302。
+  // 旧 /j/* → /train?room=:splat 302 已随本文件清空撤除；唯一允许的 apex→www 301
+  // 由 CF zone 规则承担，不在 public/_redirects。这里断言该文件只剩注释/空行。
   const redirectsSrc = fs.readFileSync(path.join(ROOT, 'public/_redirects'), 'utf8');
-  const jLineOk = redirectsSrc.split(/\r?\n/).some((l) => /^\s*\/j\/\*\s+\/train\?room=:splat\s+302\s*$/.test(l));
+  const activeLines = redirectsSrc.split(/\r?\n/).map((l) => l.trim()).filter((l) => l && !l.startsWith('#'));
   if (!isRemote) {
-    report('redirects:/j/* rule is 302 and _redirects has no bare-battle 301', jLineOk && !/^\s*\/battle\s+\S+\s+301/m.test(redirectsSrc), { jLineOk });
+    report('redirects:_redirects has zero active rules (zero-301/302 policy)', activeLines.length === 0, { activeLines });
     return;
   }
   try {
     const res = await fetch(`${origin}/j/ABC123`, { redirect: 'manual' });
-    const loc = res.headers.get('location') || '';
-    const ok = res.status === 302 && loc.includes('/train') && loc.includes('ABC123');
-    report('redirects:live /j/ABC123 returns 302 → /train?room=', ok, { status: res.status, location: loc });
+    report('redirects:live /j/ABC123 no longer 302', res.status !== 302, { status: res.status, location: res.headers.get('location') || '' });
   } catch (e) {
-    report('redirects:live /j/ABC123 returns 302 → /train?room=', false, e.message);
+    report('redirects:live /j/ABC123 no longer 302', false, e.message);
   }
 }
 
