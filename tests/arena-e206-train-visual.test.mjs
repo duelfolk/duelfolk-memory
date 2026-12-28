@@ -96,7 +96,7 @@ test('E2-06 E2E bundle：SVG 净化、bot-pick AI 角标、提示扣金币回归
           hintCalls.push(body);
           data = { ok: true, data: { exclude: [1, 3], hintsUsed: 1 } };
         } else if (u.includes('/api/md/duel/reveal')) {
-          data = { ok: true, data: { round: body.round, yourOption: body.option, correctOption: 0, correct: body.option === 0, yourGained: 15, mult: 1, streakMult: 1, streak: 1, explain: 'ex' } };
+          data = { ok: true, data: { round: body.round, yourOption: body.option, correctOption: 0, correct: body.option === 0, yourGained: 15, mult: 1, streakMult: 1, streak: 1, botOption: 2, botGained: 8, explain: 'ex' } };
         } else if (u.includes('/api/md/duel/result')) {
           data = { ok: true, data: { youScore: 10, botScore: 8, outcome: 'win', rating: 1000, ratingDelta: 5, coinsEarned: 10, perQuestion: [] } };
         } else {
@@ -130,11 +130,9 @@ test('E2-06 E2E bundle：SVG 净化、bot-pick AI 角标、提示扣金币回归
     assert.ok((hintBtn.getAttribute('aria-label') || '').includes('20'), 'aria-label 含扣费说明');
     assert.ok(!slot.closest('#battleCard'), '提示槽仍在卡片外');
 
-    // bot-pick 出现且带非颜色 AI 角标（<b> 标签避开 span:last-child 规则）
-    assert.ok(await until(() => doc.querySelector('.battle-opt.bot-pick'), 3000), 'bot-pick 锁定态出现');
-    const botOpt = doc.querySelector('.battle-opt.bot-pick');
-    const tag = botOpt.querySelector('.bot-pick-tag');
-    assert.ok(tag && tag.tagName === 'B' && tag.textContent === 'AI', 'bot-pick 有 AI 角标');
+    // E7-08：玩家作答揭晓前绝不出现 bot-pick 徽章、bot 比分不提前加
+    assert.equal(doc.querySelector('.battle-opt.bot-pick'), null, '作答前无 bot-pick 泄题徽章');
+    assert.equal($('battleBotScore').textContent, '0', '作答前 botScore 保持 0');
 
     // 点击提示：扣费请求发出、排除 2 项、剩余次数刷新
     hintBtn.click();
@@ -152,6 +150,14 @@ test('E2-06 E2E bundle：SVG 净化、bot-pick AI 角标、提示扣金币回归
     assert.equal(slot.hidden, true, '作答后提示槽收起');
     assert.equal(doc.querySelector('.battle-hint'), null, '作答后无残留提示按钮');
     assert.ok(doc.querySelector('#battleOptions .battle-opt[data-idx="0"]').classList.contains('picked'), '玩家选项有 picked 态');
+
+    // 揭晓后 bot-pick 亮在服务端 botOption=2 且带 AI 角标，botScore 一次性加 botGained=8
+    assert.ok(await until(() => doc.querySelector('.battle-opt.bot-pick'), 3000), '揭晓后 bot-pick 出现');
+    const botOpt = doc.querySelector('.battle-opt.bot-pick');
+    assert.equal(botOpt.getAttribute('data-idx'), '2', 'bot-pick 指向服务端 botOption');
+    const tag = botOpt.querySelector('.bot-pick-tag');
+    assert.ok(tag && tag.tagName === 'B' && tag.textContent === 'AI', 'bot-pick 有 AI 角标');
+    assert.equal($('battleBotScore').textContent, '8', '揭晓后 botScore 累加 botGained');
 
     // 可见对局区域整体无 🤖 / 💡
     const stageText = $('battleCard').textContent + slot.textContent;

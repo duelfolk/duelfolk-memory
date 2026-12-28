@@ -30,14 +30,14 @@ export function streakStep(prev: number, correct: boolean): StreakStepResult {
   return { streak, mult: streakMult(streak) };
 }
 
-/** 纯函数版：轮数由调用方显式给。第 5 参 streakBefore 是本题作答前的连对数。 */
-export function scoreAt(correct: boolean, ms: number, round: number, total: number, streakBefore?: number): number {
+/** 纯函数版：轮数由调用方显式给。第 5 参 streak 是「含本题在内的当前连对数」（即 streakStep(before, correct).streak），与揭晓展示的 step.mult 同口径。 */
+export function scoreAt(correct: boolean, ms: number, round: number, total: number, streak?: number): number {
   if (!correct) return 0;
   const n = Number(total) || TOTAL_ROUNDS;
   const speed = Math.max(0, Math.min(1, 1 - ms / PER_QUESTION_MS));
   const base = Math.round(SCORE_MAX * (SCORE_FLOOR + (1 - SCORE_FLOOR) * speed));
   const roundM = n > 1 && round === n - 1 ? FINAL_MULT : 1;
-  return Math.round(base * roundM * streakMult(streakBefore || 0));
+  return Math.round(base * roundM * streakMult(streak || 0));
 }
 
 export function isFinalRound(round: number, total: number): boolean {
@@ -87,7 +87,7 @@ export function computePracticeResult(
     const step = streakStep(before, correct);
     youStreak = step.streak;
     const roundM = isFinalRound(i, questions.length) ? FINAL_MULT : 1;
-    const gained = scoreAt(correct, a.ms, i, questions.length, before);
+    const gained = scoreAt(correct, a.ms, i, questions.length, step.streak);
     const p = botPlan[i] || { gained: 0, option: -1, thinkMs: 0 };
     you += gained; bot += Number(p.gained) || 0;
     per.push({

@@ -160,9 +160,35 @@ function startBattle(cfg: StartBattleCfg): void {
       youNameEl.textContent = T('train.you_label', 'You');
     }, { once: true });
   }
+  renderPracticeNotice();
   updateScores();
   if (arenaEnabled) playSfx('start');
   nextQuestion();
+}
+
+function renderPracticeNotice(): void {
+  const card = document.getElementById('battleCard');
+  if (!card) return;
+  let el = document.getElementById('battlePracticeNote') as HTMLElement | null;
+  if (!B.practiceMode) {
+    if (el && el.parentNode) el.parentNode.removeChild(el);
+    return;
+  }
+  if (!el) {
+    el = document.createElement('div');
+    el.id = 'battlePracticeNote';
+    el.className = 'battle-practice-note';
+    el.setAttribute('role', 'note');
+    el.style.cssText = 'text-align:center;margin:6px auto 2px;max-width:100%;display:flex;justify-content:center;';
+    const chip = document.createElement('span');
+    chip.className = 'res-chip';
+    el.appendChild(chip);
+    const scores = card.querySelector('.battle-scores');
+    if (scores && scores.nextSibling) card.insertBefore(el, scores.nextSibling);
+    else card.insertBefore(el, card.firstChild);
+  }
+  const chip = el.querySelector('.res-chip') || el;
+  chip.textContent = T('duel.practice_note', 'Practice mode · no rank or coins');
 }
 
 function updateScores(): void {
@@ -348,9 +374,8 @@ function scheduleBotAnswer(): void {
   botThinkTimer = setTimeout(() => {
     botThinkTimer = null;
     setBotThinkingVisible(false);
-    B = battleReducer(B, { type: 'BOT_ANSWER', gained: Number(plan.gained) || 0 });
-    const btns = document.querySelectorAll('.battle-opt');
-    markBotPick(btns[plan.option]);
+    /* E7-08：到点只锁定 botAnswered 流程位；选项徽章与 bot 得分统一留到 paintReveal 揭晓，杜绝作答前泄题 */
+    B = battleReducer(B, { type: 'BOT_ANSWER', gained: 0 });
     updateScores();
     maybeAdvance();
   }, plan.thinkMs);
@@ -394,11 +419,19 @@ function revealLocal(round: number, option: number, ms: number): void {
   const before = localStreakBefore(B.questions, B.answers, round);
   const step = streakStep(before, correct);
   const roundM = isFinalRound(round, B.questions.length) ? FINAL_MULT : 1;
-  const gained = scoreAt(correct, ms, round, B.questions.length, before);
+  const gained = scoreAt(correct, ms, round, B.questions.length, step.streak);
+  const plan = B.botPlan[round] || ({ thinkMs: PER_QUESTION_MS, option: -1, gained: 0 } as BotStep);
+  const botOption = Number.isInteger(Number(plan.option)) ? Number(plan.option) : -1;
+  const botCorrect = botOption >= 0 && botOption === q.ans;
+  /* botPlan 生成时已按 bot 自身连击与 thinkMs 算出 gained（与 computePracticeResult 同源）；缺失时按 scoreAt 补齐 */
+  const botGained = plan.gained != null && Number.isFinite(Number(plan.gained))
+    ? Number(plan.gained)
+    : scoreAt(botCorrect, Number(plan.thinkMs) || 0, round, B.questions.length, Number(plan.streak) || 0);
   paintReveal({
     round, yourOption: option, correctOption: q.ans, correct,
     yourGained: gained, mult: roundM,
     streak: step.streak, streakMult: step.mult, totalMult: roundM * step.mult,
+    botOption, botCorrect, botGained,
     explain: q.explain || q.ex || null,
   });
 }
@@ -406,6 +439,8 @@ function revealLocal(round: number, option: number, ms: number): void {
 
 function paintReveal(r: any): void {
   /* P1-9：这里是对错唯一落点 —— 服务端揭晓与本地练习降级都汇到 paintReveal */
+  if (!r || typeof r.round !== 'number') return;
+  if (Object.prototype.hasOwnProperty.call(B.revealCache, r.round)) return; // E7-08：同轮重复揭晓不重复渲染/计分
   markTier(r && r.round, r && r.correct);
   B = battleReducer(B, { type: 'APPLY_REVEAL', reveal: r });
   if (arenaEnabled) {
@@ -418,6 +453,12 @@ function paintReveal(r: any): void {
   const yi = Number(r.yourOption);
   if (btns[ci] && ci >= 0) btns[ci].classList.add('correct');
   if (yi >= 0 && !r.correct && btns[yi]) btns[yi].classList.add('wrong');
+  /* E7-08：只在揭晓时刻亮 AI 选项徽章；优先服务端 r.botOption，缺省回退本地 botPlan，-1 不选 */
+  const botOptRaw = (r.botOption !== undefined && r.botOption !== null)
+    ? Number(r.botOption)
+    : Number(B.botPlan[r.round] && B.botPlan[r.round].option);
+  const botIdx = Number.isInteger(botOptRaw) ? botOptRaw : -1;
+  if (botIdx >= 0) markBotPick(btns[botIdx]);
 
   updateScores();
 
@@ -726,7 +767,7 @@ export function startPracticeBattle(category: string, presetLang?: string): void
       const before = botStreak;
       const step = streakStep(before, correct);
       botStreak = step.streak;
-      const gained = scoreAt(correct, thinkMs, qi, pool.length, before);
+      const gained = scoreAt(correct, thinkMs, qi, pool.length, step.streak);
       return { thinkMs, option, correct, streak: step.streak, gained };
     });
     startBattle({ questions: pool, bot, practice: true });
@@ -778,6 +819,7 @@ if (typeof window !== 'undefined') {
   window.addEventListener('i18n:ready', () => {
     try {
       const fl = getLang();
+      renderPracticeNotice();
       const Q = (window as any).MemoryDuelQuiz;
       if (Q && Q.setLang) Q.setLang(fl);
       if (B.phase !== 'question' || !B.questions.length || B.idx >= B.questions.length) return;
