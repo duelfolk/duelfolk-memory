@@ -29,6 +29,12 @@ async function main() {
   const result = document.getElementById('mem-result');
   const links = document.getElementById('game-links');
 
+  if (document.getElementById('arena-play') && LAUNCH_GAMES.includes(game)) {
+    const { initArenaPlay } = await import('../arena-md/play.js');
+    initArenaPlay(game);
+    return;
+  }
+
   if (links) {
     links.replaceChildren();
     for (const slug of LAUNCH_GAMES) {

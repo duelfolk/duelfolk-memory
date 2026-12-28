@@ -70,6 +70,15 @@ export default defineConfig({
         memWordRecall: resolve(here, 'games/word-recall/index.html'),
         // MEM-REBOOT Wave 3：train 引擎已随旧知识对战页退役，不再注册 trainEngine 入口
         // （原 scripts/prepare-train-engine.mjs 注入步骤同步移出 build 链）
+        // BoardDuel 同构壳层：6 款游戏专属 Lobby + 排行榜 / 个人数据页
+        lobbySequenceMemory: resolve(here, 'games/sequence-memory/lobby/index.html'),
+        lobbyNumberRecall: resolve(here, 'games/number-recall/lobby/index.html'),
+        lobbyChimpTest: resolve(here, 'games/chimp-test/lobby/index.html'),
+        lobbyEmojiGhost: resolve(here, 'games/emoji-ghost/lobby/index.html'),
+        lobbyColorRecall: resolve(here, 'games/color-recall/lobby/index.html'),
+        lobbyWordRecall: resolve(here, 'games/word-recall/lobby/index.html'),
+        rank: resolve(here, 'rank/index.html'),
+        stats: resolve(here, 'stats/index.html'),
       },
     },
   },

@@ -129,7 +129,7 @@ async function showStimulus(stage, stimulus, signal) {
 
 /** 单个 round 的完整交互：展示 → recall-start 锚点 → 作答 → 返回 {answer, ms}
  *  取消（signal.cancelled / signal.onCancel）时 resolve(null) —— 绝不悬空 Promise。 */
-export function renderRound(stage, stimulus, { timing, anchor, signal = { cancelled: false } }) {
+export function renderRound(stage, stimulus, { timing, anchor, signal = { cancelled: false }, setMode = false } = {}) {
   return new Promise((resolve, reject) => {
     let settled = false;
     let off = null;
@@ -207,9 +207,12 @@ export function renderRound(stage, stimulus, { timing, anchor, signal = { cancel
           const grid = el('div', `mem-grid mem-grid-${n} is-interactive`);
           const picked = [];
           let locked = false;
-          const badge = el('p', 'mem-progress', game === 'chimp-test'
-            ? `Tap 1 next · 0 / ${total}`
-            : `Tap tile 1 next · 0 / ${total}`);
+          const nextLabel = (count) => game === 'chimp-test'
+            ? (setMode
+              ? `Pick number squares · ${count} / ${total}`
+              : (count < total ? `Tap ${count + 1} next · ${count} / ${total}` : `Submitted · ${count} / ${total}`))
+            : `Tap tile ${count + 1} next · ${count} / ${total}`;
+          const badge = el('p', 'mem-progress', nextLabel(0));
           const cells = [];
           for (let i = 0; i < n * n; i++) {
             const c = el('button', 'mem-cell is-pickable');
@@ -225,9 +228,7 @@ export function renderRound(stage, stimulus, { timing, anchor, signal = { cancel
             picked.push(idx);
             c.classList.add('is-picked');
             c.textContent = String(picked.length);
-            badge.textContent = game === 'chimp-test'
-              ? (picked.length < total ? `Tap ${picked.length + 1} next · ${picked.length} / ${total}` : `Submitted · ${total} / ${total}`)
-              : `Tap tile ${picked.length + 1} next · ${picked.length} / ${total}`;
+            badge.textContent = nextLabel(picked.length);
             if (picked.length >= total) {
               locked = true;
               finish(picked);
