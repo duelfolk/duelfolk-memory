@@ -54,6 +54,7 @@ export class MemRunController {
     this.runId = null;
     this.mode = 'endless';
     this.running = false;
+    this.errored = false;
   }
 
   setStatus(text, kind = '') {
@@ -66,7 +67,9 @@ export class MemRunController {
   async start({ game = 'number-recall', mode = 'endless', challengeCode = '', lang = 'all' } = {}) {
     if (this.running) return;
     this.running = true;
+    this.errored = false;
     this.signal = makeSignal();
+    let started = false;
     try {
       let run;
       // 401 时 ensureSession 已清理本地凭证，允许重建后重试一次
@@ -81,6 +84,7 @@ export class MemRunController {
           throw err;
         }
       }
+      started = true;
       this.runId = run.runId;
       this.mode = run.mode || mode;
       this.onState({ state: 'running', run });
@@ -118,13 +122,20 @@ export class MemRunController {
       }
     } catch (err) {
       if (!this.signal.cancelled) {
-        const msg = err instanceof MemApiError
-          ? (err.code === 'DAILY_ALREADY_PLAYED'
-            ? 'You already completed today’s Daily Mix. First finish counts — come back tomorrow!'
-            : (err.code === 'RATE_LIMITED' ? 'Too many requests — wait a minute and retry.' : `Could not start run (${err.code}).`))
-          : 'Network error — please retry.';
+        /* D5：区分「开局失败」与「局中失败」，文案可读；错误态要保留到 UI 层显示 */
+        this.errored = true;
+        let msg;
+        if (err instanceof MemApiError) {
+          if (err.code === 'DAILY_ALREADY_PLAYED') msg = 'You already completed today’s Daily Mix. First finish counts — come back tomorrow!';
+          else if (err.code === 'RATE_LIMITED') msg = 'Too many requests — wait a minute and retry.';
+          else if (err.code === 'NETWORK') msg = 'Network error — check your connection and retry.';
+          else if (started) msg = `Run interrupted (${err.code}). Please start again.`;
+          else msg = `Could not start run (${err.code}). Please retry.`;
+        } else {
+          msg = 'Network error — please retry.';
+        }
         this.setStatus(msg, 'bad');
-        this.onState({ state: 'error', error: err });
+        this.onState({ state: 'error', error: err, message: msg });
       }
     } finally {
       this.running = false;
@@ -136,7 +147,8 @@ export class MemRunController {
     if (!this.running) return;
     this.signal.cancel();
     this.stage.replaceChildren();
-    this.setStatus('Run stopped.');
+    // 已是错误结束时保留错误提示，不被「Run stopped.」覆盖
+    if (!this.errored) this.setStatus('Run stopped.');
     const runId = this.runId;
     if (runId) mem.abort(runId).catch(() => {});
     this.onState({ state: 'stopped' });
