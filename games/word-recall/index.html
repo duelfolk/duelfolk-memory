@@ -4,24 +4,212 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#F4F5F9">
-<title>Word Recall (Phase 2) — MemoryDuel</title>
-<meta name="description" content="Word Recall is scheduled for Phase 2. Play the four launch memory games today — no redirect, no account needed.">
+<script>(function(){try{var t=localStorage.getItem('md-theme2');if(t==='dark'||(t!=='light'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.setAttribute('data-theme','dark');var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content','#12131F');}}catch(e){}})();</script>
+<script>window.__I18N_CONFIG__={supported:["en","zh","ja","es","fr","de"],dictVersion:96,defaultLang:"en"};</script>
+<script src="/i18n/i18n.js?v=96" defer></script>
+<script src="/i18n/lang-switcher.js?v=96" defer></script>
+<title>Word Recall — Play · MemoryDuel</title>
+<meta name="description" content="A list of words flashes on screen. Recall them in order from a shuffled pool with decoys — chunk meaning, not just first letters.">
 <link rel="canonical" href="https://www.memoryduel.com/games/word-recall/">
 <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
-<script type="module" src="/src/mem/game.js"></script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MemoryDuel">
+<meta property="og:title" content="Word Recall — Play · MemoryDuel">
+<meta property="og:description" content="A list of words flashes on screen. Recall them in order from a shuffled pool with decoys — chunk meaning, not just first letters.">
+<meta property="og:url" content="https://www.memoryduel.com/games/word-recall/">
+<meta property="og:image" content="https://www.memoryduel.com/og-default.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Word Recall — Play · MemoryDuel">
+<meta name="twitter:description" content="A list of words flashes on screen. Recall them in order from a shuffled pool with decoys — chunk meaning, not just first letters.">
+<meta name="twitter:image" content="https://www.memoryduel.com/og-default.jpg">
+<link rel="manifest" href="/manifest.en.webmanifest">
 <link rel="stylesheet" href="/shared/tokens.css?v=v3">
 <link rel="stylesheet" href="/shared/ui-kit.css?v=v1">
+<link rel="stylesheet" href="/src/styles/arena-md-shell.css">
+<link rel="stylesheet" href="/src/styles/arena-md-play.css">
+
+<script type="module" src="/src/mem/game.js"></script>
 </head>
-<body class="mem-body">
-<div class="mem-wrap">
-  <header class="mem-top"><a class="mem-brand" href="/">MemoryDuel</a><nav class="mem-nav"><a href="/">Home</a></nav></header>
-  <section class="mem-hero"><h1>Word Recall</h1><p>Phase 2 · Seen / New word recognition. The engine is ready on the server; the frontend player ships in Phase 2.</p></section>
-  <div id="game-links"></div>
-  <section class="mem-panel"><p class="mem-sub">Meanwhile, all four launch games are live and free to play.</p></section>
-  <section id="mem-stage" class="mem-stage" aria-live="polite"><p class="mem-muted">Pick one of the launch games above.</p></section>
-  <p id="mem-status" class="mem-status" role="status"></p>
-  <p id="mem-result" class="mem-result"></p>
-  <footer class="mem-footer"><span>MemoryDuel · pure memory games</span><span><a href="https://www.recallduel.com" rel="noopener noreferrer">RecallDuel (knowledge duels)</a></span></footer>
+<body class="home-v2" data-shell="arcade">
+<div class="topbar">
+  <button class="burger" id="burger" type="button" aria-label="Open navigation" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <a class="logo" href="/">Memory<b>Duel</b></a>
+  <a class="btn-login" href="/games/word-recall/lobby/"><span data-i18n="md2.play_now">Play now</span></a>
+  <div id="lang-switcher" class="topbar-lsw"></div>
 </div>
+<div class="overlay" id="overlay"></div>
+
+<aside class="sidebar" id="sidebar" aria-label="Site navigation">
+  <div class="sb-top">
+    <a class="logo" href="/">Memory<b>Duel</b></a>
+    <button class="sb-collapse" id="collapse" type="button" title="Collapse navigation" aria-label="Collapse navigation">&laquo;</button>
+  </div>
+  <div class="sb-login">
+    <a class="btn-login" href="/games/word-recall/lobby/"><span data-i18n="md2.play_now">Play now</span></a>
+    <button class="sb-theme" type="button" title="Toggle theme" aria-label="Toggle theme" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13A8 8 0 1 1 11 4a6.5 6.5 0 0 0 9 9z"/></svg></button>
+    <div data-lang-switcher></div>
+  </div>
+  <div class="sb-me" id="sb-me"><span data-i18n="md2.sb_ready">Ready to duel</span></div>
+  <nav class="sb-nav" aria-label="Primary">
+    <a class="nav-item" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg><label data-i18n="md2.nav_home">Home</label></a>
+    <a class="nav-item" href="/rank/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8m-4-4v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 5M17 6h3a3 3 0 0 1-3 5"/></svg><label data-i18n="md2.nav_leaderboard">Leaderboard</label></a>
+    <a class="nav-item" href="/games/sequence-memory/?mode=daily"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 5.5 13H12l-1 9 8.5-12H13z"/></svg><label data-i18n="md2.nav_daily">Daily Mix</label></a>
+    <a class="nav-item" href="/stats/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10m5 10V4m5 16v-7m5 7V8"/></svg><label data-i18n="md2.nav_stats">Stats</label></a>
+    <div class="nav-group" data-i18n="md2.group_play">Play</div>
+    <a class="nav-item" href="/games/sequence-memory/lobby/" data-stage="live"><img class="mini" src="/games/sequence-memory/cover.svg" alt="" width="22" height="22" aria-hidden="true"><label data-i18n="md2.game_sequence_name">Sequence Memory</label></a>
+    <a class="nav-item" href="/games/number-recall/lobby/" data-stage="live"><img class="mini" src="/games/number-recall/cover.svg" alt="" width="22" height="22" aria-hidden="true"><label data-i18n="md2.game_number_name">Number Recall</label></a>
+    <a class="nav-item" href="/games/chimp-test/lobby/" data-stage="live"><img class="mini" src="/games/chimp-test/cover.svg" alt="" width="22" height="22" aria-hidden="true"><label data-i18n="md2.game_chimp_name">Chimp Test</label></a>
+    <a class="nav-item" href="/games/emoji-ghost/lobby/" data-stage="live"><img class="mini" src="/games/emoji-ghost/cover.svg" alt="" width="22" height="22" aria-hidden="true"><label data-i18n="md2.game_emoji_name">Emoji Recall</label></a>
+    <a class="nav-item" href="/games/color-recall/lobby/" data-stage="live"><img class="mini" src="/games/color-recall/cover.svg" alt="" width="22" height="22" aria-hidden="true"><label data-i18n="md2.game_color_name">Color Recall</label></a>
+    <a class="nav-item active" href="/games/word-recall/lobby/" data-stage="live"><img class="mini" src="/games/word-recall/cover.svg" alt="" width="22" height="22" aria-hidden="true"><label data-i18n="md2.game_word_name">Word Recall</label></a>
+    <a class="nav-item" href="/games/card-match/lobby/" data-stage="live"><img class="mini" src="/games/card-match/cover.svg" alt="" width="22" height="22" aria-hidden="true"><label data-i18n="md2.game_card_name">Card Match</label></a>
+
+    <div class="nav-group" data-i18n="md2.explore_more">Explore More</div>
+    <a class="nav-item" href="https://www.boardduel.com/?utm_source=memoryduel.com&utm_medium=cross_site&utm_campaign=arena_discovery" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><circle cx="9" cy="9" r="1"/><circle cx="15" cy="15" r="1"/></svg><label>BoardDuel</label></a>
+    <a class="nav-item" href="https://www.numeriduel.com/?utm_source=memoryduel.com&utm_medium=cross_site&utm_campaign=arena_discovery" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9h16M9 9v11"/></svg><label>NumeriDuel</label></a>
+    <a class="nav-item" href="https://www.recallduel.com/?utm_source=memoryduel.com&utm_medium=cross_site&utm_campaign=arena_discovery" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 4z"/></svg><label>RecallDuel</label></a>
+
+    <div class="nav-group" data-i18n="md2.group_help">Help</div>
+    <a class="nav-item" href="/how-to-play/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 1 2-2h13"/></svg><label data-i18n="md2.how_to_play">How to play</label></a>
+    <a class="nav-item" href="/about/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5m0-8h.01"/></svg><label data-i18n="md2.nav_about">About</label></a>
+  </nav>
+  <div class="nav-foot">
+    <span class="lang-pill"><b id="sb-lang-code">EN</b></span>
+    <span class="sb-copy">&copy; 2026</span>
+  </div>
+</aside>
+<main class="main" id="arena-play">
+  <div class="wrap">
+    <div class="play-top">
+      <div class="play-game-id">
+        <img src="/games/word-recall/cover.svg" alt="Word Recall" width="48" height="48">
+        <div>
+          <h1 id="play-game-title">Word Recall</h1>
+          <p id="play-mode-label" data-i18n="md2.mode_solo_t">Solo / Engine</p>
+        </div>
+      </div>
+      <a class="play-back" href="/games/word-recall/lobby/" data-i18n="md2.back_to_lobby">Back to lobby</a>
+    </div>
+
+    <div class="play-shell">
+      <div class="play-main-card">
+        <div class="scorebar">
+          <div class="pcard me" id="pcard-me">
+            <span class="pcard-av">Y</span>
+            <div class="pcard-meta"><span class="pcard-name">You</span><span class="pcard-sub">Ready</span></div>
+            <span class="pcard-score">0</span>
+          </div>
+          <div class="score-mid"><b id="score-round">Ready</b><span id="score-round-sub"></span></div>
+          <div class="pcard" id="pcard-opp">
+            <span class="pcard-av">?</span>
+            <div class="pcard-meta"><span class="pcard-name">Opponent</span><span class="pcard-sub"></span></div>
+            <span class="pcard-score">0</span>
+          </div>
+        </div>
+
+        <div class="play-status" id="play-status" aria-live="polite"></div>
+        <div id="mem-stage"></div>
+
+        <div id="play-setup" class="play-empty">
+          <img src="/games/word-recall/cover.svg" alt="" width="96" height="96">
+          <h2 id="setup-title" data-i18n="md2.mode_solo_t">Solo / Engine</h2>
+          <p id="setup-desc" data-i18n="md2.side_tip_solo">Endless ramp with server-side scoring. Beat your personal best and check your percentile.</p>
+          <div id="master-tiers" class="rank-tabs" style="justify-content:center;margin:0 0 16px" hidden>
+            <button type="button" class="rank-tab" data-tier="easy" data-i18n="md2.tier_easy">Easy</button>
+            <button type="button" class="rank-tab active" data-tier="normal" data-i18n="md2.tier_normal">Normal</button>
+            <button type="button" class="rank-tab" data-tier="hard" data-i18n="md2.tier_hard">Hard</button>
+          </div>
+          <div class="play-actions">
+            <button type="button" id="btn-start" class="btn btn-violet"><span id="btn-start-label" data-i18n="md2.start_solo">Start solo run</span></button>
+          </div>
+        </div>
+
+        <div id="play-room" class="play-empty" hidden>
+          <h2 data-i18n="md2.room_waiting">Waiting for opponent — share this code or QR</h2>
+          <div class="room-box">
+            <div class="room-code" id="room-code-val">------</div>
+            <div class="qr-wrap"><img id="room-qr-img" alt="Room QR code" width="168" height="168" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='168' height='168'%3E%3Crect width='168' height='168' fill='%23ffffff'/%3E%3C/svg%3E"></div>
+            <p class="pnote" style="color:var(--mute);font-size:.84rem" data-i18n="md2.invite_hint">Or open this link to join directly:</p>
+            <div class="room-link-row">
+              <input id="room-link-input" type="text" readonly value="">
+              <button type="button" id="btn-copy-invite" class="btn btn-ghost" data-i18n="md2.copy_link">Copy invite link</button>
+            </div>
+          </div>
+          <div class="play-actions">
+            <button type="button" id="btn-start-room" class="btn btn-violet" data-i18n="md2.start_now">Start now</button>
+          </div>
+        </div>
+
+        <div id="play-wait" class="play-empty" hidden>
+          <h2 data-i18n="md2.room_waiting">Waiting for opponent — share this code or QR</h2>
+          <p id="wait-text">Waiting…</p>
+          <div class="play-actions"></div>
+        </div>
+
+        <div id="play-result" class="result-card" hidden>
+          <span class="result-pill" id="result-pill"></span>
+          <h2 class="result-title" id="result-title"></h2>
+          <p class="result-sub" id="result-sub"></p>
+          <div class="play-actions">
+            <button type="button" id="btn-play-again" class="btn btn-violet" data-i18n="md2.play_again">Play again</button>
+            <a class="btn btn-ghost" href="/rank/" data-i18n="md2.view_rank">View my rank</a>
+          </div>
+        </div>
+
+        <button type="button" id="btn-stop" class="btn btn-ghost" style="display:flex;width:100%;justify-content:center;box-sizing:border-box;margin-top:16px" data-i18n="md2.stop_run" hidden>Stop run</button>
+
+        <div class="queue-overlay" id="queue-overlay" hidden>
+          <div class="queue-card">
+            <div class="queue-spin"></div>
+            <h3 data-i18n="md2.mode_ranked_t">Ranked duel</h3>
+            <p data-i18n="md2.searching">Searching for a ranked rival… (an AI steps in after 8s)</p>
+            <button type="button" id="btn-cancel-queue" class="btn btn-ghost" data-i18n="md2.cancel">Cancel</button>
+          </div>
+        </div>
+      </div>
+
+      <aside class="play-side">
+        <div class="panel">
+          <h3 data-i18n="md2.side_tips_t">Mode notes</h3>
+          <p class="pnote" id="side-tip-text">Endless ramp with server-side scoring. Beat your personal best and check your percentile.</p>
+          <div class="kv-list">
+            <div class="kv"><span data-i18n="md2.stat_elo">Overall Elo</span><b id="side-elo">1200</b></div>
+            <div class="kv"><span>PB</span><b id="side-pb">—</b></div>
+          </div>
+        </div>
+        <div class="panel">
+          <h3 data-i18n="md2.group_play">Play</h3>
+          <div class="play-mode-list" style="display:flex;flex-direction:column;gap:8px;margin-top:10px">
+            <a class="btn btn-ghost" data-mode="solo" href="/games/word-recall/?mode=solo"><span data-i18n="md2.mode_solo_t">Solo / Engine</span></a>
+            <a class="btn btn-ghost" data-mode="friend" href="/games/word-recall/?mode=friend"><span data-i18n="md2.mode_friend_t">Friend room</span></a>
+            <a class="btn btn-ghost" data-mode="ranked" href="/games/word-recall/?mode=ranked"><span data-i18n="md2.mode_ranked_t">Ranked duel</span></a>
+            <a class="btn btn-ghost" data-mode="pass" href="/games/word-recall/?mode=pass"><span data-i18n="md2.mode_pass_t">Pass & Play</span></a>
+            <a class="btn btn-ghost" data-mode="master" href="/games/word-recall/?mode=master"><span data-i18n="md2.mode_master_t">AI Master</span></a>
+            <a class="btn btn-ghost" data-mode="daily" href="/games/sequence-memory/?mode=daily"><span data-i18n="md2.mode_daily_t">Daily Mix</span></a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="sf-title" data-i18n="md2.footer_explore">Explore the Duel family</div>
+    <div class="sf-matrix">
+      <a class="sf-item" href="https://www.boardduel.com/?utm_source=memoryduel.com&utm_medium=cross_site&utm_campaign=arena_discovery" rel="noopener"><span class="pip" style="background:#2FC4C9"></span>BoardDuel</a>
+      <a class="sf-item" href="https://www.numeriduel.com/?utm_source=memoryduel.com&utm_medium=cross_site&utm_campaign=arena_discovery" rel="noopener"><span class="pip" style="background:#F59E0B"></span>NumeriDuel</a>
+      <a class="sf-item current" href="/" aria-current="page"><span class="pip" style="background:#4F46E5"></span>MemoryDuel</a>
+      <a class="sf-item" href="https://www.recallduel.com/?utm_source=memoryduel.com&utm_medium=cross_site&utm_campaign=arena_discovery" rel="noopener"><span class="pip" style="background:#EC4899"></span>RecallDuel</a>
+    </div>
+    <div class="sf-links">
+      <a href="/about/" data-i18n="md2.nav_about">About</a>
+      <a href="/contact/" data-i18n="md2.footer_contact">Contact</a>
+      <a href="/privacy/" data-i18n="md2.footer_privacy">Privacy</a>
+      <a href="/terms/" data-i18n="md2.footer_terms">Terms</a>
+      <a href="/how-to-play/" data-i18n="md2.how_to_play">How to play</a>
+    </div>
+    <div class="sf-copy" data-i18n="md2.footer_copy">© 2026 MemoryDuel · Memory games, 1v1 rooms and daily mix · Free to play in your browser</div>
+  </div>
+</footer>
 </body>
 </html>

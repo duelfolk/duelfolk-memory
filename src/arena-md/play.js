@@ -103,6 +103,10 @@ function hashSeed(str) {
 }
 
 const EMOJI_POOL = ['🦊', '🐼', '🐸', '🦋', '🐙', '🦖', '🍎', '🍋', '🍇', '🥝', '🎲', '🎯', '🚀', '🛸', '⚡', '🔥', '🐳', '🦉', '🍒', '🌈'];
+/* 三款新游 Pass&Play 本地题面素材（与后端同分布；词池/色板为本地轻量版 [PLACEHOLDER]） */
+const LOCAL_PALETTE = ['#E6194B', '#3CB44B', '#4363D8', '#F58231', '#911EB4', '#42D4F4', '#F032E6', '#BFEF45', '#DCBEFF', '#FFD700', '#00CED1', '#FF7F50'];
+const LOCAL_WORDS = ['apple', 'bread', 'cloud', 'dance', 'eagle', 'flame', 'grape', 'house', 'island', 'jungle', 'lemon', 'mirror', 'ocean', 'pencil', 'river', 'stone', 'table', 'temple', 'umbrella', 'valley', 'window', 'yellow', 'zebra', 'bridge', 'castle', 'desert', 'forest', 'garden', 'hammer', 'lantern', 'rocket', 'sunset', 'wallet', 'anchor', 'bottle', 'candle', 'diamond', 'feather', 'guitar', 'meadow', 'orchid', 'puzzle', 'ribbon', 'tunnel', 'velvet', 'whisper', 'basket', 'carpet', 'emerald', 'harbor', 'jacket', 'kitten', 'marble', 'pepper', 'quilt', 'summit', 'willow', 'acorn', 'beacon', 'fossil', 'jigsaw', 'magnet', 'prism', 'ridge', 'tide', 'amber', 'dawn', 'echo', 'glimmer'];
+const LOCAL_CARD_SYMBOLS = ['🐶', '🐱', '🐭', '🐹', '🐰', '🦊', '🐻', '🐼', '🐨', '🐯', '🍎', '🍐', '🍊', '🍋', '🍌', '🍉', '🍇', '🍓', '🍒', '🍑', '😀', '😍', '😎', '🤔', '😴', '🥳', '😂', '😭', '🚗', '🚕', '🚌', '🚀', '🌸', '🌻', '🌈', '⭐', '🌙', '🔥', '🌲', '🍁', '⚽', '🏀', '🎾', '🎯', '🎸', '📱', '💡', '🔑'];
 
 function makeLocalPuzzles(game, seedStr) {
   const rng = mulberry32(hashSeed(seedStr));
@@ -133,6 +137,54 @@ function makeLocalPuzzles(game, seedStr) {
       // 与服务器题同分布，避免「1 永远在左上角」让升序回忆退化为从左到右扫描。
       const positions = pool.slice(0, len);
       list.push({ game, grid: 5, len, positions });
+    } else if (game === 'color-recall') {
+      const len = 3 + r;
+      const palette = LOCAL_PALETTE.slice(0, len <= 3 ? 3 : 4);
+      const cells = [0, 1, 2, 3, 4, 5, 6, 7, 8];
+      for (let i = cells.length - 1; i > 0; i--) {
+        const j = Math.floor(rng() * (i + 1));
+        [cells[i], cells[j]] = [cells[j], cells[i]];
+      }
+      const targets = [];
+      for (let i = 0; i < len; i++) {
+        const cands = i < 9
+          ? cells.filter((c) => !targets.some((t) => t.cell === c))
+          : cells.filter((c) => c !== targets[i - 1].cell);
+        const cell = cands[Math.floor(rng() * cands.length)] ?? cells[0];
+        targets.push({ cell, color: Math.floor(rng() * palette.length) });
+      }
+      list.push({ game, len, grid: 3, palette, targets, colorCount: palette.length, inputMode: 'cell-color' });
+    } else if (game === 'word-recall') {
+      const len = 6 + r * 2;
+      const pool = [...LOCAL_WORDS];
+      for (let i = pool.length - 1; i > 0; i--) {
+        const j = Math.floor(rng() * (i + 1));
+        [pool[i], pool[j]] = [pool[j], pool[i]];
+      }
+      const words = pool.slice(0, len);
+      const decoys = pool.slice(len, len + Math.min(4, Math.ceil(len / 2)));
+      const choices = [...words, ...decoys];
+      for (let i = choices.length - 1; i > 0; i--) {
+        const j = Math.floor(rng() * (i + 1));
+        [choices[i], choices[j]] = [choices[j], choices[i]];
+      }
+      list.push({ game, len, words, choices });
+    } else if (game === 'card-match') {
+      const pairCount = r < 3 ? 8 : 12;
+      const cols = r < 3 ? 4 : 6;
+      const rows = pairCount * 2 / cols;
+      const syms = [...LOCAL_CARD_SYMBOLS];
+      for (let i = syms.length - 1; i > 0; i--) {
+        const j = Math.floor(rng() * (i + 1));
+        [syms[i], syms[j]] = [syms[j], syms[i]];
+      }
+      const chosen = syms.slice(0, pairCount);
+      const deck = [...chosen, ...chosen];
+      for (let i = deck.length - 1; i > 0; i--) {
+        const j = Math.floor(rng() * (i + 1));
+        [deck[i], deck[j]] = [deck[j], deck[i]];
+      }
+      list.push({ game, len: pairCount, rows, cols, pairCount, deck, baseScore: 100, penaltyPerMiss: 5 });
     } else {
       const len = 4 + Math.floor(r / 2);
       const pool = [...EMOJI_POOL];
@@ -175,6 +227,55 @@ function localJudge(game, p, answer) {
   if (game === 'emoji-ghost') {
     const ok = Number(answer) === p._want;
     return { score: ok ? 10 : 0, correct: ok };
+  }
+  // 三款新游与后端 judgeColorRecallV2 / judgeWordRecallV2 / judgeCardMatchV2 同口径
+  if (game === 'color-recall') {
+    const want = Array.isArray(p.targets) ? p.targets : [];
+    if (!Array.isArray(answer)) return { score: 0, correct: false };
+    let hit = 0;
+    for (let i = 0; i < Math.min(answer.length, want.length); i++) {
+      const a = answer[i];
+      if (!a || typeof a !== 'object') break;
+      if (Number(a.cell) !== Number(want[i].cell) || Number(a.color) !== Number(want[i].color)) break;
+      hit++;
+    }
+    return { correct: answer.length === want.length && hit === want.length, score: hit };
+  }
+  if (game === 'word-recall') {
+    const want = Array.isArray(p.words) ? p.words : [];
+    const choices = Array.isArray(p.choices) ? p.choices : [];
+    if (!Array.isArray(answer)) return { score: 0, correct: false };
+    let hit = 0;
+    for (let i = 0; i < Math.min(answer.length, want.length); i++) {
+      const raw = answer[i];
+      const word = Number.isInteger(raw) ? choices[raw] : (typeof raw === 'string' ? raw : undefined);
+      if (word !== want[i]) break;
+      hit++;
+    }
+    return { correct: answer.length === want.length && hit === want.length, score: hit };
+  }
+  if (game === 'card-match') {
+    const deck = Array.isArray(p.deck) ? p.deck : [];
+    const pairCount = Number(p.pairCount) || deck.length / 2;
+    if (!Array.isArray(answer) || !deck.length || answer.length > 200) return { correct: false, score: 0 };
+    const matched = new Set();
+    let invalid = 0;
+    for (const step of answer) {
+      if (matched.size >= pairCount * 2) break;
+      if (!Array.isArray(step) || step.length !== 2) return { correct: false, score: 0 };
+      const a = Number(step[0]);
+      const b = Number(step[1]);
+      if (!Number.isInteger(a) || !Number.isInteger(b) || a < 0 || b < 0 || a >= deck.length || b >= deck.length || a === b) {
+        return { correct: false, score: 0 };
+      }
+      if (matched.has(a) || matched.has(b)) return { correct: false, score: 0 };
+      if (deck[a] === deck[b]) { matched.add(a); matched.add(b); }
+      else invalid++;
+    }
+    if (matched.size !== pairCount * 2) return { correct: false, score: 0 };
+    const base = Number(p.baseScore) || 100;
+    const penalty = Number.isFinite(Number(p.penaltyPerMiss)) ? Number(p.penaltyPerMiss) : 5;
+    return { correct: true, score: Math.max(0, base - penalty * invalid) };
   }
   // D4：chimp-test 与房间/每日/solo 统一为 1..N 升序前缀判分（按错即停）
   if (!Array.isArray(answer)) return { score: 0, correct: false };

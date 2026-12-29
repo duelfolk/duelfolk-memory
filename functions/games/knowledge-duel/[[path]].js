@@ -13,6 +13,9 @@ const GAMES = [
   { slug: 'number-recall', title: 'Number Recall', desc: 'Memorise the digits, type them back.' },
   { slug: 'chimp-test', title: 'Chimp Test', desc: 'Tap 1 to N in order after numbers hide.' },
   { slug: 'emoji-ghost', title: 'Emoji Recall', desc: 'Pick the emoji you just saw.' },
+  { slug: 'color-recall', title: 'Color Recall', desc: 'Replay color + cell in order.' },
+  { slug: 'word-recall', title: 'Word Recall', desc: 'Recall the word list in order.' },
+  { slug: 'card-match', title: 'Card Match', desc: 'Flip cards and clear every pair.' },
 ];
 
 const HTML = `<!DOCTYPE html>

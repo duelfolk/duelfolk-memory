@@ -1,7 +1,7 @@
 /* ═══════════════════════════════════════════════════════════════
-   MEM-REBOOT Wave 3 · /games/<slug>/ 单游戏 200 落地页控制器
-   · 4 款首发：真实可玩（与首页共用 MemRunController）
-   · 2 款二期：明确二期说明 + 首发 4 款可玩矩阵，绝不 301/自动跳
+   /games/<slug>/ 单游戏 200 落地页控制器
+   · 7 款正式上线：Arena 七模式可玩（与首页共用 MemRunController / initArenaPlay）
+   · 站内零 301/自动跳
    ═══════════════════════════════════════════════════════════════ */
 
 import { mem } from './api.js';
@@ -46,10 +46,10 @@ async function main() {
   }
 
   if (!LAUNCH_GAMES.includes(game)) {
-    if (status) status.textContent = meta ? `${meta.title} is scheduled for Phase 2.` : 'This game is scheduled for Phase 2.';
+    if (status) status.textContent = meta ? `${meta.title} is not available yet.` : 'This game is not available yet.';
     if (startBtn) startBtn.hidden = true;
     if (stopBtn) stopBtn.hidden = true;
-    if (result) result.textContent = 'Meanwhile, all four launch games are live and free to play — pick one above or on the home page.';
+    if (result) result.textContent = 'Pick one of the available games above or on the home page.';
     return;
   }
 
