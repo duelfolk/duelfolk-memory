@@ -15,15 +15,10 @@ function currentSlug() {
 }
 
 function modeUrl(slug, modeId) {
-  const g = SITE_GAMES[slug];
   if (modeId === 'daily') return '/games/sequence-memory/?mode=daily';
-  if (!g || !g.launch) {
-    // 二期大厅的 6 张卡都直达可玩的首发游戏对应模式
-    const targets = ['sequence-memory', 'number-recall', 'chimp-test', 'emoji-ghost'];
-    const target = modeId === 'daily' ? 'sequence-memory' : targets[Math.max(0, ['solo', 'friend', 'ranked', 'pass', 'master'].indexOf(modeId))] || 'sequence-memory';
-    return `/games/${target}/?mode=${modeId === 'daily' ? 'solo' : modeId}`;
-  }
-  return `/games/${slug}/?mode=${modeId}`;
+  const g = SITE_GAMES[slug];
+  const target = g && g.launch ? slug : 'sequence-memory';
+  return `/games/${target}/?mode=${modeId}`;
 }
 
 function wireRoomPanel(slug) {

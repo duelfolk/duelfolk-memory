@@ -143,9 +143,9 @@ test('G1-2 前端二次硬校验：伪造小样本 percent / 空分位字段 / �
   assert.equal(benchmarkBadge(null), null);
 });
 
-test('G1-2 六语词典：bm_* 与内置兜底逐字一致、键集一致、VERSION/dictVersion=95', () => {
-  assert.equal(read('public/i18n/VERSION').trim(), '95');
-  assert.ok(read('daily/index.html').includes('dictVersion:95'));
+test('G1-2 六语词典：bm_* 与内置兜底逐字一致、键集一致、VERSION/dictVersion=96', () => {
+  assert.equal(read('public/i18n/VERSION').trim(), '96');
+  assert.ok(read('daily/index.html').includes('dictVersion:96'));
   const en = JSON.parse(read('public/i18n/en.json'));
   const enKeys = Object.keys(en.challenge).sort();
   for (const lang of LANGS) {

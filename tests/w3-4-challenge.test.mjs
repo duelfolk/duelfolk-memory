@@ -81,13 +81,13 @@ test('战书入口继续挂载且版本同步（/play/ 过渡页已无战书卡�
   assert.ok(daily.includes('/js/challenge-report.mjs?v=1'));
   assert.ok(daily.includes('id="kdChallenge"'));
   for (const s of [battle, daily]) {
-    assert.ok(s.includes('dictVersion:95'), 'dictVersion 应同步到95');
+    assert.ok(s.includes('dictVersion:96'), 'dictVersion 应同步到96');
   }
 });
 
 test('六语 challenge.* 键齐全且与 dictVersion 一致', () => {
   const version = read('public/i18n/VERSION').trim();
-  assert.equal(version, '95');
+  assert.equal(version, '96');
   const en = JSON.parse(read('public/i18n/en.json'));
   const keys = Object.keys(en.challenge);
   assert.ok(keys.length >= 20, `challenge.* 应有 ≥20 键，实际 ${keys.length}`);

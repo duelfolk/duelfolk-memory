@@ -103,3 +103,23 @@ body.home-v2[data-shell=arcade] .mem-option-key{font-size:.76rem;font-weight:600
   body.home-v2[data-shell=arcade] .mem-cell.is-number{font-size:1.1rem}
   body.home-v2[data-shell=arcade] .room-code{font-size:1.4rem}
 }
+
+/* 2026-12-29 三款新游 UI：Color Recall / Word Recall / Card Match */
+body.home-v2[data-shell=arcade] .mem-palette{display:flex;gap:10px;justify-content:center;margin:0 auto 12px;flex-wrap:wrap}
+body.home-v2[data-shell=arcade] .mem-swatch{width:44px;height:44px;border-radius:12px;border:2px solid var(--line);cursor:pointer;padding:0}
+body.home-v2[data-shell=arcade] .mem-swatch.is-active{outline:3px solid var(--violet-bright);outline-offset:2px;transform:scale(1.06)}
+body.home-v2[data-shell=arcade] .mem-word-flash-label{margin:0 0 8px;font-size:.8rem;font-weight:600;color:var(--mute)}
+body.home-v2[data-shell=arcade] .mem-word-flash{min-height:84px;display:flex;align-items:center;justify-content:center;font-size:1.9rem;font-weight:800;color:var(--text-strong)}
+body.home-v2[data-shell=arcade] .mem-wordpool{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:480px;margin:0 auto}
+body.home-v2[data-shell=arcade] .mem-wordchoice{border:2px solid var(--line);background:var(--bg);color:var(--text-strong);border-radius:12px;padding:10px 16px;font-size:.95rem;font-weight:600;cursor:pointer;transition:border-color .15s ease,transform .15s ease}
+body.home-v2[data-shell=arcade] .mem-wordchoice:hover{border-color:var(--violet-bright);transform:translateY(-1px)}
+body.home-v2[data-shell=arcade] .mem-wordchoice.is-picked{opacity:.4;text-decoration:line-through;cursor:default}
+body.home-v2[data-shell=arcade] .mem-cardgrid{display:grid;grid-template-columns:repeat(var(--mem-cols,4),minmax(0,1fr));gap:8px;width:100%;max-width:420px;margin:0 auto}
+body.home-v2[data-shell=arcade] .mem-card{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--text-strong);font-size:1.7rem;cursor:pointer;padding:0;transition:border-color .12s ease,transform .12s ease}
+body.home-v2[data-shell=arcade] .mem-card.is-open{border-color:var(--violet-bright);background:var(--brand-soft);transform:scale(1.03)}
+body.home-v2[data-shell=arcade] .mem-card.is-matched{opacity:.82;cursor:default}
+@media (max-width:639.98px){
+  body.home-v2[data-shell=arcade] .mem-card{font-size:1.25rem;border-radius:9px}
+  body.home-v2[data-shell=arcade] .mem-cardgrid{gap:6px}
+  body.home-v2[data-shell=arcade] .mem-wordchoice{padding:8px 11px;font-size:.86rem}
+}

@@ -38,7 +38,7 @@ function stripEnvPlaceholders() {
 /**
  * MEM-REBOOT Wave 3（决策 A/B/C 甲）：memoryduel.com 回归纯记忆小游戏站。
  * · public/_redirects 已清空全部 301/302，站内零跳转；
- * · /games/<slug>/ 由本地 200 页面承载（4 款首发真实可玩 + 2 款二期说明页），
+ * · /games/<slug>/ 由本地 200 页面承载（7 款正式上线可玩），
  *   不再 301 到知识大厅；tests/p1-5-color-duel.test.mjs 已反转为正向注册契约；
  * · /quiz/* 约 697 页由 functions/quiz/[[path]].js 返回 410 Gone + 推荐页；
  * · 历史教训：**Vite 未注册的 MPA 入口会被静默丢弃，不报错**，因此每个
@@ -60,23 +60,24 @@ export default defineConfig({
         daily: resolve(here, 'daily/index.html'),
         // 知识对决大厅：改为本地 200 过渡页（含手动 RecallDuel 链接，绝不自动跳）
         knowledgeLobby: resolve(here, 'games/knowledge-duel/lobby/index.html'),
-        // MEM-REBOOT Wave 3：6 款记忆游戏的 /games/<slug>/ 200 落地页
-        // 4 款首发真实可玩；color-recall / word-recall 为二期说明页（不 301）
+        // 7 款正式上线记忆游戏的 /games/<slug>/ 200 可玩落地页
         memSequenceMemory: resolve(here, 'games/sequence-memory/index.html'),
         memNumberRecall: resolve(here, 'games/number-recall/index.html'),
         memChimpTest: resolve(here, 'games/chimp-test/index.html'),
         memEmojiGhost: resolve(here, 'games/emoji-ghost/index.html'),
         memColorRecall: resolve(here, 'games/color-recall/index.html'),
         memWordRecall: resolve(here, 'games/word-recall/index.html'),
+        memCardMatch: resolve(here, 'games/card-match/index.html'),
         // MEM-REBOOT Wave 3：train 引擎已随旧知识对战页退役，不再注册 trainEngine 入口
         // （原 scripts/prepare-train-engine.mjs 注入步骤同步移出 build 链）
-        // BoardDuel 同构壳层：6 款游戏专属 Lobby + 排行榜 / 个人数据页
+        // BoardDuel 同构壳层：7 款游戏专属 Lobby + 排行榜 / 个人数据页
         lobbySequenceMemory: resolve(here, 'games/sequence-memory/lobby/index.html'),
         lobbyNumberRecall: resolve(here, 'games/number-recall/lobby/index.html'),
         lobbyChimpTest: resolve(here, 'games/chimp-test/lobby/index.html'),
         lobbyEmojiGhost: resolve(here, 'games/emoji-ghost/lobby/index.html'),
         lobbyColorRecall: resolve(here, 'games/color-recall/lobby/index.html'),
         lobbyWordRecall: resolve(here, 'games/word-recall/lobby/index.html'),
+        lobbyCardMatch: resolve(here, 'games/card-match/lobby/index.html'),
         rank: resolve(here, 'rank/index.html'),
         stats: resolve(here, 'stats/index.html'),
       },

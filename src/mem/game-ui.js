@@ -1,12 +1,15 @@
 /* ═══════════════════════════════════════════════════════════════
-   MEM-REBOOT Wave 3 · 4 款首发游戏的刺激展示与作答 UI
+   MEM-REBOOT Wave 3 + 2026-12-29 三款新游 · 7 款游戏的刺激展示与作答 UI
    ───────────────────────────────────────────────────────────────
-   严格按 Wave 1 publicMemView / judgeMem 契约：
+   严格按 publicMemView / judgeMem 契约：
    · number-recall   : digits[]           → answer 数字字符串 /^[0-9]+$/
    · sequence-memory : grid, seq[]        → answer 格号数组（逐位前缀）
    · chimp-test      : grid, positions[]  → answer 格号数组，按 1..N 升序
    · emoji-ghost     : grid[], options[]  → answer 选项下标 0..3（4 选 1 再认）
                                             绝不读取 stimulus.missing
+   · color-recall    : grid, palette[], targets[{cell,color}] → answer 同形状前缀
+   · word-recall     : words[], choices[] → answer choices 下标数组（按序点回）
+   · card-match      : rows, cols, deck[] → answer [[i,j], ...] 翻牌日志
    ═══════════════════════════════════════════════════════════════ */
 
 export const GAME_META = Object.freeze({
@@ -31,15 +34,29 @@ export const GAME_META = Object.freeze({
     desc: 'Study the emoji set, then pick the one that appeared from four lookalikes.',
     tag: '4 choices',
   },
-  'color-recall': { title: 'Color Recall', short: 'Color', desc: 'Phase 2', tag: 'Phase 2' },
-  'word-recall': { title: 'Word Recall', short: 'Words', desc: 'Phase 2', tag: 'Phase 2' },
+  'color-recall': {
+    title: 'Color Recall', short: 'Color',
+    desc: 'Colored tiles flash on a 3×3 grid, then vanish. Pick the color and tap its square in the same order — one mistake stops the round.',
+    tag: '3×3 · color + spot',
+  },
+  'word-recall': {
+    title: 'Word Recall', short: 'Words',
+    desc: 'Study an ordered list of words, then tap them back in the exact order from a shuffled pool with lookalike distractors.',
+    tag: '6–40 words · ordered',
+  },
+  'card-match': {
+    title: 'Card Match', short: 'Cards',
+    desc: 'Flip cards to find every pair. Every mismatched flip costs points — remember the deck, not just the timer.',
+    tag: '4×4 → 6×6 · pairs',
+  },
 });
 
 export const LAUNCH_GAMES = Object.freeze([
   'sequence-memory', 'number-recall', 'chimp-test', 'emoji-ghost',
+  'color-recall', 'word-recall', 'card-match',
 ]);
 
-export const PHASE2_GAMES = Object.freeze(['color-recall', 'word-recall']);
+export const PHASE2_GAMES = Object.freeze([]);
 
 function el(tag, cls, text) {
   const n = document.createElement(tag);
@@ -124,6 +141,51 @@ async function showStimulus(stage, stimulus, signal) {
     for (const emoji of (stimulus.grid || [])) row.appendChild(el('span', 'mem-emoji', emoji));
     host.appendChild(row);
     await wait(Math.max(1100, (stimulus.len || 4) * 240), signal);
+  } else if (game === 'color-recall') {
+    const n = Number(stimulus.grid) || 3;
+    const grid = el('div', `mem-grid mem-grid-${n}`);
+    const cells = [];
+    for (let i = 0; i < n * n; i++) {
+      const c = el('button', 'mem-cell');
+      c.type = 'button';
+      c.disabled = true;
+      grid.appendChild(c);
+      cells.push(c);
+    }
+    host.appendChild(grid);
+    const palette = stimulus.palette || [];
+    for (const t of (stimulus.targets || [])) {
+      if (signal && signal.cancelled) break;
+      const c = cells[t.cell];
+      const color = palette[t.color] || '#4363D8';
+      if (c) {
+        c.style.background = color;
+        c.classList.add('is-lit');
+      }
+      await wait(430, signal);
+      if (c) {
+        c.style.background = '';
+        c.classList.remove('is-lit');
+      }
+      await wait(140, signal);
+    }
+  } else if (game === 'word-recall') {
+    const words = stimulus.words || [];
+    const per = Math.max(170, Math.min(420, Math.floor(2600 / Math.max(1, words.length))));
+    const label = el('p', 'mem-word-flash-label', 'Remember the order…');
+    const box = el('div', 'mem-word-flash');
+    host.append(label, box);
+    for (let i = 0; i < words.length; i++) {
+      if (signal && signal.cancelled) break;
+      label.textContent = `Word ${i + 1} / ${words.length}`;
+      box.textContent = words[i];
+      await wait(per, signal);
+    }
+  } else if (game === 'card-match') {
+    // 翻牌游戏没有「记忆闪现」阶段，仅给极短的洗牌过渡，随后立即开局
+    const label = el('p', 'mem-round-hint', 'Shuffling the deck…');
+    host.appendChild(label);
+    await wait(250, signal);
   }
   host.remove();
 }
@@ -163,7 +225,7 @@ export function renderRound(stage, stimulus, { timing, anchor, signal = { cancel
       try {
         await showStimulus(body, stimulus, signal);
         if (signal.cancelled) return done(null);
-        hint.textContent = 'Recall now!';
+        hint.textContent = stimulus.game === 'card-match' ? 'Match every pair!' : 'Recall now!';
 
         // 展示结束才首次锚定，首写胜出不可刷新
         const anchorResult = await anchor();
@@ -253,6 +315,143 @@ export function renderRound(stage, stimulus, { timing, anchor, signal = { cancel
             wrap.appendChild(b);
           });
           body.appendChild(wrap);
+        } else if (game === 'color-recall') {
+          const n = Number(stimulus.grid) || 3;
+          const total = (stimulus.targets || []).length;
+          const palette = stimulus.palette || [];
+          const picked = [];
+          let activeColor = null;
+          let locked = false;
+          const badge = el('p', 'mem-progress', `Pick a color, then tap its cell #1 · 0 / ${total}`);
+          const swatches = el('div', 'mem-palette');
+          const colorBtns = palette.map((hex, idx) => {
+            const b = el('button', 'mem-swatch');
+            b.type = 'button';
+            b.style.background = hex;
+            b.setAttribute('aria-label', `Color ${idx + 1}`);
+            b.addEventListener('click', () => {
+              if (locked || signal.cancelled) return;
+              activeColor = idx;
+              colorBtns.forEach((x, i) => x.classList.toggle('is-active', i === idx));
+              badge.textContent = `Color ${idx + 1} chosen — tap its cell #${picked.length + 1} · ${picked.length} / ${total}`;
+            });
+            swatches.appendChild(b);
+            return b;
+          });
+          const grid = el('div', `mem-grid mem-grid-${n} is-interactive`);
+          const cells = [];
+          for (let i = 0; i < n * n; i++) {
+            const c = el('button', 'mem-cell is-pickable');
+            c.type = 'button';
+            c.setAttribute('aria-label', `Grid cell ${i + 1}`);
+            grid.appendChild(c);
+            cells.push(c);
+          }
+          const onClick = (idx) => {
+            if (locked || signal.cancelled || activeColor === null) return;
+            const c = cells[idx];
+            if (!c || c.classList.contains('is-picked')) return;
+            picked.push({ cell: idx, color: activeColor });
+            c.classList.add('is-picked');
+            c.style.background = palette[activeColor] || '';
+            c.textContent = String(picked.length);
+            activeColor = null;
+            colorBtns.forEach((x) => x.classList.remove('is-active'));
+            badge.textContent = picked.length < total
+              ? `Pick a color, then tap its cell #${picked.length + 1} · ${picked.length} / ${total}`
+              : `Submitted · ${picked.length} / ${total}`;
+            if (picked.length >= total) {
+              locked = true;
+              finish(picked);
+            }
+          };
+          cells.forEach((c, i) => c.addEventListener('click', () => onClick(i)));
+          body.append(badge, swatches, grid);
+        } else if (game === 'word-recall') {
+          const total = (stimulus.words || []).length;
+          const choices = stimulus.choices || stimulus.words || [];
+          const picked = [];
+          let locked = false;
+          const badge = el('p', 'mem-progress', `Tap word 1 next · 0 / ${total}`);
+          const pool = el('div', 'mem-wordpool');
+          const buttons = choices.map((w, idx) => {
+            const b = el('button', 'mem-wordchoice');
+            b.type = 'button';
+            b.textContent = w;
+            b.addEventListener('click', () => {
+              if (locked || signal.cancelled || b.disabled) return;
+              picked.push(idx);
+              b.disabled = true;
+              b.classList.add('is-picked');
+              badge.textContent = picked.length < total
+                ? `Tap word ${picked.length + 1} next · ${picked.length} / ${total}`
+                : `Submitted · ${picked.length} / ${total}`;
+              if (picked.length >= total) {
+                locked = true;
+                finish(picked);
+              }
+            });
+            pool.appendChild(b);
+            return b;
+          });
+          body.append(badge, pool);
+        } else if (game === 'card-match') {
+          const rows = Number(stimulus.rows) || 4;
+          const cols = Number(stimulus.cols) || 4;
+          const deck = stimulus.deck || [];
+          const totalPairs = Number(stimulus.pairCount) || deck.length / 2;
+          const log = [];
+          const matched = new Set();
+          const flipped = [];
+          let invalid = 0;
+          let busy = false;
+          let locked = false;
+          const badge = el('p', 'mem-progress', `Pairs 0 / ${totalPairs} · mismatches 0`);
+          const grid = el('div', 'mem-cardgrid');
+          grid.style.setProperty('--mem-cols', String(cols));
+          const cards = deck.map((sym, idx) => {
+            const b = el('button', 'mem-card');
+            b.type = 'button';
+            b.textContent = '•';
+            b.setAttribute('aria-label', `Card ${idx + 1}`);
+            b.addEventListener('click', () => {
+              if (locked || busy || signal.cancelled || matched.has(idx) || flipped.includes(idx)) return;
+              b.textContent = sym;
+              b.classList.add('is-open');
+              flipped.push(idx);
+              if (flipped.length < 2) return;
+              const [a, ci] = flipped;
+              log.push([a, ci]);
+              busy = true;
+              if (deck[a] === deck[ci]) {
+                matched.add(a); matched.add(ci);
+                cards[a].classList.add('is-matched');
+                cards[ci].classList.add('is-matched');
+                flipped.length = 0;
+                busy = false;
+                badge.textContent = `Pairs ${matched.size / 2} / ${totalPairs} · mismatches ${invalid}`;
+                if (matched.size === deck.length) {
+                  locked = true;
+                  finish(log);
+                }
+              } else {
+                invalid++;
+                setTimeout(() => {
+                  if (signal.cancelled) return;
+                  for (const f of flipped) {
+                    cards[f].textContent = '•';
+                    cards[f].classList.remove('is-open');
+                  }
+                  flipped.length = 0;
+                  busy = false;
+                  badge.textContent = `Pairs ${matched.size / 2} / ${totalPairs} · mismatches ${invalid}`;
+                }, 450);
+              }
+            });
+            grid.appendChild(b);
+            return b;
+          });
+          body.append(badge, grid);
         } else {
           fail(new Error('unsupported_game:' + game));
         }
