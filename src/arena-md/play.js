@@ -3,7 +3,7 @@
  * 计时约束：/room/round 每次调用都会重置该玩家本轮计时起点，因此每轮只在内存缓存中拉取一次。
  */
 
-import { mem, memApi, readSession, ensureSession } from '../mem/api.js';
+import { mem, memApi, readSession, ensureSession, MemApiError } from '../mem/api.js';
 import { renderRound } from '../mem/game-ui.js';
 import { MemRunController, formatPercentile } from '../mem/controller.js';
 import { installHandoffConsumer, mountHandoffButton } from '../mem/handoff.js';
@@ -73,6 +73,19 @@ function langCode() {
   return String(l).slice(0, 2);
 }
 
+/** 把接口/网络错误翻译成玩家可读的提示（不把原始 API message/code 直接抛上状态栏） */
+function errText(err, fallback) {
+  if (err instanceof MemApiError) {
+    if (err.status === 0 || err.code === 'NETWORK') return 'Network error — check your connection and retry.';
+    if (err.code === 'RATE_LIMITED') return 'Too many requests — wait a moment and retry.';
+    if (err.code === 'UNAUTHORIZED') return 'Session expired — refresh the page and retry.';
+    if (err.code === 'ROOM_FULL') return 'That room is already full or has started.';
+    if (err.code === 'ROOM_NOT_FOUND') return 'Room not found — check the code.';
+    return fallback;
+  }
+  return (err && err.message) ? err.message : fallback;
+}
+
 function mulberry32(seed) {
   let a = seed >>> 0;
   return () => {
@@ -96,9 +109,15 @@ function makeLocalPuzzles(game, seedStr) {
   const list = [];
   for (let r = 0; r < 5; r++) {
     if (game === 'sequence-memory') {
+      // D3：9 格无放回取样 4..8 格。旧实现有放回抽样，同一题可能重复同一格，
+      // 玩家第二次点该格会被 is-picked 拦截，永远凑不满 len → Pass&Play 死局。
       const len = 4 + r;
-      const seq = Array.from({ length: len }, () => Math.floor(rng() * 9));
-      list.push({ game, grid: 3, len, seq });
+      const cells = [0, 1, 2, 3, 4, 5, 6, 7, 8];
+      for (let i = cells.length - 1; i > 0; i--) {
+        const j = Math.floor(rng() * (i + 1));
+        [cells[i], cells[j]] = [cells[j], cells[i]];
+      }
+      list.push({ game, grid: 3, len, seq: cells.slice(0, len) });
     } else if (game === 'number-recall') {
       const len = 6 + r * 2;
       const digits = Array.from({ length: len }, () => Math.floor(rng() * 10));
@@ -110,7 +129,9 @@ function makeLocalPuzzles(game, seedStr) {
         const j = Math.floor(rng() * (i + 1));
         [pool[i], pool[j]] = [pool[j], pool[i]];
       }
-      const positions = pool.slice(0, len).sort((a, b) => a - b);
+      // D4：positions[i] = 数字 (i+1) 所在格；保持洗牌顺序（不再按格号升序排），
+      // 与服务器题同分布，避免「1 永远在左上角」让升序回忆退化为从左到右扫描。
+      const positions = pool.slice(0, len);
       list.push({ game, grid: 5, len, positions });
     } else {
       const len = 4 + Math.floor(r / 2);
@@ -155,14 +176,15 @@ function localJudge(game, p, answer) {
     const ok = Number(answer) === p._want;
     return { score: ok ? 10 : 0, correct: ok };
   }
-  // chimp-test：与房间判分一致（命中集合减误选）
-  const set = new Set(Array.isArray(answer) ? answer.map(Number) : []);
-  const want = new Set(p.positions || []);
-  let hit = 0;
-  for (const idx of set) if (want.has(idx)) hit++;
-  const wrong = Math.max(0, set.size - hit);
-  const score = Math.max(0, hit - wrong);
-  return { score, correct: hit === want.size && wrong === 0 };
+  // D4：chimp-test 与房间/每日/solo 统一为 1..N 升序前缀判分（按错即停）
+  if (!Array.isArray(answer)) return { score: 0, correct: false };
+  const want = p.positions || [];
+  let score = 0;
+  for (let i = 0; i < Math.min(answer.length, want.length); i++) {
+    if (Number(answer[i]) !== Number(want[i])) break;
+    score++;
+  }
+  return { score, correct: answer.length === want.length && score === want.length };
 }
 
 function speedGained(score, ms) {
@@ -264,7 +286,8 @@ export function initArenaPlay(game) {
     });
   }
 
-  function showSetup(mode = currentMode) {
+  function showSetup(mode = currentMode, opts = {}) {
+    const keepStatus = !!(opts && opts.keepStatus);
     stopAll();
     currentMode = mode;
     const info = MODE_INFO[mode] || MODE_INFO.solo;
@@ -280,7 +303,7 @@ export function initArenaPlay(game) {
       setKey(startLabel, info.startKey, info.start);
       if (masterTiers) masterTiers.hidden = mode !== 'master';
     }
-    setStatus('', '');
+    if (!keepStatus) setStatus('', '');
     setRoundLabel('Ready', '');
     setScoreCard('me', tOr('md2.you_label', 'You'), tOr(info.titleKey, info.title), 0, false);
     setScoreCard('opp', mode === 'master' ? tOr('md2.ai_label', 'Memory Bot') : tOr('md2.opponent_label', 'Opponent'), '', 0, false);
@@ -318,8 +341,10 @@ export function initArenaPlay(game) {
       status: statusEl,
       onResult: (v, round, ms) => {
         if (mySession !== runToken) return;
+        // D6：分数卡显示本局累计总分 runScore（缺省回退单关 score），与结算/入榜分数同口径
+        const total = v.runScore != null ? Number(v.runScore) : (Number(v.score) || 0);
         setRoundLabel(`Level ${round.level || v.level || ''}`, mode === 'daily' ? 'Daily Mix' : 'Solo');
-        setScoreCard('me', tOr('md2.you_label', 'You'), v.passed ? 'Passed' : 'Run over', v.score || 0, true);
+        setScoreCard('me', tOr('md2.you_label', 'You'), v.passed ? 'Passed' : 'Run over', total, true);
         const pct = formatPercentile(v.benchmark);
         if (pct) {
           const subEl = $('pcard-me') && $('pcard-me').querySelector('.pcard-sub');
@@ -333,6 +358,8 @@ export function initArenaPlay(game) {
         } else if (st.state === 'finished') {
           const v = st.verdict || {};
           const pct = formatPercentile(v.benchmark) || '';
+          // D6：结算标题使用本局累计总分 runScore（= DB 入榜/入 PB 的 score_sum），不再用最后一关的单关分
+          const finalScore = v.runScore != null ? Number(v.runScore) : (v.score != null ? Number(v.score) : null);
           const parts = [
             `Level ${v.level || '—'}`,
             v.pb && v.pb.isNewPb ? 'New personal best!' : '',
@@ -341,14 +368,16 @@ export function initArenaPlay(game) {
           void refreshPb();
           showResultCard({
             pillKey: '', pillFallback: mode === 'daily' ? 'Daily Mix' : 'Solo',
-            titleKey: '', titleFallback: `${mode === 'daily' ? 'Daily Mix' : 'Run'} · ${v.score != null ? v.score + ' pts' : ''}`,
+            titleKey: '', titleFallback: `${mode === 'daily' ? 'Daily Mix' : 'Run'} · ${finalScore != null ? finalScore + ' pts' : ''}`,
             subText: parts.join(' · ') + (v.daily && v.daily.myRank ? ` · Rank #${v.daily.myRank}` : ''),
             again: true,
           });
           setStatus('', '');
         } else if (st.state === 'error') {
           if (stopBtn) stopBtn.hidden = true;
-          showSetup(currentMode);
+          // D5：保留错误提示（旧实现 showSetup 里 setStatus('','') 会把它清空）
+          showSetup(currentMode, { keepStatus: true });
+          if (st.message) setStatus(st.message, 'bad');
         }
       },
     });
@@ -435,7 +464,6 @@ export function initArenaPlay(game) {
         timing: { minAnswerMs: 250 },
         anchor: () => Promise.resolve(null),
         signal: sig,
-        setMode: true,
       });
       if (!res || myToken !== runToken || sig.cancelled) { clearInterval(pollId); return; }
       setStatus('Submitting…', '');
@@ -565,7 +593,7 @@ export function initArenaPlay(game) {
       enterWaitingPoll(code, false);
     } catch (err) {
       showSetup('friend');
-      setStatus(err && err.message ? `Could not join ${code}: ${err.message}` : `Room ${code} unavailable.`, 'bad');
+      setStatus(errText(err, 'Could not join that room — please retry.'), 'bad');
     }
   }
 
@@ -626,7 +654,9 @@ export function initArenaPlay(game) {
     const cancelMatch = async () => {
       if (myToken !== runToken) return;
       stopAll();
+      const cancelToken = runToken; // stopAll 已推进 token；之后若再变说明玩家重开了新匹配
       if (matchId) await memApi('/api/md/match/cancel', { method: 'POST', auth: true, body: { matchId } }).catch(() => null);
+      if (runToken !== cancelToken) return; // D7：await 期间已重新开始 → 不再把 UI 重置回 setup
       showSetup('ranked');
     };
     const cancelBtn = $('btn-cancel-queue');
@@ -662,7 +692,7 @@ export function initArenaPlay(game) {
       if (myToken !== runToken) return;
       if (overlay) overlay.hidden = true;
       showSetup('ranked');
-      setStatus(err && err.message ? err.message : 'Matchmaking unavailable right now.', 'bad');
+      setStatus(errText(err, 'Matchmaking failed — please retry.'), 'bad');
     }
   }
 
@@ -681,7 +711,7 @@ export function initArenaPlay(game) {
       void runRoomRounds(r.code, { aiExpected: true });
     } catch (err) {
       showSetup('master');
-      setStatus(err && err.message ? err.message : 'Could not create AI room.', 'bad');
+      setStatus(errText(err, 'Could not create AI room — please retry.'), 'bad');
     }
   }
 
@@ -702,7 +732,6 @@ export function initArenaPlay(game) {
         timing: { minAnswerMs: 200 },
         anchor: () => Promise.resolve(null),
         signal: sig,
-        setMode: true,
       });
       if (!res || token !== runToken || sig.cancelled) return;
       const j = localJudge(game, puzzles[r], res.answer);
@@ -754,7 +783,7 @@ export function initArenaPlay(game) {
   function beginMode() {
     if (currentMode === 'solo') startSoloRun({ mode: 'endless' });
     else if (currentMode === 'daily') startSoloRun({ mode: 'daily' });
-    else if (currentMode === 'friend') void createAndEnterFriend().catch((e) => { showSetup('friend'); setStatus(e && e.message ? e.message : 'Create failed', 'bad'); });
+    else if (currentMode === 'friend') void createAndEnterFriend().catch((e) => { showSetup('friend'); setStatus(errText(e, 'Could not create room — please retry.'), 'bad'); });
     else if (currentMode === 'ranked') void startRankedMatch();
     else if (currentMode === 'master') void startMasterRoom();
     else if (currentMode === 'pass') startPassGame();
@@ -776,9 +805,8 @@ export function initArenaPlay(game) {
   if (stopBtn) {
     stopBtn.addEventListener('click', () => {
       const wasMode = currentMode;
-      stopAll();
+      showSetup(wasMode); // showSetup 会清状态栏，停止提示必须写在它之后
       setStatus('Stopped.', '');
-      showSetup(wasMode);
     });
   }
   const againBtn = $('btn-play-again');
@@ -841,7 +869,7 @@ export function initArenaPlay(game) {
   } else if (currentMode === 'friend') {
     if (roomCode && params.get('rejoin') === '1') void joinFriendByCode(roomCode);
     else {
-      createAndEnterFriend().catch((e) => { showSetup('friend'); setStatus(e && e.message ? e.message : 'Create failed', 'bad'); });
+      createAndEnterFriend().catch((e) => { showSetup('friend'); setStatus(errText(e, 'Could not create room — please retry.'), 'bad'); });
     }
   } else if (currentMode === 'ranked' && explicitMode) {
     void startRankedMatch();

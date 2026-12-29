@@ -22,7 +22,8 @@ export const GAME_META = Object.freeze({
   },
   'chimp-test': {
     title: 'Chimp Test', short: 'Chimp Test',
-    desc: 'Numbers 1…N appear on a 5×5 grid. Tap 1, 2, 3… in ascending order — the run stops at the first mistake.',
+    // D4：与统一后的 ordered 判分口径一致（先看数字位置 → 消失后按 1..N 升序点回）
+    desc: 'Numbers 1…N flash on a 5×5 grid, then vanish. Tap their squares in order 1, 2, 3… — the round stops at the first mistake.',
     tag: '1…N ascending',
   },
   'emoji-ghost': {
@@ -129,7 +130,7 @@ async function showStimulus(stage, stimulus, signal) {
 
 /** 单个 round 的完整交互：展示 → recall-start 锚点 → 作答 → 返回 {answer, ms}
  *  取消（signal.cancelled / signal.onCancel）时 resolve(null) —— 绝不悬空 Promise。 */
-export function renderRound(stage, stimulus, { timing, anchor, signal = { cancelled: false }, setMode = false } = {}) {
+export function renderRound(stage, stimulus, { timing, anchor, signal = { cancelled: false } } = {}) {
   return new Promise((resolve, reject) => {
     let settled = false;
     let off = null;
@@ -207,11 +208,15 @@ export function renderRound(stage, stimulus, { timing, anchor, signal = { cancel
           const grid = el('div', `mem-grid mem-grid-${n} is-interactive`);
           const picked = [];
           let locked = false;
-          const nextLabel = (count) => game === 'chimp-test'
-            ? (setMode
-              ? `Pick number squares · ${count} / ${total}`
-              : (count < total ? `Tap ${count + 1} next · ${count} / ${total}` : `Submitted · ${count} / ${total}`))
-            : `Tap tile ${count + 1} next · ${count} / ${total}`;
+          // D4：chimp-test 在所有模式（solo / 房间 / Pass&Play）统一按 1..N 升序提示
+          const nextLabel = (count) => {
+            if (game === 'chimp-test') {
+              return count < total
+                ? `Tap ${count + 1} next · ${count} / ${total}`
+                : `Submitted · ${count} / ${total}`;
+            }
+            return `Tap tile ${count + 1} next · ${count} / ${total}`;
+          };
           const badge = el('p', 'mem-progress', nextLabel(0));
           const cells = [];
           for (let i = 0; i < n * n; i++) {
