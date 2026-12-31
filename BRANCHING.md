@@ -9,7 +9,6 @@
 | 层 | 说明 |
 |---|---|
 | `index.html` | Vite 入口首页，含 `data-stage` 发布阶段标记与 `data-build` 构建标记 |
-| `public/` | 原样拷贝的静态资源（多语言、SEO 页面、service-worker、manifest、游戏页 `train.html` 等） |
 | `src/mem/*` | 7 款记忆游戏运行时（game-ui.js / home.js / game.js） |
 | `src/arena-md/*` | 页面壳层：shell / lobby / play / rank / stats |
 | `public/` | 原样拷贝的静态资源（`play/`、`daily-mix/`、`how-to-play/`、`i18n/`、`shared/`、`css/`、`fonts/`） |

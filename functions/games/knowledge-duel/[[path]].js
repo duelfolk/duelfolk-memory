@@ -47,7 +47,7 @@ a.card span{font-size:13px;opacity:.75}
 <main class="wrap">
   <span class="badge">Knowledge Duel · retired</span>
   <h1>This arena has become a memory game site.</h1>
-  <p class="lead">MemoryDuel now focuses on four memory games — free, instant, no login. Pick one below.</p>
+  <p class="lead">MemoryDuel now focuses on seven memory games — free, instant, no login. Pick one below.</p>
   <div class="grid">
     ${GAMES.map((g) => `<a class="card" href="/games/${g.slug}/"><strong>${g.title}</strong><span>${g.desc}</span></a>`).join('\n    ')}
   </div>
@@ -68,6 +68,7 @@ export function onRequest(context) {
       'Content-Type': 'text/html; charset=utf-8',
       'Cache-Control': 'public, max-age=3600',
       'X-Content-Type-Options': 'nosniff',
+      'X-Robots-Tag': 'noindex, follow',
     },
   });
 }

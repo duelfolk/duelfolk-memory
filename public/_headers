@@ -64,12 +64,9 @@
   X-Robots-Tag: noindex, follow
 
 # service worker 永不缓存（浏览器拿到旧 SW 会锁死更新，必须每次回源）
-/sw.js
-  Cache-Control: no-cache, must-revalidate
-  Service-Worker-Allowed: /
 
 # 共享主题 / UI 层（2026-12-20 接入）
-# 272 个页面均以 /shared/tokens.css?v=v3、ui-kit.css?v=v1、md-skin.css?v=v3、
+# 全站页面均以 /shared/tokens.css?v=v3、ui-kit.css?v=v1、md-skin.css?v=v3、
 # theme.js?v=1 引用，改文件必须同步 bump 版本串；给 1 天缓存 + 7 天 SWR，
 # 替代 CF Pages 默认 7200s。
 /shared/*
@@ -131,7 +128,7 @@
   ! Cache-Control
   Cache-Control: public, max-age=60, s-maxage=600, stale-while-revalidate=300
 
-# ── T-079（P2 裁定）：/i18n/* 版本串统一为 ?v=96（i18n.js 与 lang-switcher.js 同步换串）──
+# ── T-079（P2 裁定）：/i18n/* 版本串统一为 ?v=99（i18n.js 与 lang-switcher.js 同步换串）──
 # 字典/脚本更新即 bump VERSION 与全站引用串；给 1 天缓存 + 7 天 SWR（原 CF 默认 7200s）。
 /i18n/*
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800

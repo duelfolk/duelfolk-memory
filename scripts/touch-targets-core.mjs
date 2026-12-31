@@ -44,9 +44,9 @@ export const TOUCH_CORE_PAGES = Object.freeze({
   ]),
   md: Object.freeze([
     Object.freeze({ slot: 'home', label: '首页', path: '/' }),
-    Object.freeze({ slot: 'lobby', label: '代表大厅', path: '/games/knowledge-duel/lobby/' }),
-    Object.freeze({ slot: 'match', label: '对局 /train?mode=ai', path: '/train?mode=ai' }),
-    Object.freeze({ slot: 'daily', label: '每日专题 /daily/', path: '/daily/' }),
+    Object.freeze({ slot: 'lobby', label: '代表大厅', path: '/games/sequence-memory/lobby/' }),
+    Object.freeze({ slot: 'game', label: '游戏页', path: '/games/sequence-memory/' }),
+    Object.freeze({ slot: 'daily', label: '每日混合 /daily-mix/', path: '/daily-mix/' }),
   ]),
 });
 
