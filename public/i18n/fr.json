@@ -2118,5 +2118,21 @@
     "sfx_on": "Son activé — cliquer pour couper",
     "sfx_off": "Son coupé — cliquer pour activer"
   },
-  "language": "Langue"
+  "language": "Langue",
+  "playpage": {
+    "tag": "Jeux de mémoire",
+    "h1": "Choisissez votre jeu de mémoire",
+    "lead": "Les sept jeux de mémoire sont gratuits, sans compte requis. Choisissez un jeu pour voir ses règles, ses modes et vos meilleurs scores.",
+    "cta": "Ouvrir le salon de jeu",
+    "note": "Vous cherchez les anciens duels de connaissance ? Ils ont désormais leur propre site : <a href=\"https://www.recallduel.com\" rel=\"noopener noreferrer\">www.recallduel.com</a> (visite manuelle, sans redirection automatique)."
+  },
+  "dmix": {
+    "tag": "9 étapes · 3 jeux · 1 tableau",
+    "today": "Les trois jeux du jour",
+    "loading": "Chargement des trois jeux du jour…",
+    "note": "Trois jeux tournent chaque jour, trois étapes chacun — neuf manches. La première fin de la journée compte pour le tableau partagé.",
+    "unavailable": "La file du jour est indisponible pour le moment — explorez plutôt les jeux de mémoire.",
+    "pre": "Mix du jour : ",
+    "post": ". Trois étapes chacun — neuf manches, même file pour tout le monde."
+  }
 }

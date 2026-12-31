@@ -7,10 +7,17 @@
 <title>Daily Mix — three games a day, nine stages | MemoryDuel</title>
 <meta name="description" content="Daily Mix is MemoryDuel’s shared daily board: three memory games picked fresh each day, three stages each — nine rounds, same queue for everyone. Today’s three games are shown here.">
 <link rel="canonical" href="https://www.memoryduel.com/daily-mix/">
+<link rel="alternate" hreflang="en" href="https://www.memoryduel.com/daily-mix/">
+<link rel="alternate" hreflang="de" href="https://www.memoryduel.com/de/daily-mix/">
+<link rel="alternate" hreflang="es" href="https://www.memoryduel.com/es/daily-mix/">
+<link rel="alternate" hreflang="fr" href="https://www.memoryduel.com/fr/daily-mix/">
+<link rel="alternate" hreflang="zh-CN" href="https://www.memoryduel.com/zh/daily-mix/">
+<link rel="alternate" hreflang="ja" href="https://www.memoryduel.com/ja/daily-mix/">
+<link rel="alternate" hreflang="x-default" href="https://www.memoryduel.com/daily-mix/">
 <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
 <script>(function(){try{var t=localStorage.getItem('md-theme2');if(t==='dark'||(t!=='light'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();</script>
-<script>window.__I18N_CONFIG__={supported:["en","zh","ja","es","fr","de"],dictVersion:97,fallback:"en"};</script>
-<script src="/i18n/i18n.js?v=97" defer></script>
+<script>window.__I18N_CONFIG__={supported:["en","zh","ja","es","fr","de"],dictVersion:98,fallback:"en"};</script>
+<script src="/i18n/i18n.js?v=98" defer></script>
 <style>
 :root{--bg:#F4F5F9;--card:#fff;--ink:#0f172a;--muted:#475569;--cta-ink:#fff;--note-ink:#475569;--line:#e2e8f0;--brand:#4F46E5;--brand-ink:#fff}
 @media (prefers-color-scheme: dark){:root{--bg:#12131F;--card:#1a1b2e;--ink:#e8eaf4;--muted:#a3a8c3;--line:rgba(255,255,255,.12);--brand:#818cf8;--brand-ink:#12131F}}
@@ -44,26 +51,35 @@ p{color:var(--muted);margin:0 0 18px}
 <body>
 <header class="top"><a class="logo" href="/" aria-label="MemoryDuel"><svg class="mk md-wordmark" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" data-mark="/shared/icons.svg#duel-brain" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="/shared/icons.svg#duel-brain"/></svg><span>MemoryDuel</span></a><span class="spacer"></span><a href="/games/sequence-memory/lobby/">Games</a></header>
 <main class="wrap">
-  <span class="tag">9 stages · 3 games · 1 board</span>
+  <span class="tag" data-i18n="dmix.tag">9 stages · 3 games · 1 board</span>
   <!-- P3-T081：Daily Mix 中性落地页 —— 不硬编码任何一款游戏；当日三款游戏名与入口由 /api/md/mem/daily/today 的 queue 动态写入 -->
   <h1 id="daily-mix-title" data-i18n="md2.mode_daily_t">Daily Mix</h1>
   <p data-i18n="md2.mode_daily_d">9 stages across 3 games — one shared daily board for everyone.</p>
 
-  <h2>Today’s three games</h2>
+  <h2 data-i18n="dmix.today">Today’s three games</h2>
   <ol class="mix-games" id="mix-games" aria-live="polite">
-    <li class="mix-game is-empty" id="mix-loading">Loading today’s three games…</li>
+    <li class="mix-game is-empty" id="mix-loading" data-i18n="dmix.loading">Loading today’s three games…</li>
   </ol>
 
   <p><a class="btn" id="mix-start" href="/games/sequence-memory/lobby/" hidden><span data-i18n="md2.daily_cta">Play today’s mix</span></a></p>
-  <p class="note" id="mix-note">Three games are rotated in fresh every day; three stages each make nine rounds. First finish of the day counts on the shared board.</p>
+  <p class="note" id="mix-note" data-i18n="dmix.note">Three games are rotated in fresh every day; three stages each make nine rounds. First finish of the day counts on the shared board.</p>
 </main>
-<script src="/i18n/lang-switcher.js?v=97" defer></script>
+<script src="/i18n/lang-switcher.js?v=98" defer></script>
 <script>
 (function () {
   var NAMES = {
     'sequence-memory': 'Sequence Memory', 'number-recall': 'Number Recall', 'chimp-test': 'Chimp Test',
-    'emoji-ghost': 'Emoji Recall', 'color-recall': 'Color Recall', 'card-match': 'Card Match'
+    'emoji-ghost': 'Emoji Recall', 'color-recall': 'Color Recall', 'word-recall': 'Word Recall', 'card-match': 'Card Match'
   };
+  var GAME_KEYS = {
+    'sequence-memory': 'md2.game_sequence_name', 'number-recall': 'md2.game_number_name', 'chimp-test': 'md2.game_chimp_name',
+    'emoji-ghost': 'md2.game_emoji_name', 'color-recall': 'md2.game_color_name', 'word-recall': 'md2.game_word_name', 'card-match': 'md2.game_card_name'
+  };
+  function tr(key, fallback) {
+    try { var v = window.i18n && window.i18n.t && window.i18n.t(key); return (v && v !== key) ? v : fallback; }
+    catch (e) { return fallback; }
+  }
+  function gameName(slug) { return tr(GAME_KEYS[slug] || '', NAMES[slug]); }
   var list = document.getElementById('mix-games');
   var cta = document.getElementById('mix-start');
   var note = document.getElementById('mix-note');
@@ -72,9 +88,9 @@ p{color:var(--muted);margin:0 0 18px}
     list.innerHTML = '';
     var li = document.createElement('li');
     li.className = 'mix-game is-empty';
-    li.textContent = 'Today’s queue is unavailable right now — browse the memory games instead.';
+    li.textContent = tr('dmix.unavailable', 'Today’s queue is unavailable right now — browse the memory games instead.');
     list.appendChild(li);
-    if (cta) { cta.href = '/games/'; cta.hidden = false; }
+    if (cta) { cta.href = '/play/'; cta.hidden = false; }
   }
   function render(queue) {
     if (!list || !Array.isArray(queue)) return false;
@@ -86,12 +102,12 @@ p{color:var(--muted);margin:0 0 18px}
       li.className = 'mix-game';
       var a = document.createElement('a');
       a.href = '/games/' + slug + '/?mode=daily';
-      a.textContent = NAMES[slug];
+      a.textContent = gameName(slug);
       li.appendChild(a);
       list.appendChild(li);
     });
     if (cta) { cta.href = '/games/' + games[0] + '/?mode=daily'; cta.hidden = false; }
-    if (note) note.textContent = 'Today’s mix: ' + games.map(function (s) { return NAMES[s]; }).join(' · ') + '. Three stages each — nine rounds, same queue for everyone.';
+    if (note) note.textContent = tr('dmix.pre', 'Today’s mix: ') + games.map(gameName).join(' · ') + tr('dmix.post', '. Three stages each — nine rounds, same queue for everyone.');
     return true;
   }
   fetch('/api/md/mem/daily/today', { headers: { Accept: 'application/json' }, credentials: 'same-origin' })

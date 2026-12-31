@@ -2118,5 +2118,21 @@
     "sfx_on": "Sonido activado — clic para silenciar",
     "sfx_off": "Sonido desactivado — clic para activar"
   },
-  "language": "Idioma"
+  "language": "Idioma",
+  "playpage": {
+    "tag": "Juegos de memoria",
+    "h1": "Elige tu juego de memoria",
+    "lead": "Los siete juegos de memoria son gratuitos y no requieren cuenta. Elige un juego para ver sus reglas, modos y tus mejores marcas.",
+    "cta": "Abrir el lobby de juegos",
+    "note": "¿Buscas los antiguos duelos de conocimiento? Ahora están en su propio sitio: <a href=\"https://www.recallduel.com\" rel=\"noopener noreferrer\">www.recallduel.com</a> (visita manual, sin redirección automática)."
+  },
+  "dmix": {
+    "tag": "9 fases · 3 juegos · 1 tabla",
+    "today": "Los tres juegos de hoy",
+    "loading": "Cargando los tres juegos de hoy…",
+    "note": "Cada día rotan tres juegos con tres fases cada uno (nueve rondas). El primer final del día cuenta en la tabla compartida.",
+    "unavailable": "La cola de hoy no está disponible ahora mismo; explora los juegos de memoria.",
+    "pre": "Mezcla de hoy: ",
+    "post": ". Tres fases cada uno — nueve rondas, misma cola para todos."
+  }
 }

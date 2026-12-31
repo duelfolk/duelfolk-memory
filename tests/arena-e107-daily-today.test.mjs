@@ -136,11 +136,11 @@ test('E1-07 状态/分数/进度与 localStorage 解析纯函数分支', () => {
   assert.equal(M.parseDailyDraftJson(''), null);
 });
 
-test('E1-07 构建产物契约：dist/daily/index.html 引用带 hash 外链 bundle，多语言页共用同一 bundle，dictVersion:97 不变', () => {
+test('E1-07 构建产物契约：dist/daily/index.html 引用带 hash 外链 bundle，多语言页共用同一 bundle，dictVersion:98 不变', () => {
   const b = loadDailyBundle();
   assert.match(b.src, /^\/assets\/daily-[A-Za-z0-9_-]+\.js$/);
   assert.ok(b.code.length > 15000, '编译 bundle 含完整逻辑');
-  assert.ok(b.html.includes('dictVersion:97,'), '产物 dictVersion:97 未变');
+  assert.ok(b.html.includes('dictVersion:98,'), '产物 dictVersion:98 未变');
   assert.ok(!b.html.includes('function boot()'), '产物 HTML 无内联主函数');
   assert.ok(!/(?:^|\n)[^\n]*\bimport\s*[\"'{]/.test(b.code), 'JSDOM 执行代码已转为经典脚本无 import');
   assert.ok(b.rawCode.includes('/api/md/kdaily/submit'), '编译 bundle 保留提交 API 路径');

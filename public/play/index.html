@@ -7,6 +7,13 @@
 <title>Play — MemoryDuel</title>
 <meta name="description" content="MemoryDuel is a memory training site with seven games. Play Sequence Memory, Number Recall, Chimp Test, Emoji Recall, Color Recall, Word Recall and Card Match free — no login needed.">
 <link rel="canonical" href="https://www.memoryduel.com/play/">
+<link rel="alternate" hreflang="en" href="https://www.memoryduel.com/play/">
+<link rel="alternate" hreflang="de" href="https://www.memoryduel.com/de/play/">
+<link rel="alternate" hreflang="es" href="https://www.memoryduel.com/es/play/">
+<link rel="alternate" hreflang="fr" href="https://www.memoryduel.com/fr/play/">
+<link rel="alternate" hreflang="zh-CN" href="https://www.memoryduel.com/zh/play/">
+<link rel="alternate" hreflang="ja" href="https://www.memoryduel.com/ja/play/">
+<link rel="alternate" hreflang="x-default" href="https://www.memoryduel.com/play/">
 <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
 <style>
 :root{--bg:#F4F5F9;--card:#fff;--ink:#0f172a;--muted:#475569;--cta-ink:#fff;--note-ink:#475569;--line:#e2e8f0;--brand:#4F46E5;--brand-ink:#fff}
@@ -50,25 +57,25 @@ p{color:var(--muted);margin:0 0 18px}
 <body>
 <header class="top"><a class="logo" href="/" aria-label="MemoryDuel"><svg class="mk md-wordmark" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" data-mark="/shared/icons.svg#duel-brain" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="/shared/icons.svg#duel-brain"/></svg><span class="brand-word">MemoryDuel</span></a><span class="spacer"></span><a href="/games/sequence-memory/">Play</a></header>
 <main class="wrap">
-  <span class="tag">Memory games</span>
-  <h1>Choose your memory game</h1>
-  <p>All seven memory games are free to play — no account needed. Pick a game to see its rules, modes and your personal bests.</p>
+  <span class="tag" data-i18n="playpage.tag">Memory games</span>
+  <h1 data-i18n="playpage.h1">Choose your memory game</h1>
+  <p data-i18n="playpage.lead">All seven memory games are free to play — no account needed. Pick a game to see its rules, modes and your personal bests.</p>
 
   <div class="cards">
-    <a class="card" href="/games/sequence-memory/"><h2>Sequence Memory</h2><span>Watch the order, repeat it.</span></a>
-    <a class="card" href="/games/number-recall/"><h2>Number Recall</h2><span>Memorise the digits, type them back.</span></a>
-    <a class="card" href="/games/chimp-test/"><h2>Chimp Test</h2><span>Tap 1 to N in order after numbers hide.</span></a>
-    <a class="card" href="/games/emoji-ghost/"><h2>Emoji Recall</h2><span>Which emoji was NOT shown? Spot the missing one.</span></a>
-    <a class="card" href="/games/color-recall/"><h2>Color Recall</h2><span>Replay color + cell in order.</span></a>
-    <a class="card" href="/games/word-recall/"><h2>Word Recall</h2><span>Recall the word list in order.</span></a>
-    <a class="card" href="/games/card-match/"><h2>Card Match</h2><span>Flip cards and clear every pair.</span></a>
+    <a class="card" href="/games/sequence-memory/"><h2 data-i18n="md2.game_sequence_name">Sequence Memory</h2><span data-i18n="md2.sm_sub">Watch tiles light up on a 3×3 grid, then replay the exact sequence. Five rounds, rising length, one shared puzzle per duel.</span></a>
+    <a class="card" href="/games/number-recall/"><h2 data-i18n="md2.game_number_name">Number Recall</h2><span data-i18n="md2.nr_sub">A string of digits flashes and disappears. Type it back exactly — chunk it into pairs and beat your rival on speed.</span></a>
+    <a class="card" href="/games/chimp-test/"><h2 data-i18n="md2.game_chimp_name">Chimp Test</h2><span data-i18n="md2.ct_sub">Numbers 1…N flash on a 5×5 grid, then hide. Tap their squares in order 1, 2, 3… — solo and duels alike.</span></a>
+    <a class="card" href="/games/emoji-ghost/"><h2 data-i18n="md2.game_emoji_name">Emoji Recall</h2><span data-i18n="md2.eg_sub">Study a grid of emojis, then pick the one emoji that did NOT appear. Three options come from the set; exactly one is the missing item.</span></a>
+    <a class="card" href="/games/color-recall/"><h2 data-i18n="md2.game_color_name">Color Recall</h2><span data-i18n="md2.cr_sub">Colored squares light up one by one on a 3×3 grid. After the lights go out, pick each color and tap its cell in the exact order.</span></a>
+    <a class="card" href="/games/word-recall/"><h2 data-i18n="md2.game_word_name">Word Recall</h2><span data-i18n="md2.wr_sub">A list of words flashes on screen. Recall them in order from a shuffled pool with decoys — chunk meaning, not just first letters.</span></a>
+    <a class="card" href="/games/card-match/"><h2 data-i18n="md2.game_card_name">Card Match</h2><span data-i18n="md2.cm_sub">Face-down emoji cards hide matching pairs. Flip, remember, and clear the board — extra mismatches cost points, not seconds.</span></a>
   </div>
 
   <div class="row">
-    <a class="btn" href="/">Open the game lobby</a>
+    <a class="btn" href="/" data-i18n="playpage.cta">Open the game lobby</a>
   </div>
 
-  <p class="note">Looking for the old knowledge duels? They now live on their own site: <a href="https://www.recallduel.com" rel="noopener noreferrer">www.recallduel.com</a> (manual visit, no automatic redirect).</p>
+  <p class="note" data-i18n-html="playpage.note">Looking for the old knowledge duels? They now live on their own site: <a href="https://www.recallduel.com" rel="noopener noreferrer">www.recallduel.com</a> (manual visit, no automatic redirect).</p>
 </main>
 </body>
 </html>

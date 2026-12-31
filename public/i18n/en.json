@@ -2118,5 +2118,21 @@
     "sfx_on": "Sound on — click to mute",
     "sfx_off": "Sound off — click to unmute"
   },
-  "language": "Language"
+  "language": "Language",
+  "playpage": {
+    "tag": "Memory games",
+    "h1": "Choose your memory game",
+    "lead": "All seven memory games are free to play — no account needed. Pick a game to see its rules, modes and your personal bests.",
+    "cta": "Open the game lobby",
+    "note": "Looking for the old knowledge duels? They now live on their own site: <a href=\"https://www.recallduel.com\" rel=\"noopener noreferrer\">www.recallduel.com</a> (manual visit, no automatic redirect)."
+  },
+  "dmix": {
+    "tag": "9 stages · 3 games · 1 board",
+    "today": "Today’s three games",
+    "loading": "Loading today’s three games…",
+    "note": "Three games are rotated in fresh every day; three stages each make nine rounds. First finish of the day counts on the shared board.",
+    "unavailable": "Today’s queue is unavailable right now — browse the memory games instead.",
+    "pre": "Today’s mix: ",
+    "post": ". Three stages each — nine rounds, same queue for everyone."
+  }
 }

@@ -2118,5 +2118,21 @@
     "sfx_on": "Ton an — klicken zum Stummschalten",
     "sfx_off": "Ton aus — klicken zum Einschalten"
   },
-  "language": "Sprache"
+  "language": "Sprache",
+  "playpage": {
+    "tag": "Gedächtnisspiele",
+    "h1": "Wähle dein Gedächtnisspiel",
+    "lead": "Alle sieben Gedächtnisspiele sind kostenlos — kein Konto nötig. Wähle ein Spiel, um Regeln, Modi und deine Bestleistungen zu sehen.",
+    "cta": "Spiel-Lobby öffnen",
+    "note": "Auf der Suche nach den alten Wissensduellen? Sie stehen jetzt auf einer eigenen Website: <a href=\"https://www.recallduel.com\" rel=\"noopener noreferrer\">www.recallduel.com</a> (manueller Besuch, keine automatische Weiterleitung)."
+  },
+  "dmix": {
+    "tag": "9 Stufen · 3 Spiele · 1 Rangliste",
+    "today": "Die heutigen drei Spiele",
+    "loading": "Die heutigen drei Spiele werden geladen…",
+    "note": "Täglich rotieren drei Spiele, je drei Stufen — neun Runden. Der erste Abschluss des Tages zählt für die gemeinsame Rangliste.",
+    "unavailable": "Die heutige Warteschlange ist gerade nicht verfügbar — schau dir stattdessen die Gedächtnisspiele an.",
+    "pre": "Heutiger Mix: ",
+    "post": ". Je drei Stufen — neun Runden, gleiche Warteschlange für alle."
+  }
 }

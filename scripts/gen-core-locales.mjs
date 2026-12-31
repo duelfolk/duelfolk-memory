@@ -196,6 +196,14 @@ const PAGES = [
     out: 'games/card-match/lobby/index.html', path: '/games/card-match/lobby/',
     head: { title: 'md2.game_card_name', desc: 'md2.cm_sub', ogTitle: 'md2.game_card_name', ogDesc: 'md2.cm_sub', twTitle: 'md2.game_card_name', twDesc: 'md2.cm_sub' },
   },
+  {
+    out: 'play/index.html', path: '/play/',
+    head: { title: 'playpage.h1', desc: 'playpage.lead', ogTitle: 'playpage.h1', ogDesc: 'playpage.lead', twTitle: 'playpage.h1', twDesc: 'playpage.lead' },
+  },
+  {
+    out: 'daily-mix/index.html', path: '/daily-mix/',
+    head: { title: 'md2.mode_daily_t', desc: 'md2.mode_daily_d', ogTitle: 'md2.mode_daily_t', ogDesc: 'md2.mode_daily_d', twTitle: 'md2.mode_daily_t', twDesc: 'md2.mode_daily_d' },
+  },
 ];
 
 /** 站内路径 → 本地化后的路径（不含语言前缀） */
@@ -222,6 +230,10 @@ const LINK_MAP = {
   '/rank/': '/rank/',
   '/stats': '/stats/',
   '/stats/': '/stats/',
+  '/play': '/play/',
+  '/play/': '/play/',
+  '/daily-mix': '/daily-mix/',
+  '/daily-mix/': '/daily-mix/',
   '/blog/memory-training-games/': '/blog/memory-training-games/',
   '/games/sequence-memory': '/games/sequence-memory/',
   '/games/sequence-memory/': '/games/sequence-memory/',

@@ -40,7 +40,7 @@ test('E1-02 静态契约：battle.html 提供深色空态双 CTA、预置主题�
   const metaIdx = html.indexOf('<div class="bd-meta">');
   const themeIdx = html.indexOf('class="md-theme"');
   assert.ok(metaIdx > 0 && themeIdx > metaIdx && themeIdx < html.indexOf('</header>'), '主题按钮应预置在 .bd-meta 内，避免兜底插入 body 首节点');
-  assert.ok(html.includes('dictVersion:97'), 'dictVersion 锁97');
+  assert.ok(html.includes('dictVersion:98'), 'dictVersion 锁97');
   assert.ok(html.includes('/js/category-tiers.mjs'), '保留 category-tiers 引用');
 });
 
