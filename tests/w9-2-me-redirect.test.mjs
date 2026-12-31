@@ -51,11 +51,11 @@ test('W9-2: MEM-REBOOT Wave 3 零 301——_redirects 不再为 /membership 设�
   assert.equal(rules.length, 0, `/membership 等历史 301 应已撤除，仍有：${rules.join(' | ')}`);
 });
 
-test('W9-2: sitemap.xml 用 /me/ 且无 /membership/，gen-core-locales 同步', () => {
+test('W9-2: /me/ 已不在 sitemap（2026-12-31 退役旧知识页）；无 /membership/；gen-core-locales 保留 /me/ 生成', () => {
   const sm = read('public/sitemap.xml');
   assert.ok(!sm.includes('/membership/'), 'sitemap 仍含旧 /membership/');
   for (const [, prefix] of RING.slice(0, 6)) {
-    assert.ok(sm.includes(`<loc>${ORIGIN}${prefix}/me/</loc>`), `sitemap 缺 ${prefix}/me/`);
+    assert.ok(!sm.includes(`<loc>${ORIGIN}${prefix}/me/</loc>`), `sitemap 不应再含 ${prefix}/me/`);
   }
   const gen = read('scripts/gen-core-locales.mjs');
   assert.ok(gen.includes("out: 'me/index.html', path: '/me/'"));

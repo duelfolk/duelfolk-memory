@@ -50,14 +50,18 @@
 # 请求 /train 只拿到 CF 默认 max-age=0）。/train.html 规则保留供兼容重定向及旧引用使用。
 /train
   Cache-Control: public, max-age=60, stale-while-revalidate=300
+  X-Robots-Tag: noindex, follow
 /train/
   Cache-Control: public, max-age=60, stale-while-revalidate=300
+  X-Robots-Tag: noindex, follow
 /train.html
   Cache-Control: public, max-age=60, stale-while-revalidate=300
 /battle
   Cache-Control: public, max-age=60, stale-while-revalidate=300
+  X-Robots-Tag: noindex, follow
 /battle/
   Cache-Control: public, max-age=60, stale-while-revalidate=300
+  X-Robots-Tag: noindex, follow
 
 # service worker 永不缓存（浏览器拿到旧 SW 会锁死更新，必须每次回源）
 /sw.js
@@ -131,3 +135,18 @@
 # 字典/脚本更新即 bump VERSION 与全站引用串；给 1 天缓存 + 7 天 SWR（原 CF 默认 7200s）。
 /i18n/*
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+# ── 旧知识页（2026-12-31）：知识问答已迁到 RecallDuel（独立站点）。memoryduel.com 上这些页面只做过渡，
+#    不做站内 301（沿用决策 B 甲），统一 noindex、不再参与收录；新站导航不再引用它们。 ──
+/daily/*
+  X-Robots-Tag: noindex, follow
+/me/*
+  X-Robots-Tag: noindex, follow
+/leaderboard/*
+  X-Robots-Tag: noindex, follow
+/plus/*
+  X-Robots-Tag: noindex, follow
+/games/knowledge-duel/*
+  X-Robots-Tag: noindex, follow
+/games/daily-challenge/*
+  X-Robots-Tag: noindex, follow

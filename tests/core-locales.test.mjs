@@ -93,7 +93,7 @@ test('构建链已接入 gen-core-locales.mjs，且覆盖 10 个核心页 × 5 �
 });
 
 test('sitemap.xml：12 个可索引落地页 × 6 语言 = 72 条 + 9 个单语页，每条带 7 行互链', () => {
-  const SITEMAP_PAGES = PAGES.filter((p) => p.url !== '/battle');
+  const SITEMAP_PAGES = PAGES.filter((p) => !['/battle', '/daily/', '/me/'].includes(p.url));
   const sm = fs.readFileSync(path.join(ROOT, 'public/sitemap.xml'), 'utf8');
   assert.ok(sm.includes('xmlns:xhtml="http://www.w3.org/1999/xhtml"'), 'sitemap 缺 xhtml 命名空间');
   const clean = sm.replace(/<!--[\s\S]*?-->/g, '');
