@@ -90,6 +90,8 @@ test('W7-2: 归档日页含真实 10 题/答案/解析 + JSON-LD FAQPage + 诚�
   assert.equal(faq.mainEntity.length, day.sets.en.length);
   assert.ok(html.includes('<link rel="canonical" href="https://www.memoryduel.com/daily/2026-12-22/">'));
   assert.ok(html.includes('hreflang="zh-CN" href="https://www.memoryduel.com/zh/daily/2026-12-22/"'));
+  assert.ok(!html.includes('hreflang="undefined"'), 'hreflang 不得为 undefined');
+  assert.ok(html.includes('hreflang="x-default" href="https://www.memoryduel.com/daily/2026-12-22/"'), '应含 x-default');
   if (!day.top.length) assert.ok(html.includes('No recorded scores'), '无成绩时应诚实显示空榜');
 });
 

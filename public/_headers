@@ -150,3 +150,35 @@
   X-Robots-Tag: noindex, follow
 /games/daily-challenge/*
   X-Robots-Tag: noindex, follow
+
+# 2026-12-31：语言前缀的旧知识页（gen-core 生成）---- 统一 noindex（英文路径规则覆盖不到 /zh/ 等）
+/zh/daily/*
+  X-Robots-Tag: noindex, follow
+/zh/me/*
+  X-Robots-Tag: noindex, follow
+/zh/battle*
+  X-Robots-Tag: noindex, follow
+/ja/daily/*
+  X-Robots-Tag: noindex, follow
+/ja/me/*
+  X-Robots-Tag: noindex, follow
+/ja/battle*
+  X-Robots-Tag: noindex, follow
+/de/daily/*
+  X-Robots-Tag: noindex, follow
+/de/me/*
+  X-Robots-Tag: noindex, follow
+/de/battle*
+  X-Robots-Tag: noindex, follow
+/es/daily/*
+  X-Robots-Tag: noindex, follow
+/es/me/*
+  X-Robots-Tag: noindex, follow
+/es/battle*
+  X-Robots-Tag: noindex, follow
+/fr/daily/*
+  X-Robots-Tag: noindex, follow
+/fr/me/*
+  X-Robots-Tag: noindex, follow
+/fr/battle*
+  X-Robots-Tag: noindex, follow

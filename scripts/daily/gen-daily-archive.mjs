@@ -108,8 +108,10 @@ const prefixOf = (lang) => (lang === 'en' ? '' : '/' + lang);
 const dayPath = (lang, date) => `${prefixOf(lang)}/daily/${date}/`;
 
 function head({ lang, title, desc, canonical, alternates, jsonLd }) {
-  const altLinks = alternates.map(([l, url]) =>
-    `  <link rel="alternate" hreflang="${HL[l]}" href="${ORIGIN}${url}">`).join('\n');
+  const altLinks = alternates.map(([l, url]) => {
+    const hl = l === 'x-default' ? 'x-default' : HL[l];
+    return `  <link rel="alternate" hreflang="${hl}" href="${ORIGIN}${url}">`;
+  }).join('\n');
   return `<!DOCTYPE html>
 <html lang="${HL[lang]}" data-site="memory">
 <head>
