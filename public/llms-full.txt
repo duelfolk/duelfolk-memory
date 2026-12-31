@@ -13,7 +13,7 @@ Earlier versions of the site were a knowledge-quiz product. That product (knowle
 1. **Sequence Memory** — a 3×3 grid flashes a sequence of tiles; replay it in order. Duels are five seeded rounds with a rising sequence length.
 2. **Number Recall** — a string of digits is shown briefly, then you type it back. Duels share one seeded string per round.
 3. **Chimp Test** — numbers 1…N appear on a 5×5 grid and vanish; tap the squares in ascending order.
-4. **Emoji Recall** — study a set of emojis, then pick the one emoji that was in the set out of four similar choices.
+4. **Emoji Recall** — a set of emojis flashes, then you pick the one emoji that was NOT shown out of four options; three were in the set, one was not.
 5. **Color Recall** — colored squares flash one by one on a 3×3 grid; replay each color together with its cell in the exact order.
 6. **Word Recall** — a short word list is shown in sequence; pick the words in order from a shuffled pool that includes decoys.
 7. **Card Match** — face-down emoji cards hide matching pairs; clear the board. Extra mismatches cost points rather than seconds.

@@ -5,22 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#F4F5F9">
 <script>(function(){try{var t=localStorage.getItem('md-theme2');if(t==='dark'||(t!=='light'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.setAttribute('data-theme','dark');var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content','#12131F');}}catch(e){}})();</script>
-<script>window.__I18N_CONFIG__={supported:["en","zh","ja","es","fr","de"],dictVersion:100,defaultLang:"en"};</script>
+<script>window.__I18N_CONFIG__={supported:["en","zh","ja","es","fr","de"],dictVersion:101,defaultLang:"en"};</script>
 <script src="/i18n/i18n.js?v=99" defer></script>
 <script src="/i18n/lang-switcher.js?v=99" defer></script>
-<title>How Memory Duels Work — Modes, Rooms &amp; Scoring · MemoryDuel</title>
-<meta name="description" content="Official MemoryDuel rules: 7 memory games, 5-round friend rooms, ranked Elo, Pass &amp; Play, AI Master and the 9-stage Daily Mix.">
+<title data-i18n-title="seo.howto.title" data-i18n-keep-en="1">How Memory Duels Work — Modes, Rooms &amp; Scoring · MemoryDuel</title>
+<meta name="description" content="Official MemoryDuel rules: 7 memory games, 5-round friend rooms, ranked Elo, Pass &amp; Play, AI Master and the 9-stage Daily Mix." data-i18n-content="seo.howto.desc" data-i18n-keep-en="1">
 <link rel="canonical" href="https://www.memoryduel.com/how-to-play/">
 <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MemoryDuel">
-<meta property="og:title" content="How Memory Duels Work — Modes, Rooms &amp; Scoring · MemoryDuel">
-<meta property="og:description" content="Official MemoryDuel rules: 7 memory games, 5-round friend rooms, ranked Elo, Pass &amp; Play, AI Master and the 9-stage Daily Mix.">
+<meta property="og:title" content="How Memory Duels Work — Modes, Rooms &amp; Scoring · MemoryDuel" data-i18n-content="seo.howto.title" data-i18n-keep-en="1">
+<meta property="og:description" content="Official MemoryDuel rules: 7 memory games, 5-round friend rooms, ranked Elo, Pass &amp; Play, AI Master and the 9-stage Daily Mix." data-i18n-content="seo.howto.desc" data-i18n-keep-en="1">
 <meta property="og:url" content="https://www.memoryduel.com/how-to-play/">
 <meta property="og:image" content="https://www.memoryduel.com/og-default.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="How Memory Duels Work — Modes, Rooms &amp; Scoring · MemoryDuel">
-<meta name="twitter:description" content="Official MemoryDuel rules: 7 memory games, 5-round friend rooms, ranked Elo, Pass &amp; Play, AI Master and the 9-stage Daily Mix.">
+<meta name="twitter:title" content="How Memory Duels Work — Modes, Rooms &amp; Scoring · MemoryDuel" data-i18n-content="seo.howto.title" data-i18n-keep-en="1">
+<meta name="twitter:description" content="Official MemoryDuel rules: 7 memory games, 5-round friend rooms, ranked Elo, Pass &amp; Play, AI Master and the 9-stage Daily Mix." data-i18n-content="seo.howto.desc" data-i18n-keep-en="1">
 <meta name="twitter:image" content="https://www.memoryduel.com/og-default.jpg">
 <link rel="manifest" href="/manifest.en.webmanifest">
 <link rel="stylesheet" href="/shared/tokens.css?v=v3">
@@ -38,6 +38,9 @@
   <link rel="alternate" hreflang="x-default" href="https://www.memoryduel.com/how-to-play/">
 <style>
 body.home-v2[data-shell=arcade] .ht-body{padding:8px 0 32px;max-width:900px}
+/* MD2-24：七款游戏卡片的「立即开玩」链接此前是 56×18 纯文字 → 补齐 44px 触控高度（视觉仍为文字链） */
+body.home-v2[data-shell=arcade] .htp-cta{display:inline-flex;align-items:center;min-height:44px;padding:0 6px;margin-left:-6px;font-weight:700;font-size:.88rem;color:var(--brand-text);border-radius:8px}
+body.home-v2[data-shell=arcade] .htp-cta:focus-visible{outline:2px solid var(--brand-text);outline-offset:1px}
 body.home-v2[data-shell=arcade] .ht-body h2.ht-sec{font-family:var(--disp);font-size:1.3rem;margin:28px 0 12px;color:var(--text-strong)}
 body.home-v2[data-shell=arcade] table.ht-table{width:100%;border-collapse:collapse;font-size:.92rem}
 body.home-v2[data-shell=arcade] .ht-table th,body.home-v2[data-shell=arcade] .ht-table td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
@@ -112,37 +115,37 @@ body.home-v2[data-shell=arcade] .ht-table td{color:var(--mute);line-height:1.55}
       <div class="panel" style="margin-bottom:14px">
           <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px"><img src="/games/sequence-memory/cover.svg" alt="" width="42" height="42" style="border-radius:10px"><h2 style="margin:0;font-family:var(--disp);font-size:1.15rem" data-i18n="md2.game_sequence_name">Sequence Memory</h2></div>
           <p style="margin:0 0 10px;color:var(--mute);font-size:.94rem;line-height:1.6" data-i18n="md2.sm_sub">Watch tiles light up on a 3×3 grid, then replay the exact sequence. Five rounds, rising length, one shared puzzle per duel.</p>
-          <a href="/games/sequence-memory/lobby/" style="font-weight:700;font-size:.88rem;color:var(--brand-text)" data-i18n="md2.play_now">Play now</a>
+          <a href="/games/sequence-memory/lobby/" class="htp-cta" data-i18n="md2.play_now">Play now</a>
         </div>
         <div class="panel" style="margin-bottom:14px">
           <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px"><img src="/games/number-recall/cover.svg" alt="" width="42" height="42" style="border-radius:10px"><h2 style="margin:0;font-family:var(--disp);font-size:1.15rem" data-i18n="md2.game_number_name">Number Recall</h2></div>
           <p style="margin:0 0 10px;color:var(--mute);font-size:.94rem;line-height:1.6" data-i18n="md2.nr_sub">A string of digits flashes and disappears. Type it back exactly — chunk it into pairs and beat your rival on speed.</p>
-          <a href="/games/number-recall/lobby/" style="font-weight:700;font-size:.88rem;color:var(--brand-text)" data-i18n="md2.play_now">Play now</a>
+          <a href="/games/number-recall/lobby/" class="htp-cta" data-i18n="md2.play_now">Play now</a>
         </div>
         <div class="panel" style="margin-bottom:14px">
           <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px"><img src="/games/chimp-test/cover.svg" alt="" width="42" height="42" style="border-radius:10px"><h2 style="margin:0;font-family:var(--disp);font-size:1.15rem" data-i18n="md2.game_chimp_name">Chimp Test</h2></div>
           <p style="margin:0 0 10px;color:var(--mute);font-size:.94rem;line-height:1.6" data-i18n="md2.ct_sub">Numbers 1…N flash on a 5×5 grid, then hide. Tap their squares in order 1, 2, 3… — solo and duels use the same rule.</p>
-          <a href="/games/chimp-test/lobby/" style="font-weight:700;font-size:.88rem;color:var(--brand-text)" data-i18n="md2.play_now">Play now</a>
+          <a href="/games/chimp-test/lobby/" class="htp-cta" data-i18n="md2.play_now">Play now</a>
         </div>
         <div class="panel" style="margin-bottom:14px">
           <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px"><img src="/games/emoji-ghost/cover.svg" alt="" width="42" height="42" style="border-radius:10px"><h2 style="margin:0;font-family:var(--disp);font-size:1.15rem" data-i18n="md2.game_emoji_name">Emoji Recall</h2></div>
-          <p style="margin:0 0 10px;color:var(--mute);font-size:.94rem;line-height:1.6" data-i18n="md2.eg_sub">Study a grid of emojis, then pick which of four lookalikes belonged to that set. Same category decoys make every choice sharp.</p>
-          <a href="/games/emoji-ghost/lobby/" style="font-weight:700;font-size:.88rem;color:var(--brand-text)" data-i18n="md2.play_now">Play now</a>
+          <p style="margin:0 0 10px;color:var(--mute);font-size:.94rem;line-height:1.6" data-i18n="md2.eg_sub">Study a grid of emojis, then pick the one emoji that did NOT appear. Three options come from the set; exactly one is the missing item.</p>
+          <a href="/games/emoji-ghost/lobby/" class="htp-cta" data-i18n="md2.play_now">Play now</a>
         </div>
         <div class="panel" style="margin-bottom:14px">
           <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px"><img src="/games/color-recall/cover.svg" alt="" width="42" height="42" style="border-radius:10px"><h2 style="margin:0;font-family:var(--disp);font-size:1.15rem" data-i18n="md2.game_color_name">Color Recall</h2></div>
           <p style="margin:0 0 10px;color:var(--mute);font-size:.94rem;line-height:1.6" data-i18n="md2.cr_sub">Colored squares light up one by one on a 3×3 grid. After the lights go out, pick each color and tap its cell in the exact order.</p>
-          <a href="/games/color-recall/lobby/" style="font-weight:700;font-size:.88rem;color:var(--brand-text)" data-i18n="md2.play_now">Play now</a>
+          <a href="/games/color-recall/lobby/" class="htp-cta" data-i18n="md2.play_now">Play now</a>
         </div>
         <div class="panel" style="margin-bottom:14px">
           <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px"><img src="/games/word-recall/cover.svg" alt="" width="42" height="42" style="border-radius:10px"><h2 style="margin:0;font-family:var(--disp);font-size:1.15rem" data-i18n="md2.game_word_name">Word Recall</h2></div>
           <p style="margin:0 0 10px;color:var(--mute);font-size:.94rem;line-height:1.6" data-i18n="md2.wr_sub">A list of words flashes on screen. Recall them in order from a shuffled pool with decoys — chunk meaning, not just first letters.</p>
-          <a href="/games/word-recall/lobby/" style="font-weight:700;font-size:.88rem;color:var(--brand-text)" data-i18n="md2.play_now">Play now</a>
+          <a href="/games/word-recall/lobby/" class="htp-cta" data-i18n="md2.play_now">Play now</a>
         </div>
         <div class="panel" style="margin-bottom:14px">
           <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px"><img src="/games/card-match/cover.svg" alt="" width="42" height="42" style="border-radius:10px"><h2 style="margin:0;font-family:var(--disp);font-size:1.15rem" data-i18n="md2.game_card_name">Card Match</h2></div>
           <p style="margin:0 0 10px;color:var(--mute);font-size:.94rem;line-height:1.6" data-i18n="md2.cm_sub">Face-down emoji cards hide matching pairs. Flip, remember, and clear the board — extra mismatches cost points, not seconds.</p>
-          <a href="/games/card-match/lobby/" style="font-weight:700;font-size:.88rem;color:var(--brand-text)" data-i18n="md2.play_now">Play now</a>
+          <a href="/games/card-match/lobby/" class="htp-cta" data-i18n="md2.play_now">Play now</a>
         </div>
     </div>
 

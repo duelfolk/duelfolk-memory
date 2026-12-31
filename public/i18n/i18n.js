@@ -226,10 +226,22 @@
       var ttNode = ttNodes[k];
       var ttKey = ttNode.getAttribute('data-i18n-title');
       var ttVal = t(ttKey, parseVars(ttNode));
-      ttNode.setAttribute('title', ttVal);
       if (ttNode.tagName && ttNode.tagName.toUpperCase() === 'TITLE') {
-        ttNode.textContent = ttVal;
-        document.title = ttVal;
+        /* MD2-22：带 data-i18n-keep-en 的 <title data-i18n-title="…"> 在默认语言（en）下保留原始英文标题
+           （如 "Sequence Memory — Play · MemoryDuel"），只有非默认语言才写词典译文（与 /zh/ 前缀页 title 一致）；
+           未标注该属性的既有页面保持旧行为（一律写译文）。 */
+        if (ttNode.hasAttribute('data-i18n-keep-en')) {
+          var ttDef = ttNode.getAttribute('data-i18n-default');
+          if (ttDef === null) { ttDef = ttNode.textContent; ttNode.setAttribute('data-i18n-default', ttDef); }
+          var ttUse = currentLang === DEFAULT_LANG ? ttDef : ttVal;
+          ttNode.textContent = ttUse;
+          document.title = ttUse;
+        } else {
+          ttNode.textContent = ttVal;
+          document.title = ttVal;
+        }
+      } else {
+        ttNode.setAttribute('title', ttVal);
       }
     }
     // data-i18n-aria-label → aria-label attr
@@ -261,22 +273,41 @@
     for (var c = 0; c < ctNodes.length; c++) {
       var ctNode = ctNodes[c];
       var ctKey = ctNode.getAttribute('data-i18n-content');
-      ctNode.setAttribute('content', t(ctKey, parseVars(ctNode)));
+      /* MD2-22：带 data-i18n-keep-en 的 meta 在默认语言（en）下还原源页原始 description / og 文案；非默认语言写词典译文 */
+      if (ctNode.hasAttribute('data-i18n-keep-en')) {
+        var ctDef = ctNode.getAttribute('data-i18n-default');
+        if (ctDef === null) { ctDef = ctNode.getAttribute('content') || ''; ctNode.setAttribute('data-i18n-default', ctDef); }
+        ctNode.setAttribute('content', currentLang === DEFAULT_LANG ? ctDef : t(ctKey, parseVars(ctNode)));
+      } else {
+        ctNode.setAttribute('content', t(ctKey, parseVars(ctNode)));
+      }
     }
     // <title data-i18n="key"> → document.title
     var titleNode = root.querySelector('title[data-i18n]');
     if (titleNode) {
       var tk = titleNode.getAttribute('data-i18n');
       var tv = t(tk);
-      if (tv && tv !== tk) document.title = tv;
+      if (titleNode.hasAttribute('data-i18n-keep-en')) {
+        var tDef = titleNode.getAttribute('data-i18n-default');
+        if (tDef === null) { tDef = titleNode.textContent; titleNode.setAttribute('data-i18n-default', tDef); }
+        if (currentLang === DEFAULT_LANG) { titleNode.textContent = tDef; document.title = tDef; }
+        else if (tv && tv !== tk) { titleNode.textContent = tv; document.title = tv; }
+      } else if (tv && tv !== tk) document.title = tv;
     }
     // <meta data-i18n="key" [name|property]="..."> → content attr
     var metaNodes = root.querySelectorAll('meta[data-i18n]');
     for (var p = 0; p < metaNodes.length; p++) {
       var metaNode = metaNodes[p];
       var mk = metaNode.getAttribute('data-i18n');
-      var mv = t(mk);
-      if (mv && mv !== mk) metaNode.setAttribute('content', mv);
+      if (metaNode.hasAttribute('data-i18n-keep-en')) {
+        var mDef = metaNode.getAttribute('data-i18n-default');
+        if (mDef === null) { mDef = metaNode.getAttribute('content') || ''; metaNode.setAttribute('data-i18n-default', mDef); }
+        var mv = currentLang === DEFAULT_LANG ? mDef : t(mk);
+        if (mv) metaNode.setAttribute('content', mv);
+      } else {
+        var mv0 = t(mk);
+        if (mv0 && mv0 !== mk) metaNode.setAttribute('content', mv0);
+      }
     }
     // JSON-LD 脚本中的 i18n-name / i18n-desc / i18n-lang 属性支持
     var ldNodes = root.querySelectorAll('script[type="application/ld+json"]');
@@ -329,7 +360,21 @@
     '/privacy/': '/privacy/', '/terms/': '/terms/',
     '/how-to-play/': '/how-to-play/', '/how-to-play': '/how-to-play/', '/how-to-play/memory-match/': '/how-to-play/', '/how-to-play/memory-match': '/how-to-play/',
     '/blog/memory-training-games/': '/blog/memory-training-games/',
-    '/quiz/': '/quiz/'
+    '/quiz/': '/quiz/',
+    /* MD2-21/22：以下路径均由 gen-core-locales 生成 /zh/… 等本地化页（含 leaderboard、/games/ 索引） */
+    '/play/': '/play/', '/play': '/play/',
+    '/daily-mix/': '/daily-mix/', '/daily-mix': '/daily-mix/',
+    '/rank/': '/rank/', '/rank': '/rank/',
+    '/stats/': '/stats/', '/stats': '/stats/',
+    '/leaderboard/': '/leaderboard/', '/leaderboard': '/leaderboard/',
+    '/games/': '/games/', '/games': '/games/',
+    '/games/sequence-memory/': '/games/sequence-memory/', '/games/sequence-memory/lobby/': '/games/sequence-memory/lobby/',
+    '/games/number-recall/': '/games/number-recall/', '/games/number-recall/lobby/': '/games/number-recall/lobby/',
+    '/games/chimp-test/': '/games/chimp-test/', '/games/chimp-test/lobby/': '/games/chimp-test/lobby/',
+    '/games/emoji-ghost/': '/games/emoji-ghost/', '/games/emoji-ghost/lobby/': '/games/emoji-ghost/lobby/',
+    '/games/color-recall/': '/games/color-recall/', '/games/color-recall/lobby/': '/games/color-recall/lobby/',
+    '/games/word-recall/': '/games/word-recall/', '/games/word-recall/lobby/': '/games/word-recall/lobby/',
+    '/games/card-match/': '/games/card-match/', '/games/card-match/lobby/': '/games/card-match/lobby/'
   };
 
   /** 去掉 URL 路径上的语言前缀，返回规范英文路径 */

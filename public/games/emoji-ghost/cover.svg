@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-labelledby="tt dd">
-  <title id="tt">Emoji Ghost — MemoryDuel</title>
-  <desc id="dd">Deep violet flat icon with a scalloped ghost silhouette and two cut-out eyes — a row of symbols flashes, one vanishes, you pick the ghost.</desc>
+  <title id="tt">Emoji Recall — MemoryDuel</title>
+  <desc id="dd">Deep violet flat icon with a scalloped ghost silhouette and two cut-out eyes — a row of symbols flashes, a set of emojis flashes and you pick the one that did NOT appear.</desc>
   <rect width="512" height="512" fill="#5B21B6"/>
   <circle cx="256" cy="210" r="142" fill="#A5B4FC"/>
   <rect x="114" y="210" width="284" height="172" rx="0" fill="#A5B4FC"/>

@@ -84,9 +84,9 @@ const GAMES: Record<string, GameMeta> = {
   },
   'emoji-ghost': {
     id: 'emoji-ghost', icon: '👻',
-    titleKey: 'dl.title_emoji', titleFallback: 'Emoji Ghost Duel',
+    titleKey: 'dl.title_emoji', titleFallback: 'Emoji Recall Duel',
     blurbKey: 'dl.blurb_emoji',
-    blurbFallback: 'A row of symbols flashes and one vanishes. Pick which one it was.',
+    blurbFallback: 'A set of emojis flashes, then you pick the one that did NOT appear.',
   },
   'chimp-test': {
     id: 'chimp-test', icon: '🐒',

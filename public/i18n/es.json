@@ -39,7 +39,18 @@
     "contact": "Contacto",
     "register": "Registrarse",
     "games": "Juegos",
-    "how_to_play": "Cómo jugar"
+    "how_to_play": "Cómo jugar",
+    "seq": "Memoria de secuencias",
+    "num": "Recuerdo de números",
+    "color": "Memoria de color",
+    "word": "Memoria de palabras",
+    "chimp": "Test del chimpancé",
+    "ghost": "Memoria de emojis",
+    "connect4": "Conecta 4",
+    "24game": "Juego del 24",
+    "24easy": "24 Fácil",
+    "sudoku6": "Sudoku 6×6",
+    "play": "Sala"
   },
   "auth": {
     "welcome_title": "Bienvenido",
@@ -403,7 +414,9 @@
     "tier_gold": "Oro",
     "tier_platinum": "Platino",
     "tier_diamond": "Diamante",
-    "tier_master": "Maestro"
+    "tier_master": "Maestro",
+    "page_title": "Clasificación — MemoryDuel",
+    "meta_desc": "Clasificación semanal de MemoryDuel: puntos del Reto diario y de los desafíos entre amigos; se reinicia cada lunes a las 00:00 UTC."
   },
   "games": {
     "24": "Juego del 24",
@@ -644,13 +657,13 @@
     "share_failed": "No se pudo crear la imagen. Prueba a copiar el texto.",
     "title": "Desafío diario de memoria · MemoryDuel",
     "meta_desc": "Juega el reto de memoria de hoy: amplitud de dígitos, secuencia y colores. Los mismos puzzles para todos, puntuación en el servidor.",
-    "emoji-ghost": "Fantasma Emoji",
+    "emoji-ghost": "Memoria de emojis",
     "chimp-test": "Prueba del Chimpancé",
     "word-recall": "Memoria de Palabras",
-    "emoji_h2": "Fantasma Emoji",
-    "emoji_help": "Una fila de símbolos aparece y uno desaparece: elige cuál estaba.",
+    "emoji_h2": "Memoria de emojis",
+    "emoji_help": "Aparece un grupo de emojis. Después elige el que NO se mostró.",
     "emoji_ready": "Mostrar",
-    "emoji_pick": "¿Cuál estaba en el conjunto?",
+    "emoji_pick": "¿Cuál NO se mostró?",
     "chimp_h2": "Prueba del Chimpancé",
     "chimp_help": "Los números aparecen en la cuadrícula y desaparecen. Pulsa todas las casillas que tenían número.",
     "chimp_ready": "Mostrar",
@@ -663,8 +676,8 @@
     "word_new": "Nueva",
     "word_seen": "Vista",
     "word_lock": "Enviar respuestas",
-    "lobby_mt_emoji": "Fantasma Emoji",
-    "lobby_md_emoji": "Una fila de símbolos aparece y uno desaparece: elige cuál era.",
+    "lobby_mt_emoji": "Memoria de emojis",
+    "lobby_md_emoji": "Aparece un grupo de emojis y eliges, entre cuatro opciones, el que NO apareció.",
     "lobby_mt_chimp": "Prueba del Chimpancé",
     "lobby_md_chimp": "Los números aparecen en la cuadrícula y desaparecen. Pulsa todas las casillas que tenían uno.",
     "lobby_mt_word": "Memoria de Palabras",
@@ -710,8 +723,8 @@
     "meta_desc": "Memoriza una cadena de dígitos y escríbela antes que tu rival. Duelo de memoria numérica 1v1, puntuación en el servidor, sin registro."
   },
   "emojighostduel": {
-    "title": "Duelo Fantasma Emoji · MemoryDuel",
-    "meta_desc": "Una fila de símbolos aparece y uno desaparece: elige cuál. Duelo 1v1, mismo conjunto para ambos."
+    "title": "Duelo de Memoria de emojis · MemoryDuel",
+    "meta_desc": "Aparece un grupo de emojis y eliges el que NO se mostró. Duelo 1v1, mismo grupo para ambos, puntuado en el servidor."
   },
   "chimptestduel": {
     "title": "Duelo Prueba del Chimpancé · MemoryDuel",
@@ -732,14 +745,14 @@
     "title_sequence": "Duelo de secuencia",
     "title_number": "Duelo de números",
     "title_color": "Duelo de colores",
-    "title_emoji": "Duelo de emojis",
+    "title_emoji": "Duelo de Memoria de emojis",
     "title_chimp": "Duelo del chimp",
     "title_word": "Duelo de palabras",
     "h1_em": "Juega a tu manera.",
     "blurb_sequence": "Las casillas se encienden una a una. Ambos reciben la misma secuencia: ¿quién la recuerda mejor?",
     "blurb_number": "Los dígitos aparecen y desaparecen. Escríbelos antes que tu rival.",
     "blurb_color": "Cinco colores aparecen y desaparecen. Reconstruye cada uno en la rueda.",
-    "blurb_emoji": "Una fila de símbolos se enciende y falta uno. Elige cuál era.",
+    "blurb_emoji": "Aparece un grupo de emojis y eliges el que NO apareció.",
     "blurb_chimp": "Números en una cuadrícula, luego desaparecen. Marca todas las casillas que los tenían.",
     "blurb_word": "Las palabras aparecen una a una. Marca cada una como vista o nueva.",
     "mt_create": "Crear un duelo",
@@ -1466,5 +1479,13 @@
     "unavailable": "La cola de hoy no está disponible ahora mismo; explora los juegos de memoria.",
     "pre": "Mezcla de hoy: ",
     "post": ". Tres fases cada uno — nueve rondas, misma cola para todos."
+  },
+  "gamespage": {
+    "title": "Todos los juegos de memoria — juega gratis online · MemoryDuel",
+    "desc": "Directorio completo de juegos de MemoryDuel: Memoria de secuencias, Recuerdo de números, Test del chimpancé, Memoria de emojis, Memoria de color, Memoria de palabras y Parejas de cartas. Cada juego tiene modos solo, sala de amigos, duelo clasificatorio, Pass & Play y Maestro IA.",
+    "tag": "Directorio de juegos",
+    "h1": "Los siete juegos de memoria",
+    "lead": "Todos los juegos son gratis, con o sin cuenta. Abre un juego para ver sus reglas, elegir un modo y consultar tus mejores marcas.",
+    "cta": "Comparar modos y reglas"
   }
 }

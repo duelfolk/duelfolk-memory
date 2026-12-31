@@ -79,9 +79,9 @@ body.home-v2[data-shell=arcade].rail .main,body.home-v2[data-shell=arcade].rail 
 /* Sidebar */
 body.home-v2[data-shell=arcade] .sidebar{position:fixed;inset:0 auto 0 0;width:var(--sb-w);z-index:50;background:#fff;border-right:1px solid var(--line);display:flex;flex-direction:column;padding:18px 14px 14px;transition:width .22s ease,transform .22s ease}
 body.home-v2[data-shell=arcade] .sb-top{display:flex;align-items:center;gap:10px;padding:2px 6px 14px}
-body.home-v2[data-shell=arcade] .logo{font-family:var(--disp);font-weight:700;font-size:1.3rem;line-height:1;white-space:nowrap;letter-spacing:-.01em;color:var(--text-strong);text-decoration:none}
+body.home-v2[data-shell=arcade] .logo{display:inline-flex;align-items:center;min-height:44px;font-family:var(--disp);font-weight:700;font-size:1.3rem;line-height:1;white-space:nowrap;letter-spacing:-.01em;color:var(--text-strong);text-decoration:none}/* MD2-24：品牌链接命中区 ≥44px（视觉字号不变） */
 body.home-v2[data-shell=arcade] .logo b{color:var(--brand);font-weight:700}
-body.home-v2[data-shell=arcade] .sb-collapse{margin-left:auto;flex:none;width:26px;height:26px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--mute);font-size:.8rem;line-height:1;display:grid;place-items:center;cursor:pointer;padding:0}
+body.home-v2[data-shell=arcade] .sb-collapse{margin-left:auto;flex:none;width:44px;height:44px;border-radius:11px;border:1px solid var(--line);background:var(--surface);color:var(--mute);font-size:.9rem;line-height:1;display:grid;place-items:center;cursor:pointer;padding:0}/* MD2-24：折叠按钮命中区 26→44px */
 body.home-v2[data-shell=arcade] .sb-collapse:hover{color:var(--paper);border-color:var(--brand-bright)}
 body.home-v2[data-shell=arcade] .sb-login{display:flex;align-items:center;gap:6px;padding:0 2px 14px;border-bottom:1px solid var(--line)}/* 真构建冒烟修复（2026-12-31）：加入 .sb-sfx 后 236px 侧栏内容区 204px，gap 8→6 防溢出 */
 body.home-v2[data-shell=arcade] .btn-login{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;background:#4F46E5;color:#fff;border:0;border-radius:11px;font-weight:700;font-size:.9rem;padding:9px 4px;white-space:nowrap;text-decoration:none;min-height:44px;min-width:0;cursor:pointer;transition:background .15s ease}

@@ -178,6 +178,10 @@ function appT(key, fallback) {
 
 /** 对局状态里的游戏名跟随界面语言（md2.game_*_name），缺词回退英文品牌名 */
 function gameTitle(slug) {
+  /* MD2-30：Daily Mix 的服务端 run.game 是合成 slug「daily-mix」，不在 GAME_META 里；
+     若直接回退 slug，状态栏会显示小写「daily-mix · 第 N 关 — 准备…」中英混排。
+     这里统一走本地化的 Daily Mix 名称（六语），普通游戏仍走 md2.game_*_name。 */
+  if (slug === 'daily-mix' || slug === 'daily') return appT('md2.mode_daily_t', 'Daily Mix');
   const m = GAME_META[slug];
   if (m && m.nameKey) {
     const v = appT(m.nameKey, '');

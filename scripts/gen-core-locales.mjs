@@ -204,6 +204,19 @@ const PAGES = [
     out: 'daily-mix/index.html', path: '/daily-mix/',
     head: { title: 'md2.mode_daily_t', desc: 'md2.mode_daily_d', ogTitle: 'md2.mode_daily_t', ogDesc: 'md2.mode_daily_d', twTitle: 'md2.mode_daily_t', twDesc: 'md2.mode_daily_d' },
   },
+  /* MD2-21：/leaderboard/ 此前没有本地化页，切语言在 ?lang= 热切换与路径间不一致；
+     源码页已补 7 行 hreflang 环，这里生成 /<lang>/leaderboard/（仍保留源码的 noindex,follow）。 */
+  {
+    out: 'leaderboard/index.html', path: '/leaderboard/',
+    head: { title: 'leaderboard.page_title', desc: 'leaderboard.meta_desc', ogTitle: 'leaderboard.page_title', ogDesc: 'leaderboard.meta_desc', twTitle: 'leaderboard.page_title', twDesc: 'leaderboard.meta_desc' },
+    jsonld: 'webpage',
+  },
+  /* MD2-20：/games/ 此前是 404；新增 200 的七款游戏总目录页（站内零 301，不做跳转）。 */
+  {
+    out: 'games/index.html', path: '/games/',
+    head: { title: 'gamespage.title', desc: 'gamespage.desc', ogTitle: 'gamespage.title', ogDesc: 'gamespage.desc', twTitle: 'gamespage.title', twDesc: 'gamespage.desc' },
+    jsonld: 'webpage',
+  },
 ];
 
 /** 站内路径 → 本地化后的路径（不含语言前缀） */
@@ -234,6 +247,11 @@ const LINK_MAP = {
   '/play/': '/play/',
   '/daily-mix': '/daily-mix/',
   '/daily-mix/': '/daily-mix/',
+  /* MD2-20 / MD2-21：/games/ 总目录与 /leaderboard/ 也已有本地化页 */
+  '/games': '/games/',
+  '/games/': '/games/',
+  '/leaderboard': '/leaderboard/',
+  '/leaderboard/': '/leaderboard/',
   '/blog/memory-training-games/': '/blog/memory-training-games/',
   '/games/sequence-memory': '/games/sequence-memory/',
   '/games/sequence-memory/': '/games/sequence-memory/',
@@ -572,6 +590,15 @@ function transformHead(html, page, locale, dict, missing) {
         const name = d('me.title');
         if (name) obj.name = name.split(' · ')[0];
         const desc = d('me.meta_desc');
+        if (desc) obj.description = desc;
+      } else if (page.jsonld === 'webpage') {
+        /* MD2-20 / MD2-25：WebPage / CollectionPage 型 JSON-LD 的 name/description/url/inLanguage
+           跟随页面 head 字典键（leaderboard、/games/ 目录页）。 */
+        obj.url = locUrl;
+        obj.inLanguage = locale.htmlLang;
+        const name = d(page.head.title);
+        if (name) obj.name = name;
+        const desc = d(page.head.desc);
         if (desc) obj.description = desc;
       }
       return open + '\n' + JSON.stringify(obj, null, 2).replace(/\n/g, '\n  ') + '\n  ' + close;

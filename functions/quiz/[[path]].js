@@ -11,7 +11,7 @@ const GAMES = [
   { slug: 'sequence-memory', title: 'Sequence Memory', desc: 'Repeat the flashing tile sequence, step by step.' },
   { slug: 'number-recall', title: 'Number Recall', desc: 'Hold a growing digit string in working memory.' },
   { slug: 'chimp-test', title: 'Chimp Test', desc: 'Tap numbers 1..N in ascending order on a 5×5 grid.' },
-  { slug: 'emoji-ghost', title: 'Emoji Recall', desc: 'Spot the emoji you just saw from four lookalikes.' },
+  { slug: 'emoji-ghost', title: 'Emoji Recall', desc: 'Pick the emoji that did NOT appear.' },
 ];
 
 const HTML = `<!DOCTYPE html>

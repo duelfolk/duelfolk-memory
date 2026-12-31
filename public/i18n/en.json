@@ -39,7 +39,18 @@
     "contact": "Contact",
     "register": "Register",
     "games": "Games",
-    "how_to_play": "How to Play"
+    "how_to_play": "How to Play",
+    "seq": "Sequence Memory",
+    "num": "Number Recall",
+    "color": "Color Recall",
+    "word": "Word Recall",
+    "chimp": "Chimp Test",
+    "ghost": "Emoji Recall",
+    "connect4": "Connect Four",
+    "24game": "24 Game",
+    "24easy": "24 Easy",
+    "sudoku6": "6×6 Sudoku",
+    "play": "Lobby"
   },
   "auth": {
     "welcome_title": "Welcome",
@@ -403,7 +414,9 @@
     "tier_gold": "Gold",
     "tier_platinum": "Platinum",
     "tier_diamond": "Diamond",
-    "tier_master": "Master"
+    "tier_master": "Master",
+    "page_title": "Leaderboard — MemoryDuel",
+    "meta_desc": "MemoryDuel weekly leaderboard — points from the Daily Challenge and friend challenges, reset every Monday 00:00 UTC."
   },
   "games": {
     "24": "24 Game",
@@ -644,13 +657,13 @@
     "share_failed": "Could not create the image. Try copying the text instead.",
     "title": "Daily Memory Challenge · MemoryDuel",
     "meta_desc": "Play today's memory challenge: digit span, sequence recall and colour recall. Same puzzles for every player, scored on the server.",
-    "emoji-ghost": "Emoji Ghost",
+    "emoji-ghost": "Emoji Recall",
     "chimp-test": "Chimp Test",
     "word-recall": "Word Recall",
-    "emoji_h2": "Emoji Ghost",
-    "emoji_help": "A row of symbols flashes. One of them disappears — pick which one it was.",
+    "emoji_h2": "Emoji Recall",
+    "emoji_help": "A set of emojis flashes on screen. Then pick the one emoji that was NOT shown.",
     "emoji_ready": "Show me",
-    "emoji_pick": "Which one was in the set?",
+    "emoji_pick": "Which one was NOT shown?",
     "chimp_h2": "Chimp Test",
     "chimp_help": "Numbers flash on the grid, then vanish. Tap every cell that held a number.",
     "chimp_ready": "Show me",
@@ -663,8 +676,8 @@
     "word_new": "New",
     "word_seen": "Seen",
     "word_lock": "Submit answers",
-    "lobby_mt_emoji": "Emoji Ghost",
-    "lobby_md_emoji": "A row of symbols flashes, one vanishes. Pick which one it was.",
+    "lobby_mt_emoji": "Emoji Recall",
+    "lobby_md_emoji": "A set of emojis flashes, then you pick the one that did NOT appear among four options.",
     "lobby_mt_chimp": "Chimp Test",
     "lobby_md_chimp": "Numbers flash on a grid, then vanish. Tap every cell that held one.",
     "lobby_mt_word": "Word Recall",
@@ -710,8 +723,8 @@
     "meta_desc": "Memorise a string of digits and type it back before your opponent does. 1v1 number-memory duel, server-scored, no login required."
   },
   "emojighostduel": {
-    "title": "Emoji Ghost Duel · MemoryDuel",
-    "meta_desc": "A row of symbols flashes, then one vanishes. Pick which one was in the set. 1v1 memory duel, same set for both players, server-scored."
+    "title": "Emoji Recall Duel · MemoryDuel",
+    "meta_desc": "A set of emojis flashes, then you pick the one that did NOT appear. 1v1 memory duel, same set for both players, server-scored."
   },
   "chimptestduel": {
     "title": "Chimp Test Duel · MemoryDuel",
@@ -732,14 +745,14 @@
     "title_sequence": "Sequence Memory Duel",
     "title_number": "Number Recall Duel",
     "title_color": "Colour Recall Duel",
-    "title_emoji": "Emoji Ghost Duel",
+    "title_emoji": "Emoji Recall Duel",
     "title_chimp": "Chimp Test Duel",
     "title_word": "Word Recall Duel",
     "h1_em": "Play your way.",
     "blurb_sequence": "Tiles light up one by one. Two players get the same order — who remembered it better?",
     "blurb_number": "Digits flash, then vanish. Type them back before your opponent does.",
     "blurb_color": "Five colours appear, then vanish. Rebuild each one on the colour wheel.",
-    "blurb_emoji": "A row of symbols flashes and one vanishes. Pick which one it was.",
+    "blurb_emoji": "A set of emojis flashes, then you pick the one that did NOT appear.",
     "blurb_chimp": "Numbers flash on a grid, then vanish. Tap every cell that held one.",
     "blurb_word": "Words appear one by one. Then mark each as seen or new.",
     "mt_create": "Create a duel",
@@ -1466,5 +1479,13 @@
     "unavailable": "Today’s queue is unavailable right now — browse the memory games instead.",
     "pre": "Today’s mix: ",
     "post": ". Three stages each — nine rounds, same queue for everyone."
+  },
+  "gamespage": {
+    "title": "All Memory Games — Play Free Online · MemoryDuel",
+    "desc": "Full directory of MemoryDuel games: Sequence Memory, Number Recall, Chimp Test, Emoji Recall, Color Recall, Word Recall and Card Match. Each game has solo, friend room, ranked duel, Pass & Play and AI Master modes.",
+    "tag": "Game directory",
+    "h1": "All seven memory games",
+    "lead": "Every game is free to play, with or without an account. Open a game to read its rules, pick a mode and see your personal bests.",
+    "cta": "Compare all modes & rules"
   }
 }

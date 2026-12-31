@@ -39,7 +39,18 @@
     "contact": "联系",
     "register": "注册",
     "games": "游戏",
-    "how_to_play": "玩法说明"
+    "how_to_play": "玩法说明",
+    "seq": "序列记忆",
+    "num": "数字回忆",
+    "color": "颜色回忆",
+    "word": "单词回忆",
+    "chimp": "黑猩猩测试",
+    "ghost": "表情回忆",
+    "connect4": "四子棋",
+    "24game": "24 点",
+    "24easy": "24 点入门",
+    "sudoku6": "6×6 数独",
+    "play": "大厅"
   },
   "auth": {
     "welcome_title": "欢迎加入",
@@ -403,7 +414,9 @@
     "tier_gold": "黄金",
     "tier_platinum": "铂金",
     "tier_diamond": "钻石",
-    "tier_master": "大师"
+    "tier_master": "大师",
+    "page_title": "排行榜 — MemoryDuel",
+    "meta_desc": "MemoryDuel 周榜——积分来自每日挑战与好友挑战，每周一 00:00 UTC 重置。"
   },
   "games": {
     "24": "24 点",
@@ -644,13 +657,13 @@
     "share_failed": "图片生成失败，试试复制文字。",
     "title": "每日记忆挑战 · MemoryDuel",
     "meta_desc": "挑战今日记忆关卡：数字广度、序列回忆与颜色回忆。所有玩家题目相同，服务端判分。",
-    "emoji-ghost": "表情幽灵",
+    "emoji-ghost": "表情回忆",
     "chimp-test": "猩猩测试",
     "word-recall": "词语记忆",
-    "emoji_h2": "表情幽灵",
-    "emoji_help": "一排符号闪现，其中一个消失了——选出刚才在里面的那个。",
+    "emoji_h2": "表情回忆",
+    "emoji_help": "一组表情符号闪现，随后选出没有出现过的那一个。",
     "emoji_ready": "开始",
-    "emoji_pick": "哪一个刚才在集合里？",
+    "emoji_pick": "哪一个没有出现过？",
     "chimp_h2": "猩猩测试",
     "chimp_help": "数字在网格上闪现后消失，点出刚才显示过数字的所有格子。",
     "chimp_ready": "开始",
@@ -663,8 +676,8 @@
     "word_new": "没见过",
     "word_seen": "见过",
     "word_lock": "提交答案",
-    "lobby_mt_emoji": "表情幽灵",
-    "lobby_md_emoji": "一排符号闪现，其中一个消失了——选出刚才在里面的那个。",
+    "lobby_mt_emoji": "表情回忆",
+    "lobby_md_emoji": "一组表情闪现后，从四个选项中选出没有出现过的那一个。",
     "lobby_mt_chimp": "猩猩测试",
     "lobby_md_chimp": "数字在网格上闪现后消失，点出所有刚才显示过数字的格子。",
     "lobby_mt_word": "词语记忆",
@@ -710,8 +723,8 @@
     "meta_desc": "记住一串数字，在对手之前把它敲回来。1v1 数字记忆对决，服务端判分，无需登录。"
   },
   "emojighostduel": {
-    "title": "表情幽灵对决 · MemoryDuel",
-    "meta_desc": "记住一排符号，选出消失的是哪一个。1v1 记忆对决，双方题目完全相同，服务端判分。"
+    "title": "表情回忆对决 · MemoryDuel",
+    "meta_desc": "一组表情闪现后，选出没有出现过的那一个。1v1 记忆对决，双方题目完全相同，服务端判分。"
   },
   "chimptestduel": {
     "title": "猩猩测试对决 · MemoryDuel",
@@ -732,14 +745,14 @@
     "title_sequence": "序列记忆对战",
     "title_number": "数字广度对战",
     "title_color": "颜色还原对战",
-    "title_emoji": "表情幽灵对战",
+    "title_emoji": "表情回忆对战",
     "title_chimp": "猩猩测试对战",
     "title_word": "词语记忆对战",
     "h1_em": "按你的玩法来。",
     "blurb_sequence": "格子依次亮起。两人拿到同一串顺序——谁记得更牢？",
     "blurb_number": "数字闪现后消失。在对手之前把它敲回来。",
     "blurb_color": "五个颜色出现后消失。用色轮把它们还原出来。",
-    "blurb_emoji": "一排符号闪现后少了一个。挑出刚才那个。",
+    "blurb_emoji": "一组表情闪现后，选出没有出现过的那一个。",
     "blurb_chimp": "数字在网格上闪现后消失。点出所有亮过的格子。",
     "blurb_word": "词语逐个出现。然后把每个标记为见过或没见过。",
     "mt_create": "创建对战",
@@ -1466,5 +1479,13 @@
     "unavailable": "今天的队列暂时不可用——先看看记忆游戏吧。",
     "pre": "今天的混合：",
     "post": "。每款三关——共九轮，所有人同一队列。"
+  },
+  "gamespage": {
+    "title": "全部记忆小游戏 — 免费在线玩 · MemoryDuel",
+    "desc": "MemoryDuel 全部游戏目录：序列记忆、数字回忆、黑猩猩测试、表情回忆、颜色回忆、单词回忆与翻牌配对。每款游戏均支持单机、好友房、排位对决、同屏轮流与 AI 大师模式。",
+    "tag": "游戏目录",
+    "h1": "全部七款记忆游戏",
+    "lead": "所有游戏均免费，无需账号也能玩。打开任意一款即可查看规则、选择模式并查看个人最佳成绩。",
+    "cta": "查看全部模式与规则"
   }
 }

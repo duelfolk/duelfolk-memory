@@ -39,7 +39,18 @@
     "contact": "Kontakt",
     "register": "Registrieren",
     "games": "Spiele",
-    "how_to_play": "Spielanleitung"
+    "how_to_play": "Spielanleitung",
+    "seq": "Sequenzgedächtnis",
+    "num": "Zahlen merken",
+    "color": "Farben merken",
+    "word": "Wörter merken",
+    "chimp": "Schimpansen-Test",
+    "ghost": "Emoji-Merkspiel",
+    "connect4": "Vier gewinnt",
+    "24game": "24-Spiel",
+    "24easy": "24 Leicht",
+    "sudoku6": "6×6 Sudoku",
+    "play": "Lobby"
   },
   "auth": {
     "welcome_title": "Willkommen",
@@ -403,7 +414,9 @@
     "tier_gold": "Gold",
     "tier_platinum": "Platin",
     "tier_diamond": "Diamant",
-    "tier_master": "Meister"
+    "tier_master": "Meister",
+    "page_title": "Rangliste — MemoryDuel",
+    "meta_desc": "Die Wochenrangliste von MemoryDuel – Punkte aus Daily Challenge und Freundes-Herausforderungen, zurückgesetzt jeden Montag um 00:00 UTC."
   },
   "games": {
     "24": "24-Spiel",
@@ -644,13 +657,13 @@
     "share_failed": "Bild konnte nicht erstellt werden. Kopiere stattdessen den Text.",
     "title": "Tägliche Gedächtnis-Challenge · MemoryDuel",
     "meta_desc": "Spiele die tägliche Gedächtnis-Challenge: Ziffernspanne, Folge und Farben. Für alle dieselben Rätsel, serverseitig gewertet.",
-    "emoji-ghost": "Emoji-Geist",
+    "emoji-ghost": "Emoji-Merkspiel",
     "chimp-test": "Schimpansen-Test",
     "word-recall": "Wörter-Gedächtnis",
-    "emoji_h2": "Emoji-Geist",
-    "emoji_help": "Eine Reihe Symbole blinkt auf, eines verschwindet – welches war es?",
+    "emoji_h2": "Emoji-Merkspiel",
+    "emoji_help": "Eine Gruppe Emojis leuchtet auf. Wähle danach das Emoji, das NICHT zu sehen war.",
     "emoji_ready": "Anzeigen",
-    "emoji_pick": "Welches war in der Menge?",
+    "emoji_pick": "Welches wurde NICHT gezeigt?",
     "chimp_h2": "Schimpansen-Test",
     "chimp_help": "Zahlen blinken im Raster auf und verschwinden. Tippe jedes Feld, das eine Zahl trug.",
     "chimp_ready": "Anzeigen",
@@ -663,8 +676,8 @@
     "word_new": "Neu",
     "word_seen": "Gesehen",
     "word_lock": "Antworten senden",
-    "lobby_mt_emoji": "Emoji-Geist",
-    "lobby_md_emoji": "Eine Reihe Symbole blinkt auf, eines verschwindet – welches war es?",
+    "lobby_mt_emoji": "Emoji-Merkspiel",
+    "lobby_md_emoji": "Eine Emoji-Gruppe leuchtet auf; dann wählst du aus vier Optionen das Emoji, das NICHT zu sehen war.",
     "lobby_mt_chimp": "Schimpansen-Test",
     "lobby_md_chimp": "Zahlen blinken im Raster auf und verschwinden. Tippe jedes Feld mit einer Zahl.",
     "lobby_mt_word": "Wörter-Gedächtnis",
@@ -710,8 +723,8 @@
     "meta_desc": "Merke dir eine Ziffernfolge und tippe sie vor deinem Gegner zurück. 1v1-Zahlengedächtnisduell, serverseitig gewertet, ohne Anmeldung."
   },
   "emojighostduel": {
-    "title": "Emoji-Geist-Duell · MemoryDuel",
-    "meta_desc": "Eine Reihe Symbole blinkt auf, eines verschwindet: wählen. Duell 1v1, gleiche Menge."
+    "title": "Emoji-Merkspiel-Duell · MemoryDuel",
+    "meta_desc": "Eine Emoji-Gruppe leuchtet auf; dann wählst du das Emoji, das NICHT zu sehen war. 1v1-Duell, gleiche Gruppe für beide, serverseitig gewertet."
   },
   "chimptestduel": {
     "title": "Schimpansen-Test-Duell · MemoryDuel",
@@ -732,14 +745,14 @@
     "title_sequence": "Sequenz-Duell",
     "title_number": "Zahlen-Duell",
     "title_color": "Farb-Duell",
-    "title_emoji": "Emoji-Geist-Duell",
+    "title_emoji": "Emoji-Merkspiel-Duell",
     "title_chimp": "Schimpansen-Duell",
     "title_word": "Wörter-Duell",
     "h1_em": "Spiele auf deine Weise.",
     "blurb_sequence": "Die Felder leuchten nacheinander auf. Beide sehen dieselbe Folge — wer hat sie besser behalten?",
     "blurb_number": "Ziffern erscheinen und verschwinden. Tippe sie zurück, bevor dein Gegner es tut.",
     "blurb_color": "Fünf Farben erscheinen und verschwinden. Baue sie am Farbrad nach.",
-    "blurb_emoji": "Eine Reihe Symbole leuchtet auf, eines fehlt. Welches war es?",
+    "blurb_emoji": "Eine Emoji-Gruppe leuchtet auf; dann wählst du das Emoji, das NICHT zu sehen war.",
     "blurb_chimp": "Zahlen auf einem Raster, dann nichts mehr. Tippe alle betroffenen Felder an.",
     "blurb_word": "Wörter erscheinen einzeln. Markiere jedes als gesehen oder neu.",
     "mt_create": "Duell erstellen",
@@ -1466,5 +1479,13 @@
     "unavailable": "Die heutige Warteschlange ist gerade nicht verfügbar — schau dir stattdessen die Gedächtnisspiele an.",
     "pre": "Heutiger Mix: ",
     "post": ". Je drei Stufen — neun Runden, gleiche Warteschlange für alle."
+  },
+  "gamespage": {
+    "title": "Alle Gedächtnisspiele — kostenlos online spielen · MemoryDuel",
+    "desc": "Das komplette Verzeichnis der MemoryDuel-Spiele: Sequenzgedächtnis, Zahlen merken, Schimpansen-Test, Emoji-Merkspiel, Farben merken, Wörter merken und Kartenpaare. Jedes Spiel bietet Solo, Freundesraum, Ranglistenduell, Pass & Play und KI-Meister.",
+    "tag": "Spielverzeichnis",
+    "h1": "Alle sieben Gedächtnisspiele",
+    "lead": "Jedes Spiel ist kostenlos – mit oder ohne Konto. Öffne ein Spiel, um Regeln, Modi und deine persönlichen Bestleistungen zu sehen.",
+    "cta": "Alle Modi & Regeln vergleichen"
   }
 }

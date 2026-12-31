@@ -293,6 +293,31 @@ function gameTitleTr(meta) {
   return (meta && meta.title) || '';
 }
 
+/* MD2-27：结算复盘项的统一格式化出口 —— 把对象型作答（如 color-recall 的 {cell,color}）
+   转成可读、本地化的文本，绝不把对象直接拼成 "[object Object]"。
+   · {cell,color} → "● 朱红 · #3"（色名随当前语言，格号 1 基）
+   · {cell} → "#n"；{word}/{digit} → 原词/原数字；其它对象 → JSON 兜底
+   · 数字/字符串保持原样（sequence/chimp 数字、word-recall 单词沿用既有展示） */
+export function formatAnswerItem(val, game, lang) {
+  if (val == null) return '';
+  if (Array.isArray(val)) return val.map((v) => formatAnswerItem(v, game, lang)).filter(Boolean).join('-');
+  if (typeof val === 'object') {
+    if (val.color != null) {
+      const ci = Math.max(0, Number(val.color) || 0);
+      const meta = COLOR_SWATCH_META[ci];
+      const cname = colorName(ci, lang);
+      const glyph = (meta && meta.glyph) || '';
+      const head = (glyph ? glyph + ' ' : '') + cname;
+      return val.cell != null ? `${head} · #${Number(val.cell) + 1}` : head;
+    }
+    if (val.cell != null) return `#${Number(val.cell) + 1}`;
+    if (val.word != null) return String(val.word);
+    if (val.digit != null) return String(val.digit);
+    try { return JSON.stringify(val); } catch (_) { return ''; }
+  }
+  return String(val);
+}
+
 function colorName(idx, lang) {
   const meta = COLOR_SWATCH_META[idx];
   const lg = String(lang || langCode()).toLowerCase().split('-')[0];

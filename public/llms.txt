@@ -17,7 +17,7 @@
 - Chimp Test — https://www.memoryduel.com/games/chimp-test/
   Numbers 1…N flash on a 5×5 grid, then hide. Tap the squares in ascending order.
 - Emoji Recall — https://www.memoryduel.com/games/emoji-ghost/
-  Study a set of emojis, then choose which of four lookalikes was part of the set.
+  Study a grid of emojis, then pick the one emoji that did NOT appear. Three options come from the set; exactly one is the missing item.
 - Color Recall — https://www.memoryduel.com/games/color-recall/
   Colored squares flash one at a time on a 3×3 grid; pick each color and its cell in order.
 - Word Recall — https://www.memoryduel.com/games/word-recall/

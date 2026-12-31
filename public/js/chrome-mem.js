@@ -35,7 +35,7 @@
   ];
   var GAMES_FALLBACK = {
     'nav.seq': 'Sequence Memory', 'nav.num': 'Number Recall', 'nav.color': 'Color Recall',
-    'nav.word': 'Word Recall', 'nav.chimp': 'Chimp Test', 'nav.ghost': 'Emoji Ghost'
+    'nav.word': 'Word Recall', 'nav.chimp': 'Chimp Test', 'nav.ghost': 'Emoji Recall'
   };
 
   /* ─── 六语字典（self-contained，不依赖站点 i18n.json） ─── */

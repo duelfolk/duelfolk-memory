@@ -5,7 +5,7 @@
  */
 
 import { mem, memApi, readSession, ensureSession, MemApiError } from '../mem/api.js';
-import { renderRound } from '../mem/game-ui.js';
+import { renderRound, formatAnswerItem } from '../mem/game-ui.js';
 import { wordbank, WORD_LANGS } from '../mem/wordbank.js';
 import { MemRunController, formatPercentile } from '../mem/controller.js';
 import { installHandoffConsumer, mountHandoffButton } from '../mem/handoff.js';
@@ -655,7 +655,9 @@ export function initArenaPlay(game) {
           const mark = document.createElement('span');
           mark.className = 'review-mark';
           mark.textContent = i < hit ? '✓' : (wrong ? '✗' : '·');
-          item.append(mark, document.createTextNode(String(Array.isArray(val) ? val.join('-') : val)));
+          /* MD2-27：对象型作答（color-recall 的 {cell,color}）走统一格式化，禁止直接 String(val) 落成 [object Object] */
+          const itemText = formatAnswerItem(val, game, langCode());
+          item.append(mark, document.createTextNode(itemText || '—'));
           row.appendChild(item);
         });
         review.appendChild(row);

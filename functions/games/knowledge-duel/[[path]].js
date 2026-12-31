@@ -12,7 +12,7 @@ const GAMES = [
   { slug: 'sequence-memory', title: 'Sequence Memory', desc: 'Watch the order, repeat it.' },
   { slug: 'number-recall', title: 'Number Recall', desc: 'Memorise the digits, type them back.' },
   { slug: 'chimp-test', title: 'Chimp Test', desc: 'Tap 1 to N in order after numbers hide.' },
-  { slug: 'emoji-ghost', title: 'Emoji Recall', desc: 'Pick the emoji you just saw.' },
+  { slug: 'emoji-ghost', title: 'Emoji Recall', desc: 'Pick the emoji that did NOT appear.' },
   { slug: 'color-recall', title: 'Color Recall', desc: 'Replay color + cell in order.' },
   { slug: 'word-recall', title: 'Word Recall', desc: 'Recall the word list in order.' },
   { slug: 'card-match', title: 'Card Match', desc: 'Flip cards and clear every pair.' },
