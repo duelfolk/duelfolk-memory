@@ -129,6 +129,14 @@ const PAGES = [
     head: { title: 'seo.howto.title', desc: 'seo.howto.desc', ogTitle: 'seo.howto.title', ogDesc: 'seo.howto.desc', twTitle: 'seo.howto.title', twDesc: 'seo.howto.desc' },
   },
   {
+    out: 'rank/index.html', path: '/rank/',
+    head: { title: 'md2.rank_page_title', desc: 'md2.rank_page_sub', ogTitle: 'md2.rank_page_title', ogDesc: 'md2.rank_page_sub', twTitle: 'md2.rank_page_title', twDesc: 'md2.rank_page_sub' },
+  },
+  {
+    out: 'stats/index.html', path: '/stats/',
+    head: { title: 'md2.stats_title', desc: 'md2.stats_sub', ogTitle: 'md2.stats_title', ogDesc: 'md2.stats_sub', twTitle: 'md2.stats_title', twDesc: 'md2.stats_sub' },
+  },
+  {
     out: 'blog/memory-training-games/index.html', path: '/blog/memory-training-games/',
     head: { title: 'seo.blog.title', desc: 'seo.blog.desc', ogTitle: 'seo.blog.title', ogDesc: 'seo.blog.desc', twTitle: 'seo.blog.title', twDesc: 'seo.blog.desc' },
   },
@@ -154,6 +162,10 @@ const LINK_MAP = {
   '/how-to-play': '/how-to-play/',
   '/how-to-play/': '/how-to-play/',
   '/blog/memory-training-games': '/blog/memory-training-games/',
+  '/rank': '/rank/',
+  '/rank/': '/rank/',
+  '/stats': '/stats/',
+  '/stats/': '/stats/',
   '/blog/memory-training-games/': '/blog/memory-training-games/',
 };
 

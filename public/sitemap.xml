@@ -502,4 +502,136 @@
     <loc>https://www.memoryduel.com/play/</loc>
     <changefreq>weekly</changefreq><priority>0.7</priority><lastmod>2026-12-31</lastmod>
   </url>
+  <url>
+    <loc>https://www.memoryduel.com/rank/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.memoryduel.com/rank/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.memoryduel.com/de/rank/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.memoryduel.com/es/rank/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.memoryduel.com/fr/rank/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.memoryduel.com/zh/rank/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.memoryduel.com/ja/rank/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.memoryduel.com/rank/"/>
+    <changefreq>weekly</changefreq><priority>0.6</priority><lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
+    <loc>https://www.memoryduel.com/de/rank/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.memoryduel.com/rank/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.memoryduel.com/de/rank/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.memoryduel.com/es/rank/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.memoryduel.com/fr/rank/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.memoryduel.com/zh/rank/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.memoryduel.com/ja/rank/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.memoryduel.com/rank/"/>
+    <changefreq>weekly</changefreq><priority>0.6</priority><lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
+    <loc>https://www.memoryduel.com/es/rank/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.memoryduel.com/rank/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.memoryduel.com/de/rank/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.memoryduel.com/es/rank/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.memoryduel.com/fr/rank/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.memoryduel.com/zh/rank/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.memoryduel.com/ja/rank/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.memoryduel.com/rank/"/>
+    <changefreq>weekly</changefreq><priority>0.6</priority><lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
+    <loc>https://www.memoryduel.com/fr/rank/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.memoryduel.com/rank/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.memoryduel.com/de/rank/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.memoryduel.com/es/rank/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.memoryduel.com/fr/rank/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.memoryduel.com/zh/rank/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.memoryduel.com/ja/rank/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.memoryduel.com/rank/"/>
+    <changefreq>weekly</changefreq><priority>0.6</priority><lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
+    <loc>https://www.memoryduel.com/zh/rank/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.memoryduel.com/rank/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.memoryduel.com/de/rank/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.memoryduel.com/es/rank/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.memoryduel.com/fr/rank/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.memoryduel.com/zh/rank/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.memoryduel.com/ja/rank/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.memoryduel.com/rank/"/>
+    <changefreq>weekly</changefreq><priority>0.6</priority><lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
+    <loc>https://www.memoryduel.com/ja/rank/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.memoryduel.com/rank/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.memoryduel.com/de/rank/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.memoryduel.com/es/rank/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.memoryduel.com/fr/rank/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.memoryduel.com/zh/rank/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.memoryduel.com/ja/rank/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.memoryduel.com/rank/"/>
+    <changefreq>weekly</changefreq><priority>0.6</priority><lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
+    <loc>https://www.memoryduel.com/stats/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.memoryduel.com/stats/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.memoryduel.com/de/stats/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.memoryduel.com/es/stats/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.memoryduel.com/fr/stats/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.memoryduel.com/zh/stats/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.memoryduel.com/ja/stats/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.memoryduel.com/stats/"/>
+    <changefreq>weekly</changefreq><priority>0.6</priority><lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
+    <loc>https://www.memoryduel.com/de/stats/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.memoryduel.com/stats/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.memoryduel.com/de/stats/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.memoryduel.com/es/stats/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.memoryduel.com/fr/stats/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.memoryduel.com/zh/stats/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.memoryduel.com/ja/stats/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.memoryduel.com/stats/"/>
+    <changefreq>weekly</changefreq><priority>0.6</priority><lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
+    <loc>https://www.memoryduel.com/es/stats/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.memoryduel.com/stats/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.memoryduel.com/de/stats/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.memoryduel.com/es/stats/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.memoryduel.com/fr/stats/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.memoryduel.com/zh/stats/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.memoryduel.com/ja/stats/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.memoryduel.com/stats/"/>
+    <changefreq>weekly</changefreq><priority>0.6</priority><lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
+    <loc>https://www.memoryduel.com/fr/stats/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.memoryduel.com/stats/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.memoryduel.com/de/stats/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.memoryduel.com/es/stats/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.memoryduel.com/fr/stats/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.memoryduel.com/zh/stats/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.memoryduel.com/ja/stats/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.memoryduel.com/stats/"/>
+    <changefreq>weekly</changefreq><priority>0.6</priority><lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
+    <loc>https://www.memoryduel.com/zh/stats/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.memoryduel.com/stats/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.memoryduel.com/de/stats/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.memoryduel.com/es/stats/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.memoryduel.com/fr/stats/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.memoryduel.com/zh/stats/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.memoryduel.com/ja/stats/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.memoryduel.com/stats/"/>
+    <changefreq>weekly</changefreq><priority>0.6</priority><lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
+    <loc>https://www.memoryduel.com/ja/stats/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.memoryduel.com/stats/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.memoryduel.com/de/stats/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.memoryduel.com/es/stats/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.memoryduel.com/fr/stats/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.memoryduel.com/zh/stats/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.memoryduel.com/ja/stats/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.memoryduel.com/stats/"/>
+    <changefreq>weekly</changefreq><priority>0.6</priority><lastmod>2026-12-31</lastmod>
+  </url>
 </urlset>

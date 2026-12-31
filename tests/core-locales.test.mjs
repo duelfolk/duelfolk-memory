@@ -31,6 +31,8 @@ const PAGES = [
   { src: 'public/privacy/index.html', out: 'privacy/index.html', url: '/privacy/' },
   { src: 'public/terms/index.html', out: 'terms/index.html', url: '/terms/' },
   { src: 'public/how-to-play/index.html', out: 'how-to-play/index.html', url: '/how-to-play/' },
+  { src: 'rank/index.html', out: 'rank/index.html', url: '/rank/' },
+  { src: 'stats/index.html', out: 'stats/index.html', url: '/stats/' },
   { src: 'public/blog/memory-training-games/index.html', out: 'blog/memory-training-games/index.html', url: '/blog/memory-training-games/' },
 ];
 
