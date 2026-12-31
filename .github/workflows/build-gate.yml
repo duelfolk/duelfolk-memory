@@ -127,3 +127,8 @@ jobs:
 
       - name: Arena component contract gate (E4-07)
         run: node scripts/check-arena-component-contract.mjs
+
+      # beta 构建门禁（VITE_SHOW_BETA=1）：beta 入口与迁移过渡路径也必须能构建。
+      # 放在所有以 dist 为被测对象的浏览器门禁之后，避免 beta 产物覆盖被测 dist。
+      - name: Beta build (VITE_SHOW_BETA=1)
+        run: pnpm build:beta
