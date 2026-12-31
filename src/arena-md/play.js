@@ -98,11 +98,11 @@ function langCode() {
 /** 把接口/网络错误翻译成玩家可读的提示（不把原始 API message/code 直接抛上状态栏） */
 function errText(err, fallback) {
   if (err instanceof MemApiError) {
-    if (err.status === 0 || err.code === 'NETWORK') return 'Network error — check your connection and retry.';
-    if (err.code === 'RATE_LIMITED') return 'Too many requests — wait a moment and retry.';
-    if (err.code === 'UNAUTHORIZED') return 'Session expired — refresh the page and retry.';
-    if (err.code === 'ROOM_FULL') return 'That room is already full or has started.';
-    if (err.code === 'ROOM_NOT_FOUND') return 'Room not found — check the code.';
+    if (err.status === 0 || err.code === 'NETWORK') return tOr('md2.err_network', 'Network error — check your connection and retry.');
+    if (err.code === 'RATE_LIMITED') return tOr('md2.err_rate', 'Too many requests — wait a moment and retry.');
+    if (err.code === 'UNAUTHORIZED') return tOr('md2.err_session', 'Session expired — refresh the page and retry.');
+    if (err.code === 'ROOM_FULL') return tOr('md2.err_room_full', 'That room is already full or has started.');
+    if (err.code === 'ROOM_NOT_FOUND') return tOr('md2.err_room_not_found', 'Room not found — check the code.');
     return fallback;
   }
   return (err && err.message) ? err.message : fallback;
@@ -497,17 +497,18 @@ export function initArenaPlay(game) {
     const s = card.querySelector('.pcard-sub');
     const sc = card.querySelector('.pcard-score');
     const av = card.querySelector('.pcard-av');
-    if (n) n.textContent = name || (which === 'me' ? tOr('md2.you_label', 'You') : tOr('md2.opponent_label', 'Opponent'));
-    if (s) s.textContent = sub || '';
+    /* 动态文案节点：先摘 data-i18n，避免 i18n MutationObserver 回写静态词条（“你/就绪”）覆盖玩家名、关卡与状态 */
+    if (n) { n.removeAttribute('data-i18n'); n.textContent = name || (which === 'me' ? tOr('md2.you_label', 'You') : tOr('md2.opponent_label', 'Opponent')); }
+    if (s) { s.removeAttribute('data-i18n'); s.textContent = sub || ''; }
     if (sc) sc.textContent = score === '—' ? '—' : String(Math.round(Number(score) || 0));
     if (av) av.textContent = (name || '?').trim().slice(0, 1).toUpperCase();
   }
 
   function setRoundLabel(txt, totalTxt = '') {
     const r = $('score-round');
-    if (r) r.textContent = txt;
+    if (r) { r.removeAttribute('data-i18n'); r.textContent = txt; }
     const sub = $('score-round-sub');
-    if (sub) sub.textContent = totalTxt;
+    if (sub) { sub.removeAttribute('data-i18n'); sub.textContent = totalTxt; }
   }
 
   /* T-031：与侧栏 shell.js 共用单次 arena/me 请求（_mePromise 去重） */
@@ -535,7 +536,7 @@ export function initArenaPlay(game) {
       const pb = await mem.pb();
       const it = (pb.items || []).find((i) => i.game === game);
       const sidePb = $('side-pb');
-      if (sidePb) sidePb.textContent = it ? `${it.bestCleared} levels` : '—';
+      if (sidePb) sidePb.textContent = it ? tpl(tOr('md2.levels_n', '{n} levels'), { n: it.bestCleared }) : '—';
     } catch (_) { /* ignore */ }
   }
 
@@ -611,7 +612,7 @@ export function initArenaPlay(game) {
         const badge = document.createElement('div');
         badge.className = 'pb-badge gold-badge';
         badge.setAttribute('role', 'status');
-        badge.textContent = '★ New PB';
+        badge.textContent = tOr('md2.new_pb_badge', '★ New PB');
         const anchor = card.querySelector('.result-pill') || card.firstChild;
         if (anchor && anchor.parentNode === card) card.insertBefore(badge, anchor.nextSibling);
         else card.insertBefore(badge, card.firstChild);
@@ -689,8 +690,8 @@ export function initArenaPlay(game) {
     stopAll();
     currentMode = mode === 'daily' ? 'daily' : currentMode;
     setVisibleOnly('rounds');
-    setStatus('Loading…', '');
-    setRoundLabel('Level 1', mode === 'daily' ? 'Daily Mix · 9 stages' : 'Solo');
+    setStatus(tOr('md2.loading', 'Loading…'), '');
+    setRoundLabel(tpl(tOr('md2.level_n', 'Level {n}'), { n: 1 }), mode === 'daily' ? tOr('md2.mode_daily_t', 'Daily Mix') : tOr('md2.mode_solo_t', 'Solo / Engine'));
     const mySession = runToken;
     soloCtl = new MemRunController({
       stage,
@@ -709,8 +710,8 @@ export function initArenaPlay(game) {
         }
         // D6：分数卡显示本局累计总分 runScore（缺省回退单关 score），与结算/入榜分数同口径
         const total = v.runScore != null ? Number(v.runScore) : (Number(v.score) || 0);
-        setRoundLabel(`Level ${round.level || v.level || ''}`, mode === 'daily' ? 'Daily Mix' : 'Solo');
-        setScoreCard('me', tOr('md2.you_label', 'You'), v.passed ? 'Passed' : 'Run over', total, true);
+        setRoundLabel(tpl(tOr('md2.level_n', 'Level {n}'), { n: round.level || v.level || '' }), mode === 'daily' ? tOr('md2.mode_daily_t', 'Daily Mix') : tOr('md2.mode_solo_t', 'Solo / Engine'));
+        setScoreCard('me', tOr('md2.you_label', 'You'), v.passed ? tOr('md2.passed', 'Passed') : tOr('md2.run_over', 'Run over'), total, true);
         const pct = formatPercentile(v.benchmark);
         if (pct) {
           const subEl = $('pcard-me') && $('pcard-me').querySelector('.pcard-sub');
@@ -722,7 +723,7 @@ export function initArenaPlay(game) {
         if (st.state === 'running') {
           if (stopBtn) stopBtn.hidden = false;
           // P3-T099：开轮即按 st.round.level 同步记分牌关卡标签（与舞台同源），不再等 onResult 结算后才更新
-          if (st.round && st.round.level) setRoundLabel(`Level ${st.round.level}`, mode === 'daily' ? 'Daily Mix' : 'Solo');
+          if (st.round && st.round.level) setRoundLabel(tpl(tOr('md2.level_n', 'Level {n}'), { n: st.round.level }), mode === 'daily' ? tOr('md2.mode_daily_t', 'Daily Mix') : tOr('md2.mode_solo_t', 'Solo / Engine'));
         } else if (st.state === 'finished') {
           const verdict = st.verdict || {};
           const v = verdict;
@@ -731,19 +732,22 @@ export function initArenaPlay(game) {
           const finalScore = v.runScore != null ? Number(v.runScore) : (v.score != null ? Number(v.score) : null);
           const hit = Math.max(0, Number(verdict.score) || 0);
           const failReason = verdict.correct === false
-            ? (v.reason || v.msg || `First mistake at step ${hit + 1}`)
+            ? (v.reason || v.msg || tpl(tOr('md2.first_mistake', 'First mistake at step {n}'), { n: hit + 1 }))
             : '';
           const parts = [
-            `Level ${v.level || '—'}`,
-            finalScore > 0 && v.pb && v.pb.isNewPb ? 'New personal best!' : '',
+            tpl(tOr('md2.level_n', 'Level {n}'), { n: v.level || '—' }),
+            finalScore > 0 && v.pb && v.pb.isNewPb ? tOr('md2.new_pb_short', 'New personal best!') : '',
             failReason,
             pct,
           ].filter(Boolean);
           void refreshPb();
           showResultCard({
-            pillKey: '', pillFallback: verdict.correct === false ? '✗ Run over' : (mode === 'daily' ? 'Daily Mix' : 'Solo'),
-            titleKey: '', titleFallback: `${mode === 'daily' ? 'Daily Mix' : 'Run'} · ${finalScore != null ? finalScore + ' pts' : ''}`,
-            subText: parts.join(' · ') + (v.daily && v.daily.myRank ? ` · Rank #${v.daily.myRank}` : ''),
+            pillKey: verdict.correct === false ? '' : (mode === 'daily' ? 'md2.mode_daily_t' : 'md2.mode_solo_t'),
+            pillFallback: verdict.correct === false ? tOr('md2.run_over_pill', '✗ Run over') : (mode === 'daily' ? 'Daily Mix' : 'Solo'),
+            titleKey: '',
+            /* 失败局：胶囊显示「✗ Run over」，标题仍显示累计得分（与旧版 ✗ RUN OVER + Run · N pts 信息结构一致） */
+            titleFallback: tpl(mode === 'daily' ? tOr('md2.daily_title_pts', 'Daily Mix · {score} pts') : tOr('md2.run_title_pts', 'Run · {score} pts'), { score: finalScore != null ? finalScore : '' }),
+            subText: parts.join(' · ') + (v.daily && v.daily.myRank ? ' · ' + tpl(tOr('md2.rank_n', 'Rank #{n}'), { n: v.daily.myRank }) : ''),
             again: true,
             verdict,
             answer: st.answer,
@@ -758,10 +762,10 @@ export function initArenaPlay(game) {
       },
     });
     const startOpts = mode === 'daily'
-      ? { game: 'number-recall', mode: 'daily' }
+      ? { game: 'number-recall', mode: 'daily', lang: langCode() }
       : challengeCode
-        ? { game, mode: 'challenge', challengeCode }
-        : { game, mode: 'endless' };
+        ? { game, mode: 'challenge', challengeCode, lang: langCode() }
+        : { game, mode: 'endless', lang: langCode() };
     void soloCtl.start(startOpts);
   }
 
@@ -800,7 +804,7 @@ export function initArenaPlay(game) {
   }
 
   /* ── 通用房间 PvP 逐轮循环（每轮 /room/round 只拉一次） ── */
-  async function runRoomRounds(code, { aiExpected = false } = {}) {
+  async function runRoomRounds(code, { aiExpected = false, sourceHint = '' } = {}) {
     stopAll();
     const myToken = ++runToken;
     const sig = makeSignal();
@@ -811,7 +815,7 @@ export function initArenaPlay(game) {
       if (statusEl) statusEl.dataset.roomState = s;
     };
     setRoomState(ROOM_STATES.LOADING);
-    setStatus(tOr('md2.lb_note', 'Starting room…'), '');
+    setStatus(tOr('md2.starting_room', 'Starting room…'), '');
 
     let stopped = false;
     let pollId = null;
@@ -842,12 +846,12 @@ export function initArenaPlay(game) {
 
     const showRecoverable = (retryFn, text) => {
       setRoomState(ROOM_STATES.ERROR);
-      setStatus(text || 'Connection lost. Check your network and retry this round.', 'bad');
+      setStatus(text || tOr('md2.conn_lost_retry', 'Connection lost — retry this round.'), 'bad');
       const box = (stage && stage.querySelector('.play-actions')) || stage;
       if (!box) return;
       const old = box.querySelector('#btn-retry-round');
       if (old) old.remove();
-      const btn = el('button', 'btn btn-violet', 'Retry round');
+      const btn = el('button', 'btn btn-violet', tOr('md2.retry_round', 'Retry round'));
       btn.id = 'btn-retry-round';
       btn.type = 'button';
       btn.addEventListener('click', () => { btn.remove(); void retryFn(); });
@@ -865,7 +869,7 @@ export function initArenaPlay(game) {
       }
     }
     if (st.status === 'finished' || st.finished === true) {
-      return finishFromRoom(code, applyStatus(st) || st, hasAi, myPid, hadTimingInvalid);
+      return finishFromRoom(code, applyStatus(st) || st, hasAi, myPid, hadTimingInvalid, sourceHint);
     }
     applyStatus(st);
     const total = Math.min(5, Number(st.totalRounds) || 5);
@@ -896,9 +900,9 @@ export function initArenaPlay(game) {
       /* T-037：已答过的轮次直接跳过（不重拉 /room/round、不重播、不重置计时锚点） */
       if (answeredRounds.has(r)) continue;
       const playRound = async () => {
-        setRoundLabel(`Round ${r + 1} / ${total}`, `${meta.title}`);
+        setRoundLabel(tpl(tOr('md2.round_of', 'Round {r} / {t}'), { r: r + 1, t: total }), tOr(meta.titleKey, meta.title));
         setRoomState(ROOM_STATES.LOADING);
-        setStatus(`Round ${r + 1} of ${total} — loading…`, '');
+        setStatus(tpl(tOr('md2.round_loading', 'Round {r} of {t} — loading…'), { r: r + 1, t: total }), '');
         let data = cache.get(r);
         if (!data) {
           // 每轮只拉一次；服务端首写锚点不覆盖；单次网络抖动自动退避重试
@@ -939,7 +943,7 @@ export function initArenaPlay(game) {
         if (!res || myToken !== runToken || sig.cancelled) return;
         setRoomState(ROOM_STATES.ACCEPTING);
         setRoomState(ROOM_STATES.SUBMITTING);
-        setStatus('Sending your answer…', '');
+        setStatus(tOr('md2.sending_answer', 'Sending your answer…'), '');
         // ms 仅作诊断；速度由服务端 t0 唯一裁决；同 payload 重复提交幂等
         const out = await callWithRetry(() => memApi('/api/md/answer', {
           method: 'POST', auth: true,
@@ -949,7 +953,7 @@ export function initArenaPlay(game) {
         setRoomState(ROOM_STATES.SETTLED);
         if (out.already === true) {
           // 幂等恢复：服务端已计分，前端不再重复累加 gained
-          setStatus(`Round ${r + 1}: restored (already answered)`, 'ok');
+          setStatus(tpl(tOr('md2.round_restored', 'Round {r}: restored (already answered)'), { r: r + 1 }), 'ok');
           return out;
         }
         if (out.timingInvalid || (out.detail && out.detail.timingInvalid)) {
@@ -969,8 +973,8 @@ export function initArenaPlay(game) {
       let out = null;
       try { out = await playRound(); } catch (err) {
         if (myToken !== runToken || sig.cancelled || roomState === ROOM_STATES.ERROR) { clearInterval(pollId); return; }
-        showRecoverable(() => playRound().catch((e2) => showRecoverable(() => playRound(), errText(e2, 'Could not load this round.'))),
-          errText(err, 'Connection lost — retry this round.'));
+        showRecoverable(() => playRound().catch((e2) => showRecoverable(() => playRound(), errText(e2, tOr('md2.could_not_load_round', 'Could not load this round.')))),
+          errText(err, tOr('md2.conn_lost_retry', 'Connection lost — retry this round.')));
         return;
       }
       if (!out || myToken !== runToken || sig.cancelled) { clearInterval(pollId); return; }
@@ -993,7 +997,7 @@ export function initArenaPlay(game) {
         if (finalSt.status === 'finished' || finalSt.finished === true) break;
         finalSt = null;
       } catch (_) { /* retry */ }
-      if (waitText) waitText.textContent = `Waiting for opponent to finish the remaining rounds… (your score ${Math.round(meScore)})`;
+      if (waitText) waitText.textContent = tpl(tOr('md2.wait_opponent_score', 'Waiting for opponent to finish the remaining rounds… (your score {n})'), { n: Math.round(meScore) });
       await sleep(2500);
     }
     if (myToken !== runToken) return;
@@ -1002,7 +1006,7 @@ export function initArenaPlay(game) {
       finalSt = await memApi(`/api/md/room/status?code=${encodeURIComponent(code)}`, { auth: true }).catch(() => null);
     }
     if (finalSt && (finalSt.status === 'finished' || finalSt.finished === true)) {
-      finishFromRoom(code, finalSt, hasAi, myPid, hadTimingInvalid);
+      finishFromRoom(code, finalSt, hasAi, myPid, hadTimingInvalid, sourceHint);
       return;
     }
     /* T-047：120s 内服务端仍未给出 finished —— 绝不按本地累计分伪造 Victory/Defeat 与 "Elo updated"。
@@ -1027,7 +1031,7 @@ export function initArenaPlay(game) {
     }
   }
 
-  async function finishFromRoom(code, st, hasAi, myPid, hadTimingInvalid = false) {
+  async function finishFromRoom(code, st, hasAi, myPid, hadTimingInvalid = false, sourceHint = '') {
     void code;
     /* T-047：只有服务端明确 finished 才允许渲染胜负卡与 Elo 结论。
        否则（对手未完成 / 等待裁决）直接返回，不产生任何伪造结果。 */
@@ -1040,14 +1044,21 @@ export function initArenaPlay(game) {
     const os = Number(other.score) || 0;
     const aiRoom = hasAi || list.some((p) => /^ai:/.test(String(p.pid || ''))) || !other.pid;
     /* T-048（制作人裁定）：好友自开房 = 练习局，不计 Elo；只有排位匹配房（source=ranked）且全程真人 2 人才计分 */
-    const roomSource = String((st && st.source) || '').toLowerCase();
+    /* 旧后端 room/status 不带 source：用进入路径的 sourceHint 兜底（好友建房/加房/邀请码=friend）；新后端下发 source 时以服务端为准 */
+    const roomSource = String((st && st.source) || sourceHint || '').toLowerCase();
     const unratedRoom = aiRoom || roomSource === 'friend' || roomSource === 'ai' || roomSource === 'master';
-    const myTurn = ms > os;
-    const draw = ms === os;
-    const noteKey = unratedRoom ? 'md2.elo_note_unrated' : 'md2.elo_note_rated';
+    /* 结算卡展示的是四舍五入整数分：胜负判定必须用同一口径，否则 32.4 : 32.1 会显示「32 : 32」却判一方胜/负 */
+    const msR = Math.round(ms);
+    const osR = Math.round(os);
+    const myTurn = msR > osR;
+    const draw = msR === osR;
+    const noteKey = unratedRoom ? (aiRoom ? 'md2.elo_note_ai' : 'md2.elo_note_unrated') : 'md2.elo_note_rated';
+    const noteFb = unratedRoom
+      ? (aiRoom ? 'AI practice — unrated, no Elo change.' : 'Practice / friendly room — unrated, no Elo change.')
+      : 'Rated H2H duel — Elo updated.';
     const noteTxt = hadTimingInvalid
       ? tOr('md2.elo_note_timing_invalid', 'Invalid timing detected — this duel does not count toward Elo.')
-      : tOr(noteKey, unratedRoom ? 'Practice / friendly room — unrated, no Elo change.' : 'Rated H2H duel — Elo updated.');
+      : tOr(noteKey, noteFb);
     void refreshPb();
 
     let eloTxt = '';
@@ -1058,17 +1069,17 @@ export function initArenaPlay(game) {
         eloTxt = ` · Elo ${Math.round(meArena.rating)} (${d >= 0 ? '+' : ''}${d})`;
       }
     }
-    setRoundLabel('Final', tOr('md2.result_complete', 'Run complete!'));
+    setRoundLabel(tOr('md2.final_label', 'Final'), tOr('md2.result_complete', 'Run complete!'));
     setScoreCard('me', tOr('md2.you_label', 'You'), tOr('md2.you_label', 'You'), ms, false);
     setScoreCard('opp', other.name || tOr('md2.opponent_label', 'Opponent'), '', os, false);
     setStatus('', ''); /* T-049：结算前清掉顶部残留的「+X pts」状态栏文案 */
     showResultCard({
-      pillKey: '', pillFallback: meta.title,
+      pillKey: meta.titleKey || '', pillFallback: meta.title,
       titleKey: draw ? 'md2.result_draw' : (myTurn ? 'md2.result_win' : 'md2.result_lose'),
       titleFallback: draw ? 'Draw' : (myTurn ? 'Victory!' : 'Defeat'),
-      subText: `${Math.round(ms)} : ${Math.round(os)} · ${noteTxt}${eloTxt}`,
+      subText: `${msR} : ${osR} · ${noteTxt}${eloTxt}`,
       again: true,
-      win: draw || myTurn,
+      win: draw ? null : myTurn,
     });
     /* 状态由当前视图管理，不清空错误提示 */
   }
@@ -1101,7 +1112,7 @@ export function initArenaPlay(game) {
   async function createAndEnterFriend() {
     stopAll();
     const myToken = runToken;
-    setStatus(tOr('md2.create_room', 'Create room'), '');
+    setStatus(tOr('md2.creating_room', 'Creating room…'), '');
     const r = await memApi('/api/md/room/create', {
       method: 'POST', auth: true,
       body: { mode: '1v1', game, rounds: 5, maxPlayers: 2, name: myName() },
@@ -1122,7 +1133,7 @@ export function initArenaPlay(game) {
        后续无论走等待轮询还是直接进轮次都能看到真实房码。 */
     syncRoomCodeDisplay(code);
     const myToken = runToken;
-    setStatus('Joining room ' + code + '…', '');
+    setStatus(tpl(tOr('md2.joining_room', 'Joining room {code}…'), { code }), '');
     try {
       const r = await memApi('/api/md/room/join', {
         method: 'POST', auth: true,
@@ -1131,10 +1142,10 @@ export function initArenaPlay(game) {
       if (myToken !== runToken) return;
       if (r.started || r.status === 'playing') {
         if (r.finished || r.status === 'finished') {
-          showResultCard({ pillKey: '', pillFallback: 'Room', titleKey: 'md2.result_draw', titleFallback: 'Room closed', subText: 'This room has already finished.', again: true });
+          showResultCard({ pillKey: 'md2.room_pill', pillFallback: 'Room', titleKey: 'md2.room_closed', titleFallback: 'Room closed', subText: tOr('md2.room_finished_sub', 'This room has already finished.'), again: true });
           return;
         }
-        void runRoomRounds(code, { aiExpected: false });
+        void runRoomRounds(code, { aiExpected: false, sourceHint: 'friend' });
         return;
       }
       renderRoomWaitingView(code, false);
@@ -1146,8 +1157,8 @@ export function initArenaPlay(game) {
       showSetup('friend');
       const notFound = err instanceof MemApiError && (err.code === 'ROOM_NOT_FOUND' || err.status === 404);
       setStatus(notFound
-        ? `Room ${code} was not found — it may have expired. Tap “Create room” to start a new one.`
-        : errText(err, 'Could not join that room — please retry.'), 'bad');
+        ? tpl(tOr('md2.room_not_found_msg', 'Room {code} was not found — it may have expired. Tap “Create room” to start a new one.'), { code })
+        : errText(err, tOr('md2.join_failed', 'Could not join that room — please retry.')), 'bad');
     }
   }
 
@@ -1164,18 +1175,18 @@ export function initArenaPlay(game) {
           /* T-027/P1A-21：非排位好友房至少 2 真人才能开局；单人不得留空 bundle 的 playing 房 */
           if (startRoomBtn && isHost) {
             startRoomBtn.disabled = list.length < 2;
-            if (list.length < 2) setStatus('Waiting for a friend to join before starting…', '');
+            if (list.length < 2) setStatus(tOr('md2.waiting_friend', 'Waiting for a friend to join before starting…'), '');
           }
-          setScoreCard('me', tOr('md2.you_label', 'You'), 'Room ' + code, 0, true);
-          setScoreCard('opp', opp ? opp.name : 'Waiting…', `${list.length} / 2 players`, 0, false);
+          setScoreCard('me', tOr('md2.you_label', 'You'), tOr('md2.room_pill', 'Room') + ' ' + code, 0, true);
+          setScoreCard('opp', opp ? opp.name : tOr('md2.waiting', 'Waiting…'), tpl(tOr('md2.players_n', '{n} / 2 players'), { n: list.length }), 0, false);
           if (st.status === 'playing' || st.finished) {
             stopped = true;
             clearInterval(timer);
             activeCancel = null;
             if (st.finished || st.status === 'finished') {
-              showResultCard({ pillKey: '', pillFallback: 'Room', titleKey: 'md2.result_draw', titleFallback: 'Room closed', subText: 'This room has already finished.', again: true });
+              showResultCard({ pillKey: 'md2.room_pill', pillFallback: 'Room', titleKey: 'md2.room_closed', titleFallback: 'Room closed', subText: tOr('md2.room_finished_sub', 'This room has already finished.'), again: true });
             } else {
-              void runRoomRounds(code, { aiExpected: false });
+              void runRoomRounds(code, { aiExpected: false, sourceHint: 'friend' });
             }
           }
         })
@@ -1189,7 +1200,7 @@ export function initArenaPlay(game) {
           const cur = await memApi(`/api/md/room/status?code=${encodeURIComponent(code)}`, { auth: true });
           const players = Array.isArray(cur && cur.players) ? cur.players : [];
           if (players.length < 2) {
-            setStatus('Waiting for a friend to join before starting…', '');
+            setStatus(tOr('md2.waiting_friend', 'Waiting for a friend to join before starting…'), '');
             return;
           }
           await memApi('/api/md/room/start', {
@@ -1199,10 +1210,10 @@ export function initArenaPlay(game) {
           stopped = true;
           clearInterval(timer);
           activeCancel = null;
-          void runRoomRounds(code, { aiExpected: false });
+          void runRoomRounds(code, { aiExpected: false, sourceHint: 'friend' });
         } catch (e) {
           if (e instanceof MemApiError && (e.code === 'WAITING_FOR_PLAYERS' || e.code === 'BAD_PARAM')) {
-            setStatus('Waiting for a friend to join before starting…', '');
+            setStatus(tOr('md2.waiting_friend', 'Waiting for a friend to join before starting…'), '');
           }
           // 满员自动开局已触发时 ALREADY_STARTED 属正常，由轮询接管
         }
@@ -1226,6 +1237,7 @@ export function initArenaPlay(game) {
       if (matchId) await memApi('/api/md/match/cancel', { method: 'POST', auth: true, body: { matchId } }).catch(() => null);
       if (runToken !== cancelToken) return; // D7：await 期间已重新开始 → 不再把 UI 重置回 setup
       showSetup('ranked');
+      setStatus(tOr('md2.queue_cancelled', 'Search cancelled.'), '');
       focusEl(startBtn || $('btn-start'));
     };
     const cancelBtn = $('btn-cancel-queue');
@@ -1251,9 +1263,9 @@ export function initArenaPlay(game) {
           break;
         }
         if (res && res.status === 'expired') {
-          throw new Error('Match queue expired — tap Start to retry.');
+          throw new Error(tOr('md2.queue_expired', 'Match queue expired — tap Start to retry.'));
         }
-        if (Date.now() - startedAt > 30000) throw new Error('Matchmaking timed out — retry or try AI Master.');
+        if (Date.now() - startedAt > 30000) throw new Error(tOr('md2.queue_timeout', 'Matchmaking timed out — retry or try AI Master.'));
       }
       if (myToken !== runToken || !res || res.status !== 'matched') return;
       if (res.ai === true) {
@@ -1265,15 +1277,15 @@ export function initArenaPlay(game) {
       }
       if (overlay) overlay.hidden = true;
       closeModal(overlay, { restoreFocus: false });
-      setStatus(res.ai === true ? 'AI practice (unrated, does not affect Elo)' : 'Matched!', 'ok');
+      setStatus(res.ai === true ? tOr('md2.ai_practice_status', 'AI practice (unrated, does not affect Elo)') : tOr('md2.matched', 'Matched!'), 'ok');
       await memApi(`/api/md/room/status?code=${encodeURIComponent(res.code)}`, { auth: true }).catch(() => null);
-      void runRoomRounds(res.code, { aiExpected: res.ai === true });
+      void runRoomRounds(res.code, { aiExpected: res.ai === true, sourceHint: 'ranked' });
     } catch (err) {
       if (myToken !== runToken) return;
       if (overlay) overlay.hidden = true;
       closeModal(overlay, { restoreFocus: false });
       showSetup('ranked');
-      setStatus(errText(err, 'Matchmaking failed — please retry.'), 'bad');
+      setStatus(errText(err, tOr('md2.matchmaking_failed', 'Matchmaking failed — please retry.')), 'bad');
     }
   }
 
@@ -1320,17 +1332,17 @@ export function initArenaPlay(game) {
     stopAll();
     const myToken = runToken;
     setVisibleOnly('rounds');
-    setStatus('Creating AI room…', '');
+    setStatus(tOr('md2.creating_ai', 'Creating AI room…'), '');
     try {
       const r = await memApi('/api/md/mem/arena/ai-room', {
         method: 'POST', auth: true,
         body: { game, tier: masterTier, name: myName(), lang: langCode() },
       });
       if (myToken !== runToken) return;
-      void runRoomRounds(r.code, { aiExpected: true });
+      void runRoomRounds(r.code, { aiExpected: true, sourceHint: 'master' });
     } catch (err) {
       showSetup('master');
-      setStatus(errText(err, 'Could not create AI room — please retry.'), 'bad');
+      setStatus(errText(err, tOr('md2.could_not_create_ai', 'Could not create AI room — please retry.')), 'bad');
     }
   }
 
@@ -1355,7 +1367,7 @@ export function initArenaPlay(game) {
         cover.setAttribute('aria-modal', 'true');
         cover.style.cssText = 'position:fixed;inset:0;z-index:9999;background:#151627;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;padding:24px';
         cover.appendChild(el('p', 'mem-pass-cover-round',
-          tpl(tOr('md2.pass_round', 'Round {r} / 5 · {game}'), { r: r + 1, game: meta.title })));
+          tpl(tOr('md2.pass_round', 'Round {r} / 5 · {game}'), { r: r + 1, game: tOr(meta.titleKey, meta.title) })));
         cover.appendChild(el('h2', 'mem-pass-cover-who',
           tpl(tOr('md2.pass_turn', "Player {n}'s turn"), { n: playerIdx + 1 })));
         cover.appendChild(el('p', 'mem-pass-cover-hint',
@@ -1377,9 +1389,11 @@ export function initArenaPlay(game) {
     }
 
   function maskPassScores(playerIdx) {
-    setRoundLabel(`Player ${playerIdx + 1} · Round`, 'Scores revealed after this round');
-    setScoreCard('me', 'Player 1', 'Scores revealed after this round', '—', playerIdx === 0);
-    setScoreCard('opp', 'Player 2', 'Scores revealed after this round', '—', playerIdx === 1);
+    const pn = (n) => tpl(tOr('md2.pass_player', 'Player {n}'), { n });
+    const hidden = tOr('md2.pass_hidden_sub', 'Scores revealed after this round');
+    setRoundLabel(pn(playerIdx + 1), hidden);
+    setScoreCard('me', pn(1), hidden, '—', playerIdx === 0);
+    setScoreCard('opp', pn(2), hidden, '—', playerIdx === 1);
   }
 
   async function runPassSequence(playerIdx, r, seedStr, totals, roundScores, token, sig) {
@@ -1392,7 +1406,7 @@ export function initArenaPlay(game) {
     const branch = playerIdx === 0 ? '|P1' : '|P2';
     const puzzle = makeLocalPuzzles(game, seedStr + '|r' + r + branch)[r];
     maskPassScores(playerIdx);
-    setStatus(`Player ${playerIdx + 1} — memorize!`, '');
+    setStatus(tpl(tOr('md2.pass_memorize', 'Player {n} — memorize!'), { n: playerIdx + 1 }), '');
     const res = await renderRound(stage, { ...puzzle, level: r + 1 }, {
       timing: { minAnswerMs: 0 },
       anchor: () => Promise.resolve(null),
@@ -1420,10 +1434,11 @@ export function initArenaPlay(game) {
       totals[0] = Math.round((totals[0] + p1) * 10) / 10;
       totals[1] = Math.round((totals[1] + p2) * 10) / 10;
       /* 双方都提交后才揭示本轮得分与累计总分 */
-      setScoreCard('me', 'Player 1', `+${p1} pts`, totals[0], false);
-      setScoreCard('opp', 'Player 2', `+${p2} pts`, totals[1], false);
-      setRoundLabel(`Round ${r + 1} revealed`, 'Scores revealed after this round');
-      setStatus(`Round ${r + 1}: Player 1 +${p1} · Player 2 +${p2}`, 'ok');
+      const pn = (n) => tpl(tOr('md2.pass_player', 'Player {n}'), { n });
+      setScoreCard('me', pn(1), tpl(tOr('md2.pass_plus', '+{n} pts'), { n: p1 }), totals[0], false);
+      setScoreCard('opp', pn(2), tpl(tOr('md2.pass_plus', '+{n} pts'), { n: p2 }), totals[1], false);
+      setRoundLabel(tpl(tOr('md2.pass_round_revealed', 'Round {r} revealed'), { r: r + 1 }), tOr('md2.pass_hidden_sub', 'Scores revealed after this round'));
+      setStatus(tpl(tOr('md2.pass_round_score', 'Round {r}: Player 1 +{a} · Player 2 +{b}'), { r: r + 1, a: p1, b: p2 }), 'ok');
       await sleep(900);
     }
     if (token !== runToken) return;
@@ -1440,7 +1455,7 @@ export function initArenaPlay(game) {
       subText: tpl(tOr('md2.pass_result_sub', 'Player 1: {a} pts · Player 2: {b} pts'), { a: p1, b: p2 }),
       again: true,
     });
-    setRoundLabel('Final', tOr('md2.pass_result_final', '2-player result'));
+    setRoundLabel(tOr('md2.final_label', 'Final'), tOr('md2.pass_result_final', '2-player result'));
   }
 
   function startPassGame() {
@@ -1488,7 +1503,7 @@ export function initArenaPlay(game) {
     stopBtn.addEventListener('click', () => {
       const wasMode = currentMode;
       showSetup(wasMode); // showSetup 会清状态栏，停止提示必须写在它之后
-      setStatus('Stopped.', '');
+      setStatus(tOr('md2.stopped', 'Stopped.'), '');
     });
   }
   const againBtn = $('btn-play-again');
@@ -1552,6 +1567,21 @@ export function initArenaPlay(game) {
   const cParam = String(params.get('c') || '').trim().toUpperCase();
   const explicitMode = params.get('mode');
 
+  /* 首屏动作（?c= / ?mode=friend&room= / ranked / autostart）统一等词典就绪后再触发：
+     旧实现在 i18n fetch 完成前就 beginMode()，首帧交接遮罩、状态栏与词库语言都落到英文兜底。 */
+  const whenI18nReady = (fn) => {
+    if (document.documentElement.hasAttribute('data-i18n-ready')) { fn(); return; }
+    let fired = false;
+    const go = () => {
+      if (fired) return;
+      fired = true;
+      window.removeEventListener('i18n:ready', go);
+      fn();
+    };
+    window.addEventListener('i18n:ready', go);
+    setTimeout(go, 1500);
+  };
+  const boot = () => {
   if (joinCode) {
     void joinFriendByCode(joinCode);
   } else if (currentMode === 'friend') {
@@ -1570,16 +1600,18 @@ export function initArenaPlay(game) {
     currentMode = 'solo';
     showSetup('solo');
     mem.challengeGet(cParam)
-      .then(() => { setStatus(`Challenge ${cParam}`, 'ok'); startSoloRun({ mode: 'challenge', challengeCode: cParam }); })
+      .then(() => { setStatus(tpl(tOr('md2.challenge_label', 'Challenge {code}'), { code: cParam }), 'ok'); startSoloRun({ mode: 'challenge', challengeCode: cParam }); })
       .catch(() => {
         const room = normalizeRoomCode(cParam);
         if (room) { currentMode = 'friend'; void joinFriendByCode(room); }
-        else setStatus('Challenge or room code not found.', 'bad');
+        else setStatus(tOr('md2.code_not_found', 'Challenge or room code not found.'), 'bad');
       });
   } else {
     showSetup(currentMode);
     if (params.get('autostart') === '1') beginMode();
   }
+  };
+  whenI18nReady(boot);
 
   void LAUNCH_SLUGS.length;
   window.addEventListener('beforeunload', () => { try { stopAll(); } catch (_) { /* noop */ } });

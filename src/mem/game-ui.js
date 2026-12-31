@@ -61,38 +61,38 @@ export function stimulusShowMs(stimulus, lang) {
 
 export const GAME_META = Object.freeze({
   'sequence-memory': {
-    title: 'Sequence Memory', short: 'Sequence',
+    title: 'Sequence Memory', short: 'Sequence', nameKey: 'md2.game_sequence_name',
     desc: 'Watch the 3×3 tiles flash, then tap them back in the exact order.',
     tag: '3×3 · ordered',
   },
   'number-recall': {
-    title: 'Number Recall', short: 'Digits',
+    title: 'Number Recall', short: 'Digits', nameKey: 'md2.game_number_name',
     desc: 'Memorize the digit string, then type it back exactly.',
     tag: '3–30 digits',
   },
   'chimp-test': {
-    title: 'Chimp Test', short: 'Chimp Test',
+    title: 'Chimp Test', short: 'Chimp Test', nameKey: 'md2.game_chimp_name',
     // D4：与统一后的 ordered 判分口径一致（先看数字位置 → 消失后按 1..N 升序点回）
     desc: 'Numbers 1…N flash on a 5×5 grid, then vanish. Tap their squares in order 1, 2, 3…',
     tag: '1…N ascending',
   },
   'emoji-ghost': {
-    title: 'Emoji Recall', short: 'Emoji Recall',
+    title: 'Emoji Recall', short: 'Emoji Recall', nameKey: 'md2.game_emoji_name',
     desc: 'Study the emoji set, then pick the one emoji that did NOT appear from four options.',
     tag: '4 choices',
   },
   'color-recall': {
-    title: 'Color Recall', short: 'Color',
+    title: 'Color Recall', short: 'Color', nameKey: 'md2.game_color_name',
     desc: 'Colored tiles flash on a 3×3 grid, then vanish. Pick the color and tap its square in the same order.',
     tag: '3×3 · color + spot',
   },
   'word-recall': {
-    title: 'Word Recall', short: 'Words',
+    title: 'Word Recall', short: 'Words', nameKey: 'md2.game_word_name',
     desc: 'Study an ordered list of words, then tap them back in the exact order from a shuffled pool with lookalike distractors.',
     tag: '6–40 words · ordered',
   },
   'card-match': {
-    title: 'Card Match', short: 'Cards',
+    title: 'Card Match', short: 'Cards', nameKey: 'md2.game_card_name',
     desc: 'Flip cards to find every pair. Every mismatched flip costs points — remember the deck, not just the timer.',
     tag: '4×4 → 6×6 · pairs',
   },
@@ -279,6 +279,18 @@ function uiTr(key, lang) {
 
 function fmt(tpl, vars) {
   return String(tpl || '').replace(/\{(\w+)\}/g, (_, k) => (vars && vars[k] != null ? String(vars[k]) : ''));
+}
+
+/* 关卡标题：跟随界面语言（md2.game_*_name 六语）；i18n 未就绪或缺词时退回英文品牌名 */
+function gameTitleTr(meta) {
+  try {
+    const k = meta && meta.nameKey;
+    if (k && typeof window !== 'undefined' && window.i18n && typeof window.i18n.t === 'function') {
+      const v = window.i18n.t(k);
+      if (v && v !== k) return v;
+    }
+  } catch (_) { /* 兜底走英文标题 */ }
+  return (meta && meta.title) || '';
 }
 
 function colorName(idx, lang) {
@@ -668,10 +680,8 @@ function makeUndoBar({ onUndo, onRestart, lang }) {
   const bar = el('div', 'mem-undo-bar');
   const undo = el('button', 'mem-undo-btn', uiTr('undo', lang));
   undo.type = 'button';
-  undo.setAttribute('data-i18n', 'md2.undo');
   const restart = el('button', 'mem-restart-btn', uiTr('restart', lang));
   restart.type = 'button';
-  restart.setAttribute('data-i18n', 'md2.restart');
   undo.addEventListener('click', () => { if (!undo.disabled) onUndo(); });
   restart.addEventListener('click', () => { if (!restart.disabled) onRestart(); });
   bar.append(undo, restart);
@@ -727,7 +737,7 @@ export function renderRound(stage, stimulus, {
       const meta = GAME_META[stimulus.game] || { title: stimulus.game, desc: '' };
       const head = el('div', 'mem-round-head');
       head.appendChild(el('span', 'mem-round-level', `${uiTr('level', uiLang)} ${stimulus.level}`));
-      head.appendChild(el('span', 'mem-round-title', meta.title));
+      head.appendChild(el('span', 'mem-round-title', gameTitleTr(meta)));
       stage.appendChild(head);
       const hint = el('p', 'mem-round-hint', uiTr('memorize', uiLang));
       stage.appendChild(hint);
@@ -1248,7 +1258,6 @@ export function renderRound(stage, stimulus, {
           : uiTr('recall_now', uiLang);
         if (stimulus.allowRepeat === true && stimulus.game !== 'card-match') {
           const notice = el('p', 'mem-repeat-notice', uiTr('repeat_notice', uiLang));
-          notice.setAttribute('data-i18n', 'md2.allow_repeat_hint');
           hint.after(notice);
         }
       } catch (err) {

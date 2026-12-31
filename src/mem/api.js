@@ -179,8 +179,8 @@ export const mem = {
       body: { game, mode, ...langOpt, ...extra },
     });
   },
-  dailyStart: () => memApi('/api/md/mem/daily/start', {
-    method: 'POST', auth: true, timeout: START_TIMEOUT_MS, body: {},
+  dailyStart: (lang = langCode()) => memApi('/api/md/mem/daily/start', {
+    method: 'POST', auth: true, timeout: START_TIMEOUT_MS, body: { lang },
   }),
   round: (runId, activeRunId = '') => memApi('/api/md/mem/run/round', {
     method: 'POST', auth: true, body: { runId, ...(activeRunId ? { activeRunId } : {}) },

@@ -209,7 +209,9 @@
     for (var i = 0; i < nodes.length; i++) {
       var node = nodes[i];
       var key = node.getAttribute('data-i18n');
-      node.textContent = t(key, parseVars(node));
+      var tv0 = t(key, parseVars(node));
+      /* 缺键时 t() 返回 key 本身：绝不把裸 key 写回节点（动态文案节点曾被清成 md2.xxx） */
+      if (tv0 !== key) node.textContent = tv0;
     }
     // data-i18n-placeholder → placeholder attr
     var phNodes = root.querySelectorAll('[data-i18n-placeholder]');
@@ -629,6 +631,8 @@ var LITERALS = {"玩家": "account.default_player", "昵称必须是字符串": 
       var el = els[i];
       var tag = (el.tagName || '').toUpperCase();
       if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'CODE' || tag === 'NOSCRIPT') continue;
+      /* 对局舞台 / 复盘序列 / 交接遮罩内是题目内容（词库、答案），不是界面文案：禁止字面量翻译误伤 */
+      if (el.closest && el.closest('#mem-stage, .result-review, .mem-pass-cover')) continue;
       if (!el.children.length) {
         // 叶子节点：整段文本精确命中 LITERALS
         var txt = (el.textContent || '').trim();

@@ -168,13 +168,31 @@ function ct(key, vars = {}, lang = '') {
   ));
 }
 
+function appT(key, fallback) {
+  try {
+    const v = window.i18n && typeof window.i18n.t === 'function' ? window.i18n.t(key) : '';
+    if (v && v !== key) return v;
+  } catch (_) { /* fallback */ }
+  return fallback;
+}
+
+/** 对局状态里的游戏名跟随界面语言（md2.game_*_name），缺词回退英文品牌名 */
+function gameTitle(slug) {
+  const m = GAME_META[slug];
+  if (m && m.nameKey) {
+    const v = appT(m.nameKey, '');
+    if (v) return v;
+  }
+  return (m && m.title) || slug || '';
+}
+
 export function formatPercentile(benchmark) {
   if (!benchmark || !benchmark.mode) return '';
   if (benchmark.mode === 'percent' && typeof benchmark.topPercent === 'number') {
-    return `Top ${benchmark.topPercent}%`;
+    return appT('md2.top_percent', 'Top {n}%').replace('{n}', String(benchmark.topPercent));
   }
   if (benchmark.mode === 'count' && benchmark.count) {
-    return `Ahead of ${benchmark.count} players (need 30 for a percentile)`;
+    return appT('md2.ahead_of', 'Ahead of {n} players (need 30 for a percentile)').replace('{n}', String(benchmark.count));
   }
   return '';
 }
@@ -249,7 +267,7 @@ export class MemRunController {
     }
   }
 
-  async start({ game = 'number-recall', mode = 'endless', challengeCode = '', lang = 'all' } = {}) {
+  async start({ game = 'number-recall', mode = 'endless', challengeCode = '', lang = '' } = {}) {
     if (this.running || GLOBAL_START_INFLIGHT) return;
     this.running = true;
     GLOBAL_START_INFLIGHT = true;
@@ -265,9 +283,10 @@ export class MemRunController {
       if (stale) await mem.abort(stale).catch(() => {});
 
       let run;
-      const langOpt = { lang: langCode() };
-      if (lang) langOpt.lang = lang;
-      uiLang = langOpt.lang;
+      /* T-005 修正：lang 只决定服务端题面语言（词库），界面文案始终跟随当前界面语言；
+         旧实现把 'all' 当成界面语言传给 ct()，导致 Solo / Daily 局内状态与结算提示全英文。 */
+      const langOpt = { lang: lang || langCode() };
+      uiLang = langCode();
       // 401 时 ensureSession 已清理本地凭证；RUN_CONFLICT 自动 abort 后重试一次
       for (let attempt = 0; attempt < 3; attempt++) {
         try {
@@ -297,7 +316,7 @@ export class MemRunController {
           ? ct('daily_start', { n: run.maxRounds || 9 }, uiLang)
           : this.mode === 'challenge'
             ? ct('challenge_start', { n: run.maxRounds || 5 }, uiLang)
-            : ct('endless_start', { g: GAME_META[run.game]?.title || run.game }, uiLang),
+            : ct('endless_start', { g: gameTitle(run.game) }, uiLang),
         'info',
       );
 
@@ -311,7 +330,7 @@ export class MemRunController {
         this.onState({ state: 'running', run, round });
         /* T-068：新关首帧就重置状态栏 —— 上一关的「Passed · New personal best!」绝不带进下一关 */
         this.setStatus(ct('round_start', {
-          g: (GAME_META[run.game] && GAME_META[run.game].title) || run.game || '',
+          g: gameTitle(run.game),
           n: round.level || '',
         }, uiLang), 'info');
         const result = await renderRound(this.stage, round.stimulus, {
