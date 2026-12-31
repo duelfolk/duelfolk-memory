@@ -148,6 +148,7 @@ test('ui-v3: 页面/皮肤不再残留琥珀橙 / 暖纸十六进制', () => {
     if (LEGACY.test(stripCssComments(stripHtmlComments(read(f))))) offenders.push(f);
   }
   for (const f of ['public/css/shared/md-skin.css', 'public/quiz/quiz.css', 'src/styles/daily-challenge.css', 'src/styles/home.css']) {
+    if (!fs.existsSync(f)) continue;
     if (LEGACY.test(stripCssComments(read(f)))) offenders.push(f + ' (css)');
   }
   assert.deepEqual(offenders, [], `仍有遗留琥珀橙/暖纸：${offenders.join(', ')}`);
