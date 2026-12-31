@@ -959,7 +959,12 @@
     "signup_btn": "Sign in",
     "foot_archive": "past answers",
     "wall_clock_mismatch": "Time check didn't pass yet. Your answers are saved on this device — wait a few seconds and tap Retry submit.",
-    "invalid_ms": "Timing data looks off. Please refresh the page and try again."
+    "invalid_ms": "Timing data looks off. Please refresh the page and try again.",
+    "card_game": "Daily Challenge",
+    "card_sub": "MemoryDuel Daily",
+    "card_cta": "Same puzzles for everyone — can you beat it?",
+    "card": "Share card",
+    "card_done": "Saved"
   },
   "lobby_ui": {
     "h1_main": "Memory Games",

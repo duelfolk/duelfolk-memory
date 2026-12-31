@@ -959,7 +959,12 @@
     "signup_btn": "Se connecter",
     "foot_archive": "réponses passées",
     "wall_clock_mismatch": "La vérification du temps n'est pas encore passée. Vos réponses sont enregistrées sur cet appareil — attendez quelques secondes puis appuyez sur Réessayer l'envoi.",
-    "invalid_ms": "Les données de chronométrage sont invalides. Actualisez la page et réessayez."
+    "invalid_ms": "Les données de chronométrage sont invalides. Actualisez la page et réessayez.",
+    "card_game": "Défi du jour",
+    "card_sub": "MemoryDuel Quotidien",
+    "card_cta": "Les mêmes énigmes pour tous — pouvez-vous faire mieux ?",
+    "card": "Partager la carte",
+    "card_done": "Enregistré"
   },
   "lobby_ui": {
     "h1_main": "Bataille de connaissances",

@@ -959,7 +959,12 @@
     "signup_btn": "Anmelden",
     "foot_archive": "frühere Antworten",
     "wall_clock_mismatch": "Die Zeitprüfung ist noch nicht bestanden. Deine Antworten sind auf diesem Gerät gespeichert — warte ein paar Sekunden und tippe auf Übermittlung erneut versuchen.",
-    "invalid_ms": "Die Zeitmessdaten sind ungültig. Lade die Seite neu und versuche es erneut."
+    "invalid_ms": "Die Zeitmessdaten sind ungültig. Lade die Seite neu und versuche es erneut.",
+    "card_game": "Tägliche Challenge",
+    "card_sub": "MemoryDuel Täglich",
+    "card_cta": "Für alle dieselben Rätsel — schaffst du es besser?",
+    "card": "Karte teilen",
+    "card_done": "Gespeichert"
   },
   "lobby_ui": {
     "h1_main": "Wissensbattle",

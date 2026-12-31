@@ -959,7 +959,12 @@
     "signup_btn": "Iniciar sesión",
     "foot_archive": "respuestas",
     "wall_clock_mismatch": "La verificación del tiempo aún no ha pasado. Tus respuestas están guardadas en este dispositivo: espera unos segundos y pulsa Reintentar envío.",
-    "invalid_ms": "Los datos de tiempo no son válidos. Actualiza la página e inténtalo de nuevo."
+    "invalid_ms": "Los datos de tiempo no son válidos. Actualiza la página e inténtalo de nuevo.",
+    "card_game": "Desafío diario",
+    "card_sub": "MemoryDuel Diario",
+    "card_cta": "Los mismos puzzles para todos: ¿puedes superarlo?",
+    "card": "Compartir tarjeta",
+    "card_done": "Guardado"
   },
   "lobby_ui": {
     "h1_main": "Batalla de conocimiento",

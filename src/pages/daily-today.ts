@@ -162,11 +162,21 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
     try { return (localStorage.getItem('memoryduel_lang') || localStorage.getItem('lang') || document.documentElement.lang || 'en').slice(0, 2); } catch (e) { return 'en'; }
   }
   var lang = curLang();
+  /* 2027-01-01 六语化（分享卡）：卡片文案键分散在两本命名空间 —— 本页自有的 card / card_game /
+     card_sub / card_cta / card_done 在 daily.*；历史遗留的 badge_streak / streak_days 与
+     train、arena 共用，只在 dc.*。K() 先查 daily.*，未命中再查 dc.*。
+     i18n 的 warnMissingKey 默认开启且每个 (lang|key) 只报一次，为避免给「两本都没有」的键
+     （a11y_*、retry_* 等）多刷一条 dc.* 缺键告警，只有 DC_NS 白名单里的键才做第二次查询。 */
+  var DC_NS: Record<string, number> = { badge_streak: 1, streak_days: 1 };
   function K(key: any, en: any) {
     try {
       if (window.t) {
         var v = window.t('daily.' + key, null, lang, en);
-        if (v && v !== 'daily.' + key) return v;
+        if (v && v !== 'daily.' + key && v !== en) return v;
+        if (DC_NS[key]) {
+          var w = window.t('dc.' + key, null, lang, en);
+          if (w && w !== 'dc.' + key && w !== en) return w;
+        }
       }
     } catch (e) {}
     return en;

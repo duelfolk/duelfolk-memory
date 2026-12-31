@@ -959,7 +959,12 @@
     "signup_btn": "登录",
     "foot_archive": "往期答案",
     "wall_clock_mismatch": "作答耗时校验暂未通过。答案已保存在本机，请稍等几秒后点击重新提交。",
-    "invalid_ms": "计时数据异常，请刷新页面重试。"
+    "invalid_ms": "计时数据异常，请刷新页面重试。",
+    "card_game": "每日挑战",
+    "card_sub": "MemoryDuel 每日挑战",
+    "card_cta": "所有人都是同一套题 —— 你能超过我吗？",
+    "card": "分享卡片",
+    "card_done": "已保存"
   },
   "lobby_ui": {
     "h1_main": "记忆小游戏",
