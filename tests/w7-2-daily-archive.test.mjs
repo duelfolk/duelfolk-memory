@@ -56,7 +56,7 @@ test('W7-2: generate 二次硬闸 — 伪造含当天的快照也不会出当天
   assert.equal(files.has('public/daily/2026-12-20/index.html'), true);
   assert.equal(files.has('public/zh/daily/2026-12-20/index.html'), true);
   assert.equal(files.has('public/daily/archive/index.html'), true);
-  assert.equal(files.has('public/sitemap-daily.xml'), true);
+  assert.equal(files.has('public/sitemap-daily.xml'), false, '归档 sitemap 已退役，不再生成');
   // 幂等
   const again = generate(forged, today);
   for (const [k, v] of files) assert.equal(again.files.get(k), v, `${k} 非幂等`);
@@ -93,18 +93,11 @@ test('W7-2: 归档日页含真实 10 题/答案/解析 + JSON-LD FAQPage + 诚�
   if (!day.top.length) assert.ok(html.includes('No recorded scores'), '无成绩时应诚实显示空榜');
 });
 
-test('W7-2: 独立 sitemap 每条 <loc> 均有产物，robots.txt 已声明', () => {
-  const sm = read('public/sitemap-daily.xml');
-  const locs = [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-  assert.ok(locs.length >= 70, `sitemap 至少 70 条，实为 ${locs.length}`);
-  for (const loc of locs) {
-    const p = new URL(loc).pathname;
-    const rel = p === '/' ? 'public/index.html' : 'public' + p + (p.endsWith('/') ? 'index.html' : '.html');
-    assert.ok(fs.existsSync(path.join(ROOT, rel)), `sitemap 死链: ${rel}`);
-  }
-  assert.ok(!read('public/sitemap.xml').includes('/daily/2026-'), '主 sitemap 78 条锁不动');
-  assert.ok(read('public/robots.txt').includes('Sitemap: https://www.memoryduel.com/sitemap-daily.xml'));
-  assert.ok(read('scripts/filter-sitemap.mjs').includes('sitemap-daily.xml'), '构建期产物校验应覆盖归档 sitemap');
+test('W7-2: 归档 sitemap 已退役（2026-12-31）— 不再提供 sitemap-daily.xml，robots 不再声明', () => {
+  assert.ok(!fs.existsSync(path.join(ROOT, 'public/sitemap-daily.xml')), 'public/sitemap-daily.xml 应已移除');
+  assert.ok(!read('public/robots.txt').includes('sitemap-daily.xml'), 'robots 不应再声明 sitemap-daily.xml');
+  assert.ok(!read('scripts/filter-sitemap.mjs').includes('sitemap-daily.xml'), '构建校验不应再引用归档 sitemap');
+  assert.ok(!read('public/sitemap.xml').includes('/daily/2026-'), '主 sitemap 不应含归档日页');
 });
 
 test('W7-2: 归档页 UI 共享层合规 + /daily/ 归档入口六语齐全', () => {

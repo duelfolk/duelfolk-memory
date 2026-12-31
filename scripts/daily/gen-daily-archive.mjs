@@ -7,7 +7,7 @@
  *   · /daily/archive/                归档索引
  *   · /daily/YYYY-MM-DD/             每日答案页（英文主版）
  *   · /<lang>/daily/YYYY-MM-DD/      有真实题集的语种版本（zh/de/es/fr/ja）
- *   · public/sitemap-daily.xml       独立 sitemap（不动 78 条主 sitemap 锁）
+ *   · sitemap-daily.xml 已于 2026-12-31 退役（不再生成；/daily/* 已 noindex）
  *
  * 🔴 不提前泄题硬闸：只生成 date < min(snapshot.cutoff, 今天UTC) 的日期；
  *    即便快照未及时刷新，也绝不会产出当天或未来的答案页。
@@ -344,12 +344,6 @@ export function generate(snapshot, todayStr) {
       urls.push([dayPath(lang, d.date), cutoff]);
     }
   }
-  const xml = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map(([p, lm]) => `  <url><loc>${ORIGIN}${p}</loc><lastmod>${lm}</lastmod><changefreq>monthly</changefreq></url>`).join('\n')}
-</urlset>
-`;
-  files.set('public/sitemap-daily.xml', xml);
   return { files, days, urls };
 }
 

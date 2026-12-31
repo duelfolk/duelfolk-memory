@@ -66,7 +66,6 @@ if (VALIDATE) {
   const distDir = resolve(root, 'dist');
   const maps = [
     { file: 'sitemap.xml', path: resolve(distDir, 'sitemap.xml') },
-    { file: 'sitemap-daily.xml', path: resolve(distDir, 'sitemap-daily.xml') },
   ];
   // 站内零 301/302：不再因 _redirects 跳过任何游戏路径。
   const SKIP = [];
