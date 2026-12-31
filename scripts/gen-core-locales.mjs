@@ -140,6 +140,62 @@ const PAGES = [
     out: 'blog/memory-training-games/index.html', path: '/blog/memory-training-games/',
     head: { title: 'seo.blog.title', desc: 'seo.blog.desc', ogTitle: 'seo.blog.title', ogDesc: 'seo.blog.desc', twTitle: 'seo.blog.title', twDesc: 'seo.blog.desc' },
   },
+  {
+    out: 'games/sequence-memory/index.html', path: '/games/sequence-memory/',
+    head: { title: 'md2.game_sequence_name', desc: 'md2.sm_sub', ogTitle: 'md2.game_sequence_name', ogDesc: 'md2.sm_sub', twTitle: 'md2.game_sequence_name', twDesc: 'md2.sm_sub' },
+  },
+  {
+    out: 'games/sequence-memory/lobby/index.html', path: '/games/sequence-memory/lobby/',
+    head: { title: 'md2.game_sequence_name', desc: 'md2.sm_sub', ogTitle: 'md2.game_sequence_name', ogDesc: 'md2.sm_sub', twTitle: 'md2.game_sequence_name', twDesc: 'md2.sm_sub' },
+  },
+  {
+    out: 'games/number-recall/index.html', path: '/games/number-recall/',
+    head: { title: 'md2.game_number_name', desc: 'md2.nr_sub', ogTitle: 'md2.game_number_name', ogDesc: 'md2.nr_sub', twTitle: 'md2.game_number_name', twDesc: 'md2.nr_sub' },
+  },
+  {
+    out: 'games/number-recall/lobby/index.html', path: '/games/number-recall/lobby/',
+    head: { title: 'md2.game_number_name', desc: 'md2.nr_sub', ogTitle: 'md2.game_number_name', ogDesc: 'md2.nr_sub', twTitle: 'md2.game_number_name', twDesc: 'md2.nr_sub' },
+  },
+  {
+    out: 'games/chimp-test/index.html', path: '/games/chimp-test/',
+    head: { title: 'md2.game_chimp_name', desc: 'md2.ct_sub', ogTitle: 'md2.game_chimp_name', ogDesc: 'md2.ct_sub', twTitle: 'md2.game_chimp_name', twDesc: 'md2.ct_sub' },
+  },
+  {
+    out: 'games/chimp-test/lobby/index.html', path: '/games/chimp-test/lobby/',
+    head: { title: 'md2.game_chimp_name', desc: 'md2.ct_sub', ogTitle: 'md2.game_chimp_name', ogDesc: 'md2.ct_sub', twTitle: 'md2.game_chimp_name', twDesc: 'md2.ct_sub' },
+  },
+  {
+    out: 'games/emoji-ghost/index.html', path: '/games/emoji-ghost/',
+    head: { title: 'md2.game_emoji_name', desc: 'md2.eg_sub', ogTitle: 'md2.game_emoji_name', ogDesc: 'md2.eg_sub', twTitle: 'md2.game_emoji_name', twDesc: 'md2.eg_sub' },
+  },
+  {
+    out: 'games/emoji-ghost/lobby/index.html', path: '/games/emoji-ghost/lobby/',
+    head: { title: 'md2.game_emoji_name', desc: 'md2.eg_sub', ogTitle: 'md2.game_emoji_name', ogDesc: 'md2.eg_sub', twTitle: 'md2.game_emoji_name', twDesc: 'md2.eg_sub' },
+  },
+  {
+    out: 'games/color-recall/index.html', path: '/games/color-recall/',
+    head: { title: 'md2.game_color_name', desc: 'md2.cr_sub', ogTitle: 'md2.game_color_name', ogDesc: 'md2.cr_sub', twTitle: 'md2.game_color_name', twDesc: 'md2.cr_sub' },
+  },
+  {
+    out: 'games/color-recall/lobby/index.html', path: '/games/color-recall/lobby/',
+    head: { title: 'md2.game_color_name', desc: 'md2.cr_sub', ogTitle: 'md2.game_color_name', ogDesc: 'md2.cr_sub', twTitle: 'md2.game_color_name', twDesc: 'md2.cr_sub' },
+  },
+  {
+    out: 'games/word-recall/index.html', path: '/games/word-recall/',
+    head: { title: 'md2.game_word_name', desc: 'md2.wr_sub', ogTitle: 'md2.game_word_name', ogDesc: 'md2.wr_sub', twTitle: 'md2.game_word_name', twDesc: 'md2.wr_sub' },
+  },
+  {
+    out: 'games/word-recall/lobby/index.html', path: '/games/word-recall/lobby/',
+    head: { title: 'md2.game_word_name', desc: 'md2.wr_sub', ogTitle: 'md2.game_word_name', ogDesc: 'md2.wr_sub', twTitle: 'md2.game_word_name', twDesc: 'md2.wr_sub' },
+  },
+  {
+    out: 'games/card-match/index.html', path: '/games/card-match/',
+    head: { title: 'md2.game_card_name', desc: 'md2.cm_sub', ogTitle: 'md2.game_card_name', ogDesc: 'md2.cm_sub', twTitle: 'md2.game_card_name', twDesc: 'md2.cm_sub' },
+  },
+  {
+    out: 'games/card-match/lobby/index.html', path: '/games/card-match/lobby/',
+    head: { title: 'md2.game_card_name', desc: 'md2.cm_sub', ogTitle: 'md2.game_card_name', ogDesc: 'md2.cm_sub', twTitle: 'md2.game_card_name', twDesc: 'md2.cm_sub' },
+  },
 ];
 
 /** 站内路径 → 本地化后的路径（不含语言前缀） */
@@ -167,6 +223,34 @@ const LINK_MAP = {
   '/stats': '/stats/',
   '/stats/': '/stats/',
   '/blog/memory-training-games/': '/blog/memory-training-games/',
+  '/games/sequence-memory': '/games/sequence-memory/',
+  '/games/sequence-memory/': '/games/sequence-memory/',
+  '/games/sequence-memory/lobby': '/games/sequence-memory/lobby/',
+  '/games/sequence-memory/lobby/': '/games/sequence-memory/lobby/',
+  '/games/number-recall': '/games/number-recall/',
+  '/games/number-recall/': '/games/number-recall/',
+  '/games/number-recall/lobby': '/games/number-recall/lobby/',
+  '/games/number-recall/lobby/': '/games/number-recall/lobby/',
+  '/games/chimp-test': '/games/chimp-test/',
+  '/games/chimp-test/': '/games/chimp-test/',
+  '/games/chimp-test/lobby': '/games/chimp-test/lobby/',
+  '/games/chimp-test/lobby/': '/games/chimp-test/lobby/',
+  '/games/emoji-ghost': '/games/emoji-ghost/',
+  '/games/emoji-ghost/': '/games/emoji-ghost/',
+  '/games/emoji-ghost/lobby': '/games/emoji-ghost/lobby/',
+  '/games/emoji-ghost/lobby/': '/games/emoji-ghost/lobby/',
+  '/games/color-recall': '/games/color-recall/',
+  '/games/color-recall/': '/games/color-recall/',
+  '/games/color-recall/lobby': '/games/color-recall/lobby/',
+  '/games/color-recall/lobby/': '/games/color-recall/lobby/',
+  '/games/word-recall': '/games/word-recall/',
+  '/games/word-recall/': '/games/word-recall/',
+  '/games/word-recall/lobby': '/games/word-recall/lobby/',
+  '/games/word-recall/lobby/': '/games/word-recall/lobby/',
+  '/games/card-match': '/games/card-match/',
+  '/games/card-match/': '/games/card-match/',
+  '/games/card-match/lobby': '/games/card-match/lobby/',
+  '/games/card-match/lobby/': '/games/card-match/lobby/',
 };
 
 /* ────────────────────────── 通用工具 ────────────────────────── */

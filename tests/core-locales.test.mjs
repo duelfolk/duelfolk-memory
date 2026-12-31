@@ -33,6 +33,20 @@ const PAGES = [
   { src: 'public/how-to-play/index.html', out: 'how-to-play/index.html', url: '/how-to-play/' },
   { src: 'rank/index.html', out: 'rank/index.html', url: '/rank/' },
   { src: 'stats/index.html', out: 'stats/index.html', url: '/stats/' },
+  { src: 'games/sequence-memory/index.html', out: 'games/sequence-memory/index.html', url: '/games/sequence-memory/' },
+  { src: 'games/sequence-memory/lobby/index.html', out: 'games/sequence-memory/lobby/index.html', url: '/games/sequence-memory/lobby/' },
+  { src: 'games/number-recall/index.html', out: 'games/number-recall/index.html', url: '/games/number-recall/' },
+  { src: 'games/number-recall/lobby/index.html', out: 'games/number-recall/lobby/index.html', url: '/games/number-recall/lobby/' },
+  { src: 'games/chimp-test/index.html', out: 'games/chimp-test/index.html', url: '/games/chimp-test/' },
+  { src: 'games/chimp-test/lobby/index.html', out: 'games/chimp-test/lobby/index.html', url: '/games/chimp-test/lobby/' },
+  { src: 'games/emoji-ghost/index.html', out: 'games/emoji-ghost/index.html', url: '/games/emoji-ghost/' },
+  { src: 'games/emoji-ghost/lobby/index.html', out: 'games/emoji-ghost/lobby/index.html', url: '/games/emoji-ghost/lobby/' },
+  { src: 'games/color-recall/index.html', out: 'games/color-recall/index.html', url: '/games/color-recall/' },
+  { src: 'games/color-recall/lobby/index.html', out: 'games/color-recall/lobby/index.html', url: '/games/color-recall/lobby/' },
+  { src: 'games/word-recall/index.html', out: 'games/word-recall/index.html', url: '/games/word-recall/' },
+  { src: 'games/word-recall/lobby/index.html', out: 'games/word-recall/lobby/index.html', url: '/games/word-recall/lobby/' },
+  { src: 'games/card-match/index.html', out: 'games/card-match/index.html', url: '/games/card-match/' },
+  { src: 'games/card-match/lobby/index.html', out: 'games/card-match/lobby/index.html', url: '/games/card-match/lobby/' },
   { src: 'public/blog/memory-training-games/index.html', out: 'blog/memory-training-games/index.html', url: '/blog/memory-training-games/' },
 ];
 
@@ -100,7 +114,7 @@ test('sitemap.xml：12 个可索引落地页 × 6 语言 = 72 条 + 9 个单语�
   assert.ok(sm.includes('xmlns:xhtml="http://www.w3.org/1999/xhtml"'), 'sitemap 缺 xhtml 命名空间');
   const clean = sm.replace(/<!--[\s\S]*?-->/g, '');
   const blocks = [...clean.matchAll(/<url>[\s\S]*?<\/url>/g)].map((m) => m[0]);
-  assert.equal(blocks.length, SITEMAP_PAGES.length * 6 + 9, `应有 ${SITEMAP_PAGES.length * 6 + 9} 个 <url>（含 7 款游戏页、/daily-mix/ 与 /play/），实际 ${blocks.length}`);
+  assert.equal(blocks.length, SITEMAP_PAGES.length * 6 + 2, `应有 ${SITEMAP_PAGES.length * 6 + 2} 个 <url>（另含 /daily-mix/ 与 /play/），实际 ${blocks.length}`);
   for (const prefix of ['', '/de', '/es', '/fr', '/zh', '/ja']) {
     assert.ok(!blocks.some((b) => b.includes(`<loc>${ORIGIN + prefix}/battle</loc>`)), `sitemap 不应再收录裸 ${prefix}/battle`);
   }
@@ -110,7 +124,7 @@ test('sitemap.xml：12 个可索引落地页 × 6 语言 = 72 条 + 9 个单语�
       assert.ok(blocks.some((b) => b.includes(`<loc>${loc}</loc>`)), `sitemap 缺 <loc>${loc}</loc>`);
     }
   }
-  const EXTRA_URLS = new Set(['/games/sequence-memory/', '/games/number-recall/', '/games/chimp-test/', '/games/emoji-ghost/', '/games/color-recall/', '/games/word-recall/', '/games/card-match/', '/daily-mix/', '/play/']);
+  const EXTRA_URLS = new Set(['/daily-mix/', '/play/']);
   for (const b of blocks) {
     const loc = /<loc>([^<]+)<\/loc>/.exec(b)[1];
     const pathFromOrigin = loc.slice(ORIGIN.length);
