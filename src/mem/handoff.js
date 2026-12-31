@@ -72,7 +72,7 @@ export function installHandoffConsumer() {
         );
         if (!okSwitch) return { consumed: false, cancelled: true };
         try {
-          localStorage.setItem('md_session_prev_' + Date.now(), JSON.stringify(cur));
+          localStorage.setItem('md_session_prev', JSON.stringify(cur)); // P3-T087：固定单键，clearSession / 401 清理会一并删除
         } catch (_) { /* ignore */ }
       }
       writeSession(incoming);

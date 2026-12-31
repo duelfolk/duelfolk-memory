@@ -15,7 +15,7 @@ function currentSlug() {
 }
 
 function modeUrl(slug, modeId) {
-  if (modeId === 'daily') return '/games/sequence-memory/?mode=daily';
+  if (modeId === 'daily') return '/daily-mix/';
   const g = SITE_GAMES[slug];
   const target = g && g.launch ? slug : 'sequence-memory';
   return `/games/${target}/?mode=${modeId}`;

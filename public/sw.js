@@ -38,8 +38,12 @@
       首页与游戏控制器全面换新。升 V 一次性弃掉 mdusw-v6 全部旧缓存，
       阻断旧 quiz 页面离线缓存复活；同时显式跳过 /quiz/ 与 /api/ 缓存。
    ═══════════════════════════════════════════════════════════════ */
-const V = 'mdusw-v7';
-const ASSET_RE = /^\/(assets|fonts)\//;
+const V = 'mdusw-v8';
+/* T-054：只有「带内容 hash 的构建产物」才允许 cache-first。
+   旧实现 ASSET_RE = /^\/(assets|fonts)\// 把非 hash 的 /assets/js/home.mjs 也一刀切
+   cache-first，源站发布新版后普通刷新永远拿到旧内容。 */
+const HASHED_ASSET_RE = /^\/assets\/[^/]+-[A-Za-z0-9_-]{8,}\.(js|css|woff2?|png|jpe?g|webp|svg|json)$/;
+const FONT_RE = /^\/fonts\//;
 const ICON_RE = /^\/(favicon\.ico|apple-touch-icon\.png|icon-192\.png|icon-512\.png|icon-maskable-512\.png|manifest(\.[a-z]{2})?\.webmanifest)$/;
 
 self.addEventListener('install', () => { self.skipWaiting(); });
@@ -48,6 +52,15 @@ self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
       .then((keys) => Promise.all(keys.filter((k) => k !== V).map((k) => caches.delete(k))))
+      /* T-054：顺手清掉本版本缓存里「非 hash 的 /assets/ 条目」，避免旧 JS 残留继续命中 */
+      .then(() => caches.open(V))
+      .then((cache) => cache.keys().then((reqs) => Promise.all(
+        reqs.filter((r) => {
+          let p = '';
+          try { p = new URL(r.url).pathname; } catch (_) { return false; }
+          return /^\/assets\//.test(p) && !HASHED_ASSET_RE.test(p);
+        }).map((r) => cache.delete(r)),
+      )))
       .then(() => self.clients.claim())
   );
 });
@@ -63,8 +76,8 @@ self.addEventListener('fetch', (event) => {
   // /__uv 匿名访问计数：绝不缓存、绝不离线回落（否则漏计 / 重复计数）
   if (url.pathname === '/__uv') return;
 
-  // 1) 带内容 hash 的构建产物与字体：cache-first（immutable）
-  if (ASSET_RE.test(url.pathname) || ICON_RE.test(url.pathname)) {
+  // 1) 带内容 hash 的构建产物 / 字体 / 图标：cache-first（immutable）
+  if (HASHED_ASSET_RE.test(url.pathname) || FONT_RE.test(url.pathname) || ICON_RE.test(url.pathname)) {
     event.respondWith(
       caches.match(req).then((hit) => hit || fetch(req).then((res) => {
         if (res.ok) {
@@ -73,6 +86,20 @@ self.addEventListener('fetch', (event) => {
         }
         return res;
       }))
+    );
+    return;
+  }
+
+  // 1b) T-054：非 hash 的 /assets/ 资源（如 /assets/js/home.mjs）→ network-first，离线才回落缓存
+  if (/^\/assets\//.test(url.pathname)) {
+    event.respondWith(
+      fetch(req).then((res) => {
+        if (res.ok) {
+          const clone = res.clone();
+          caches.open(V).then((c) => c.put(req, clone));
+        }
+        return res;
+      }).catch(() => caches.match(req))
     );
     return;
   }

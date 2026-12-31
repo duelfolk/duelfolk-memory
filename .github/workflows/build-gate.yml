@@ -89,6 +89,11 @@ jobs:
       - name: Battle empty-state & entry browser gate (E1-02)
         run: pnpm check:battle-e2e
 
+      # P2-T067：记忆游戏页真实无头浏览器门禁（7 款 /games/<slug>/ + /play/ 目录 + data-build 版本戳 + 375px 溢出；
+      # 失败即红，不设 continue-on-error）。脚本自建 dist 静态服务并经 CDP 拦截 /api/md/*，不打线上、不写数据。
+      - name: Memory games browser gate (P2-T067)
+        run: pnpm check:mem-e2e
+
       # ── MEM-REBOOT Wave 3（决策 A/B/C 甲）：退役的「知识问答竞技场」浏览器门禁已移出本 workflow ──
       # 以下 5 个门禁原本都以 /train?mode=ai（旧知识答题运行时）为被测页：
       #   · E0-03 Arena cold-start（node scripts/check-arena-e2e.mjs --out=e2e-report.json）
@@ -97,8 +102,8 @@ jobs:
       #   · E5-02 Font-scale & landscape stress（node scripts/check-arena-e2e.mjs --suite=font-scale-landscape ...）
       #   · E5-03 Event-level audio & haptics（node scripts/check-arena-feedback.mjs --site=md）
       # /train 自 Wave 3 起只是 200 过渡页（静态 HTML，无 trainEngine bundle），这些断言必然失败；
-      # 脚本本体仍保留在 scripts/ 以备参考。记忆站新运行时（src/mem/*）当前由 pnpm test 的
-      # tests/mem-* 与 tests/p1-5-color-duel.test.mjs 覆盖；「记忆站浏览器冒烟门禁」列为 Wave 4 待补。
+      # 脚本本体仍保留在 scripts/ 以备参考。记忆站新运行时（src/mem/*）由 pnpm test 的
+      # tests/mem-* 与 tests/p1-5-color-duel.test.mjs 覆盖；记忆站浏览器门禁见上方 P2-T067 step（scripts/check-mem-browser-e2e.mjs）。
       # 原 e2e-report.json / blur-budget-report.json 上传步骤随之移除（if-no-files-found: error 会假红）。
 
       - name: i18n chrome gate (E1-04)

@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
-const IS_MD = fs.existsSync(path.join(ROOT, 'public/train.html')) && fs.existsSync(path.join(ROOT, 'src/train/main.ts'));
+const IS_MD = fs.existsSync(path.join(ROOT, 'public/train.html')) && fs.existsSync(path.join(ROOT, 'src/mem/controller.js'));
 
 test('E0-03: check-arena-e2e.mjs 具备原生 CDP 冷启动门禁核心要素', () => {
   const src = read('scripts/check-arena-e2e.mjs');
@@ -49,7 +49,7 @@ test('E0-03: Wave 3 退役 /train?mode=ai 竞技场后，build-gate.yml 不再�
 test('E0-03: 卡片红线版本常量未被 bump（MD VERSION/dictVersion 或 BD dictVersion=91）', () => {
   if (IS_MD) {
     const trainHtml = read('public/train.html');
-    assert.ok(trainHtml.includes('arena-train.css?v=t7-1') || fs.existsSync(path.join(ROOT, 'src/train')), 'MD train 入口存在');
+    assert.ok(fs.existsSync(path.join(ROOT, 'src/mem/controller.js')), 'MD 记忆游戏运行时存在');
   } else {
     assert.ok(read('games/gomoku/index.html').includes('dictVersion:91'), 'BD gomoku dictVersion 必须保持 91');
     assert.ok(read('games/chess/index.html').includes('dictVersion:91'), 'BD chess dictVersion 必须保持 91');

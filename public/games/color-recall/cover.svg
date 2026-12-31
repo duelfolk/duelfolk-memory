@@ -1,10 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-labelledby="tt dd">
   <title id="tt">Color Recall — MemoryDuel</title>
-  <desc id="dd">Deep plum square icon with four saturated color swatch tiles and a bold white target ring on the swatch to recall.</desc>
+  <desc id="dd">Deep plum flat icon with six saturated swatch discs arranged in a colour wheel ring — colours appear, then you rebuild them.</desc>
   <rect width="512" height="512" fill="#581C87"/>
-  <rect x="56" y="56" width="188" height="188" rx="38" fill="#F43F5E"/>
-  <rect x="268" y="56" width="188" height="188" rx="38" fill="#F59E0B"/>
-  <rect x="56" y="268" width="188" height="188" rx="38" fill="#06B6D4"/>
-  <rect x="268" y="268" width="188" height="188" rx="38" fill="#10B981"/>
-  <circle cx="362" cy="150" r="50" fill="none" stroke="#FFFFFF" stroke-width="22"/>
+  <circle cx="404" cy="256" r="60" fill="#F43F5E"/>
+  <circle cx="330" cy="384" r="60" fill="#FB923C"/>
+  <circle cx="182" cy="384" r="60" fill="#FACC15"/>
+  <circle cx="108" cy="256" r="60" fill="#34D399"/>
+  <circle cx="182" cy="128" r="60" fill="#38BDF8"/>
+  <circle cx="330" cy="128" r="60" fill="#A78BFA"/>
 </svg>

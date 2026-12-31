@@ -146,7 +146,17 @@ function rowHtml(i: number, p: RankRow): string {
 const rankLoader = createHomeRankLoader({
   fetchImpl: (input, init) => fetch(input, init),
   readSession: () => readCachedSession(),
-  clearSession: () => { try { localStorage.removeItem(SESSION_KEY); } catch { /* noop */ } },
+  /* P3-T087：退出/失效清会话时同步删除移交备份（固定键 md_session_prev + 历史 md_session_prev_<ts> 残留），旧身份 token 不留存 */
+  clearSession: () => {
+    try {
+      localStorage.removeItem(SESSION_KEY);
+      localStorage.removeItem('md_session_prev');
+      for (let i = localStorage.length - 1; i >= 0; i--) {
+        const k = localStorage.key(i);
+        if (k && k.indexOf('md_session_prev') === 0) localStorage.removeItem(k);
+      }
+    } catch { /* noop */ }
+  },
   sleep: (ms) => new Promise((r) => setTimeout(r, ms)),
   translate: (key, fallback) => tr(key, fallback),
   lang: () => currentLang(),

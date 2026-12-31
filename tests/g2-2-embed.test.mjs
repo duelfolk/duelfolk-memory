@@ -56,8 +56,8 @@ test('G2-2: 站长说明页提供分类/语言参数、iframe 代码与一键复
 
 test('G2-2: 嵌入视图 5 题、真实题库、UTM 归因与 Powered by 链接', () => {
   assert.match(EMBED_DAILY, /<meta name="robots" content="noindex, follow">/);
-  assert.match(EMBED_DAILY, /\/api\/md\/quiz\/bundle\?category=/);
-  assert.match(EMBED_DAILY, /&count=' \+ N/);
+  assert.match(EMBED_DAILY, /\/api\/md\/quiz\/bundle\?' \+ bundleQuery/);
+  assert.match(EMBED_DAILY, /&count=/);
   assert.match(EMBED_DAILY, /var N = 5;/);
   assert.match(EMBED_DAILY, /\/api\/md\/track/);
   assert.match(EMBED_DAILY, /beacon\('visit'\)/);

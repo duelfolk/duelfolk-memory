@@ -34,13 +34,24 @@ export const KD_SUB_COPY: Record<string, string> = {
 /**
  * 上报开局计时锚点：失败不阻塞玩家看题作答，resolve(null) 交由交卷前补调兜底。
  */
-export function requestDailyStart(apiFn: any, lang: any): Promise<any> {
+export function requestDailyStart(apiFn: any, lang: any, qid?: any): Promise<any> {
   try {
-    return Promise.resolve(apiFn('POST', '/api/md/kdaily/start', { lang: lang }))
+    /* P2-T064：带 qid 时服务端首写该题的单题锚点并在响应里下发 q_start_at（单题墙钟下限校验用） */
+    var body: any = qid ? { lang: lang, qid: qid } : { lang: lang };
+    return Promise.resolve(apiFn('POST', '/api/md/kdaily/start', body))
       .catch(function () { return null; });
   } catch (e) {
     return Promise.resolve(null);
   }
+}
+
+/**
+ * P2-T064：逐题上报单题锚点 q_start_at（首写胜出，重进同一题/草稿续玩不会重置计时）。
+ * 失败不阻塞作答 —— 没有锚点的题只走整卷上限校验，不会误判超时。
+ */
+export function requestQuestionStart(apiFn: any, lang: any, qid: any): Promise<any> {
+  if (!qid) return Promise.resolve(null);
+  return requestDailyStart(apiFn, lang, qid);
 }
 
 /**
@@ -162,6 +173,7 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
   }
 
   /* ─── API + 会话（沿用 train.html 的 md_session 契约，绝不另起身份键）─── */
+  /* T-026：任何失败都把 sessionPromise 置回 null，下一次点击必定重新发起 /api/md/session */
   var sessionPromise: any = null;
   function ensureSession() {
     if (sessionPromise) return sessionPromise;
@@ -178,19 +190,25 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
           return n;
         });
     })();
+    sessionPromise.catch(function () { sessionPromise = null; });
     return sessionPromise;
   }
   function api(method: any, path: any, body?: any) {
     return ensureSession().then(function (s: any) {
       var opt: any = { method: method, headers: { 'X-Player-ID': s.pid, 'X-Player-Token': s.token, 'X-Lang': lang } };
       if (body) { opt.headers['Content-Type'] = 'application/json'; opt.body = JSON.stringify(body); }
-      return fetch(path, opt).then(function (r: any) { noteServerDate(r); return r.json(); }).then(function (j: any) {
-        if (!j || !j.ok) {
-          var e: any = new Error((j && j.error && j.error.msg) || 'api_error');
-          e.code = (j && j.error && j.error.code) || '';
-          throw e;
-        }
-        return j.data;
+      return fetch(path, opt).then(function (r: any) {
+        noteServerDate(r);
+        return r.json().then(function (j: any) {
+          if (!j || !j.ok) {
+            var e: any = new Error((j && j.error && j.error.msg) || 'api_error');
+            e.code = (j && j.error && j.error.code) || '';
+            e.status = r.status;
+            e.retryAfter = (r.headers && r.headers.get('Retry-After')) || '';
+            throw e;
+          }
+          return j.data;
+        });
       });
     });
   }
@@ -266,8 +284,36 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
     setInterval(paintCountdown, 1000);
   }
 
+  var _kdRetryTimer: any = null;
+  /* T-026：429 按 Retry-After（上限 30s）倒计时恢复，其他错误立即可页内重试 */
+  function scheduleStartRecovery(e: any) {
+    var btn = $('kdStart');
+    if (_kdRetryTimer) { clearTimeout(_kdRetryTimer); _kdRetryTimer = null; }
+    var is429 = (e && e.status === 429) || (e && e.code === 'RATE_LIMITED');
+    if (!is429) {
+      btn.disabled = false;
+      btn.textContent = K('retry_load', 'Retry loading');
+      return;
+    }
+    var ra = parseInt(String((e && e.retryAfter) || ''), 10);
+    var sec = Math.min(30, Math.max(1, isFinite(ra) ? ra : 5));
+    btn.disabled = true;
+    var tick = function () {
+      btn.textContent = K('retry_in', 'Retry in') + ' ' + sec + 's';
+      if (sec <= 0) {
+        btn.disabled = false;
+        btn.textContent = K('retry_load', 'Retry loading');
+        return;
+      }
+      sec--;
+      _kdRetryTimer = setTimeout(tick, 1000);
+    };
+    tick();
+  }
+
   /* ══════════ 引导 ══════════ */
   function boot() {
+    S.bootFailed = false;
     startCountdown();
     api('GET', '/api/md/kdaily/today').then(function (d: any) {
       S.date = d.date;
@@ -309,10 +355,11 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
       show('intro');
       $('kdIntroErr').hidden = false;
       $('kdIntroErr').textContent = (e && e.code === 'RATE_LIMITED')
-        ? K('rate_limited', 'Too many requests — wait a few seconds and reload.')
-        : K('net_err', 'Network hiccup. Please reload and try again.');
+        ? K('rate_limited', 'Too many requests — wait a few seconds and retry.')
+        : K('net_err', 'Network hiccup. Tap "Retry loading" to try again.');
       paintBoard([]);
-      $('kdStart').disabled = true;
+      S.bootFailed = true;
+      scheduleStartRecovery(e);
     });
   }
 
@@ -372,6 +419,7 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
     $('kdIdx').textContent = (S.idx + 1);
     $('kdCat').textContent = q.cat || 'general';
     $('kdQ').textContent = q.q;
+    clearAdvance();
 
     var letters = 'ABCD';
     $('kdOpts').innerHTML = q.options.map(function (o: any, i: any) {
@@ -382,7 +430,62 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
       btn.addEventListener('click', function () { pick(Number(btn.getAttribute('data-i'))); });
     });
 
+    /* P2-T064：本题渲染即上报单题锚点（服务端记 q_start_at），每题的墙钟下限以它为准 */
+    requestQuestionStart(api, lang, q.qid);
     startTimer();
+  }
+
+  /* P2 · T-038（制作人裁定）：作答后的停留窗口按对错分档 ——
+     答对自动切题 700–900ms（取 800ms）；答错 / 超时停留 ≥2000ms 并显式出现 Next 按钮。 */
+  var ANSWER_HOLD_MS = 2100;
+  var ANSWER_RIGHT_HOLD_MS = 800;
+
+  function clearAdvance() {
+    if (S.advanceTimer) { clearTimeout(S.advanceTimer); S.advanceTimer = null; }
+    var host = document.getElementById('kdAdvance');
+    if (host) { host.hidden = true; host.innerHTML = ''; }
+  }
+
+  function showAdvance(i: any) {
+    var opts = $('kdOpts');
+    if (!opts || !opts.parentNode) return;
+    var host = document.getElementById('kdAdvance');
+    if (!host) {
+      host = document.createElement('div');
+      host.id = 'kdAdvance';
+      host.className = 'kd-advance';
+      host.setAttribute('role', 'status');
+      host.setAttribute('aria-live', 'polite');
+      opts.parentNode.insertBefore(host, opts.nextSibling);
+    }
+    host.hidden = false;
+    host.innerHTML = '';
+    var note = document.createElement('p');
+    note.className = 'kd-advance-note';
+    note.textContent = i === -1
+      ? K('time_up', 'Time is up — answer recorded as blank.')
+      : K('answer_wrong', 'Not quite — the correct answer is highlighted.');
+    var next = document.createElement('button');
+    next.type = 'button';
+    next.id = 'kdNextBtn';
+    next.className = 'kd-next';
+    next.textContent = K('next_question', 'Next question') + ' →';
+    next.addEventListener('click', function () { advanceKd(); });
+    host.appendChild(note);
+    host.appendChild(next);
+  }
+
+  function advanceKd() {
+    if (!S.busy) return;
+    if (S.advanceTimer) { clearTimeout(S.advanceTimer); S.advanceTimer = null; }
+    S.busy = false;
+    S.idx++;
+    if (S.idx >= S.questions.length) {
+      finish();
+    } else {
+      saveDraft();
+      renderQuestion();
+    }
   }
 
   function startTimer() {
@@ -405,8 +508,23 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
     var left = Math.max(0, S.windowMs - ms);
     var pct = left / S.windowMs;
     var bar = $('kdBar');
-    bar.style.transform = 'scaleX(' + pct.toFixed(4) + ')';
-    bar.className = 'kd-bar' + (pct <= 0.2 ? ' danger' : pct <= 0.45 ? ' warn' : '');
+    var readout = $('kdTimerReadout');
+    var level = pct <= 0.2 ? ' danger' : pct <= 0.333 ? ' warn' : '';
+    if (ms <= 0) {
+      /* T-038：新题首帧瞬置 scaleX(1)，临时关掉 transition 并强制 reflow，
+         否则会从上一题的 scaleX(0) 过渡回 1（可见反向回弹）。 */
+      bar.style.transition = 'none';
+      bar.style.transform = 'scaleX(1)';
+      void bar.offsetWidth;
+      bar.style.transition = '';
+    } else {
+      bar.style.transform = 'scaleX(' + pct.toFixed(4) + ')';
+    }
+    bar.className = 'kd-bar' + level;
+    if (readout) {
+      readout.textContent = Math.ceil(left / 1000) + 's';
+      readout.className = 'kd-timer-readout' + level + (level === ' danger' ? ' tick' : '');
+    }
   }
 
   function pick(i: any) {
@@ -417,22 +535,32 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
     var ms = Math.max(0, Math.min(S.windowMs, S.elapsed || (Date.now() - S.t0)));
     S.answers[S.idx] = { qid: q.qid, pick: i, ms: ms };
 
+    /* P2 · T-038（制作人裁定）：点击当帧即时正误揭示 ——
+       题面带服务端下发的 answer（正确选项下标，判分仍只信服务端题集复算，不采信客户端 pick 以外的任何字段）：
+       正确项加 .right，所选错项加 .wrong（灰度下同时有 ✓/✗ 与文字，不只靠颜色）。
+       答对 → 自动切题停留 800ms（700–900 区间）；答错 / 超时 → 停留 ≥2000ms 并显式出现 Next 按钮。 */
+    var rightIdx = Number(q && q.answer);
+    var right = i >= 0 && i === rightIdx;
+    var holdMs = right ? 800 : 2100;
     Array.prototype.forEach.call($('kdOpts').children, function (btn: any) {
+      var bi = Number(btn.getAttribute('data-i'));
       btn.disabled = true;
-      if (Number(btn.getAttribute('data-i')) === i) btn.classList.add('on');
-    });
-    saveDraft();
-
-    setTimeout(function () {
-      S.busy = false;
-      S.idx++;
-      if (S.idx >= S.questions.length) {
-        finish();
-      } else {
-        saveDraft();
-        renderQuestion();
+      if (bi === rightIdx) btn.classList.add('right');
+      if (bi === i) {
+        btn.classList.add('on');
+        if (!right) btn.classList.add('wrong');
       }
-    }, i === -1 ? 220 : 320);
+      if (bi === rightIdx) btn.setAttribute('aria-label', K('a11y_correct', 'Correct answer'));
+      else if (bi === i) btn.setAttribute('aria-label', K('a11y_your_wrong', 'Your answer — incorrect'));
+    });
+    if (right) {
+      S.advanceTimer = setTimeout(advanceKd, ANSWER_RIGHT_HOLD_MS);
+    } else {
+      showAdvance(i);
+      S.advanceTimer = setTimeout(advanceKd, ANSWER_HOLD_MS);
+    }
+    saveDraft();
+    void holdMs;
   }
 
   /* ══════════ 交卷 ══════════ */
@@ -686,8 +814,9 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
 
   /* ══════════ 事件 ══════════ */
   $('kdStart').addEventListener('click', function () {
+    if (S.bootFailed) { $('kdStart').disabled = true; boot(); return; }
     $('kdStart').disabled = true;
-    startRun(null);
+    try { startRun(null); } catch (e) { scheduleStartRecovery(e); }
   });
   $('kdResumeBtn').addEventListener('click', function () { startRun(S.pendingDraft || null); });
   $('kdRestartBtn').addEventListener('click', function () {

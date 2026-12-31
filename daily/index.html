@@ -2,7 +2,7 @@
 <html lang="en" data-site="memory">
 <head>
   <script>window.__I18N_CONFIG__={supported:["en","zh","ja","es","fr","de"],dictVersion:96,fallback:"en"};</script>
-  <script src="/i18n/i18n.js?v=84"></script>
+  <script src="/i18n/i18n.js?v=96" defer></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#F4F5F9">
@@ -103,7 +103,8 @@
   /* ─── 顶栏 ─── */
   .kd-nav{display:flex;align-items:center;gap:12px;padding:6px 0 14px}
   .kd-logo{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-family:var(--kd-disp);font-weight:700;font-size:16px;letter-spacing:-.01em}
-  .kd-logo .mk{width:18px;height:18px;border-radius:6px;background:linear-gradient(135deg,var(--kd-indigo),#8B5CF6);display:block}
+  /* P3-T096：统一共享标记（/shared/icons.svg#duel-brain，20×20，单色 currentColor），不再用渐变小方块占位 */
+  .kd-logo .mk{width:20px;height:20px;display:block;flex:0 0 auto;color:var(--kd-indigo)}
   .kd-nav .sp{flex:1}
   .kd-nav .md-theme{flex:0 0 44px}
   .kd-navlink{display:inline-flex;align-items:center;box-sizing:border-box;min-height:44px;font-size:13px;color:var(--text-muted);border:1px solid var(--border);border-radius:999px;padding:5px 12px;transition:.15s}
@@ -178,8 +179,16 @@
   .kd-prog b{color:var(--text);font-size:16px}
   .kd-cat{margin-left:auto;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
     color:var(--kd-indigo);background:var(--kd-indigo-soft);padding:4px 9px;border-radius:7px}
-  .kd-track{height:4px;border-radius:99px;background:var(--border);overflow:hidden;margin-bottom:20px}
-  .kd-bar{height:100%;width:100%;background:var(--kd-indigo);transform-origin:left center;transition:transform .1s linear,background .3s}
+  /* T-021：6px 可见轨道 + block 计时条 + 数字读秒（读秒不靠颜色单独传达危险） */
+  .kd-timer-readout{font-family:var(--kd-disp);font-weight:800;font-size:16px;font-variant-numeric:tabular-nums;
+    color:var(--text);min-width:3.5ch;text-align:right;letter-spacing:.02em}
+  .kd-timer-readout.warn{color:#B45309}
+  .kd-timer-readout.danger{color:var(--kd-red)}
+  @keyframes kdTick{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+  .kd-timer-readout.danger.tick{animation:kdTick .9s ease-in-out infinite}
+  @media (prefers-reduced-motion:reduce){.kd-timer-readout.danger.tick,.kd-bar{animation:none;transition:none}}
+  .kd-track{height:var(--kd-track-h,6px);border-radius:99px;background:var(--border);overflow:hidden;margin-bottom:20px}
+  .kd-bar{display:block;height:100%;min-height:4px;width:100%;background:var(--kd-indigo);transform-origin:left center;transition:transform .08s linear}
   .kd-bar.warn{background:var(--kd-amber)}
   .kd-bar.danger{background:var(--kd-red)}
 
@@ -189,7 +198,8 @@
   .kd-opts{display:grid;gap:10px}
   .kd-opt{display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:center;text-align:left;width:100%;
     background:var(--bg);border:1.5px solid var(--border);border-radius:13px;padding:14px 16px;cursor:pointer;
-    font-family:var(--kd-ui);font-size:15px;color:var(--text);transition:.14s}
+    font-family:var(--kd-ui);font-size:16px;color:var(--text);
+    box-shadow:none;transition:border-color .12s ease,background-color .12s ease,transform .12s ease,box-shadow .12s ease}
   .kd-opt:hover:not([disabled]){border-color:var(--kd-indigo);transform:translateY(-1px)}
   .kd-opt .l{width:24px;height:24px;border-radius:7px;background:var(--surface);border:1px solid var(--border);
     font-family:var(--kd-disp);font-weight:700;font-size:12.5px;color:var(--text-muted);display:grid;place-items:center}
@@ -200,6 +210,14 @@
   .kd-opt.right .l{background:var(--kd-green);color:#fff;border-color:transparent}
   .kd-opt.wrong{border-color:var(--kd-red);background:var(--kd-red-soft)}
   .kd-opt.wrong .l{background:var(--kd-red);color:#fff;border-color:transparent}
+  /* P2 · T-038：作答后的停留窗口 + 显式 Next（替代 320ms 静默自动切题） */
+  .kd-advance{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:14px}
+  .kd-advance[hidden]{display:none}
+  .kd-advance-note{font-size:16px;color:var(--text-muted);margin:0}
+  .kd-next{min-height:44px;padding:0 18px;border-radius:12px;border:1.5px solid transparent;background:var(--kd-indigo);
+    color:#fff;font-family:var(--kd-ui);font-size:16px;font-weight:700;cursor:pointer;transition:transform .12s ease,filter .12s ease}
+  .kd-next:active{transform:scale(.97);filter:brightness(.96)}
+  .kd-next:focus-visible{outline:2px solid var(--kd-indigo);outline-offset:2px}
 
   /* ─── 结果 ─── */
   .kd-res-head{display:flex;align-items:center;gap:20px;flex-wrap:wrap;justify-content:center;margin-bottom:6px}
@@ -269,7 +287,9 @@
     .kd-res-txt{text-align:center;min-width:0;flex:1 1 100%}
     .kd-chips{min-height:76px}
   }
-  </style>
+  
+@media (prefers-reduced-motion: reduce){html,html *,html *::before,html *::after{transition:none!important;animation:none!important}}
+</style>
   <link rel="stylesheet" href="/shared/ui-kit.css?v=v1">
   <link rel="stylesheet" href="/shared/consent.css?v=ph0-1">
   <link rel="stylesheet" href="/css/consent-md.css?v=md1">
@@ -294,9 +314,10 @@
 <div class="kd-wrap">
 
   <nav class="kd-nav">
-    <a class="kd-logo" href="/"><span class="mk"></span>MemoryDuel</a>
+    <a class="kd-logo" href="/" aria-label="MemoryDuel"><svg class="mk md-wordmark" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" data-mark="/shared/icons.svg#duel-brain" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="/shared/icons.svg#duel-brain"/></svg><span class="brand-word">MemoryDuel</span></a>
     <span class="sp"></span>
     <button type="button" class="md-theme" aria-pressed="false" aria-label="Switch to dark" title="Switch to dark"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13A8 8 0 1 1 11 4a6.5 6.5 0 0 0 9 9z"/></svg></button>
+    <div id="lang-switcher" class="kd-lang" data-lang-pick></div>
     <a class="kd-navlink" href="/games/knowledge-duel/lobby/" data-i18n="daily.nav_duel">Duel &rarr;</a>
   </nav>
 
@@ -343,6 +364,7 @@
     <div class="kd-top">
       <span class="kd-prog"><b id="kdIdx">1</b> / <span id="kdTotal">10</span></span>
       <span class="kd-cat" id="kdCat">general</span>
+      <span class="kd-timer-readout" id="kdTimerReadout" aria-live="off">15s</span>
     </div>
     <div class="kd-track"><i class="kd-bar" id="kdBar"></i></div>
     <p class="kd-q" id="kdQ">&nbsp;</p>
@@ -425,7 +447,7 @@
 
 <script src="/shared/share-card.js?v=1"></script>
 <script type="module" src="/src/pages/daily-today.ts"></script>
-<script src="/i18n/lang-switcher.js?v=40" defer></script>
+<script src="/i18n/lang-switcher.js?v=96" defer></script>
 <script type="module" src="/shared/theme.js?v=1"></script>
 <script type="module" src="/js/funnel-track.mjs?v=1"></script>
 <script type="module" src="/js/home-funnel.mjs?v=2"></script>

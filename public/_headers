@@ -114,3 +114,20 @@
 /assets/img/*
   ! Cache-Control
   Cache-Control: public, max-age=86400
+
+# ── T-055（P2 裁定）：HTML 边缘缓存（Cache Everything / s-maxage）──
+# 现状：上面的 / 等 6 条 HTML 规则只声明浏览器侧 max-age=60 + SWR 300（B12 锁定原文，不改）；
+# 这里给带 .html 扩展名与带尾斜杠的 HTML 页面追加边缘侧 s-maxage=600：
+# Cloudflare 边缘节点按 s-maxage 缓存 HTML 并回 cf-cache-status: HIT（需线上实测，见 OUT_OF_SCOPE）。
+# 先 "! Cache-Control" 解绑再声明，避免与 /* 的默认头拼接成两个冲突值。
+/*.html
+  ! Cache-Control
+  Cache-Control: public, max-age=60, s-maxage=600, stale-while-revalidate=300
+/*/
+  ! Cache-Control
+  Cache-Control: public, max-age=60, s-maxage=600, stale-while-revalidate=300
+
+# ── T-079（P2 裁定）：/i18n/* 版本串统一为 ?v=96（i18n.js 与 lang-switcher.js 同步换串）──
+# 字典/脚本更新即 bump VERSION 与全站引用串；给 1 天缓存 + 7 天 SWR（原 CF 默认 7200s）。
+/i18n/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800

@@ -18,13 +18,8 @@ const LS_KEY = 'md-sfx';
 
 export type SfxName = 'place' | 'win' | 'lose' | 'start';
 
-/** 历史 wav 资源路径常量（文件保留于 public/sfx 供静态兼容，运行时不再发音频文件请求） */
-export const LEGACY_SFX_WAV: Record<SfxName, string> = {
-  place: '/sfx/place.wav',
-  win: '/sfx/win.wav',
-  lose: '/sfx/lose.wav',
-  start: '/sfx/start.wav',
-};
+/* P3-T092：遗留 wav 资源（public/sfx 与 dist/sfx）为孤儿资产（运行时全部走 arena-feedback 合成器，无任何 import/引用），
+   已连同旧的资源路径常量一并下线（QA 答复 #4 方案 A：0 wav / 0 常量引用）；音效开关与合成路径不变。 */
 
 let enabled = true;
 

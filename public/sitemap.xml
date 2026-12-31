@@ -596,4 +596,38 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.memoryduel.com/blog/memory-training-games/"/>
     <changefreq>monthly</changefreq><priority>0.6</priority><lastmod>2026-12-19</lastmod>
   </url>
-  </urlset>
+    <!-- T-072（P2 裁定）：7 款记忆游戏独立页 /games/<slug>/（首页 data-stage="live" 集合；未上线时由 filter-sitemap.mjs 构建期剔除） -->
+  <url>
+    <loc>https://www.memoryduel.com/games/sequence-memory/</loc>
+    <changefreq>weekly</changefreq><priority>0.8</priority><lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://www.memoryduel.com/games/number-recall/</loc>
+    <changefreq>weekly</changefreq><priority>0.8</priority><lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://www.memoryduel.com/games/chimp-test/</loc>
+    <changefreq>weekly</changefreq><priority>0.8</priority><lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://www.memoryduel.com/games/emoji-ghost/</loc>
+    <changefreq>weekly</changefreq><priority>0.8</priority><lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://www.memoryduel.com/games/color-recall/</loc>
+    <changefreq>weekly</changefreq><priority>0.8</priority><lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://www.memoryduel.com/games/word-recall/</loc>
+    <changefreq>weekly</changefreq><priority>0.8</priority><lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://www.memoryduel.com/games/card-match/</loc>
+    <changefreq>weekly</changefreq><priority>0.8</priority><lastmod>2026-12-30</lastmod>
+  </url>
+  <!-- 发布前准备（2026-12-31）：Daily Mix 中性落地页 /daily-mix/（P3-T081 新页，单语 en、无多语前缀产物） -->
+  <url>
+    <loc>https://www.memoryduel.com/daily-mix/</loc>
+    <changefreq>weekly</changefreq><priority>0.8</priority><lastmod>2026-12-31</lastmod>
+  </url>
+</urlset>

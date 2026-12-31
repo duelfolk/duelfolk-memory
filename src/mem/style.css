@@ -71,30 +71,49 @@ body.mem-body {
 .mem-digits, .mem-emojis { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
 .mem-digit { font: 800 30px/1 ui-monospace, monospace; padding: 10px 12px; border-radius: 10px; background: rgba(67, 99, 216, .12); color: var(--mem-accent); }
 .mem-emoji { font-size: 34px; padding: 4px; }
-.mem-grid { display: grid; gap: 6px; width: min(100%, 320px); }
+/* T-011：两套 .mem-* 定义同值收敛；.mem-show 确定宽度防展示网格塌缩 */
+.mem-show { width: 100%; align-self: stretch; max-width: var(--mem-show-w, 380px); margin: 0 auto; display: flex; justify-content: center; padding: 12px 0; }
+.mem-show .mem-grid { width: 100%; max-width: var(--mem-grid-3-max, 340px); margin: 0 auto; }
+.mem-show .mem-grid-5 { max-width: var(--mem-grid-5-max, 360px); gap: var(--mem-grid-5-gap, 8px); }
+.mem-show .mem-grid-3 .mem-cell { min-width: var(--mem-cell-3-min, 88px); min-height: var(--mem-cell-3-min, 88px); }
+.mem-show .mem-grid-5 .mem-cell { min-width: var(--mem-cell-5-min, 58px); min-height: var(--mem-cell-5-min, 58px); }
+.mem-show .mem-cell.is-lit { border: 2px solid transparent; box-shadow: 0 0 0 3px rgba(124, 58, 237, .22); }
+.mem-show .mem-cell.is-lit[style*="background"] { background-image: none; }
+.mem-grid { display: grid; gap: var(--mem-grid-gap, 10px); width: 100%; max-width: var(--mem-grid-3-max, 340px); margin: 0 auto; }
 .mem-grid-3 { grid-template-columns: repeat(3, 1fr); }
-.mem-grid-5 { grid-template-columns: repeat(5, 1fr); }
+.mem-grid-5 { grid-template-columns: repeat(5, 1fr); max-width: var(--mem-grid-5-max, 360px); gap: var(--mem-grid-5-gap, 8px); }
 .mem-cell {
-  aspect-ratio: 1; border-radius: 10px; border: 1px solid var(--mem-border);
+  aspect-ratio: 1; border-radius: 12px; border: 2px solid var(--mem-border);
   background: rgba(128, 128, 128, .08); color: var(--mem-ink);
   font: 800 20px/1 system-ui, sans-serif; display: flex; align-items: center; justify-content: center;
+  padding: 0; touch-action: manipulation;
 }
-.mem-cell.is-lit { background: var(--mem-accent); color: var(--mem-accent-ink); box-shadow: 0 0 0 3px rgba(67, 99, 216, .25); }
+.mem-cell.is-lit { background: #6D28D9; border-color: #4C1D95; color: #fff; box-shadow: 0 0 0 3px rgba(124, 58, 237, .22); }
 .mem-cell.is-number { background: rgba(67, 99, 216, .16); color: var(--mem-accent); }
 .mem-cell.is-pickable { cursor: pointer; min-height: 44px; }
+/* T-001 / 最高优先级负向护栏：allowRepeat=true 时已选格可再次点击，禁 disabled / pointer-events:none */
 .mem-cell.is-picked { background: var(--mem-accent); color: var(--mem-accent-ink); }
+.mem-cell.is-revisited { position: relative; outline: 3px dashed var(--violet-bright, #7C3AED); outline-offset: -3px; }
+.mem-cell.is-revisited::after { content: attr(data-step); position: absolute; top: 2px; right: 2px; min-width: 20px; height: 20px; padding: 0 3px; border-radius: 999px; background: var(--mem-surface); color: #15132E; border: 1px solid var(--mem-border); font-size: 12px; font-weight: 800; display: grid; place-items: center; }
+.mem-cell .step-badge { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 4px; border-radius: 999px; background: var(--mem-surface); color: #15132E; font-size: 12px; font-weight: 800; border: 1px solid var(--mem-border); }
+.mem-repeat-notice { display: flex; align-items: center; gap: 6px; min-height: 28px; margin: 0 auto 8px; padding: 6px 12px; border-radius: 999px; background: var(--brand-soft, #EEF1FB); border: 1px solid var(--violet-bright, #7C3AED); color: var(--brand-text, #4338CA); font-size: 14px; font-weight: 700; text-align: center; }
+/* 已选/重访态不声明 disabled 或 pointer-events:none；重复点由 JS 按步骤拦截 */
 .mem-form { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; width: 100%; }
 .mem-input {
-  flex: 1 1 220px; min-height: 44px; padding: 10px 14px; border-radius: 10px;
-  border: 1px solid var(--mem-border); background: var(--mem-bg); color: var(--mem-ink);
-  font: 700 20px/1 ui-monospace, monospace; text-align: center; letter-spacing: .12em;
+  flex: 1 1 220px; min-height: 48px; padding: 12px 14px; border-radius: 12px;
+  border: 2px solid var(--mem-border); background: var(--mem-bg); color: var(--mem-ink);
+  font: 700 16px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; text-align: center; letter-spacing: .12em;
+  touch-action: manipulation;
 }
-.mem-options { display: grid; grid-template-columns: repeat(2, minmax(120px, 1fr)); gap: 10px; width: min(100%, 380px); }
-.mem-option { min-height: 76px; border-radius: 12px; border: 1px solid var(--mem-border); background: var(--mem-bg); color: var(--mem-ink); cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
+.mem-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; width: min(100%, 380px); }
+.mem-option { min-height: 88px; border-radius: 18px; border: 2px solid var(--mem-border); background: var(--mem-bg); color: var(--mem-ink); cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; touch-action: manipulation; }
 .mem-option:hover { border-color: var(--mem-accent); }
 .mem-option-emoji { font-size: 32px; }
-.mem-option-key { font-size: 11px; color: var(--mem-muted); }
-.mem-progress { margin: 0; font-size: 13px; color: var(--mem-muted); }
+.mem-option-key { font-size: 12px; color: var(--mem-muted); }
+.mem-progress { position: sticky; top: var(--topbar-h, 48px); z-index: 20; background: var(--mem-surface); border-bottom: 1px solid var(--mem-border); padding: 6px 12px; opacity: 1; margin: 0 0 8px; font-size: 14px; font-weight: 700; color: var(--mem-accent); }
+.mem-undo-bar { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: center; margin: 8px auto 0; max-width: 480px; }
+.mem-undo-btn, .mem-restart-btn { min-height: 44px; padding: 8px 14px; border-radius: 12px; border: 1px solid var(--mem-border); background: var(--mem-surface); color: var(--mem-accent); font-size: 14px; font-weight: 700; cursor: pointer; touch-action: manipulation; }
+.mem-undo-btn:disabled, .mem-restart-btn:disabled { opacity: .55; cursor: default; }
 .mem-rank-row, .mem-pb-row { display: flex; gap: 10px; align-items: center; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid var(--mem-border); font-size: 13px; }
 .mem-rank-row > span:nth-child(2) { flex: 1; }
 .mem-rank-pos { font-weight: 800; color: var(--mem-accent); min-width: 32px; }
@@ -118,7 +137,10 @@ body.mem-body {
 .mem-wordchoice { border: 1px solid var(--mem-border); background: var(--mem-bg); color: var(--mem-ink); border-radius: 10px; padding: 9px 14px; font-size: 15px; cursor: pointer; }
 .mem-wordchoice:hover { border-color: var(--mem-accent); }
 .mem-wordchoice.is-picked { opacity: .42; text-decoration: line-through; cursor: default; }
-.mem-cardgrid { display: grid; grid-template-columns: repeat(var(--mem-cols, 4), minmax(0, 1fr)); gap: 8px; width: min(100%, 420px); }
-.mem-card { aspect-ratio: 1; border-radius: 11px; border: 1px solid var(--mem-border); background: var(--mem-bg); color: var(--mem-ink); font-size: 26px; cursor: pointer; padding: 0; }
+/* P3-T083：作答控件公共 scroll-margin-top —— 61px sticky 顶栏 + 安全区 + 12px 留白，scrollIntoView({block:'start'}) 不再被顶栏盖住 */
+.mem-cell, .mem-card, .mem-opt, .mem-option, .mem-wordchoice, .mem-input { scroll-margin-top: calc(61px + env(safe-area-inset-top) + 12px); }
+/* P3-T089：.mem-cardgrid / .mem-card 基础几何唯一权威定义（arena-md-play.css 只留壳层皮肤，不再重复声明） */
+.mem-cardgrid { display: grid; grid-template-columns: repeat(var(--mem-cols, 4), minmax(0, 1fr)); gap: var(--mem-card-gap, 8px); width: min(100%, var(--mem-cardgrid-max, 420px)); max-width: var(--mem-cardgrid-max, 420px); margin: 0 auto; }
+.mem-card { aspect-ratio: 1; min-width: 44px; min-height: 44px; padding: 0; display: flex; align-items: center; justify-content: center; border-radius: 11px; border: 1px solid var(--mem-border); background: var(--mem-bg); color: var(--mem-ink); font-size: 26px; cursor: pointer; }
 .mem-card.is-open { border-color: var(--mem-accent); background: var(--mem-accent-soft, rgba(67, 99, 216, .12)); }
 .mem-card.is-matched { opacity: .8; cursor: default; }

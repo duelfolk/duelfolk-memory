@@ -10,7 +10,7 @@
 <link rel="canonical" href="https://www.memoryduel.com/">
 <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
 <style>
-:root{--bg:#F4F5F9;--card:#fff;--ink:#0f172a;--muted:#64748b;--line:#e2e8f0;--brand:#4F46E5;--brand-ink:#fff}
+:root{--bg:#F4F5F9;--card:#fff;--ink:#0f172a;--muted:#475569;--cta-ink:#fff;--note-ink:#475569;--line:#e2e8f0;--brand:#4F46E5;--brand-ink:#fff}
 @media (prefers-color-scheme: dark){:root{--bg:#12131F;--card:#1a1b2e;--ink:#e8eaf4;--muted:#a3a8c3;--line:rgba(255,255,255,.12);--brand:#818cf8;--brand-ink:#12131F}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.6}
@@ -26,8 +26,8 @@ p{color:var(--muted);margin:0 0 18px}
 .card h2{font-size:17px;margin:0 0 4px}
 .card span{font-size:13px;color:var(--muted)}
 .tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--brand);margin-bottom:6px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:11px 18px;border-radius:12px;background:var(--brand);color:var(--brand-ink);font-weight:700;text-decoration:none}
-.note{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:11px 18px;border-radius:12px;background:var(--brand);color:var(--cta-ink,var(--brand-ink));font-weight:700;text-decoration:none}
+.note{font-size:13px;color:var(--note-ink,var(--muted));border-top:1px solid var(--line);padding-top:16px;margin-top:26px}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 </style>
 <link rel="stylesheet" href="/shared/tokens.css?v=v3">

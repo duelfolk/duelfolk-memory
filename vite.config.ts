@@ -1,8 +1,58 @@
+import { execSync } from 'node:child_process';
+import { readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vite';
 
 const here = dirname(fileURLToPath(import.meta.url));
+
+/**
+ * T-080（P2 裁定）：构建版本标识。
+ * 优先级：GITHUB_SHA（CI）→ VITE_BUILD_SHA（显式传入）→ `git rev-parse --short HEAD`（本地）
+ * → 兜底 'nogit00'（无 .git 的离线镜像也能产出非空、≥7 位、纯字母数字的标识）。
+ * 结果写进每个页面 <html data-build="<sha>">，API 响应头同步 X-Build-Sha。
+ */
+const BUILD_SHA: string = (() => {
+  const envSha = String(process.env.GITHUB_SHA || process.env.VITE_BUILD_SHA || '').trim();
+  if (envSha) return envSha.slice(0, 12);
+  try {
+    const sha = execSync('git rev-parse --short HEAD', { cwd: here, stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim();
+    if (/^[0-9a-f]{7,}$/i.test(sha)) return sha;
+  } catch (_) { /* 无 .git 时忽略，走兜底 */ }
+  return 'nogit00';
+})();
+process.env.VITE_BUILD_SHA = BUILD_SHA;
+
+/** 把 <html … data-build="…"> 统一改写为 data-build="<BUILD_SHA>"；缺失则补上 */
+function stampBuildSha(html: string): string {
+  if (/\sdata-build="[^"]*"/i.test(html)) return html.replace(/(<html\b[^>]*?)\sdata-build="[^"]*"/i, `$1 data-build="${BUILD_SHA}"`);
+  return html.replace(/<html\b/i, `<html data-build="${BUILD_SHA}"`);
+}
+
+function injectBuildSha() {
+  return {
+    name: 'inject-build-sha',
+    transformIndexHtml: {
+      order: 'post' as const,
+      handler(html: string) { return stampBuildSha(html); },
+    },
+    /* dist 里还有从 public/ 原样拷贝的 HTML（404 等），构建收尾时统一补写 data-build */
+    closeBundle() {
+      const outDir = resolve(here, 'dist');
+      const walk = (dir: string) => {
+        for (const name of readdirSync(dir)) {
+          const p = resolve(dir, name);
+          if (statSync(p).isDirectory()) { walk(p); continue; }
+          if (!/\.html$/i.test(name)) continue;
+          const src = readFileSync(p, 'utf8');
+          const out = stampBuildSha(src);
+          if (out !== src) writeFileSync(p, out, 'utf8');
+        }
+      };
+      try { walk(outDir); } catch (_) { /* dist 不存在时忽略 */ }
+    },
+  };
+}
 
 /**
  * 发布阶段过滤（feature flag）
@@ -45,7 +95,7 @@ function stripEnvPlaceholders() {
  *   对外承诺的 /games/<slug>/ 都必须显式注册在下方 rollupOptions.input。
  */
 export default defineConfig({
-  plugins: [filterStage(), stripEnvPlaceholders()],
+  plugins: [injectBuildSha(), filterStage(), stripEnvPlaceholders()],
   build: {
     outDir: 'dist',
     emptyOutDir: true,
@@ -58,6 +108,8 @@ export default defineConfig({
         battle: resolve(here, 'battle.html'),
         // E1-07：/daily/ 每日挑战模板 + TS 主逻辑入口（产出 dist/daily/index.html 与带 hash 外链模块）
         daily: resolve(here, 'daily/index.html'),
+        // P3-T081：旧每日大厅入口（Daily Memory Challenge 选关页）登记为构建入口，对外 HTML 不再有未登记页
+        dailyChallengeLobby: resolve(here, 'games/daily-challenge/lobby/index.html'),
         // 知识对决大厅：改为本地 200 过渡页（含手动 RecallDuel 链接，绝不自动跳）
         knowledgeLobby: resolve(here, 'games/knowledge-duel/lobby/index.html'),
         // 7 款正式上线记忆游戏的 /games/<slug>/ 200 可玩落地页

@@ -1,17 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-labelledby="tt dd">
   <title id="tt">Word Recall — MemoryDuel</title>
-  <desc id="dd">Deep indigo square icon with three rows of rounded letter tiles, highlighting repeated word tiles in amber and cyan.</desc>
+  <desc id="dd">Deep indigo flat icon with a rounded speech bubble and three bright text lines — words appear, then you pick them back.</desc>
   <rect width="512" height="512" fill="#3730A3"/>
-  <rect x="46" y="68" width="96" height="96" rx="20" fill="#F59E0B"/>
-  <rect x="154" y="68" width="96" height="96" rx="20" fill="#FFFFFF" fill-opacity="0.88"/>
-  <rect x="262" y="68" width="96" height="96" rx="20" fill="#FFFFFF" fill-opacity="0.22"/>
-  <rect x="370" y="68" width="96" height="96" rx="20" fill="#FFFFFF" fill-opacity="0.22"/>
-  <rect x="46" y="208" width="96" height="96" rx="20" fill="#FFFFFF" fill-opacity="0.22"/>
-  <rect x="154" y="208" width="96" height="96" rx="20" fill="#67E8F9"/>
-  <rect x="262" y="208" width="96" height="96" rx="20" fill="#FFFFFF" fill-opacity="0.88"/>
-  <rect x="370" y="208" width="96" height="96" rx="20" fill="#F59E0B"/>
-  <rect x="46" y="348" width="96" height="96" rx="20" fill="#FFFFFF" fill-opacity="0.88"/>
-  <rect x="154" y="348" width="96" height="96" rx="20" fill="#FFFFFF" fill-opacity="0.22"/>
-  <rect x="262" y="348" width="96" height="96" rx="20" fill="#67E8F9"/>
-  <rect x="370" y="348" width="96" height="96" rx="20" fill="#FFFFFF" fill-opacity="0.22"/>
+  <rect x="64" y="84" width="384" height="276" rx="56" fill="#818CF8"/>
+  <polygon points="150,352 206,352 148,436" fill="#818CF8"/>
+  <rect x="120" y="142" width="272" height="30" rx="15" fill="#E0E7FF"/>
+  <rect x="120" y="202" width="272" height="30" rx="15" fill="#E0E7FF"/>
+  <rect x="120" y="262" width="180" height="30" rx="15" fill="#E0E7FF"/>
 </svg>

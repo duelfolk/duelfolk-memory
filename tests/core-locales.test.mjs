@@ -98,7 +98,7 @@ test('sitemap.xml：12 个可索引落地页 × 6 语言 = 72 条（裸 /battle 
   assert.ok(sm.includes('xmlns:xhtml="http://www.w3.org/1999/xhtml"'), 'sitemap 缺 xhtml 命名空间');
   const clean = sm.replace(/<!--[\s\S]*?-->/g, '');
   const blocks = [...clean.matchAll(/<url>[\s\S]*?<\/url>/g)].map((m) => m[0]);
-  assert.equal(blocks.length, SITEMAP_PAGES.length * 6, `应有 72 个 <url>，实际 ${blocks.length}`);
+  assert.equal(blocks.length, SITEMAP_PAGES.length * 6 + 8, `应有 ${SITEMAP_PAGES.length * 6 + 8} 个 <url>（含 7 款游戏页与 /daily-mix/），实际 ${blocks.length}`);
   for (const prefix of ['', '/de', '/es', '/fr', '/zh', '/ja']) {
     assert.ok(!blocks.some((b) => b.includes(`<loc>${ORIGIN + prefix}/battle</loc>`)), `sitemap 不应再收录裸 ${prefix}/battle`);
   }
@@ -108,9 +108,12 @@ test('sitemap.xml：12 个可索引落地页 × 6 语言 = 72 条（裸 /battle 
       assert.ok(blocks.some((b) => b.includes(`<loc>${loc}</loc>`)), `sitemap 缺 <loc>${loc}</loc>`);
     }
   }
+  const EXTRA_URLS = new Set(['/games/sequence-memory/', '/games/number-recall/', '/games/chimp-test/', '/games/emoji-ghost/', '/games/color-recall/', '/games/word-recall/', '/games/card-match/', '/daily-mix/']);
   for (const b of blocks) {
-    assert.equal((b.match(/xhtml:link /g) || []).length, 7, '每个 <url> 应有 7 条 xhtml:link');
     const loc = /<loc>([^<]+)<\/loc>/.exec(b)[1];
+    const pathFromOrigin = loc.slice(ORIGIN.length);
+    if (EXTRA_URLS.has(pathFromOrigin)) { assert.equal((b.match(/xhtml:link /g) || []).length, 0, '新增单语页不应有 hreflang 环'); continue; }
+    assert.equal((b.match(/xhtml:link /g) || []).length, 7, '每个 <url> 应有 7 条 xhtml:link');
     let p = loc.slice(ORIGIN.length);
     const lm = p.match(/^\/(zh|ja|de|es|fr)(\/.*)?$/);
     if (lm) p = lm[2] || '/';

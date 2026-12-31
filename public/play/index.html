@@ -5,18 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#F4F5F9">
 <title>Play — MemoryDuel</title>
-<meta name="description" content="MemoryDuel is now a memory game site. Play Sequence Memory, Number Memory, Chimp Test and Emoji Recall free — no login needed.">
+<meta name="description" content="MemoryDuel is a memory training site with seven games. Play Sequence Memory, Number Recall, Chimp Test, Emoji Recall, Color Recall, Word Recall and Card Match free — no login needed.">
 <meta name="robots" content="noindex, follow">
 <link rel="canonical" href="https://www.memoryduel.com/play/">
 <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
 <style>
-:root{--bg:#F4F5F9;--card:#fff;--ink:#0f172a;--muted:#64748b;--line:#e2e8f0;--brand:#4F46E5;--brand-ink:#fff}
+:root{--bg:#F4F5F9;--card:#fff;--ink:#0f172a;--muted:#475569;--cta-ink:#fff;--note-ink:#475569;--line:#e2e8f0;--brand:#4F46E5;--brand-ink:#fff}
 @media (prefers-color-scheme: dark){:root{--bg:#12131F;--card:#1a1b2e;--ink:#e8eaf4;--muted:#a3a8c3;--line:rgba(255,255,255,.12);--brand:#818cf8;--brand-ink:#12131F}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.6}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Sora",system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.6}
 .wrap{max-width:760px;margin:0 auto;padding:28px 18px 64px}
 .top{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line)}
 .top a{color:inherit;text-decoration:none;font-weight:800}
+.top .logo{display:inline-flex;align-items:center;gap:8px;min-height:44px}
+.top .logo .mk{display:block;flex:0 0 auto}
 .top .spacer{flex:1}
 h1{font-size:clamp(26px,4.5vw,34px);line-height:1.15;margin:22px 0 10px;letter-spacing:-.02em}
 p{color:var(--muted);margin:0 0 18px}
@@ -25,26 +27,28 @@ p{color:var(--muted);margin:0 0 18px}
 .card:hover{transform:translateY(-2px);border-color:var(--brand)}
 .card h2{font-size:17px;margin:0 0 4px}
 .card span{font-size:13px;color:var(--muted)}
-.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--brand);margin-bottom:6px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:11px 18px;border-radius:12px;background:var(--brand);color:var(--brand-ink);font-weight:700;text-decoration:none}
-.note{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px;margin-top:26px}
+.tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--brand);margin-bottom:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:11px 18px;border-radius:12px;background:var(--brand);color:var(--cta-ink,var(--brand-ink));font-weight:700;text-decoration:none}
+.note{font-size:13px;color:var(--note-ink,var(--muted));border-top:1px solid var(--line);padding-top:16px;margin-top:26px}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+
+@media (prefers-reduced-motion: reduce){html,html *,html *::before,html *::after{transition:none!important;animation:none!important}}
 </style>
 <link rel="stylesheet" href="/shared/tokens.css?v=v3">
 <link rel="stylesheet" href="/shared/ui-kit.css?v=v1">
 </head>
 <body>
-<header class="top"><a href="/">MemoryDuel</a><span class="spacer"></span><a href="/games/sequence-memory/">Play</a></header>
+<header class="top"><a class="logo" href="/" aria-label="MemoryDuel"><svg class="mk md-wordmark" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" data-mark="/shared/icons.svg#duel-brain" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="/shared/icons.svg#duel-brain"/></svg><span class="brand-word">MemoryDuel</span></a><span class="spacer"></span><a href="/games/sequence-memory/">Play</a></header>
 <main class="wrap">
   <span class="tag">Memory games</span>
   <h1>Choose your memory game</h1>
-  <p>The old quick-start duel cards are gone. Everything you need is on the home page: four launch games, the Daily Mixed Challenge and your personal bests.</p>
+  <p>The old quick-start duel cards are gone. Everything you need is on the home page: all seven memory games, the Daily Mixed Challenge and your personal bests.</p>
 
   <div class="cards">
     <a class="card" href="/games/sequence-memory/"><h2>Sequence Memory</h2><span>Watch the order, repeat it.</span></a>
     <a class="card" href="/games/number-recall/"><h2>Number Memory</h2><span>Memorise the digits, type them back.</span></a>
     <a class="card" href="/games/chimp-test/"><h2>Chimp Test</h2><span>Tap 1 to N in order after numbers hide.</span></a>
-    <a class="card" href="/games/emoji-ghost/"><h2>Emoji Recall</h2><span>Pick the emoji you just saw.</span></a>
+    <a class="card" href="/games/emoji-ghost/"><h2>Emoji Recall</h2><span>Which emoji was NOT shown? Spot the missing one.</span></a>
     <a class="card" href="/games/color-recall/"><h2>Color Recall</h2><span>Replay color + cell in order.</span></a>
     <a class="card" href="/games/word-recall/"><h2>Word Recall</h2><span>Recall the word list in order.</span></a>
     <a class="card" href="/games/card-match/"><h2>Card Match</h2><span>Flip cards and clear every pair.</span></a>

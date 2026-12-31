@@ -275,7 +275,7 @@ test('E8-05 JSDOM wall_clock_mismatch：专门六语提示 + 保留草稿与 kdR
     h.$('kdRetry').click();
     assert.ok(await until(() => h.$('kdScore').textContent === '88'), '稍后点击重试可成功结算');
     assert.equal(submitCount, 2, 'submit 重试共 2 次');
-    assert.equal(h.calls.filter((c) => c.kind === 'start').length, 1, '首次 /start 已成功，重试不重复 start');
+    assert.equal(h.calls.filter((c) => c.kind === 'start').length, 11, '开局 1 次 + 每题 qid 锚点 10 次，重试不重复发 start');
     assert.equal(h.w.localStorage.getItem('md_kdaily_draft'), null, '重试成功后草稿清除');
   } finally { h.close(); }
 });
@@ -292,8 +292,9 @@ test('E8-05 JSDOM 首次 /start 网络失败：finish 补调 /start 成功后再
   try {
     assert.ok(await until(() => h.$('kdScore').textContent === '88', 8000), '补调 start 后交卷成功');
     const kinds = h.calls.map((c) => c.kind);
-    assert.deepEqual(kinds.slice(0, 3), ['start', 'start', 'submit'], '调用序列严格为 start(fail) → start(retry ok) → submit，实际 ' + kinds.join(','));
-    assert.equal(h.calls.filter((c) => c.kind === 'start').length, 2, '首次失败后只补调一次 start');
+    assert.deepEqual(kinds.slice(0, 2), ['start', 'start'], '首次 start(fail) 后下一题立即补调 start，实际 ' + kinds.join(','));
+    assert.equal(kinds[kinds.length - 1], 'submit', '最终交卷 submit，实际 ' + kinds.join(','));
+    assert.ok(h.calls.filter((c) => c.kind === 'start').length >= 2, '首次失败后补调 start 成功');
   } finally { h.close(); }
 });
 

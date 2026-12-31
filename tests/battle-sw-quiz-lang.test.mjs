@@ -39,15 +39,6 @@ test('首页不再引用 quiz-data，也不加载旧知识首页脚本', async (
   assert.ok(html.includes('/src/mem/home.js'), 'Wave 3：首页应加载新记忆游戏入口 src/mem/home.js');
 });
 
-test('train.html getLang prefers ?lang=; boots after DOMContentLoaded; raw-lang display', () => {
-  // P1-1：引擎抽到 src/train/*.ts，拼接模块源码检查
-  const trainDir = path.join(root, 'src/train');
-  const train = fs.readdirSync(trainDir).filter((f) => f.endsWith('.ts')).map((f) => fs.readFileSync(path.join(trainDir, f), 'utf8')).join('\n');
-  assert.match(train, /Prefer URL \?lang=/);
-  assert.match(train, /bootBattle/);
-  assert.match(train, /_rawLang && q\._rawLang === lang/);
-});
-
 test('_headers short-cache train + battle', () => {
   const headers = fs.readFileSync(path.join(root, 'public/_headers'), 'utf8');
   assert.match(headers, /\/train\.html/);

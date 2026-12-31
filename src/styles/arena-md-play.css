@@ -34,16 +34,48 @@ body.home-v2[data-shell=arcade] .play-actions{display:flex;flex-wrap:wrap;gap:10
 body.home-v2[data-shell=arcade] .play-actions.col{flex-direction:column;align-items:stretch;max-width:320px;margin:0 auto}
 
 body.home-v2[data-shell=arcade] .room-box{background:var(--bg);border:1px dashed var(--border-strong);border-radius:16px;padding:16px;margin:14px 0;text-align:center}
-body.home-v2[data-shell=arcade] .room-code{font-family:var(--mono);font-size:1.8rem;font-weight:700;letter-spacing:.24em;color:var(--text-strong);margin:4px 0 8px;user-select:text}
+body.home-v2[data-shell=arcade] .room-code{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:1.8rem;font-weight:700;letter-spacing:.24em;color:var(--text-strong);margin:4px 0 8px;user-select:text}
 body.home-v2[data-shell=arcade] .room-link-row{display:flex;gap:8px;margin-top:10px}
 body.home-v2[data-shell=arcade] .room-link-row input{flex:1;min-width:0;border:1px solid var(--line);border-radius:10px;padding:9px 10px;font-size:.78rem;background:var(--surface);color:var(--text);user-select:text}
 body.home-v2[data-shell=arcade] .qr-wrap{display:flex;justify-content:center;padding:10px;background:#fff;border-radius:14px;border:1px solid var(--line);width:fit-content;margin:12px auto}
 body.home-v2[data-shell=arcade] .qr-wrap img{display:block;width:168px;height:168px}
 
-body.home-v2[data-shell=arcade] .result-card{text-align:center;padding:26px 14px}
-body.home-v2[data-shell=arcade] .result-pill{display:inline-block;font-size:.75rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:5px 12px;border-radius:999px;background:var(--brand-soft);color:var(--brand-text);margin-bottom:12px}
-body.home-v2[data-shell=arcade] .result-title{font-family:var(--disp);font-size:2rem;font-weight:800;margin:0 0 8px;color:var(--text-strong)}
-body.home-v2[data-shell=arcade] .result-sub{color:var(--mute);font-size:.92rem;margin:0 0 20px}
+/* T-022 失败结算信息层级：大小 + 位置 + 非颜色冗余，不靠红绿单通道 */
+body.home-v2[data-shell=arcade] .result-card{text-align:left;padding:16px 14px}
+body.home-v2[data-shell=arcade] .result-pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:5px 12px;border-radius:999px;background:var(--brand-soft);color:var(--brand-text);margin-bottom:8px}
+body.home-v2[data-shell=arcade] .result-title{font-family:var(--disp);font-size:32px;font-weight:800;margin:0 0 6px;color:var(--text-strong);line-height:1.15}
+body.home-v2[data-shell=arcade] .result-sub{font-size:16px;font-weight:600;color:var(--status-bad);margin:0 0 12px;min-height:1.4em}
+/* P3-T085 三级动效 —— L1 普通确认 120ms（.mem-cell 过渡已是 .12s）；L2 过关绿扩散环 250ms；L3 里程碑金徽章 + 一次性小彩带（≤120 片、≤1.2s、不拦截点击） */
+body.home-v2[data-shell=arcade] .mem-grid.is-pass-ring{position:relative}
+body.home-v2[data-shell=arcade] .mem-grid.is-pass-ring::after{content:"";position:absolute;inset:-6px;border-radius:18px;border:3px solid #10B981;pointer-events:none;animation:md-pass-ring .25s ease-out both}
+@keyframes md-pass-ring{0%{opacity:.9;transform:scale(.92)}100%{opacity:0;transform:scale(1.04)}}
+/* 结果卡四态（非文案区分：徽章色阶 + 顶边条 + 图标位移，盲测可辨） */
+body.home-v2[data-shell=arcade] #play-result{position:relative;border-top:6px solid transparent}
+body.home-v2[data-shell=arcade] #play-result.is-win{border-top-color:#10B981;background:linear-gradient(180deg,rgba(16,185,129,.12),transparent 46%)}
+body.home-v2[data-shell=arcade] #play-result.is-win .result-pill{background:#D1FAE5;color:#065F46}
+body.home-v2[data-shell=arcade] #play-result.is-lose{border-top-color:#DC2626;background:linear-gradient(180deg,rgba(220,38,38,.10),transparent 46%)}
+body.home-v2[data-shell=arcade] #play-result.is-lose .result-pill{background:#FEE2E2;color:#991B1B}
+body.home-v2[data-shell=arcade] #play-result.is-draw{border-top-color:#64748B;background:linear-gradient(180deg,rgba(100,116,139,.12),transparent 46%)}
+body.home-v2[data-shell=arcade] #play-result.is-draw .result-pill{background:#E2E8F0;color:#334155}
+body.home-v2[data-shell=arcade] #play-result.is-pb{border-top-color:#D97706;background:linear-gradient(180deg,rgba(245,158,11,.18),transparent 50%)}
+body.home-v2[data-shell=arcade] #play-result.is-pb .result-pill{background:#FEF3C7;color:#92400E}
+body.home-v2[data-shell=arcade] #play-result.is-milestone{box-shadow:0 0 0 3px rgba(245,158,11,.45),0 18px 40px rgba(0,0,0,.22)}
+body.home-v2[data-shell=arcade] #play-result .pb-badge.gold-badge{display:inline-flex;align-items:center;gap:6px;margin:0 0 8px;padding:5px 12px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:linear-gradient(135deg,#FDE68A,#F59E0B);color:#3B2503;border:1px solid #B45309;box-shadow:0 2px 0 #92400E}
+body.home-v2[data-shell=arcade] .confetti-layer{position:absolute;inset:0;overflow:hidden;pointer-events:none;border-radius:inherit;z-index:2}
+body.home-v2[data-shell=arcade] .confetti-piece{position:absolute;top:-10px;width:7px;height:11px;border-radius:2px;opacity:0;animation:md-confetti-fall var(--cd, .9s) ease-out forwards}
+@keyframes md-confetti-fall{0%{opacity:1;transform:translate3d(0,-8px,0) rotate(0deg)}100%{opacity:0;transform:translate3d(var(--cdx,0),var(--cdy,180px),0) rotate(var(--cdr,320deg))}}
+@media (prefers-reduced-motion:reduce){
+  body.home-v2[data-shell=arcade] .confetti-layer{display:none}
+  body.home-v2[data-shell=arcade] .mem-grid.is-pass-ring::after{animation:none;opacity:0}
+}
+body.home-v2[data-shell=arcade] .result-review{border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:10px 12px;margin:0 0 14px;max-height:min(34dvh,220px);overflow-y:auto}
+body.home-v2[data-shell=arcade] .review-row{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px;font-size:14px;color:var(--text-strong)}
+body.home-v2[data-shell=arcade] .review-item{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:8px;border:1px solid var(--line);background:var(--surface)}
+body.home-v2[data-shell=arcade] .review-item.is-wrong{border:2px solid var(--status-bad)}
+body.home-v2[data-shell=arcade] .review-item.is-correct{border:2px solid var(--status-ok)}
+body.home-v2[data-shell=arcade] .review-mark{font-weight:800;flex:none}
+body.home-v2[data-shell=arcade] .result-meta{margin:0 0 14px;font-size:14px;color:var(--text-muted)}
+@media (max-width:639.98px){body.home-v2[data-shell=arcade] .result-title{font-size:28px}}
 
 body.home-v2[data-shell=arcade] .kv-list{display:flex;flex-direction:column;gap:8px;font-size:.85rem}
 body.home-v2[data-shell=arcade] .kv{display:flex;justify-content:space-between;gap:10px}
@@ -60,33 +92,100 @@ body.home-v2[data-shell=arcade] .queue-card p{margin:0 0 18px;color:var(--mute);
 body.home-v2[data-shell=arcade] .mem-round-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
 body.home-v2[data-shell=arcade] .mem-round-level{font-family:var(--disp);font-weight:800;font-size:.84rem;color:var(--violet);background:var(--violet-soft);padding:4px 11px;border-radius:999px}
 body.home-v2[data-shell=arcade] .mem-round-title{font-weight:700;font-size:.88rem;color:var(--mute)}
-body.home-v2[data-shell=arcade] .mem-round-hint{text-align:center;font-size:1.05rem;font-weight:700;color:var(--text-strong);margin:10px 0 16px}
-body.home-v2[data-shell=arcade] .mem-round-body{min-height:260px}
-body.home-v2[data-shell=arcade] .mem-progress{text-align:center;font-weight:700;font-size:.9rem;color:var(--brand-text);margin:0 0 12px}
-body.home-v2[data-shell=arcade] .mem-show{display:flex;justify-content:center;padding:12px 0}
+body.home-v2[data-shell=arcade] .mem-round-hint{text-align:center;font-size:16px;font-weight:700;color:var(--text-strong);margin:8px 0 12px}
+body.home-v2[data-shell=arcade] .mem-round-body{min-height:0}
+body.home-v2[data-shell=arcade] .mem-progress{position:sticky;top:var(--topbar-h);z-index:20;background:var(--surface);border-bottom:1px solid var(--line);padding:6px 12px;opacity:1;text-align:center;font-weight:700;font-size:14px;color:var(--brand-text);margin:0 0 8px}
+/* T-011：.mem-show 给定确定宽度并 stretch，切断 align-items:center 下的 fit-content 塌缩 */
+body.home-v2[data-shell=arcade] .mem-show{width:100%;align-self:stretch;max-width:var(--mem-show-w,380px);margin:0 auto;display:flex;justify-content:center;padding:12px 0}
+body.home-v2[data-shell=arcade] .mem-show .mem-grid{width:100%;max-width:var(--mem-grid-3-max,340px);margin:0 auto}
+body.home-v2[data-shell=arcade] .mem-show .mem-grid-5{max-width:var(--mem-grid-5-max,360px);gap:var(--mem-grid-5-gap,8px)}
+body.home-v2[data-shell=arcade] .mem-show .mem-grid-3 .mem-cell{min-width:var(--mem-cell-3-min,88px);min-height:var(--mem-cell-3-min,88px)}
+body.home-v2[data-shell=arcade] .mem-show .mem-grid-5 .mem-cell{min-width:var(--mem-cell-5-min,58px);min-height:var(--mem-cell-5-min,58px)}
+body.home-v2[data-shell=arcade] .mem-show .mem-cell.is-lit{border:2px solid transparent;box-shadow:0 0 0 3px rgba(124,58,237,.22)}
+body.home-v2[data-shell=arcade] .mem-show .mem-cell.is-lit[style*="background"]{background-image:none}
 body.home-v2[data-shell=arcade] .mem-digits{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:560px}
 body.home-v2[data-shell=arcade] .mem-digit{font-family:var(--mono);font-weight:700;font-size:2rem;width:46px;height:56px;display:grid;place-items:center;border-radius:12px;background:var(--brand-soft);color:var(--brand-text)}
 body.home-v2[data-shell=arcade] .mem-emojis{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:480px}
 body.home-v2[data-shell=arcade] .mem-emoji{font-size:2.4rem;width:58px;height:58px;display:grid;place-items:center;background:var(--bg);border:1px solid var(--line);border-radius:14px}
-body.home-v2[data-shell=arcade] .mem-grid{display:grid;gap:10px;width:100%;max-width:340px;margin:0 auto}
+body.home-v2[data-shell=arcade] .mem-grid{display:grid;gap:var(--mem-grid-gap,10px);width:100%;max-width:var(--mem-grid-3-max,340px);margin:0 auto}
 body.home-v2[data-shell=arcade] .mem-grid-3{grid-template-columns:repeat(3,1fr)}
-body.home-v2[data-shell=arcade] .mem-grid-5{grid-template-columns:repeat(5,1fr);max-width:360px;gap:8px}
-body.home-v2[data-shell=arcade] .mem-cell{aspect-ratio:1;border-radius:13px;border:2px solid var(--border-strong);background:var(--bg);color:var(--text-strong);font-family:var(--disp);font-weight:800;font-size:1.3rem;cursor:default;transition:background .12s ease,transform .12s ease,border-color .12s ease;padding:0}
+body.home-v2[data-shell=arcade] .mem-grid-5{grid-template-columns:repeat(5,1fr);max-width:var(--mem-grid-5-max,360px);gap:var(--mem-grid-5-gap,8px)}
+/* P3-T083：scroll-margin-top = 61px 顶栏 + 安全区 + 12px 留白（覆盖全部作答控件，含 .mem-option/.mem-opt） */
+body.home-v2[data-shell=arcade] .mem-cell,
+body.home-v2[data-shell=arcade] .mem-card,
+body.home-v2[data-shell=arcade] .mem-opt,
+body.home-v2[data-shell=arcade] .mem-option,
+body.home-v2[data-shell=arcade] .mem-wordchoice,
+body.home-v2[data-shell=arcade] .mem-input{scroll-margin-top:calc(61px + env(safe-area-inset-top) + 12px);touch-action:manipulation}
+/* P3-T089：基础几何（aspect-ratio/padding 等）收敛到 mem/style.css，本表只保留壳层皮肤 */
+body.home-v2[data-shell=arcade] .mem-cell{border-radius:12px;border:2px solid var(--border-strong);background:var(--bg);color:var(--text-strong);font-family:var(--disp);font-weight:800;font-size:1.3rem;cursor:default;transition:transform .12s ease,border-color .12s ease}
 body.home-v2[data-shell=arcade] .mem-cell.is-number{background:var(--brand-soft);border-color:var(--brand-bright);color:var(--brand-text);font-size:1.45rem}
 body.home-v2[data-shell=arcade] .mem-cell.is-lit{background:#6D28D9;border-color:#4C1D95;color:#fff;transform:scale(1.05);box-shadow:0 0 0 4px rgba(124,58,237,.22)}
+/* T-069：暗色主题亮灯对比度 —— #6D28D9 对 #12131F 仅 2.60:1（低于非文本 3:1）。
+   暗色下改用更亮的 #A78BFA 底 + 2px 实色外圈（对 #12131F ≈6.8:1），不再依赖低透明度外发光。 */
+html[data-theme="dark"] body.home-v2[data-shell=arcade] .mem-cell.is-lit{background:#A78BFA;border-color:#C4B5FD;color:#12131F;box-shadow:0 0 0 2px #C4B5FD}
 body.home-v2[data-shell=arcade] .mem-cell.is-pickable{cursor:pointer}
-body.home-v2[data-shell=arcade] .mem-cell.is-pickable:hover{border-color:var(--violet-bright)}
+/* T-084：未作答格悬停不给紫色高亮，避免误判为残留提示/泄露目标；紫色只留给真实键盘焦点 */
+body.home-v2[data-shell=arcade] .mem-cell.is-pickable:hover{border-color:var(--border-strong)}
+body.home-v2[data-shell=arcade] .mem-cell.is-pickable:focus-visible{border-color:var(--violet-bright);box-shadow:0 0 0 2px var(--violet-bright);outline:none}
+/* T-070：按下态。按下瞬间 0s 立即响应（scale .96 + 轻微压暗），松开按控件自身 90–120ms 过渡回落 */
+body.home-v2[data-shell=arcade] .mem-cell.is-pickable:active{transform:scale(.96);filter:brightness(.95);transition-duration:0s}
+body.home-v2[data-shell=arcade] .mem-card:active,
+body.home-v2[data-shell=arcade] .mem-option:active,
+body.home-v2[data-shell=arcade] .mem-wordchoice:active,
+body.home-v2[data-shell=arcade] .mem-swatch:active,
+body.home-v2[data-shell=arcade] .mem-undo-btn:active:not(:disabled),
+body.home-v2[data-shell=arcade] .mem-restart-btn:active:not(:disabled){transform:scale(.96);filter:brightness(.95);transition-duration:0s}
 body.home-v2[data-shell=arcade] .mem-cell.is-picked{background:var(--violet);border-color:var(--violet);color:#fff}
-body.home-v2[data-shell=arcade] .mem-form{display:flex;flex-direction:column;gap:12px;max-width:360px;margin:20px auto 0}
-body.home-v2[data-shell=arcade] .mem-input{border:2px solid var(--border-strong);border-radius:14px;background:var(--bg);color:var(--text-strong);padding:14px 16px;font-family:var(--mono);font-size:1.35rem;font-weight:700;letter-spacing:.16em;text-align:center;outline:none}
+/* T-020：涂色格步号胶囊用不透明 --surface + 深字，色块上禁放白字 */
+body.home-v2[data-shell=arcade] .mem-cell .step-badge{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 4px;border-radius:999px;background:var(--surface);color:var(--text-strong);font-size:12px;font-weight:800;border:1px solid var(--line)}
+/* P0 兼容：.is-revisited 重访角标与 .mem-repeat-notice 预告条 */
+body.home-v2[data-shell=arcade] .mem-repeat-notice{display:flex;align-items:center;gap:6px;min-height:28px;margin:0 auto 8px;padding:6px 12px;border-radius:999px;background:var(--brand-soft);border:1px solid var(--violet-bright);color:var(--brand-text);font-size:14px;font-weight:700;text-align:center}
+body.home-v2[data-shell=arcade] .mem-cell.is-revisited{outline:3px dashed var(--violet-bright);outline-offset:-3px;position:relative}
+body.home-v2[data-shell=arcade] .mem-cell.is-revisited::after{content:attr(data-step);position:absolute;top:2px;right:2px;min-width:20px;height:20px;padding:0 3px;border-radius:999px;background:var(--surface);color:var(--text-strong);border:1px solid var(--line);font-size:12px;font-weight:800;display:grid;place-items:center}
+/* 最高优先级负向护栏：已选/重访格显式不声明 disabled 或 pointer-events:none，交互由 JS 按步骤拦截 */
+body.home-v2[data-shell=arcade] .mem-form{display:flex;flex-direction:column;gap:10px;max-width:360px;margin:8px auto 0}
+body.home-v2[data-shell=arcade] .mem-input{flex:0 0 auto;width:100%;border:2px solid var(--border-strong);border-radius:12px;background:var(--bg);color:var(--text-strong);padding:12px 14px;font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:16px;font-weight:700;letter-spacing:.16em;text-align:center;outline:none;min-height:48px}
 body.home-v2[data-shell=arcade] .mem-input:focus{border-color:var(--violet)}
-body.home-v2[data-shell=arcade] .mem-primary{border:0;border-radius:12px;background:#6D28D9;color:#fff;font-weight:800;font-size:1rem;padding:13px 22px;min-height:48px;cursor:pointer}
+body.home-v2[data-shell=arcade] .mem-primary{border:0;border-radius:12px;background:#6D28D9;color:#fff;font-weight:800;font-size:16px;padding:11px 20px;min-height:48px;cursor:pointer;touch-action:manipulation}
 body.home-v2[data-shell=arcade] .mem-primary:hover{background:#5B21B6}
 body.home-v2[data-shell=arcade] .mem-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:420px;margin:0 auto}
-body.home-v2[data-shell=arcade] .mem-option{display:flex;flex-direction:column;align-items:center;gap:6px;background:var(--bg);border:2px solid var(--line);border-radius:18px;padding:18px 10px;cursor:pointer;transition:border-color .15s ease,transform .15s ease}
+body.home-v2[data-shell=arcade] .mem-option{display:flex;flex-direction:column;align-items:center;gap:6px;background:var(--bg);border:2px solid var(--line);border-radius:18px;padding:14px 10px;min-height:88px;cursor:pointer;touch-action:manipulation;transition:border-color .15s ease,transform .15s ease}
 body.home-v2[data-shell=arcade] .mem-option:hover{border-color:var(--violet-bright);transform:translateY(-2px)}
 body.home-v2[data-shell=arcade] .mem-option-emoji{font-size:2.6rem;line-height:1}
-body.home-v2[data-shell=arcade] .mem-option-key{font-size:.76rem;font-weight:600;color:var(--mute)}
+body.home-v2[data-shell=arcade] .mem-option-key{font-size:12px;font-weight:600;color:var(--text-muted)}
+/* P1-A T-019 Undo / Restart 控制条：≥44px，与作答区同屏可见 */
+body.home-v2[data-shell=arcade] .mem-undo-bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin:8px auto 0;max-width:480px}
+body.home-v2[data-shell=arcade] .mem-undo-btn,
+body.home-v2[data-shell=arcade] .mem-restart-btn{min-height:var(--undo-row-h,44px);padding:8px 14px;border-radius:12px;border:1px solid var(--border-strong);background:var(--surface);color:var(--brand-text);font-size:14px;font-weight:700;cursor:pointer;touch-action:manipulation}
+body.home-v2[data-shell=arcade] .mem-undo-btn:disabled,
+body.home-v2[data-shell=arcade] .mem-restart-btn:disabled{opacity:.55;cursor:default}
+body.home-v2[data-shell=arcade] .mem-undo-btn:focus-visible,
+body.home-v2[data-shell=arcade] .mem-restart-btn:focus-visible{outline:2px solid var(--brand-bright);outline-offset:2px}
+/* T-021 Daily 知识问答计时条与数字读秒 */
+.kd-track{height:var(--kd-track-h,6px);border-radius:999px;background:var(--border);overflow:hidden;margin-bottom:20px;position:relative}
+.kd-bar{display:block;height:100%;width:100%;background:var(--brand);transform-origin:left center;transition:transform .1s linear,background .2s;will-change:transform}
+.kd-bar.warn{background:var(--status-warn)}
+.kd-bar.danger{background:#DC2626}
+.kd-timer-readout{font-family:var(--kd-disp,var(--disp));font-weight:700;font-size:16px;font-variant-numeric:tabular-nums;min-width:3ch;text-align:right;color:var(--text-strong)}
+.kd-timer-readout.warn{color:var(--warn-ink)}
+.kd-timer-readout.danger{color:var(--status-bad)}
+.kd-timer-readout.danger.tick{animation:kd-pulse .18s ease-out}
+@keyframes kd-pulse{50%{transform:scale(1.12)}}
+@media (prefers-reduced-motion:reduce){.kd-timer-readout.danger.tick{animation:none}.kd-bar{transition:none}}
+/* T-028 P&P 全屏不透明交接遮罩与分数遮蔽 */
+body.home-v2[data-shell=arcade] .pass-handoff-overlay,
+body.home-v2[data-shell=arcade] .mem-pass-cover{position:fixed;inset:0;z-index:80;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:calc(16px + env(safe-area-inset-top,0px)) 16px calc(16px + env(safe-area-inset-bottom,0px));background:var(--bg);color:var(--text-strong);text-align:center;opacity:1}
+body.home-v2[data-shell=arcade] .pass-handoff-overlay h2,
+body.home-v2[data-shell=arcade] .mem-pass-cover-who{font-family:var(--disp);font-size:28px;font-weight:800;margin:0 0 8px}
+body.home-v2[data-shell=arcade] .pass-handoff-overlay p,
+body.home-v2[data-shell=arcade] .mem-pass-cover-round,
+body.home-v2[data-shell=arcade] .mem-pass-cover-hint{font-size:16px;color:var(--text-muted);margin:0 0 18px}
+body.home-v2[data-shell=arcade] .pass-handoff-overlay .btn,
+body.home-v2[data-shell=arcade] .mem-pass-cover .btn{min-height:48px}
+body.home-v2[data-shell=arcade] .pass-reveal{border:1px solid var(--line);border-radius:18px;background:var(--surface);padding:16px;margin:12px 0;font-size:16px;color:var(--text-strong);text-align:center}
+body.home-v2[data-shell=arcade] .play-shell[data-mode=pass] .play-side{display:none}
+body.home-v2[data-shell=arcade] .play-shell[data-mode=pass] #pcard-opp{visibility:hidden}
 
 @media (max-width:1023.98px){
   body.home-v2[data-shell=arcade] .play-shell{grid-template-columns:1fr}
@@ -104,22 +203,113 @@ body.home-v2[data-shell=arcade] .mem-option-key{font-size:.76rem;font-weight:600
   body.home-v2[data-shell=arcade] .room-code{font-size:1.4rem}
 }
 
-/* 2026-12-29 三款新游 UI：Color Recall / Word Recall / Card Match */
-body.home-v2[data-shell=arcade] .mem-palette{display:flex;gap:10px;justify-content:center;margin:0 auto 12px;flex-wrap:wrap}
-body.home-v2[data-shell=arcade] .mem-swatch{width:44px;height:44px;border-radius:12px;border:2px solid var(--line);cursor:pointer;padding:0}
+/* T-020：12 色板 + 名签（颜色名 + 唯一几何符号，色块上不放文字） */
+body.home-v2[data-shell=arcade] .mem-palette{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:0 auto 12px}
+body.home-v2[data-shell=arcade] .mem-swatch-item{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:56px}
+body.home-v2[data-shell=arcade] .mem-swatch{display:block;width:44px;height:44px;border-radius:12px;border:2px solid var(--swatch-border);padding:0;cursor:pointer;touch-action:manipulation;transition:transform .12s ease,outline-color .12s ease}
 body.home-v2[data-shell=arcade] .mem-swatch.is-active{outline:3px solid var(--violet-bright);outline-offset:2px;transform:scale(1.06)}
-body.home-v2[data-shell=arcade] .mem-word-flash-label{margin:0 0 8px;font-size:.8rem;font-weight:600;color:var(--mute)}
+body.home-v2[data-shell=arcade] .mem-swatch-label{font-size:14px;line-height:1.2;font-weight:700;color:var(--text-strong);white-space:nowrap}
+body.home-v2[data-shell=arcade] .mem-swatch-label .glyph{margin-right:3px;font-family:var(--ui)}
+body.home-v2[data-shell=arcade] .mem-word-flash-label{margin:0 0 8px;font-size:14px;font-weight:600;color:var(--text-muted)}
 body.home-v2[data-shell=arcade] .mem-word-flash{min-height:84px;display:flex;align-items:center;justify-content:center;font-size:1.9rem;font-weight:800;color:var(--text-strong)}
-body.home-v2[data-shell=arcade] .mem-wordpool{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:480px;margin:0 auto}
-body.home-v2[data-shell=arcade] .mem-wordchoice{border:2px solid var(--line);background:var(--bg);color:var(--text-strong);border-radius:12px;padding:10px 16px;font-size:.95rem;font-weight:600;cursor:pointer;transition:border-color .15s ease,transform .15s ease}
+/* T-032：词钮 ≥44px / ≥14px，已选态非纯 opacity 变淡，禁止 disabled */
+body.home-v2[data-shell=arcade] .mem-wordpool{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:480px;margin:0 auto;max-height:var(--wordpool-max-h,min(46dvh,320px));overflow-y:auto;overscroll-behavior:contain;padding:2px}
+body.home-v2[data-shell=arcade] .mem-wordchoice{min-height:var(--word-btn-min-h,44px);padding:8px 10px;font-size:var(--word-btn-fs,14px);line-height:1.25;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--text-strong);font-weight:600;cursor:pointer;touch-action:manipulation;transition:border-color .12s ease,background .12s ease}
 body.home-v2[data-shell=arcade] .mem-wordchoice:hover{border-color:var(--violet-bright);transform:translateY(-1px)}
-body.home-v2[data-shell=arcade] .mem-wordchoice.is-picked{opacity:.4;text-decoration:line-through;cursor:default}
-body.home-v2[data-shell=arcade] .mem-cardgrid{display:grid;grid-template-columns:repeat(var(--mem-cols,4),minmax(0,1fr));gap:8px;width:100%;max-width:420px;margin:0 auto}
-body.home-v2[data-shell=arcade] .mem-card{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--text-strong);font-size:1.7rem;cursor:pointer;padding:0;transition:border-color .12s ease,transform .12s ease}
+body.home-v2[data-shell=arcade] .mem-wordchoice.is-picked{opacity:1;background:var(--violet-soft);border:2px solid var(--violet);color:var(--text-strong);text-decoration:line-through;cursor:default}
+body.home-v2[data-shell=arcade] .mem-wordchoice.is-picked::before{content:"✓ ";font-weight:800;color:var(--brand-text)}
+/* P3-T089：.mem-card 基础几何（aspect-ratio/min-width/min-height/padding/居中）由 mem/style.css 唯一声明，本表只保留壳层皮肤 */
+body.home-v2[data-shell=arcade] .mem-card{border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--text-strong);font-size:1.7rem;cursor:pointer;touch-action:manipulation;transition:border-color .12s ease,transform .12s ease,opacity .16s ease,background-color .16s ease}
 body.home-v2[data-shell=arcade] .mem-card.is-open{border-color:var(--violet-bright);background:var(--brand-soft);transform:scale(1.03)}
 body.home-v2[data-shell=arcade] .mem-card.is-matched{opacity:.82;cursor:default}
-@media (max-width:639.98px){
-  body.home-v2[data-shell=arcade] .mem-card{font-size:1.25rem;border-radius:9px}
-  body.home-v2[data-shell=arcade] .mem-cardgrid{gap:6px}
-  body.home-v2[data-shell=arcade] .mem-wordchoice{padding:8px 11px;font-size:.86rem}
+/* T-065：90ms 收窄 → 换符号 → 90ms 展开的翻面过渡（reduced-motion 下 JS 直接换符号、不缩放） */
+body.home-v2[data-shell=arcade] .mem-card.is-flipping{transform:scaleX(.12);transition:transform .09s ease-in}
+body.home-v2[data-shell=arcade] .mem-card.is-open{transition:transform .09s ease-out,border-color .12s ease,background-color .16s ease}
+body.home-v2[data-shell=arcade] .mem-card.is-mismatch{border-color:#DC2626;box-shadow:0 0 0 2px rgba(220,38,38,.35)}
+body.home-v2[data-shell=arcade] .mem-cardgrid.is-busy{cursor:progress}
+body.home-v2[data-shell=arcade] .mem-cardgrid.is-busy .mem-card:not(.is-open):not(.is-matched){filter:brightness(.82)}
+/* P3-T085：tokens.css 的全局 .01ms 兜底带 !important，会盖过普通 transition:none；此处选择器更具体 + !important，计算值才是 0s。注释不得放进 @media 块内（含花括号会破坏块提取） */
+@media (prefers-reduced-motion:reduce){
+  body.home-v2[data-shell=arcade] .mem-cell,
+  body.home-v2[data-shell=arcade] .mem-option,
+  body.home-v2[data-shell=arcade] .mem-card,
+  body.home-v2[data-shell=arcade] .mem-card.is-flipping,
+  body.home-v2[data-shell=arcade] .mem-card.is-open{transition:none!important;animation:none!important;transform:none}
+  body.home-v2[data-shell=arcade] .mem-cell.is-lit{transform:none}
+  body.home-v2[data-shell=arcade] .confetti-layer{display:none}
 }
+@media (max-width:639.98px){
+  :root{--mem-grid-3-max:340px;--mem-grid-5-max:100%}
+  body.home-v2[data-shell=arcade] .play-main-card{padding:16px 12px;border-radius:20px;min-height:360px}
+  body.home-v2[data-shell=arcade] .scorebar{gap:6px}
+  body.home-v2[data-shell=arcade] .pcard{padding:9px 8px;gap:6px;border-radius:12px}
+  body.home-v2[data-shell=arcade] .pcard-av{display:none}
+  body.home-v2[data-shell=arcade] .pcard-score{font-size:1.25rem}
+  body.home-v2[data-shell=arcade] .pcard-name{font-size:12px}
+  body.home-v2[data-shell=arcade] .mem-grid-5{gap:6px}
+  body.home-v2[data-shell=arcade] .mem-cell{border-radius:8px;font-size:16px}
+  body.home-v2[data-shell=arcade] .mem-cell.is-number{font-size:18px}
+  body.home-v2[data-shell=arcade] .mem-card{font-size:20px;border-radius:8px}
+  body.home-v2[data-shell=arcade]{--mem-card-gap:6px}
+  body.home-v2[data-shell=arcade] .mem-wordchoice{min-height:44px;font-size:14px;padding:8px 10px}
+  body.home-v2[data-shell=arcade] .mem-wordpool{row-gap:8px;column-gap:8px}
+  body.home-v2[data-shell=arcade] .room-code{font-size:1.4rem}
+}
+
+/* T-023 横屏矮屏：双列 HUD + 棋盘，棋盘顶边落在 y≈48px */
+@media (max-height:500px) and (orientation:landscape){
+  body.home-v2[data-shell=arcade] .play-top,
+  body.home-v2[data-shell=arcade] .scorebar{display:none}
+  body.home-v2[data-shell=arcade] .play-main-card{padding:4px 8px;min-height:0;border-radius:10px}
+  body.home-v2[data-shell=arcade] .play-shell,
+  body.home-v2[data-shell=arcade] .play-shell .play-main-card{display:grid;grid-template-columns:minmax(140px,180px) minmax(0,1fr);gap:8px}
+  body.home-v2[data-shell=arcade] .play-main-card > .play-side,
+  body.home-v2[data-shell=arcade] .play-main-card > .mem-round-head,
+  body.home-v2[data-shell=arcade] .play-main-card > #play-status,
+  body.home-v2[data-shell=arcade] .play-main-card > .mem-progress,
+  body.home-v2[data-shell=arcade] .play-main-card > .mem-round-hint{grid-column:1;min-width:0}
+  body.home-v2[data-shell=arcade] .play-main-card > #mem-stage{grid-column:2;grid-row:1 / span 5;min-width:0}
+  body.home-v2[data-shell=arcade] .play-side{display:none}
+  body.home-v2[data-shell=arcade] .pcard{padding:6px 8px;border-radius:10px}
+  body.home-v2[data-shell=arcade] .mem-round-hint{margin:2px 0;font-size:13px}
+  body.home-v2[data-shell=arcade] .mem-progress{position:sticky;top:var(--topbar-h);margin:0 0 4px;padding:4px 8px}
+  body.home-v2[data-shell=arcade] .mem-undo-bar{margin:4px 0 0;justify-content:flex-start}
+  body.home-v2[data-shell=arcade] .mem-grid,
+  body.home-v2[data-shell=arcade] .mem-form{width:min(92vw,84dvh,340px);max-width:min(92vw,84dvh,340px)}
+  /* P3-T089：6×6 牌阵在 315px 网格下每牌 45.8px ≥44px，6 行全部落入 375px 首屏（几何由 mem/style.css 消费变量计算） */
+  body.home-v2[data-shell=arcade]{--mem-cols:6;--mem-card-gap:6px;--mem-cardgrid-max:min(92vw,84dvh,340px)}
+  body.home-v2[data-shell=arcade] .main{min-height:0}
+}
+/* T-024 小屏竖屏：压缩壳层，Start 落入首屏 */
+@media (max-width:380px /* portrait */) and (orientation:portrait), (max-height:700px) and (orientation:portrait){
+  :root{--topbar-h:40px}
+  body.home-v2[data-shell=arcade] .topbar{min-height:40px;padding:4px 12px}
+  body.home-v2[data-shell=arcade] .play-shell{gap:6px;padding-bottom:0}
+  body.home-v2[data-shell=arcade] .play-top{padding:0}
+  body.home-v2[data-shell=arcade] .play-game-id img{width:26px;height:26px}
+  body.home-v2[data-shell=arcade] .play-game-id h1{font-size:1rem}
+  body.home-v2[data-shell=arcade] .play-game-id p{display:none}
+  body.home-v2[data-shell=arcade] .play-back{min-height:32px;padding:2px 8px}
+  body.home-v2[data-shell=arcade] .scorebar{margin-bottom:0;gap:6px}
+  body.home-v2[data-shell=arcade] .pcard{padding:4px 8px;gap:4px;border-radius:10px}
+  body.home-v2[data-shell=arcade] .play-main-card{padding:6px 10px;min-height:0}
+  body.home-v2[data-shell=arcade] .play-empty{padding:12px 8px}
+  body.home-v2[data-shell=arcade] .play-empty img{width:48px;height:48px;border-radius:12px;margin-bottom:6px}
+  body.home-v2[data-shell=arcade] .play-empty h2{font-size:20px;margin-bottom:4px}
+  body.home-v2[data-shell=arcade] .play-empty p{font-size:14px;margin-bottom:12px;line-height:1.4}
+  body.home-v2[data-shell=arcade] .mem-round-head{font-size:12px;margin:0}
+  body.home-v2[data-shell=arcade] .mem-round-hint{margin:2px 0 4px;font-size:13px}
+  body.home-v2[data-shell=arcade] .mem-progress{margin-bottom:2px;padding:2px 8px;top:40px}
+  body.home-v2[data-shell=arcade] .mem-form{flex-direction:row;gap:6px;max-width:100%;margin-top:4px}
+  body.home-v2[data-shell=arcade] .mem-input{flex:1 1 auto;width:auto;min-width:0;min-height:44px;padding:8px 10px}
+  body.home-v2[data-shell=arcade] .mem-form .btn{flex:0 0 auto;min-height:44px;padding:8px 12px}
+  body.home-v2[data-shell=arcade] .mem-undo-bar{margin:4px 0 0;gap:6px}
+  /* 36 张牌按 6 列收拢，Number 输入与提交按钮在 360×640 首屏内同屏可见 */
+  body.home-v2[data-shell=arcade]{--mem-cols:6;--mem-card-gap:4px;--mem-cardgrid-max:min(92vw,284px)}
+}
+
+/* P2 · T-036：读屏专用可视隐藏区（刺激序列播报） */
+.sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+/* P2 · T-039/T-057/T-100：Number 输入可读错误提示（不依赖颜色单通道） */
+body.home-v2[data-shell=arcade] .mem-input-error{margin:6px 0 0;font-size:14px;font-weight:600;color:var(--status-bad);text-align:center}
+body.home-v2[data-shell=arcade] .mem-input[aria-invalid="true"]{border-color:var(--status-bad)}

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, follow">
 <title>MemoryDuel 5-Question Challenge</title>
 <link rel="stylesheet" href="/shared/tokens.css?v=v3">
@@ -10,39 +10,75 @@
 <style>
   :root{--bg:#F4F5F9;--surface:#fff;--border:#E3E6F0;--text:#1B1D2A;--muted:#636B80;--brand:#4F46E5;--ok:#16A34A;--bad:#DC2626}
   @media (prefers-color-scheme:dark){:root{--bg:#12131F;--surface:#1C1E2E;--border:#2E3248;--text:#F2F3F8;--muted:#A0A6BD;--brand:#8B8CF7;--ok:#4ADE80;--bad:#F87171}}
+  /* P3-T098：显式主题（?theme= / md-theme2 → html[data-theme]）覆盖系统偏好；暗色正文 #F2F3F8 on #12131F = 16.64:1，on #1C1E2E = 14.87:1 */
+  html[data-theme="dark"]{--bg:#12131F;--surface:#1C1E2E;--border:#2E3248;--text:#F2F3F8;--muted:#A0A6BD;--brand:#8B8CF7;--ok:#4ADE80;--bad:#F87171}
+  html[data-theme="light"]{--bg:#F4F5F9;--surface:#fff;--border:#E3E6F0;--text:#1B1D2A;--muted:#636B80;--brand:#4F46E5;--ok:#16A34A;--bad:#DC2626}
   *{box-sizing:border-box}
-  body{margin:0;font:14px/1.5 system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);display:flex;flex-direction:column;min-height:100vh}
-  main{flex:1;padding:16px}
+  body{margin:0;font:14px/1.5 "Sora",system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);display:flex;flex-direction:column;min-height:100vh}
+  main{flex:1;padding:16px;padding-left:calc(16px + env(safe-area-inset-left,0px));padding-right:calc(16px + env(safe-area-inset-right,0px))}
   .card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px}
-  .top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
   .brand{font-weight:700;color:var(--brand);letter-spacing:.2px}
-  .pill{font-size:11px;color:var(--muted);border:1px solid var(--border);border-radius:999px;padding:2px 8px}
+  .pill{font-size:12px;color:var(--muted);border:1px solid var(--border);border-radius:999px;padding:2px 8px}
+  .timer{margin-left:auto;font-size:12px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--brand);border:1px solid var(--border);border-radius:999px;padding:2px 10px;min-width:48px;text-align:center}
+  .timer.low{color:var(--bad);border-color:var(--bad)}
+  .tbarwrap{height:4px;background:var(--border);border-radius:999px;overflow:hidden;margin:0 0 12px}
+  .tbar{height:100%;background:var(--brand);transform-origin:left center;transform:scaleX(1);transition:transform .25s linear}
   h1{font-size:17px;margin:0 0 6px}
   .sub{color:var(--muted);margin:0 0 14px;font-size:13px}
   .q{font-weight:600;margin:0 0 12px;font-size:15px}
   .opts{display:grid;gap:8px}
-  .opt{width:100%;text-align:left;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:10px 12px;cursor:pointer;font:inherit}
+  .opt{width:100%;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:10px 12px;cursor:pointer;font:inherit;font-size:15px;line-height:1.35}
   .opt:hover:not(:disabled){border-color:var(--brand)}
-  .opt.ok{border-color:var(--ok);background:rgba(22,163,74,.12)}
-  .opt.bad{border-color:var(--bad);background:rgba(220,38,38,.12)}
+  .opt:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+  .opt .badge{font-size:12px;font-weight:700;color:var(--brand);white-space:nowrap}
+  .opt.sel{border-color:var(--brand);box-shadow:inset 0 0 0 1px var(--brand);background:rgba(79,70,229,.10)}
   .opt:disabled{cursor:default}
-  .ex{font-size:12px;color:var(--muted);margin:12px 0 0;padding:10px;background:var(--bg);border-radius:8px}
-  .btn{display:inline-block;background:var(--brand);color:#fff;border:0;border-radius:10px;padding:10px 16px;font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
+  .ex{font-size:12px;color:var(--muted);margin:8px 0 0;padding:10px;background:var(--bg);border-radius:8px}
+  .revs{display:grid;gap:6px;margin-top:12px}
+  .rev{font-size:13px;border-radius:8px;padding:8px 10px;border:1px solid var(--border);background:var(--bg);line-height:1.45}
+  .rev.ok{border-color:var(--ok)}
+  .rev.bad{border-color:var(--bad)}
+  .rev .mk{font-weight:700}
+  .rev.ok .mk{color:var(--ok)}
+  .rev.bad .mk{color:var(--bad)}
+  .btn{min-height:44px;display:inline-flex;align-items:center;justify-content:center;background:var(--brand);color:#fff;border:0;border-radius:10px;padding:10px 16px;font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
+  .btn:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+  .btn[disabled]{opacity:.65;cursor:default}
   .btn.secondary{background:transparent;color:var(--brand);border:1px solid var(--brand)}
-  .actions{margin-top:14px;display:flex;gap:8px;flex-wrap:wrap}
+  .actions{position:sticky;bottom:0;z-index:2;margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:var(--surface);padding:8px 0 calc(8px + env(safe-area-inset-bottom,0px))}
   .score{font-size:22px;font-weight:700;color:var(--brand);margin:4px 0 8px}
   .err{color:var(--bad);font-size:13px}
-  footer{border-top:1px solid var(--border);background:var(--surface);padding:10px 16px;text-align:center;font-size:12px;color:var(--muted)}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  footer{border-top:1px solid var(--border);background:var(--surface);padding:10px 16px;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px));text-align:center;font-size:12px;color:var(--muted)}
   footer a{color:var(--brand);font-weight:700;text-decoration:none}
+  /* T-061：窄矮 iframe（官方 360×520 与 336×280）压缩题干/选项留白，保证 Next 始终可见可点 */
+  @media (max-height:560px){
+    main{padding:10px}
+    .card{padding:12px;border-radius:12px}
+    .top{margin-bottom:6px}
+    h1{font-size:15px;margin-bottom:4px}
+    .sub{margin-bottom:8px;font-size:12px}
+    .q{margin-bottom:8px;font-size:14px}
+    .opts{gap:6px}
+    .opt{padding:8px 10px;font-size:14px}
+    .revs{margin-top:8px}
+    .rev{padding:6px 8px;font-size:12px}
+    .actions{margin-top:8px;padding:6px 0 calc(6px + env(safe-area-inset-bottom,0px))}
+    footer{padding:6px 12px;padding-bottom:calc(6px + env(safe-area-inset-bottom,0px))}
+  }
+  @media (prefers-reduced-motion:reduce){.tbar{transition:none}}
 </style>
 </head>
 <body>
 <main>
   <div class="card" id="app">
-    <div class="top"><span class="brand">MemoryDuel</span><span class="pill" id="meta">5 questions</span></div>
-    <h1 id="title">90-Second Brain Break</h1>
-    <p class="sub" id="sub">Five quick questions. No account, no sign-up.</p>
-    <div id="body"><button class="btn" id="start" type="button">Loading questions...</button></div>
+    <div class="top"><span class="brand">MemoryDuel</span><span class="pill" id="meta">5 questions</span><span class="timer" id="timer" hidden></span></div>
+    <div class="tbarwrap" id="tbw" hidden><div class="tbar" id="tbar"></div></div>
+    <h1 id="title">Daily 5-Question Challenge</h1>
+    <p class="sub" id="sub">Five questions in 90 seconds, same set for everyone today. No account, no sign-up.</p>
+    <div id="body"><button class="btn" id="start" type="button">Start 5-Question Challenge</button></div>
+    <p id="sr" class="sr" role="status" aria-live="polite"></p>
   </div>
 </main>
 <footer>Powered by MemoryDuel &middot; <a id="cta" href="https://www.memoryduel.com/play/?utm_source=embed&utm_medium=widget&utm_campaign=embed_widget" target="_blank" rel="noopener noreferrer">Duel me &rarr;</a></footer>
@@ -55,13 +91,253 @@
   var lang = (P.get('lang') || 'en').toLowerCase();
   if (['en','zh','ja','es','fr','de'].indexOf(lang) < 0) lang = 'en';
   var N = 5;
+  var LIMIT_MS = 90000;            /* T-060：90 秒总倒计时，到点按已答题数结算 */
+  var TIMEOUT_MS = 10000;          /* T-053：题目拉取 10s 超时 + 瞬时失败重试 1 次 */
+
+  /* ── P3-T094：?lang 全量 UI 本地化（en / zh / de / ja / es / fr）+ 运行时同步 <html lang> ── */
+  document.documentElement.lang = lang;
+  document.documentElement.setAttribute('data-lang', lang);
+
+  /* ── P3-T098：主题同步 —— 显式 ?theme= > 同源 localStorage['md-theme2'] > 系统偏好，写入 html[data-theme] ── */
+  var urlTheme = P.get('theme');
+  var storedTheme = null;
+  try { storedTheme = localStorage.getItem('md-theme2'); } catch (e) { storedTheme = null; }
+  var systemDark = false;
+  try { systemDark = !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches); } catch (e) { systemDark = false; }
+  var wantDark = urlTheme ? urlTheme === 'dark' : (storedTheme ? storedTheme === 'dark' : systemDark);
+  if (wantDark) document.documentElement.setAttribute('data-theme', 'dark');
+  else if (urlTheme || storedTheme) document.documentElement.setAttribute('data-theme', 'light');
+
+  /* UI 字典：en 为基线；zh/de/ja/es/fr 全量覆盖按钮、题干、计时、结算与错误提示 */
+  var DICT = {
+    en: {
+      title: 'Daily 5-Question Challenge',
+      sub: 'Five questions in 90 seconds, same set for everyone today. No account, no sign-up.',
+      questions: 'questions',
+      start: 'Start 5-Question Challenge',
+      loading: 'Loading questions…',
+      next: 'Next',
+      see: 'See result',
+      picked: '✓ Your answer',
+      pickedAria: '{o} — ✓ Your answer',
+      recorded: 'Answer recorded for question {n}.',
+      timeUpSr: 'Time is up. Showing your result.',
+      timeLeft: '{s}s left',
+      timeUp: 'Time up',
+      checking: 'Checking your answers…',
+      submitFail: 'Could not verify your score. Please try again.',
+      retrySubmit: 'Retry submit',
+      score: 'Score {c}/{t}',
+      timeUpPrefix: 'Time is up. ',
+      verified: 'Time {s}s · Verified on the server.',
+      correct: 'Correct',
+      notAnswered: 'Not answered · correct answer: ',
+      yourAnswer: 'Your answer: {a} · correct answer: ',
+      yourPick: 'Your answer',
+      qAriaOk: 'Question {n}: correct',
+      qAriaBad: 'Question {n}: wrong',
+      again: 'Play again (new questions)',
+      loadingNew: 'Loading new questions…',
+      againFail: 'Could not load new questions. Your score above is still valid.',
+      loadTimeout: 'Loading questions timed out. Please retry.',
+      loadUnavailable: 'Questions are temporarily unavailable.',
+      retryLoad: 'Retry loading',
+      duelCta: 'Duel me →'
+    },
+    zh: {
+      title: '每日 5 题挑战',
+      sub: '90 秒回答 5 道题，今天所有人同一套题。无需账号、无需注册。',
+      questions: '题',
+      start: '开始挑战 5 题',
+      loading: '正在加载题目…',
+      next: '下一题',
+      see: '查看结果',
+      picked: '✓ 你的答案',
+      pickedAria: '{o} — ✓ 你的答案',
+      recorded: '第 {n} 题已记录答案。',
+      timeUpSr: '时间到，正在显示结果。',
+      timeLeft: '剩余 {s} 秒',
+      timeUp: '时间到',
+      checking: '正在核对答案…',
+      submitFail: '无法验证成绩，请重试。',
+      retrySubmit: '重新提交',
+      score: '得分 {c}/{t}',
+      timeUpPrefix: '时间到。',
+      verified: '用时 {s} 秒 · 已由服务器核验。',
+      correct: '正确',
+      notAnswered: '未作答 · 正确答案：',
+      yourAnswer: '你的答案：{a} · 正确答案：',
+      yourPick: '你的答案',
+      qAriaOk: '第 {n} 题：正确',
+      qAriaBad: '第 {n} 题：错误',
+      again: '再玩一次（换一组题）',
+      loadingNew: '正在加载新题目…',
+      againFail: '新题目加载失败，上方成绩仍然有效。',
+      loadTimeout: '题目加载超时，请重试。',
+      loadUnavailable: '题库暂时不可用。',
+      retryLoad: '重新加载',
+      duelCta: '来挑战 →'
+    },
+    de: {
+      title: 'Tägliche 5-Fragen-Challenge',
+      sub: 'Fünf Fragen in 90 Sekunden – heute für alle derselbe Satz. Kein Konto, keine Anmeldung.',
+      questions: 'Fragen',
+      start: '5-Fragen-Challenge starten',
+      loading: 'Fragen werden geladen…',
+      next: 'Weiter',
+      see: 'Ergebnis ansehen',
+      picked: '✓ Deine Antwort',
+      pickedAria: '{o} — ✓ Deine Antwort',
+      recorded: 'Antwort für Frage {n} gespeichert.',
+      timeUpSr: 'Zeit abgelaufen. Ergebnis wird angezeigt.',
+      timeLeft: 'Noch {s}s',
+      timeUp: 'Zeit abgelaufen',
+      checking: 'Antworten werden geprüft…',
+      submitFail: 'Punktzahl konnte nicht geprüft werden. Bitte noch einmal versuchen.',
+      retrySubmit: 'Erneut senden',
+      score: 'Ergebnis {c}/{t}',
+      timeUpPrefix: 'Zeit abgelaufen. ',
+      verified: 'Zeit {s}s · Auf dem Server geprüft.',
+      correct: 'Richtig',
+      notAnswered: 'Nicht beantwortet · richtige Antwort: ',
+      yourAnswer: 'Deine Antwort: {a} · richtige Antwort: ',
+      yourPick: 'Deine Antwort',
+      qAriaOk: 'Frage {n}: richtig',
+      qAriaBad: 'Frage {n}: falsch',
+      again: 'Nochmal spielen (neue Fragen)',
+      loadingNew: 'Neue Fragen werden geladen…',
+      againFail: 'Neue Fragen konnten nicht geladen werden. Dein Ergebnis oben gilt weiterhin.',
+      loadTimeout: 'Zeitüberschreitung beim Laden der Fragen. Bitte noch einmal versuchen.',
+      loadUnavailable: 'Fragen sind vorübergehend nicht verfügbar.',
+      retryLoad: 'Erneut laden',
+      duelCta: 'Fordere mich heraus →'
+    },
+    ja: {
+      title: '毎日 5 問チャレンジ',
+      sub: '90 秒で 5 問。今日は全員が同じ問題セットです。アカウント登録は不要です。',
+      questions: '問',
+      start: '5 問チャレンジを開始',
+      loading: '問題を読み込み中…',
+      next: '次へ',
+      see: '結果を見る',
+      picked: '✓ あなたの回答',
+      pickedAria: '{o} — ✓ あなたの回答',
+      recorded: '第 {n} 問の回答を記録しました。',
+      timeUpSr: '時間切れです。結果を表示します。',
+      timeLeft: '残り {s} 秒',
+      timeUp: '時間切れ',
+      checking: '回答を採点中…',
+      submitFail: 'スコアを確認できませんでした。もう一度お試しください。',
+      retrySubmit: '再送信',
+      score: 'スコア {c}/{t}',
+      timeUpPrefix: '時間切れ。',
+      verified: 'タイム {s} 秒 · サーバーで検証済み。',
+      correct: '正解',
+      notAnswered: '未回答 · 正解：',
+      yourAnswer: 'あなたの回答：{a} · 正解：',
+      yourPick: 'あなたの回答',
+      qAriaOk: '第 {n} 問：正解',
+      qAriaBad: '第 {n} 問：不正解',
+      again: 'もう一度プレイ（新しい問題）',
+      loadingNew: '新しい問題を読み込み中…',
+      againFail: '新しい問題を読み込めませんでした。上のスコアは有効です。',
+      loadTimeout: '問題の読み込みがタイムアウトしました。再試行してください。',
+      loadUnavailable: '問題は一時的に利用できません。',
+      retryLoad: '再読み込み',
+      duelCta: '挑戦する →'
+    },
+    es: {
+      title: 'Reto diario de 5 preguntas',
+      sub: 'Cinco preguntas en 90 segundos, la misma serie para todos hoy. Sin cuenta ni registro.',
+      questions: 'preguntas',
+      start: 'Empezar el reto de 5 preguntas',
+      loading: 'Cargando preguntas…',
+      next: 'Siguiente',
+      see: 'Ver resultado',
+      picked: '✓ Tu respuesta',
+      pickedAria: '{o} — ✓ Tu respuesta',
+      recorded: 'Respuesta registrada para la pregunta {n}.',
+      timeUpSr: 'Se acabó el tiempo. Mostrando tu resultado.',
+      timeLeft: 'Quedan {s}s',
+      timeUp: 'Tiempo agotado',
+      checking: 'Comprobando tus respuestas…',
+      submitFail: 'No se pudo verificar tu puntuación. Inténtalo de nuevo.',
+      retrySubmit: 'Reintentar envío',
+      score: 'Puntuación {c}/{t}',
+      timeUpPrefix: 'Se acabó el tiempo. ',
+      verified: 'Tiempo {s}s · Verificado en el servidor.',
+      correct: 'Correcta',
+      notAnswered: 'Sin responder · respuesta correcta: ',
+      yourAnswer: 'Tu respuesta: {a} · respuesta correcta: ',
+      yourPick: 'Tu respuesta',
+      qAriaOk: 'Pregunta {n}: correcta',
+      qAriaBad: 'Pregunta {n}: incorrecta',
+      again: 'Jugar otra vez (preguntas nuevas)',
+      loadingNew: 'Cargando preguntas nuevas…',
+      againFail: 'No se pudieron cargar preguntas nuevas. Tu puntuación de arriba sigue siendo válida.',
+      loadTimeout: 'Se agotó el tiempo de carga. Inténtalo de nuevo.',
+      loadUnavailable: 'Las preguntas no están disponibles temporalmente.',
+      retryLoad: 'Reintentar carga',
+      duelCta: 'Rétame →'
+    },
+    fr: {
+      title: 'Défi quotidien de 5 questions',
+      sub: 'Cinq questions en 90 secondes, la même série pour tout le monde aujourd’hui. Sans compte ni inscription.',
+      questions: 'questions',
+      start: 'Lancer le défi de 5 questions',
+      loading: 'Chargement des questions…',
+      next: 'Suivant',
+      see: 'Voir le résultat',
+      picked: '✓ Votre réponse',
+      pickedAria: '{o} — ✓ Votre réponse',
+      recorded: 'Réponse enregistrée pour la question {n}.',
+      timeUpSr: 'Temps écoulé. Affichage de votre résultat.',
+      timeLeft: 'Encore {s}s',
+      timeUp: 'Temps écoulé',
+      checking: 'Vérification de vos réponses…',
+      submitFail: 'Impossible de vérifier votre score. Veuillez réessayer.',
+      retrySubmit: 'Renvoyer',
+      score: 'Score {c}/{t}',
+      timeUpPrefix: 'Temps écoulé. ',
+      verified: 'Temps {s}s · Vérifié sur le serveur.',
+      correct: 'Correct',
+      notAnswered: 'Sans réponse · bonne réponse : ',
+      yourAnswer: 'Votre réponse : {a} · bonne réponse : ',
+      yourPick: 'Votre réponse',
+      qAriaOk: 'Question {n} : correcte',
+      qAriaBad: 'Question {n} : incorrecte',
+      again: 'Rejouer (nouvelles questions)',
+      loadingNew: 'Chargement de nouvelles questions…',
+      againFail: 'Impossible de charger de nouvelles questions. Votre score ci-dessus reste valable.',
+      loadTimeout: 'Le chargement des questions a expiré. Veuillez réessayer.',
+      loadUnavailable: 'Les questions sont temporairement indisponibles.',
+      retryLoad: 'Réessayer le chargement',
+      duelCta: 'Défiez-moi →'
+    }
+  };
+  function t(key, vars){
+    var d = DICT[lang] || DICT.en;
+    var s = (d && d[key] != null) ? d[key] : (DICT.en[key] != null ? DICT.en[key] : key);
+    if (vars) s = s.replace(/\{(\w+)\}/g, function(_, k){ return vars[k] != null ? String(vars[k]) : ''; });
+    return s;
+  }
+
   var UTM = {utm_source:'embed',utm_medium:'widget',utm_campaign:'embed_widget',utm_content:cat};
   var SID_KEY = 'md_funnel_sid_v1';
   var body = document.getElementById('body');
   var meta = document.getElementById('meta');
   var cta = document.getElementById('cta');
-  meta.textContent = cat + ' / ' + lang + ' / ' + N + ' questions';
+  var timerEl = document.getElementById('timer');
+  var tbw = document.getElementById('tbw');
+  var tbar = document.getElementById('tbar');
+  var titleEl = document.getElementById('title');
+  var subEl = document.getElementById('sub');
+  if (titleEl) titleEl.textContent = t('title');
+  if (subEl) subEl.textContent = t('sub');
+  try { document.title = t('title'); } catch (e) {}
+  meta.textContent = cat + ' / ' + lang + ' / ' + N + ' ' + t('questions');
   cta.href = 'https://www.memoryduel.com/play/?' + new URLSearchParams(UTM).toString();
+  cta.textContent = t('duelCta');
 
   function sid(){
     try{
@@ -86,13 +362,120 @@
     if (text) n.textContent = text;
     return n;
   }
-  var qs = [], idx = 0, correct = 0, answered = false, t0 = 0;
+  function isTimeout(e){ return !!(e && (e.name === 'AbortError' || /abort/i.test(String(e.message || '')))); }
+  /* T-053：bundle 请求统一入口 —— 10s 超时（AbortController）+ 瞬时失败/超时重试 1 次；4xx 业务错误直接抛出。
+     P3-T094：只有在用户点击 Start（或重试/Play again）时才调用，首屏加载绝不预拉。 */
+  function bundleQuery(round){
+    return 'category=' + encodeURIComponent(cat) + '&lang=' + encodeURIComponent(lang) + '&count=' + N + '&mode=daily' + (round > 1 ? '&round=' + round : '');
+  }
+  function bundleUrl(round){ return '/api/md/quiz/bundle?' + bundleQuery(round); }
+  /* P3-T094：按轮次取 bundle 的薄封装（Play again 经由此入口换题；Start 首屏仍走 fetch，见 start 回调） */
+  function load(round){ return reqBundle(bundleUrl(round)); }
+  function timedSignal(ms){
+    if (typeof AbortController !== 'function') return { signal: null, cancel: function(){} };
+    var ctrl = new AbortController();
+    var timer = setTimeout(function(){ try { ctrl.abort(); } catch (e) {} }, ms);
+    return { signal: ctrl.signal, cancel: function(){ clearTimeout(timer); } };
+  }
+  function validateBundle(j){
+    if (!j || !j.ok || !j.data || !Array.isArray(j.data.questions) || !j.data.questions.length) throw new Error('empty');
+    return j.data;
+  }
+  function reqOnce(url){
+    var ts = timedSignal(TIMEOUT_MS);
+    var opts = { cache: 'no-store' };
+    if (ts.signal) opts.signal = ts.signal;
+    return fetch(url, opts)
+      .then(function(r){ ts.cancel(); if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(validateBundle, function(e){ ts.cancel(); throw e; });
+  }
+  function reqBundle(url){
+    return reqOnce(url).catch(function(e){
+      if (e && /^HTTP 4/.test(String(e.message || ''))) throw e;
+      return reqOnce(url);
+    });
+  }
+  function postJSON(url, obj){
+    function once(){
+      var ts = timedSignal(10000);
+      var opts = { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(obj) };
+      if (ts.signal) opts.signal = ts.signal;
+      return fetch(url, opts).then(function(r){
+        ts.cancel();
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      }, function(e){ ts.cancel(); throw e; });
+    }
+    return once().catch(function(e){
+      if (e && /^HTTP 4/.test(String(e.message || ''))) throw e;
+      return once();
+    });
+  }
 
+  /* T-012：客户端不持有答案键；只保留题面与玩家选择，交服务端权威判分 */
+  var qs = [], answers = [], idx = 0, answered = false, t0 = 0, bundleId = '', round = 1;
+  var deadline = 0, tickId = 0, submitting = false, timeUp = false;
+
+  function setSr(msg){ var n = document.getElementById('sr'); if (n) n.textContent = msg || ''; }
+  function remainMs(){ return Math.max(0, deadline - Date.now()); }
+  function renderTimer(){
+    var ms = remainMs();
+    var s = Math.ceil(ms / 1000);
+    if (timerEl) {
+      timerEl.textContent = t('timeLeft', { s: s });
+      if (s <= 15) timerEl.classList.add('low'); else timerEl.classList.remove('low');
+    }
+    if (tbar) tbar.style.transform = 'scaleX(' + (ms / LIMIT_MS).toFixed(3) + ')';
+  }
+  function stopTimer(){ if (tickId) { clearInterval(tickId); tickId = 0; } }
+  function hideTimer(){
+    stopTimer();
+    if (timerEl) { timerEl.hidden = true; timerEl.textContent = ''; timerEl.classList.remove('low'); }
+    if (tbw) tbw.hidden = true;
+  }
+  function startTimer(){
+    stopTimer();   /* 负向断言：连点 Start / Play again 绝不产生并发计时器 */
+    if (timerEl) timerEl.hidden = false;
+    if (tbw) tbw.hidden = false;
+    deadline = Date.now() + LIMIT_MS;
+    renderTimer();
+    tickId = setInterval(function(){
+      if (submitting) { stopTimer(); return; }
+      renderTimer();
+      if (remainMs() <= 0) { stopTimer(); timeUp = true; setSr(t('timeUpSr')); showResult(); }
+    }, 250);
+  }
+
+  function applyBundle(d, r){
+    bundleId = d.bundleId || '';
+    round = r;
+    /* 服务端日日确定性切片且剥离答案键/解析；前端只取题面与选项 */
+    qs = (d.questions || []).slice(0, N).map(function(x){ return {q:x.q, options:x.options}; });
+  }
+  function resetRun(){
+    idx = 0; answers = []; t0 = Date.now(); timeUp = false; answered = false; submitting = false;
+  }
+
+  /* P3-T094：首屏只渲染 Start；题目在点击 Start 的同一回调里才发起请求（10s 超时 + 重试 1 次），
+     拿到题后立刻启动 90s 倒计时并显示第 1 题（T-053 / T-060 语义不变）。 */
   function showIntro(){
+    hideTimer();
     body.innerHTML = '';
-    var b = el('button','btn','Start ' + N + '-Question Challenge');
+    var b = el('button','btn', t('start', { n: N }));
     b.type = 'button'; b.id = 'start';
-    b.addEventListener('click', function(){ idx = 0; correct = 0; t0 = Date.now(); beacon('start_duel'); showQuestion(); });
+    b.addEventListener('click', function(){
+      if (b.disabled) return;
+      b.disabled = true;
+      resetRun(); beacon('start_duel');
+      b.textContent = t('loading');
+      var ts = timedSignal(TIMEOUT_MS);
+      var p0 = fetch('/api/md/quiz/bundle?' + bundleQuery(1), ts.signal ? { cache: 'no-store', signal: ts.signal } : { cache: 'no-store' });
+      p0.then(function(r){ ts.cancel(); if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .then(validateBundle)
+        .catch(function(e){ ts.cancel(); if (e && /^HTTP 4/.test(String(e.message || ''))) throw e; return reqBundle(bundleUrl(1)); })
+        .then(function(d){ applyBundle(d, 1); startTimer(); showQuestion(); })
+        .catch(function(err){ b.disabled = false; b.textContent = t('start', { n: N }); showLoadError(err); });
+    });
     body.appendChild(b);
   }
   function showQuestion(){
@@ -101,58 +484,156 @@
     body.innerHTML = '';
     body.appendChild(el('p','q',(idx+1) + '/' + N + '. ' + q.q));
     var wrap = el('div','opts');
+    var badges = [];
     q.options.forEach(function(opt, i){
-      var b = el('button','opt',String.fromCharCode(65+i) + '. ' + opt);
+      var b = el('button','opt','');
       b.type = 'button';
+      b.setAttribute('aria-pressed','false');
+      b.setAttribute('aria-label', String.fromCharCode(65+i) + '. ' + opt);
+      b.appendChild(el('span','ol',String.fromCharCode(65+i) + '. ' + opt));
+      var badge = el('span','badge','');
+      b.appendChild(badge);
+      badges.push(badge);
       b.addEventListener('click', function(){
         if (answered) return;
         answered = true;
-        var ok = i === q.ans;
-        if (ok) correct++;
+        answers[idx] = i;
+        /* T-061：非颜色编码 —— 选中项用 ✓ 符号 + 文字徽标，不只靠边框颜色（灰度下仍可辨） */
         Array.prototype.forEach.call(wrap.children, function(node, j){
           node.disabled = true;
-          if (j === q.ans) node.classList.add('ok');
-          else if (j === i) node.classList.add('bad');
+          node.setAttribute('aria-pressed', j === i ? 'true' : 'false');
+          if (j === i) {
+            node.classList.add('sel');
+            badges[j].textContent = t('picked');
+            node.setAttribute('aria-label', t('pickedAria', { o: String.fromCharCode(65+j) + '. ' + q.options[j] }));
+          }
         });
-        if (q.explain) body.appendChild(el('div','ex',q.explain));
+        setSr(t('recorded', { n: idx + 1 }));
         var act = el('div','actions');
-        var next = el('button','btn', idx + 1 < N ? 'Next' : 'See result');
-        next.type = 'button';
-        next.addEventListener('click', function(){ idx++; if (idx < N) showQuestion(); else showResult(); });
+        var next = el('button','btn', idx + 1 < N ? t('next') : t('see'));
+        next.type = 'button'; next.id = 'next';
+        next.addEventListener('click', function(){
+          if (next.disabled) return;
+          next.disabled = true;
+          idx++;
+          if (idx < N) showQuestion(); else showResult();
+        });
         act.appendChild(next);
         body.appendChild(act);
+        if (next.scrollIntoView) { try { next.scrollIntoView({block:'nearest'}); } catch (e) {} }
       });
       wrap.appendChild(b);
     });
     body.appendChild(wrap);
   }
+
+  function scoreText(d){
+    var sec = ((Number(d.serverElapsedMs != null ? d.serverElapsedMs : d.elapsedMs) || 0) / 1000).toFixed(1);
+    return sec;
+  }
   function showResult(){
+    if (submitting) return;
+    submitting = true;
+    stopTimer();
+    if (timerEl) { timerEl.textContent = timeUp ? t('timeUp') : t('timeLeft', { s: 0 }); timerEl.classList.add('low'); }
+    /* 未答题显式送 -1（不能留 undefined → null，否则会被服务端 Number(null)===0 当成选项 A 命中） */
+    var payload = {
+      bundleId: bundleId, round: round,
+      answers: qs.map(function(_, i){ return typeof answers[i] === 'number' ? answers[i] : -1; }),
+      startedAt: t0, elapsedMs: Math.max(0, Date.now() - t0)
+    };
     body.innerHTML = '';
-    body.appendChild(el('div','score',correct + '/' + N));
-    body.appendChild(el('p','sub',correct === N ? 'Perfect run. Think you can beat me?' : 'Nice try. Same five questions for everyone.'));
+    body.appendChild(el('p','sub', t('checking')));
+    postJSON('/api/md/quiz/embed/submit', payload)
+      .then(function(j){
+        if (!j || !j.ok || !j.data) throw new Error('empty');
+        submitting = false;
+        renderResult(j.data);
+      })
+      .catch(function(){
+        submitting = false;
+        body.innerHTML = '';
+        body.appendChild(el('p','err', t('submitFail')));
+        var act = el('div','actions');
+        var rt = el('button','btn', t('retrySubmit'));
+        rt.type = 'button'; rt.id = 'retry-submit';
+        rt.addEventListener('click', function(){ if (rt.disabled) return; rt.disabled = true; submitting = false; showResult(); });
+        act.appendChild(rt);
+        body.appendChild(act);
+      });
+  }
+  function renderResult(d){
+    var sec = scoreText(d);
+    var total = Number(d.total) || qs.length;
+    var correct = Number(d.correct) || 0;
+    body.innerHTML = '';
+    body.appendChild(el('div','score', t('score', { c: correct, t: total })));
+    body.appendChild(el('p','sub',(timeUp ? t('timeUpPrefix') : '') + t('verified', { s: sec })));
+    /* T-061：正误不只靠红绿——每行带 ✓/✗ 符号 + 文字 + is-right/is-wrong 类 + aria-label，灰度滤镜下同样可区分 */
+    var rev = el('div','revs');
+    var ex = Array.isArray(d.explain) ? d.explain : [];
+    for (var i = 0; i < qs.length; i++) {
+      var chosen = typeof answers[i] === 'number' ? answers[i] : -1;
+      var ci = (ex[i] && typeof ex[i].correctIndex === 'number') ? ex[i].correctIndex : -1;
+      var ok = chosen >= 0 && chosen === ci;
+      var row = el('div','rev ' + (ok ? 'ok is-right' : 'bad is-wrong'));
+      row.setAttribute('aria-label', t(ok ? 'qAriaOk' : 'qAriaBad', { n: i + 1 }));
+      var mk = el('span','mk', ok ? '✓ ' : '✗ ');
+      mk.setAttribute('aria-hidden','true');
+      row.appendChild(mk);
+      row.appendChild(el('span','rev-t', 'Q' + (i+1) + ' \u00b7 ' + (ok
+        ? t('correct')
+        : (chosen < 0 ? t('notAnswered') : t('yourAnswer', { a: String.fromCharCode(65 + chosen) }))
+          + (ci >= 0 ? String.fromCharCode(65 + ci) + '. ' + (qs[i].options[ci] || '') : 'n/a'))));
+      rev.appendChild(row);
+      if (ex[i] && ex[i].explain) rev.appendChild(el('p','ex', ex[i].explain));
+    }
+    body.appendChild(rev);
     var act = el('div','actions');
-    var again = el('button','btn secondary','Play again');
-    again.type = 'button';
-    again.addEventListener('click', function(){ idx = 0; correct = 0; t0 = Date.now(); beacon('start_duel'); showQuestion(); });
+    var again = el('button','btn secondary', t('again'));
+    again.type = 'button'; again.id = 'again';
+    var note = el('p','err','');
+    /* T-062：Play again 必须重新拉题（新 round → 新种子与新 bundleId），换题不复用同组；
+       加载期间按钮禁用 + Loading… 文案；失败回退为可重试（保留本页结果，T-053 重试入口同口径） */
+    function onAgainLoaded(nd){
+      applyBundle(nd, round + 1);
+      resetRun();
+      beacon('start_duel');
+      startTimer(); showQuestion();
+    }
+    function onAgainFailed(){
+      again.disabled = false; again.textContent = t('again');
+      note.textContent = t('againFail');
+    }
+    again.addEventListener('click', function(){
+      if (again.disabled) return;
+      again.disabled = true; again.textContent = t('loadingNew');
+      note.textContent = '';
+      load(round + 1).then(onAgainLoaded, onAgainFailed);
+    });
     act.appendChild(again);
     body.appendChild(act);
-    beacon('finish_duel', {correct:correct,total:N,duration_ms:Date.now()-t0});
+    body.appendChild(note);
+    beacon('finish_duel', {correct:correct,total:total,duration_ms:Number(d.serverElapsedMs || d.elapsedMs || 0)});
   }
 
-  beacon('visit');
-  fetch('/api/md/quiz/bundle?category=' + encodeURIComponent(cat) + '&lang=' + encodeURIComponent(lang) + '&count=' + N, {cache:'no-store'})
-    .then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-    .then(function(j){
-      if (!j || !j.ok || !j.data || !Array.isArray(j.data.questions) || !j.data.questions.length) throw new Error('empty');
-      qs = j.data.questions.slice(0, N).map(function(x){
-        return {q:x.q,options:x.options,ans:Number(x.correct_index)||0,explain:x.explain||''};
-      });
-      showIntro();
-    })
-    .catch(function(){
-      body.innerHTML = '';
-      body.appendChild(el('p','err','Questions are temporarily unavailable. Please reload in a moment.'));
+  function showLoadError(err){
+    hideTimer();
+    body.innerHTML = '';
+    body.appendChild(el('p','err', isTimeout(err) ? t('loadTimeout') : t('loadUnavailable')));
+    var rb = el('button','btn', t('retryLoad'));
+    rb.type = 'button'; rb.id = 'retry-load';
+    rb.addEventListener('click', function(){
+      if (rb.disabled) return;
+      rb.disabled = true; rb.textContent = t('loading');
+      reqBundle(bundleUrl(round)).then(function(d){ applyBundle(d, round); showIntro(); }, function(e2){ showLoadError(e2); });
     });
+    body.appendChild(rb);
+  }
+
+  /* P3-T094：首屏不再预拉 quiz/bundle —— 只埋点并渲染 Start 按钮；题目请求严格发生在点击 Start 之后 */
+  beacon('visit');
+  showIntro();
 })();
 </script>
 </body>

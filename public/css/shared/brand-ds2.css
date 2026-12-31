@@ -195,15 +195,16 @@
   box-shadow: var(--e-1);
   background: color-mix(in srgb, var(--bg) 82%, transparent);
 }
+/* T-073：.sh-in 允许收缩（min-width:0）+ .sh-brand 不换行（white-space:nowrap），配合 820px 以下 .sh-nav 收起，防 375px 头部溢出 */
 #site-header .sh-in {
   width: min(100% - 32px, var(--container)); margin-inline: auto;
   height: 64px; display: flex; align-items: center; gap: var(--s-5);
+  min-width: 0;
 }
-#site-header .sh-brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 19px; letter-spacing: -.01em; color: var(--text-strong); }
-#site-header .sh-brand .mark { width: 30px; height: 30px; display: grid; place-items: center; border-radius: 9px;
-  background: linear-gradient(140deg, var(--brand-500), var(--brand-700)); color: #fff; box-shadow: 0 4px 12px color-mix(in srgb, var(--brand) 40%, transparent); }
-#site-header .sh-brand .mark svg { width: 18px; height: 18px; }
-#site-header .sh-brand b { color: var(--brand-700); font-weight: 800; }
+/* P3-T096：品牌标记统一为 20×20 共享图形 + 单色词标（gap 8px / 点击区 min-height 44px） */
+#site-header .sh-brand { display: flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 800; font-size: 19px; letter-spacing: -.01em; color: var(--text-strong); white-space: nowrap; }
+#site-header .sh-brand .mark { width: 20px; height: 20px; display: block; flex: 0 0 auto; color: var(--brand-700); }
+#site-header .sh-brand .mark svg { width: 20px; height: 20px; display: block; }
 #site-header .sh-nav { display: flex; align-items: center; gap: 4px; margin-left: var(--s-4); }
 #site-header .sh-nav a { padding: 8px 14px; border-radius: var(--r-full); color: var(--text-muted); font-weight: 500; font-size: 15px; transition: background var(--dur-fast), color var(--dur-fast); }
 #site-header .sh-nav a:hover { background: var(--brand-subtle); color: var(--brand-700); }
@@ -857,7 +858,7 @@ input, textarea, select, table, pre, code { max-width: 100%; box-sizing: border-
 
 /* ---- 20.13b 头部品牌字标 ≥34px 可点区 (R-3 补全) ---- */
 @media (max-width: 768px) {
-  .sh-brand { min-height: 34px; display: inline-flex; align-items: center; }
+  .sh-brand { min-height: 44px; display: inline-flex; align-items: center; }
 }
 
 
@@ -924,3 +925,22 @@ footer a,
   align-items: center;
   touch-action: manipulation;
 }
+/* ══════════ T-075（P2 裁定）：品牌 / 404 暗色块提亮（暗底 #12131F 对比度 ≥4.5:1）══════════
+   旧实测 #6D28D9 / #12131F 仅 2.33–2.93:1；暗色下统一提亮为：
+   #C7D2FE（主强调字，≈12.9:1）/ #A5B4FC（链接与可点文字，≈8.9:1）/ #818CF8（描边与 hover 过渡，≈5.6:1）。
+   覆盖 .sh-brand b、.idt-edit、#nfBack 及各自 :hover / :focus-visible。 */
+html[data-theme="dark"] #site-header .sh-brand b { color: #C7D2FE; }
+html[data-theme="dark"] #site-header .sh-brand:hover b,
+html[data-theme="dark"] #site-header .sh-brand:focus-visible b { color: #A5B4FC; }
+html[data-theme="dark"] .idt-edit,
+html[data-theme="dark"] #site-header .idt-edit { color: #A5B4FC; }
+html[data-theme="dark"] .idt-edit:hover,
+html[data-theme="dark"] .idt-edit:focus-visible,
+html[data-theme="dark"] #site-header .idt-edit:hover,
+html[data-theme="dark"] #site-header .idt-edit:focus-visible { color: #C7D2FE; outline-color: #818CF8; }
+html[data-theme="dark"] #nfBack,
+html[data-theme="dark"] #nfBack.nf-btn.secondary { color: #A5B4FC; border-color: #818CF8; background: transparent; }
+html[data-theme="dark"] #nfBack:hover,
+html[data-theme="dark"] #nfBack:focus-visible,
+html[data-theme="dark"] #nfBack.nf-btn.secondary:hover,
+html[data-theme="dark"] #nfBack.nf-btn.secondary:focus-visible { color: #C7D2FE; border-color: #A5B4FC; background: #1E2040; }

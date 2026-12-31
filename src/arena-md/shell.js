@@ -2,6 +2,7 @@
  * 静态模板（SSR/生成期直出，SEO 友好） + 客户端行为增强（抽屉 / rail / 主题 / 语言胶囊）。
  * 不触碰 public/shared/，不引用外部图标字体。
  */
+import { setSfx } from '../shared/sfx.ts';
 
 export const ROOM_CODE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 export const ROOM_CODE_RE = /^[ABCDEFGHJKLMNPQRSTUVWXYZ23456789]{6}$/;
@@ -68,14 +69,14 @@ export const SITE_GAMES = Object.freeze({
     h1aKey: 'md2.ct_h1a', h1a: 'Numbers vanish.',
     h1bKey: 'md2.ct_h1b', h1b: 'Find their spots.',
     subKey: 'md2.ct_sub',
-    sub: 'Numbers flash on a 5×5 grid and hide. Recall where they were — in solo tap 1, 2, 3…; in duels pick the exact set of squares.',
+    sub: 'Numbers flash on a 5×5 grid and hide. Tap 1, 2, 3… in order — in solo and in duels alike.',
     chipKeys: ['md2.chip_5x5', 'md2.chip_1v1_ai', 'md2.chip_free'],
     chips: ['5×5 working memory', 'Solo · Friend · Ranked · AI', 'No login to play'],
     stepKeys: [['md2.ct_s1t', 'md2.ct_s1b'], ['md2.ct_s2t', 'md2.ct_s2b'], ['md2.ct_s3t', 'md2.ct_s3b'], ['md2.step4t']],
     steps: [
       ['Study the numbers', 'Numbers from 1 upward appear scattered across a 5×5 grid.'],
-      ['Recall their positions', 'In solo tap 1→N in order. In duels select every square that held a number.'],
-      ['Every square counts', 'Duels score hits minus false picks across five identical boards.'],
+      ['Recall their positions', 'Tap 1→N in ascending order — solo and duels use the same rule.'],
+      ['Longest correct prefix', 'Every mode scores your longest correct 1→N prefix; a wrong tap ends that board.'],
     ],
   },
   'emoji-ghost': {
@@ -86,15 +87,15 @@ export const SITE_GAMES = Object.freeze({
     poster390: '/assets/posters/emoji-ghost-390w.webp',
     poster640: '/assets/posters/emoji-ghost-640w.webp',
     h1aKey: 'md2.eg_h1a', h1a: 'A set flashes.',
-    h1bKey: 'md2.eg_h1b', h1b: 'Spot the member.',
+    h1bKey: 'md2.eg_h1b', h1b: 'Which one was NOT shown?',
     subKey: 'md2.eg_sub',
-    sub: 'Study a grid of emojis, then pick which of four lookalikes belonged to that set. Same category decoys make every choice sharp.',
+    sub: 'Study a grid of emojis, then pick the one emoji that did NOT appear. Three options come from the set — exactly one is the missing item.',
     chipKeys: ['md2.chip_four_choice', 'md2.chip_1v1_ai', 'md2.chip_free'],
     chips: ['4-way recognition', 'Solo · Friend · Ranked · AI', 'No login to play'],
     stepKeys: [['md2.eg_s1t', 'md2.eg_s1b'], ['md2.eg_s2t', 'md2.eg_s2b'], ['md2.eg_s3t', 'md2.eg_s3b'], ['md2.step4t']],
     steps: [
       ['Memorize the set', 'A group of emojis appears together. Scan every icon before it disappears.'],
-      ['Pick from four', 'Choose the one emoji that was in the group from four same-theme options.'],
+      ['Find the missing one', 'Four options: three were in the set, one was never shown. Tap the one that was NOT shown.'],
       ['Speed wins ties', 'Exact recognition plus fast recall gives you the edge over five rounds.'],
     ],
   },
@@ -204,6 +205,17 @@ export const NAV_ICONS = Object.freeze({
 
 export const MOON_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13A8 8 0 1 1 11 4a6.5 6.5 0 0 0 9 9z"/></svg>';
 export const SUN_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+/* P2-T066（制作人裁定）：音效可见开关。开关持久化沿用共享命名空间 localStorage['md-sfx']
+   （'0' = 关，缺省/其它 = 开），与 src/shared/sfx.ts 的 sfxOn()/setSfx() 同一真相源。 */
+export const SFX_LS_KEY = 'md-sfx';
+export const SFX_ON_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
+export const SFX_OFF_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9l4 6m0-6-4 6"/></svg>';
+function sfxPrefOn() {
+  try {
+    if (typeof localStorage !== 'undefined') return localStorage.getItem(SFX_LS_KEY) !== '0';
+  } catch (_) { /* 隐私模式：按默认开渲染 */ }
+  return true;
+}
 
 const BURGER_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
 
@@ -219,19 +231,21 @@ export function tOr(key, fallback) {
 
 export function shellTopHtml({ active = 'home', playHref = '/#games' } = {}) {
   const navItem = (key, href, iconHtml, labelKey, label, stageAttr = '') =>
-    `<a class="nav-item${active === key ? ' active' : ''}" href="${href}"${stageAttr ? ` ${stageAttr}` : ''}>${iconHtml}<label data-i18n="${labelKey}">${label}</label></a>`;
+    `<a class="nav-item${active === key ? ' active' : ''}" href="${href}"${stageAttr ? ` ${stageAttr}` : ''}>${iconHtml}<span data-i18n="${labelKey}">${label}</span></a>`;
 
   const gameLinks = LAUNCH_SLUGS.map((slug) => {
     const g = SITE_GAMES[slug];
     const isAct = active === `game:${slug}`;
-    return `<a class="nav-item${isAct ? ' active' : ''}" href="/games/${slug}/lobby/" data-stage="live"><img class="mini" src="${g.cover}" alt="" width="22" height="22" aria-hidden="true"><label data-i18n="${g.titleKey}">${g.title}</label></a>`;
+    return `<a class="nav-item${isAct ? ' active' : ''}" href="/games/${slug}/lobby/" data-stage="live"><img class="mini" src="${g.cover}" alt="" width="22" height="22" aria-hidden="true"><span data-i18n="${g.titleKey}">${g.title}</span></a>`;
   }).join('\n    ');
 
   const themeDark = typeof document !== 'undefined' && document.documentElement.getAttribute('data-theme') === 'dark';
+  /* P2-T066：页头可见音效开关（读 localStorage['md-sfx']，默认开） */
+  const sfxEnabled = sfxPrefOn();
 
   return `<div class="topbar">
   <button class="burger" id="burger" type="button" aria-label="Open navigation" aria-expanded="false">${BURGER_SVG}</button>
-  <a class="logo" href="/">Memory<b>Duel</b></a>
+  <a class="logo" href="/" aria-label="MemoryDuel"><svg class="mk md-wordmark" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" data-mark="/shared/icons.svg#duel-brain" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="/shared/icons.svg#duel-brain"/></svg><span class="brand-word">MemoryDuel</span></a>
   <a class="btn-login" href="${playHref}"><span data-i18n="md2.play_now">Play now</span></a>
   <div id="lang-switcher" class="topbar-lsw"></div>
 </div>
@@ -239,28 +253,29 @@ export function shellTopHtml({ active = 'home', playHref = '/#games' } = {}) {
 
 <aside class="sidebar" id="sidebar" aria-label="Site navigation">
   <div class="sb-top">
-    <a class="logo" href="/">Memory<b>Duel</b></a>
+    <a class="logo" href="/" aria-label="MemoryDuel"><svg class="mk md-wordmark" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" data-mark="/shared/icons.svg#duel-brain" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="/shared/icons.svg#duel-brain"/></svg><span class="brand-word">MemoryDuel</span></a>
     <button class="sb-collapse" id="collapse" type="button" title="Collapse navigation" aria-label="Collapse navigation">&laquo;</button>
   </div>
   <div class="sb-login">
     <a class="btn-login" href="${playHref}"><span data-i18n="md2.play_now">Play now</span></a>
     <button class="sb-theme" type="button" title="Toggle theme" aria-label="Toggle theme" aria-pressed="${themeDark ? 'true' : 'false'}">${themeDark ? SUN_SVG : MOON_SVG}</button>
+    <button class="sb-sfx" type="button" title="${sfxEnabled ? 'Sound on' : 'Sound off'}" aria-label="${sfxEnabled ? 'Sound on' : 'Sound off'}" aria-pressed="${sfxEnabled ? 'true' : 'false'}" data-i18n-title="md2.${sfxEnabled ? 'sfx_on' : 'sfx_off'}">${sfxEnabled ? SFX_ON_SVG : SFX_OFF_SVG}</button>
     <div data-lang-switcher></div>
   </div>
   <div class="sb-me" id="sb-me"><span data-i18n="md2.sb_ready">Ready to duel</span></div>
   <nav class="sb-nav" aria-label="Primary">
     ${navItem('home', '/', NAV_ICONS.home, 'md2.nav_home', 'Home')}
     ${navItem('rank', '/rank/', NAV_ICONS.trophy, 'md2.nav_leaderboard', 'Leaderboard')}
-    ${navItem('daily', '/games/sequence-memory/?mode=daily', NAV_ICONS.bolt, 'md2.nav_daily', 'Daily Mix')}
+    ${navItem('daily', '/daily-mix/', NAV_ICONS.bolt, 'md2.nav_daily', 'Daily Mix')}
     ${navItem('stats', '/stats/', NAV_ICONS.chart, 'md2.nav_stats', 'Stats')}
 
     <div class="nav-group" data-i18n="md2.group_play">Play</div>
     ${gameLinks}
 
     <div class="nav-group" data-i18n="md2.explore_more">Explore More</div>
-    <a class="nav-item" href="https://www.boardduel.com/?${UTM_TAIL}" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><circle cx="9" cy="9" r="1"/><circle cx="15" cy="15" r="1"/></svg><label>BoardDuel</label></a>
-    <a class="nav-item" href="https://www.numeriduel.com/?${UTM_TAIL}" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9h16M9 9v11"/></svg><label>NumeriDuel</label></a>
-    <a class="nav-item" href="https://www.recallduel.com/?${UTM_TAIL}" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 4z"/></svg><label>RecallDuel</label></a>
+    <a class="nav-item" href="https://www.boardduel.com/?${UTM_TAIL}" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><circle cx="9" cy="9" r="1"/><circle cx="15" cy="15" r="1"/></svg><span>BoardDuel</span></a>
+    <a class="nav-item" href="https://www.numeriduel.com/?${UTM_TAIL}" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9h16M9 9v11"/></svg><span>NumeriDuel</span></a>
+    <a class="nav-item" href="https://www.recallduel.com/?${UTM_TAIL}" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 4z"/></svg><span>RecallDuel</span></a>
 
     <div class="nav-group" data-i18n="md2.group_help">Help</div>
     ${navItem('howto', '/how-to-play/', NAV_ICONS.book, 'md2.how_to_play', 'How to play')}
@@ -341,12 +356,14 @@ async function updateIdentityBadge() {
   try {
     const s = JSON.parse(localStorage.getItem('md_session') || 'null');
     if (!s || !s.pid || !s.token) return;
-    const r = await fetch('/api/md/mem/arena/me?game=all', {
-      credentials: 'same-origin',
-      headers: { Accept: 'application/json', 'X-Player-ID': s.pid, 'X-Player-Token': s.token },
-    });
-    if (!r.ok) return;
-    const j = await r.json();
+    /* T-031：与 play.js 共用同一 arena/me 请求（_mePromise 去重），消除重复配额消耗 */
+    if (!global.__mdArenaMePromise) {
+      global.__mdArenaMePromise = fetch('/api/md/mem/arena/me?game=all', {
+        credentials: 'same-origin',
+        headers: { Accept: 'application/json', 'X-Player-ID': s.pid, 'X-Player-Token': s.token },
+      }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+    }
+    const j = await global.__mdArenaMePromise;
     const d = j && j.ok ? j.data : null;
     if (d && typeof d.rating === 'number') {
       const tier = tierForRating(d.rating);
@@ -365,6 +382,26 @@ export function initShell({ active = '', playHref = '/#games' } = {}) {
 
   if (!document.getElementById('sidebar')) {
     document.body.insertAdjacentHTML('afterbegin', shellTopHtml({ active, playHref }));
+  }
+
+  /* 真构建冒烟修复（2026-12-31）：静态壳页自带 #sidebar，其 .sb-login 里没有 .sb-sfx（模板只在“无 sidebar”分支注入），
+     结果音效开关不可见、md-sfx 无法从 UI 切换。这里给已有 .sb-login 补同一枚按钮（就地标记 mdSfxInjected），
+     后续 .sb-sfx 统一绑定与 applySfxMeta 自动接管。 */
+  if (!document.querySelector('.sb-sfx')) {
+    const loginBox = document.querySelector('.sb-login');
+    if (loginBox) {
+      const sfxEnabled0 = sfxPrefOn();
+      const sfxBtn = document.createElement('button');
+      sfxBtn.className = 'sb-sfx';
+      sfxBtn.type = 'button';
+      sfxBtn.setAttribute('title', sfxEnabled0 ? 'Sound on' : 'Sound off');
+      sfxBtn.setAttribute('aria-label', sfxEnabled0 ? 'Sound on' : 'Sound off');
+      sfxBtn.setAttribute('aria-pressed', sfxEnabled0 ? 'true' : 'false');
+      sfxBtn.setAttribute('data-i18n-title', 'md2.' + (sfxEnabled0 ? 'sfx_on' : 'sfx_off'));
+      sfxBtn.innerHTML = sfxEnabled0 ? SFX_ON_SVG : SFX_OFF_SVG;
+      sfxBtn.dataset.mdSfxInjected = '1';
+      loginBox.insertBefore(sfxBtn, loginBox.querySelector('[data-lang-switcher]'));
+    }
   }
   if (!document.querySelector('.site-footer')) {
     document.body.insertAdjacentHTML('beforeend', shellFooterHtml());
@@ -431,6 +468,30 @@ export function initShell({ active = '', playHref = '/#games' } = {}) {
     });
   });
   applyThemeMeta(document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
+
+  /* P2-T066：音效开关绑定 —— 点击切换 setSfx()（写 localStorage['md-sfx'] = '1'/'0'）并同步图标/aria-pressed */
+  const applySfxMeta = (on) => {
+    document.querySelectorAll('.sb-sfx').forEach((btn) => {
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btn.setAttribute('title', on ? 'Sound on' : 'Sound off');
+      /* 真构建冒烟修复（2026-12-31）：i18n 观察者按 data-i18n-title 回写 title，不同步会滞后一态 */
+      btn.setAttribute('data-i18n-title', 'md2.' + (on ? 'sfx_on' : 'sfx_off'));
+      btn.setAttribute('aria-label', on ? 'Sound on' : 'Sound off');
+      btn.innerHTML = on ? SFX_ON_SVG : SFX_OFF_SVG;
+    });
+  };
+  document.querySelectorAll('.sb-sfx').forEach((btn) => {
+    if (btn.dataset.mdBound === '1') return;
+    btn.dataset.mdBound = '1';
+    btn.addEventListener('click', () => {
+      let cur = true;
+      try { cur = localStorage.getItem(SFX_LS_KEY) !== '0'; } catch (_) { /* ignore */ }
+      const next = !cur;
+      try { setSfx(next); } catch (_) { try { localStorage.setItem(SFX_LS_KEY, next ? '1' : '0'); } catch (__) { /* ignore */ } }
+      applySfxMeta(next);
+    });
+  });
+  applySfxMeta(sfxPrefOn());
 
   updateLangPill();
   window.addEventListener('i18n:ready', (e) => {
