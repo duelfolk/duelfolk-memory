@@ -149,11 +149,11 @@
     "back_to_login": "返回登录"
   },
   "home": {
-    "badge": "🧠 泛百科知识对战",
+    "badge": "🧠 泛百科记忆小游戏",
     "h1a": "开动脑筋，",
     "h1em": "打败对手",
     "h1b": "一次一局。",
-    "desc": "涵盖科学、历史、地理、体育、影视等多样类别，1v1 即时知识对决，速度快者胜。免登录、免安装，点击即玩。",
+    "desc": "涵盖科学、历史、地理、体育、影视等多样类别，1v1 即时记忆小游戏，速度快者胜。免登录、免安装，点击即玩。",
     "stat_questions": "知识题库",
     "stat_categories": "类别主题",
     "stat_languages": "种语言",
@@ -175,9 +175,9 @@
     "section_title_3": "✨ 玩法",
     "lobby": "对战大厅",
     "train_page": "单人训练",
-    "footer_tag": "MemoryDuel 记忆对决 · 知识对战 · 无广告遮挡 · 记录可保存",
+    "footer_tag": "MemoryDuel 记忆对决 · 记忆小游戏 · 无广告遮挡 · 记录可保存",
     "how_to_play": "玩法亮点",
-    "how_to_play_desc": "快节奏知识对决，每局都精彩",
+    "how_to_play_desc": "快节奏记忆小游戏，每局都精彩",
     "feature_timed": "限时对决",
     "feature_timed_desc": "15 秒答题限时，速度 + 正确率双计分。答得快得分高。",
     "feature_multilang": "多语言支持",
@@ -192,17 +192,17 @@
     "value_free": "100% 免费",
     "value_free_desc": "免登录、无广告、无付费墙 — 所有对战和功能完全免费。",
     "value_online": "联机对战",
-    "value_online_desc": "实时匹配全球玩家 — 3 秒开赛，快节奏知识对决。",
+    "value_online_desc": "实时匹配全球玩家 — 3 秒开赛，快节奏记忆小游戏。",
     "value_multi": "多类别题库",
     "value_multi_desc": "涵盖科学、历史、地理、影视等 12+ 类别 — 每次对战都是新知识。",
     "footer_brand": "我们的品牌矩阵",
     "footer_brand_math": "NumeriDuel 数学对决",
     "footer_brand_board": "BoardDuel 棋盘对决",
-    "footer_brand_memory": "MemoryDuel 知识对决",
+    "footer_brand_memory": "MemoryDuel 记忆小游戏",
     "footer_about": "关于",
     "footer_privacy": "隐私政策",
     "footer_terms": "服务条款",
-    "footer_copy": "© 2026 MemoryDuel · 知识对战 · 无广告 · 纯静态",
+    "footer_copy": "© 2026 MemoryDuel · 记忆小游戏 · 无广告 · 纯静态",
     "site_network": "🎯 我们的品牌矩阵",
     "footer": "© 2026 MemoryDuel · 免费游玩 · 仅在同意后使用匿名统计",
     "btn_start_duel": "开始对战",
@@ -231,8 +231,8 @@
     "1v1_duel": "1v1 对战",
     "online_match": "联机匹配",
     "title": "🧠 MemoryDuel",
-    "meta_desc": "泛百科知识对战平台，65,000+ 题库覆盖 12+ 类别。1v1 实时对决、AI 陪练、段位对战。点击即玩，免安装。",
-    "og_title": "🧠 MemoryDuel · 知识对战",
+    "meta_desc": "泛百科记忆小游戏平台，65,000+ 题库覆盖 12+ 类别。1v1 实时对决、AI 陪练、段位对战。点击即玩，免安装。",
+    "og_title": "🧠 MemoryDuel · 记忆小游戏",
     "og_desc": "65,000+ 题库 · 12+ 类别 · 6 种语言 · 1v1 实时对决。点击即玩，免登录，免安装，无广告。",
     "hero_questions": "65,000+ 题目",
     "hero_languages": "6 种语言",
@@ -249,7 +249,7 @@
     "join_room": "加入房间",
     "create_room": "创建私人房间",
     "section_features": "功能特色",
-    "features_desc": "知识对战所需的一切。",
+    "features_desc": "记忆小游戏所需的一切。",
     "feat_timed": "限时对决",
     "feat_timed_desc": "先答对者得分，速度决定胜负。",
     "feat_multi": "多语言",
@@ -274,7 +274,7 @@
     "value_progress_desc": "追踪数据，冲排行榜。",
     "mathduel_name": "Numeri Duel 数学对决",
     "boardduel_name": "Board Duel 棋盘对决",
-    "memoryduel_name": "Memory Duel 知识对决"
+    "memoryduel_name": "Memory Duel 记忆小游戏"
   },
   "result": {
     "title": "🏆 对战结束",
@@ -284,14 +284,14 @@
     "back_lobby": "返回大厅"
   },
   "train": {
-    "title": "知识对战 · 10 道题每题 15 秒 · MemoryDuel",
-    "meta_desc": "MemoryDuel 知识对战 — 免费 1v1 问答对决：10 道题、每题 15 秒，与 AI 对手或好友房间码约战。答得越快得分越高，免登录、无广告。",
+    "title": "记忆小游戏 · 10 道题每题 15 秒 · MemoryDuel",
+    "meta_desc": "MemoryDuel 记忆小游戏 — 免费 1v1 问答对决：10 道题、每题 15 秒，与 AI 对手或好友房间码约战。答得越快得分越高，免登录、无广告。",
     "og_title": "🧠 MemoryDuel · AI 对战",
     "og_desc": "10 道题、每题 15 秒，与 AI 对手抢答，按速度计分。免费、免登录、无广告。",
     "og_image_alt": "MemoryDuel AI 对战",
     "twitter_title": "🧠 MemoryDuel · AI 对战",
     "twitter_desc": "10 道题、每题 15 秒，与 AI 对手抢答 · 免费，免登录，无广告",
-    "h1": "知识对战 — 10 道题，每题 15 秒",
+    "h1": "记忆小游戏 — 10 道题，每题 15 秒",
     "h1em": "挑战记忆极限",
     "desc": "翻牌配对与数字闪记，多档难度，比拼记忆与速度。个人最佳记录本地保存，无广告无追踪。",
     "feat_card": "翻牌配对",
@@ -423,7 +423,7 @@
   },
   "contact": {
     "title": "联系我们 · MemoryDuel",
-    "meta_desc": "联系我们 - MemoryDuel 知识对战。问题、建议、合作欢迎来信。",
+    "meta_desc": "联系我们 - MemoryDuel 记忆小游戏。问题、建议、合作欢迎来信。",
     "h1": "联系我们",
     "intro": "感谢您使用 MemoryDuel。如有问题、建议或合作意向，欢迎通过以下方式与我们联系。",
     "email_cat": "邮箱联系",
@@ -526,18 +526,18 @@
   "mm_404_2": "您访问的页面不存在或已被移除。",
   "mm_404_3": "NumeriDuel 数学对决",
   "mm_404_4": "BoardDuel 棋盘对决",
-  "mm_404_5": "MemoryDuel 知识对决",
+  "mm_404_5": "MemoryDuel 记忆小游戏",
   "mm_train_1": "NumeriDuel 数学对决",
   "mm_train_2": "BoardDuel 棋盘对决",
-  "mm_train_3": "MemoryDuel 知识对决",
+  "mm_train_3": "MemoryDuel 记忆小游戏",
   "mm_train_4": "你",
   "mm_index_1": "NumeriDuel 数学对决",
   "mm_index_2": "BoardDuel 棋盘对决",
-  "mm_index_3": "MemoryDuel 知识对决",
+  "mm_index_3": "MemoryDuel 记忆小游戏",
   "mm_membership_1": "500 积分",
   "mm_membership_2": "NumeriDuel 数学对决",
   "mm_membership_3": "BoardDuel 棋盘对决",
-  "mm_membership_4": "MemoryDuel 知识对决",
+  "mm_membership_4": "MemoryDuel 记忆小游戏",
   "mm_privacy_1": "首页",
   "mm_privacy_2": "训练",
   "mm_privacy_3": "关于",
@@ -576,19 +576,19 @@
   "mm_privacy_36": "如有隐私相关问题，请联系 <a href=\"mailto:support@memoryduel.com\">support@memoryduel.com</a>，主题注明 [Privacy]。",
   "mm_privacy_37": "NumeriDuel 数学对决",
   "mm_privacy_38": "BoardDuel 棋盘对决",
-  "mm_privacy_39": "MemoryDuel 知识对决",
-  "mm_about_1": "泛百科知识对战平台",
+  "mm_privacy_39": "MemoryDuel 记忆小游戏",
+  "mm_about_1": "泛百科记忆小游戏平台",
   "mm_about_2": "限时问答 + 竞争压力",
   "mm_about_3": "NumeriDuel 数学对决",
   "mm_about_4": "BoardDuel 棋盘对决",
-  "mm_about_5": "MemoryDuel 知识对决",
-  "mm_about_6": "© 2026 MemoryDuel · 知识对战 · 无广告无追踪",
+  "mm_about_5": "MemoryDuel 记忆小游戏",
+  "mm_about_6": "© 2026 MemoryDuel · 记忆小游戏 · 无广告无追踪",
   "mm_contact_1": "NumeriDuel 数学对决",
   "mm_contact_2": "BoardDuel 棋盘对决",
-  "mm_contact_3": "MemoryDuel 知识对决",
+  "mm_contact_3": "MemoryDuel 记忆小游戏",
   "mm_how_to_play_memory_match_1": "NumeriDuel 数学对决",
   "mm_how_to_play_memory_match_2": "BoardDuel 棋盘对决",
-  "mm_how_to_play_memory_match_3": "MemoryDuel 知识对决",
+  "mm_how_to_play_memory_match_3": "MemoryDuel 记忆小游戏",
   "mm_terms_1": "首页",
   "mm_terms_2": "关于",
   "mm_terms_3": "隐私",
@@ -630,14 +630,14 @@
   "mm_terms_39": "使用 MemoryDuel 即表示您已阅读、理解并同意以上条款。感谢您的使用。",
   "mm_terms_40": "NumeriDuel 数学对决",
   "mm_terms_41": "BoardDuel 棋盘对决",
-  "mm_terms_42": "MemoryDuel 知识对决",
-  "mm_terms_43": "© 2026 MemoryDuel · 知识对战 · 无广告无追踪 · 隐私 · 条款 · 联系",
+  "mm_terms_42": "MemoryDuel 记忆小游戏",
+  "mm_terms_43": "© 2026 MemoryDuel · 记忆小游戏 · 无广告无追踪 · 隐私 · 条款 · 联系",
   "mm_blog_memory_training_games_1": "NumeriDuel 数学对决",
   "mm_blog_memory_training_games_2": "BoardDuel 棋盘对决",
-  "mm_blog_memory_training_games_3": "MemoryDuel 知识对决",
+  "mm_blog_memory_training_games_3": "MemoryDuel 记忆小游戏",
   "titles": {
     "privacy": "隐私政策 · MemoryDuel",
-    "terms": "服务条款 · MemoryDuel 知识对战"
+    "terms": "服务条款 · MemoryDuel 记忆小游戏"
   },
   "account": {
     "default_player": "玩家",
@@ -737,7 +737,7 @@
   "site": {
     "name_math": "数学对决 Duel",
     "name_board": "棋盘对决 Duel",
-    "name_memory": "知识对决 Duel"
+    "name_memory": "记忆小游戏 Duel"
   },
   "footer": {
     "copy_math": "© 2026 数学对决 · 纯静态 · 无追踪 · 无广告",
@@ -771,7 +771,7 @@
   "title": {
     "memory_404": "404 - 页面未找到 · Memory Duel",
     "memory_membership": "会员中心 · MemoryDuel",
-    "memory_about": "关于 · MemoryDuel 知识对战",
+    "memory_about": "关于 · MemoryDuel 记忆小游戏",
     "memory_contact": "联系我们 · MemoryDuel",
     "game_ttt": "井字棋 - 在线对战 | Board Duel",
     "game_gomoku": "五子棋 - 在线对战 | Board Duel",
@@ -782,9 +782,8 @@
     "memory_train": "MemoryDuel · 单人训练",
     "auto": {
       "hc_隐私政策MemoryDuel_88576": "隐私政策 · MemoryDuel",
-      "hc_服务条款MemoryDuel知识对_34002": "服务条款 · MemoryDuel 知识对战"
-    },
-    "title.auto.hc_服务条款MemoryDuel知识对_34002": "服务条款 · MemoryDuel 记忆小游戏"
+      "hc_服务条款MemoryDuel知识对_34002": "服务条款 · MemoryDuel 记忆小游戏"
+    }
   },
   "player": {
     "guest": "玩家",
@@ -842,11 +841,9 @@
       "hc_404页面未找到_81629": "404 - 页面未找到",
       "hc_记忆训练记忆力翻牌配对数字记忆_1529": "记忆训练,记忆力,翻牌配对,数字记忆,memory game,memory duel,brain training",
       "hc_MemoryDuel隐私政策了解我_81684": "MemoryDuel 隐私政策 - 了解我们如何收集、使用和保护您的数据。",
-      "hc_MemoryDuel知识对战的服务条_46680": "MemoryDuel 知识对战的服务条款。使用本站即表示您同意以下条款。",
-      "hc_服务条款MemoryDuel知识对_70160": "服务条款 · MemoryDuel 知识对战"
-    },
-    "meta.auto.hc_MemoryDuel知识对战的服务条_46680": "MemoryDuel 记忆小游戏的服务条款。使用本站即表示您同意以下条款。",
-    "meta.auto.hc_服务条款MemoryDuel知识对_70160": "服务条款 · MemoryDuel 记忆小游戏"
+      "hc_MemoryDuel知识对战的服务条_46680": "MemoryDuel 记忆小游戏的服务条款。使用本站即表示您同意以下条款。",
+      "hc_服务条款MemoryDuel知识对_70160": "服务条款 · MemoryDuel 记忆小游戏"
+    }
   },
   "battle": {
     "answer_prefix": "答案：",
@@ -877,10 +874,10 @@
     "bank_empty": "题库为空，无法开局。"
   },
   "home_v2": {
-    "badge": "🧠 知识对决",
+    "badge": "🧠 记忆小游戏",
     "sign_in": "登录",
     "hero_h1": "智胜对手，<em>一题一题</em>来。",
-    "hero_sub": "横跨科学、历史、地理等领域的 1v1 知识对决。无需登录，无需安装——点击即玩。",
+    "hero_sub": "横跨科学、历史、地理等领域的 1v1 记忆小游戏。无需登录，无需安装——点击即玩。",
     "cta_start": "开始对决",
     "cta_online": "寻找在线对手",
     "chip_questions": "📚 <b>65,000+</b> 道题",
@@ -906,7 +903,7 @@
     "join_room": "加入房间",
     "create_room": "➕ 创建",
     "features_title": "为何选择 MemoryDuel",
-    "features_sub": "为快速、公平、私密的知识对决而生。",
+    "features_sub": "为快速、公平、私密的记忆小游戏而生。",
     "feat1_t": "限时答题",
     "feat1_d": "15 秒的倒计时让每一回合都紧张刺激。",
     "feat2_t": "6 种语言",
@@ -928,7 +925,7 @@
     "step3_n": "第 3 步",
     "step3_t": "抢先作答获胜",
     "step3_d": "战胜倒计时与对手。爬升天梯，赢取徽章。",
-    "footer_blurb": "知识对决，每次五分钟。对局中无广告、保护隐私。",
+    "footer_blurb": "记忆小游戏，每次五分钟。对局中无广告、保护隐私。",
     "footer_copy": "© 2026 MemoryDuel · 探索 Duel 家族",
     "features_nav": "功能",
     "nav_play": "开始",
@@ -936,8 +933,8 @@
     "nav_leaderboard": "排行榜",
     "games_title": "选择游戏",
     "games_sub": "两种训练记忆的方式——与人对战，或与时间和自己较量。",
-    "game_knowledge": "知识对决",
-    "game_knowledge_d": "科学与历史地理知识对决。和朋友或 AI 对手竞速，每题 15 秒。",
+    "game_knowledge": "记忆小游戏",
+    "game_knowledge_d": "科学与历史地理记忆小游戏。和朋友或 AI 对手竞速，每题 15 秒。",
     "game_daily_d": "每天从五款记忆游戏中轮换三关。所有人题目相同，连胜每天累积。",
     "tag_live": "已上线",
     "tag_pvp": "1v1",
@@ -1346,7 +1343,7 @@
   "home_v3": {
     "rank_challenge_title": "抢下本周第一个席位",
     "rank_challenge_sub": "榜单还空着。赢一局，榜首就是你的。",
-    "eyebrow": "实时 1v1 知识对决 / 免注册",
+    "eyebrow": "实时 1v1 记忆小游戏 / 免注册",
     "hero_h1": "先答先赢。<br><span class=\"ar-h1-you\">你</span> <span class=\"ar-h1-vs\">对决</span> <span class=\"ar-h1-rival\">全世界。</span>",
     "hero_sub": "10 道题，每题 15 秒。答对得 10 分，答得越快加成越高——对手可以是 AI，也可以是真人。",
     "cta_main": "开始对决 —— 完全免费",
@@ -1447,18 +1444,18 @@
     "share_copied": "战绩与挑战链接已复制！",
     "share_copy_failed": "复制失败，请手动复制。",
     "share_text": "记忆对决 · 答对 {n}/{total} 题（{pct}%）· 来挑战我？{url}",
-    "share_card_sub": "记忆对决 · 知识对决",
+    "share_card_sub": "记忆对决 · 记忆小游戏",
     "share_card_cta": "你能比我分高吗？",
     "share_card_saved": "战绩卡已保存！"
   },
   "kd_battle": {
-    "title": "MemoryDuel · 知识对决",
-    "complete": "知识对决完成",
-    "meta_desc": "知识对决 — 10 道题、每题 15 秒，抢先答对得分。免费游玩，免登录，无广告。",
-    "og_title": "🧠 MemoryDuel · 知识对决",
-    "og_desc": "知识对决 — 10 道题、每题 15 秒，抢先答对得分。免费游玩，免登录，无广告。",
-    "og_image_alt": "MemoryDuel 知识对决",
-    "twitter_title": "🧠 MemoryDuel · 知识对决",
+    "title": "MemoryDuel · 记忆小游戏",
+    "complete": "记忆小游戏完成",
+    "meta_desc": "记忆小游戏 — 10 道题、每题 15 秒，抢先答对得分。免费游玩，免登录，无广告。",
+    "og_title": "🧠 MemoryDuel · 记忆小游戏",
+    "og_desc": "记忆小游戏 — 10 道题、每题 15 秒，抢先答对得分。免费游玩，免登录，无广告。",
+    "og_image_alt": "MemoryDuel 记忆小游戏",
+    "twitter_title": "🧠 MemoryDuel · 记忆小游戏",
     "twitter_desc": "10 道题、每题 15 秒，抢先答对得分 · 免费，免登录，无广告"
   },
   "seo": {
@@ -1467,8 +1464,8 @@
       "desc": "七款快节奏记忆游戏：序列记忆、数字回忆、黑猩猩测试、表情回忆、颜色回忆、单词回忆与翻牌配对，支持 1v1 好友房、天梯排位与 9 阶段每日混合挑战。"
     },
     "battle": {
-      "title": "知识对决 · 10 道题，每题 15 秒 · MemoryDuel",
-      "desc": "免费 1v1 知识对决。十道题，每题 15 秒，先答对者得分。科学、历史、地理、体育、电影等应有尽有。免登录、免安装、对局中无广告。"
+      "title": "记忆小游戏 · 10 道题，每题 15 秒 · MemoryDuel",
+      "desc": "免费 1v1 记忆小游戏。十道题，每题 15 秒，先答对者得分。科学、历史、地理、体育、电影等应有尽有。免登录、免安装、对局中无广告。"
     },
     "daily": {
       "title": "每日挑战 — MemoryDuel",
@@ -1477,8 +1474,8 @@
       "tw_desc": "十道题，一次机会。所有人的题目完全相同。"
     },
     "lobby": {
-      "title": "知识对决 — MemoryDuel",
-      "desc": "覆盖 12 个类别的 1v1 知识对决——科学、历史、地理等。十道题，每题 15 秒。挑战 AI、匹配真人玩家，或用房间码邀请好友。无需登录。",
+      "title": "记忆小游戏 — MemoryDuel",
+      "desc": "覆盖 12 个类别的 1v1 记忆小游戏——科学、历史、地理等。十道题，每题 15 秒。挑战 AI、匹配真人玩家，或用房间码邀请好友。无需登录。",
       "og_desc": "十道题，每题 15 秒。挑战 AI、匹配真人玩家，或用房间码与好友对决。"
     },
     "howto": {
@@ -1576,7 +1573,7 @@
   },
   "lobby_ui": {
     "kicker": "挑战",
-    "h1_main": "知识对决",
+    "h1_main": "记忆小游戏",
     "blurb": "十道题，每题 15 秒。抢先答对拿下这一分——可以挑战 AI、匹配真人玩家，或用房间码与好友对战。",
     "you": "你",
     "rival": "对手",
@@ -1607,10 +1604,10 @@
   },
   "howto": {
     "back": "← 返回首页",
-    "h1": "知识对决玩法说明",
-    "intro": "MemoryDuel 是一款基于主动提取（active recall）的 1v1 知识对决：从记忆中调出答案，并在 15 秒倒计时结束前果断作答。免下载、免注册、答题过程无广告。",
+    "h1": "记忆小游戏玩法说明",
+    "intro": "MemoryDuel 是一款基于主动提取（active recall）的 1v1 记忆小游戏：从记忆中调出答案，并在 15 秒倒计时结束前果断作答。免下载、免注册、答题过程无广告。",
     "core_title": "为什么站名叫「记忆对决」？",
-    "core_body": "早期小游戏训练视觉记忆；如今 MemoryDuel 专注于唯一主玩法：在时限压力下提取事实的知识对决。从记忆中提取信息是有研究支持的回忆练习方式，我们绝不宣称它能提升智商或预防疾病。已下线的记忆小游戏旧链接均会跳转到知识对决大厅。",
+    "core_body": "早期小游戏训练视觉记忆；如今 MemoryDuel 专注于唯一主玩法：在时限压力下提取事实的记忆小游戏。从记忆中提取信息是有研究支持的回忆练习方式，我们绝不宣称它能提升智商或预防疾病。已下线的记忆小游戏旧链接均会跳转到记忆小游戏大厅。",
     "h2_ways": "四种玩法",
     "mode_ai_t": "对战 AI",
     "mode_ai_d": "与机器人进行 10 题对决，每题 15 秒。可选简单、普通、困难三档，机器人的反应速度与正确率不同。仅练习——不影响段位分。",
@@ -1814,7 +1811,7 @@
     "free_title": "免费版",
     "free_price": "¥0",
     "free_note": "永久免费。",
-    "free_f1": "90 秒知识对决",
+    "free_f1": "90 秒记忆小游戏",
     "free_f2": "每日挑战与连胜",
     "free_f3": "异步好友战书",
     "free_f4": "对局中无广告",
@@ -2116,7 +2113,15 @@
     "ai_practice_cta": "与 AI 练习",
     "elo_note_timing_invalid": "检测到异常计时 — 本局不计入 Elo。",
     "sfx_on": "音效开 — 点击静音",
-    "sfx_off": "音效关 — 点击开启"
+    "sfx_off": "音效关 — 点击开启",
+    "round_ready": "就绪",
+    "sm_lobby_title": "序列记忆大厅",
+    "nr_lobby_title": "数字回忆大厅",
+    "ct_lobby_title": "黑猩猩测试大厅",
+    "eg_lobby_title": "表情回忆大厅",
+    "cr_lobby_title": "颜色回忆大厅",
+    "wr_lobby_title": "单词回忆大厅",
+    "cm_lobby_title": "翻牌配对大厅"
   },
   "language": "语言",
   "playpage": {
@@ -2124,7 +2129,7 @@
     "h1": "选择你的记忆游戏",
     "lead": "七款记忆游戏全部免费，无需账号。选一款即可查看规则、模式与个人最佳成绩。",
     "cta": "打开游戏大厅",
-    "note": "在找旧的知识对决？它已独立到自己的站点：<a href=\"https://www.recallduel.com\" rel=\"noopener noreferrer\">www.recallduel.com</a>（需手动前往，不会自动跳转）。"
+    "note": "在找旧的记忆小游戏？它已独立到自己的站点：<a href=\"https://www.recallduel.com\" rel=\"noopener noreferrer\">www.recallduel.com</a>（需手动前往，不会自动跳转）。"
   },
   "dmix": {
     "tag": "9 关 · 3 款游戏 · 1 份共享榜单",

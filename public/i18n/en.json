@@ -149,11 +149,11 @@
     "back_to_login": "Back to login"
   },
   "home": {
-    "badge": "🧠 Knowledge Battle",
+    "badge": "🧠 Memory Games",
     "h1a": "Outsmart your opponents, ",
     "h1em": "5 minutes",
     "h1b": "at a time",
-    "desc": "1v1 knowledge duel spanning science, history, geography, sports, movies and more. No login, no install. Tap to play.",
+    "desc": "1v1 memory duel spanning science, history, geography, sports, movies and more. No login, no install. Tap to play.",
     "stat_questions": "Questions",
     "stat_categories": "Categories",
     "stat_languages": "Languages",
@@ -175,9 +175,9 @@
     "section_title_3": "✨ How to Play",
     "lobby": "Battle Lobby",
     "train_page": "Solo Train",
-    "footer_tag": "MemoryDuel · Knowledge Duel · Ad-free · Records saved",
+    "footer_tag": "MemoryDuel · Memory Duel · Ad-free · Records saved",
     "how_to_play": "Highlights",
-    "how_to_play_desc": "Fast-paced knowledge battles, every match is exciting",
+    "how_to_play_desc": "Fast-paced memory gamess, every match is exciting",
     "feature_timed": "Timed Battles",
     "feature_timed_desc": "15-second quiz timer, speed + accuracy both count. Faster answers score higher.",
     "feature_multilang": "Multi-language",
@@ -198,11 +198,11 @@
     "footer_brand": "Our Brand Portfolio",
     "footer_brand_math": "NumeriDuel Math Battle",
     "footer_brand_board": "BoardDuel Board Game",
-    "footer_brand_memory": "MemoryDuel Knowledge Battle",
+    "footer_brand_memory": "MemoryDuel Memory Games",
     "footer_about": "About",
     "footer_privacy": "Privacy Policy",
     "footer_terms": "Terms of Service",
-    "footer_copy": "© 2026 MemoryDuel · Knowledge Battle · Ad-free · Pure Static",
+    "footer_copy": "© 2026 MemoryDuel · Memory Games · Ad-free · Pure Static",
     "site_network": "🎯 Our Brand Portfolio",
     "footer": "© 2026 MemoryDuel · Free to play · Anonymous analytics only after consent",
     "btn_start_duel": "Start Battle",
@@ -232,7 +232,7 @@
     "online_match": "Online Match",
     "title": "🧠 MemoryDuel",
     "meta_desc": "Knowledge battle platform with 66,000+ questions across 12+ categories. 1v1 real-time duel, AI sparring, ranked matches. Tap to play, no install.",
-    "og_title": "🧠 MemoryDuel · Knowledge Duel",
+    "og_title": "🧠 MemoryDuel · Memory Duel",
     "og_desc": "66,000+ questions · 12+ categories · 6 languages · 1v1 real-time. Tap to play, no login, no install, no ads.",
     "hero_questions": "66,000+ Questions",
     "hero_languages": "6 Languages",
@@ -249,7 +249,7 @@
     "join_room": "Join Room",
     "create_room": "Create Private Room",
     "section_features": "Features",
-    "features_desc": "Everything you need for knowledge battles.",
+    "features_desc": "Everything you need for memory gamess.",
     "feat_timed": "Timed Duel",
     "feat_timed_desc": "Answer first to score. Speed wins.",
     "feat_multi": "Multi-language",
@@ -284,14 +284,14 @@
     "back_lobby": "Back to Lobby"
   },
   "train": {
-    "title": "Knowledge Battle · 10 Questions, 15 Seconds Each · MemoryDuel",
-    "meta_desc": "MemoryDuel Knowledge Battle — a free 1v1 trivia duel: ten questions, 15 seconds each, against an AI rival or a friend via room code. Answer fast to score. No login, no ads.",
+    "title": "Memory Games · 10 Questions, 15 Seconds Each · MemoryDuel",
+    "meta_desc": "MemoryDuel Memory Games — a free 1v1 trivia duel: ten questions, 15 seconds each, against an AI rival or a friend via room code. Answer fast to score. No login, no ads.",
     "og_title": "🧠 MemoryDuel · AI Battle",
     "og_desc": "Ten questions, 15 seconds each, against an AI rival. Answer fast and score by speed. Free to play, no login, no ads.",
     "og_image_alt": "MemoryDuel AI Battle",
     "twitter_title": "🧠 MemoryDuel · AI Battle",
     "twitter_desc": "Ten questions, 15 seconds each, against an AI rival · Free, no login, no ads",
-    "h1": "Knowledge Battle — 10 Questions, 15 Seconds Each",
+    "h1": "Memory Games — 10 Questions, 15 Seconds Each",
     "h1em": "Challenge your limits",
     "desc": "Card matching and digit flash memory. Multiple difficulty levels. Personal bests saved locally. No ads, no tracking.",
     "feat_card": "Card Match",
@@ -423,7 +423,7 @@
   },
   "contact": {
     "title": "Contact Us · MemoryDuel",
-    "meta_desc": "Contact us - MemoryDuel Knowledge Battle. Questions, suggestions, and partnerships welcome.",
+    "meta_desc": "Contact us - MemoryDuel Memory Games. Questions, suggestions, and partnerships welcome.",
     "h1": "Contact Us",
     "intro": "Thank you for using MemoryDuel. If you have questions, suggestions, or partnership inquiries, feel free to reach us through the following channels.",
     "email_cat": "Email Contact",
@@ -577,7 +577,7 @@
   "mm_privacy_37": "NumeriDuel",
   "mm_privacy_38": "BoardDuel",
   "mm_privacy_39": "MemoryDuel",
-  "mm_about_1": "A general-knowledge battle platform",
+  "mm_about_1": "A memory-games platform",
   "mm_about_2": "Timed quizzes + competitive pressure",
   "mm_about_3": "NumeriDuel",
   "mm_about_4": "BoardDuel",
@@ -637,7 +637,7 @@
   "mm_blog_memory_training_games_3": "MemoryDuel",
   "titles": {
     "privacy": "Privacy Policy · MemoryDuel",
-    "terms": "Terms of Service · MemoryDuel Knowledge Battle"
+    "terms": "Terms of Service · MemoryDuel Memory Games"
   },
   "account": {
     "default_player": "Player",
@@ -782,9 +782,8 @@
     "memory_train": "MemoryDuel · Solo Training",
     "auto": {
       "hc_隐私政策MemoryDuel_88576": "Privacy Policy · MemoryDuel",
-      "hc_服务条款MemoryDuel知识对_34002": "Terms of Service · MemoryDuel Knowledge Battle"
-    },
-    "title.auto.hc_服务条款MemoryDuel知识对_34002": "Terms of Service · MemoryDuel — Memory Games"
+      "hc_服务条款MemoryDuel知识对_34002": "Terms of Service · MemoryDuel Memory Games"
+    }
   },
   "player": {
     "guest": "Guest",
@@ -842,11 +841,9 @@
       "hc_404页面未找到_81629": "404 - Page not found",
       "hc_记忆训练记忆力翻牌配对数字记忆_1529": "Memory Training,memory,Card Matching,Number Memory,memory game,memory duel,brain training",
       "hc_MemoryDuel隐私政策了解我_81684": "MemoryDuel Privacy Policy — learn how we collect, use and protect your data.",
-      "hc_MemoryDuel知识对战的服务条_46680": "Terms of Service for MemoryDuel Knowledge Battle. By using this site you agree to the following terms.",
-      "hc_服务条款MemoryDuel知识对_70160": "Terms of Service · MemoryDuel Knowledge Battle"
-    },
-    "meta.auto.hc_MemoryDuel知识对战的服务条_46680": "Terms of Service for MemoryDuel memory games. By using this site you agree to the following terms.",
-    "meta.auto.hc_服务条款MemoryDuel知识对_70160": "Terms of Service · MemoryDuel — Memory Games"
+      "hc_MemoryDuel知识对战的服务条_46680": "Terms of Service for MemoryDuel Memory Games. By using this site you agree to the following terms.",
+      "hc_服务条款MemoryDuel知识对_70160": "Terms of Service · MemoryDuel Memory Games"
+    }
   },
   "battle": {
     "answer_prefix": "Answer: ",
@@ -877,10 +874,10 @@
     "bank_empty": "Quiz bank is empty. Cannot start."
   },
   "home_v2": {
-    "badge": "🧠 Knowledge Battle",
+    "badge": "🧠 Memory Games",
     "sign_in": "Sign in",
     "hero_h1": "Outsmart your opponents, <em>one question</em> at a time.",
-    "hero_sub": "1v1 knowledge duel across science, history, geography and more. No login, no install — tap to play.",
+    "hero_sub": "1v1 memory duel across science, history, geography and more. No login, no install — tap to play.",
     "cta_start": "Start a Duel",
     "cta_online": "Find an online match",
     "chip_questions": "📚 <b>66,000+</b> questions",
@@ -906,7 +903,7 @@
     "join_room": "Join Room",
     "create_room": "➕ Create",
     "features_title": "Why MemoryDuel",
-    "features_sub": "Built for fast, fair, private knowledge duels.",
+    "features_sub": "Built for fast, fair, private memory duels.",
     "feat1_t": "Timed quizzes",
     "feat1_d": "15s pressure makes every round sharp.",
     "feat2_t": "6 languages",
@@ -936,7 +933,7 @@
     "nav_leaderboard": "Leaderboard",
     "games_title": "Pick a game",
     "games_sub": "Two ways to train your memory — one against an opponent, one against yourself and the clock.",
-    "game_knowledge": "Knowledge Duel",
+    "game_knowledge": "Memory Duel",
     "game_knowledge_d": "Head-to-head quizzes across science, history and geography. Race a friend or an AI opponent, 15 seconds per question.",
     "game_daily_d": "Three of five memory games, rotated every day. Same puzzles for everyone, streak builds daily.",
     "tag_live": "Live",
@@ -1447,18 +1444,18 @@
     "share_copied": "Result & challenge link copied!",
     "share_copy_failed": "Copy failed — please copy manually.",
     "share_text": "MemoryDuel · {n}/{total} correct ({pct}%) · Can you beat me? {url}",
-    "share_card_sub": "MemoryDuel · Knowledge Battle",
+    "share_card_sub": "MemoryDuel · Memory Games",
     "share_card_cta": "Can you beat my score?",
     "share_card_saved": "Result card saved!"
   },
   "kd_battle": {
-    "title": "MemoryDuel · Knowledge Duel",
-    "complete": "Knowledge Duel complete",
-    "meta_desc": "Knowledge Duel — ten questions, 15 seconds each, answer first to score. Free to play, no login, no ads during duels.",
-    "og_title": "🧠 MemoryDuel · Knowledge Duel",
-    "og_desc": "Knowledge Duel — ten questions, 15 seconds each, answer first to score. Free to play, no login, no ads during duels.",
-    "og_image_alt": "MemoryDuel Knowledge Duel",
-    "twitter_title": "🧠 MemoryDuel · Knowledge Duel",
+    "title": "MemoryDuel · Memory Duel",
+    "complete": "Memory Duel complete",
+    "meta_desc": "Memory Duel — ten questions, 15 seconds each, answer first to score. Free to play, no login, no ads during duels.",
+    "og_title": "🧠 MemoryDuel · Memory Duel",
+    "og_desc": "Memory Duel — ten questions, 15 seconds each, answer first to score. Free to play, no login, no ads during duels.",
+    "og_image_alt": "MemoryDuel Memory Duel",
+    "twitter_title": "🧠 MemoryDuel · Memory Duel",
     "twitter_desc": "Ten questions, 15 seconds each, answer first to score · Free, no login, no ads during duels"
   },
   "seo": {
@@ -1467,8 +1464,8 @@
       "desc": "Seven fast memory games — Sequence Memory, Number Recall, Chimp Test, Emoji Recall, Color Recall, Word Recall and Card Match — plus 1v1 rooms, ranked Elo and a 9-stage Daily Mix."
     },
     "battle": {
-      "title": "Knowledge Battle · 10 Questions, 15 Seconds Each · MemoryDuel",
-      "desc": "Free 1v1 knowledge battle. Ten questions, 15 seconds each, first correct answer takes the point. Science, history, geography, sport, movies and more. No login, no install, no ads during duels."
+      "title": "Memory Games · 10 Questions, 15 Seconds Each · MemoryDuel",
+      "desc": "Free 1v1 memory games. Ten questions, 15 seconds each, first correct answer takes the point. Science, history, geography, sport, movies and more. No login, no install, no ads during duels."
     },
     "daily": {
       "title": "Daily Challenge — MemoryDuel",
@@ -1477,8 +1474,8 @@
       "tw_desc": "Ten questions, one attempt. Everyone gets the same set."
     },
     "lobby": {
-      "title": "Knowledge Battle — MemoryDuel",
-      "desc": "1v1 knowledge duel across 12 categories — science, history, geography and more. Ten questions, 15 seconds each. Face the AI, match a real player, or share a room code with a friend. No login required.",
+      "title": "Memory Games — MemoryDuel",
+      "desc": "1v1 memory duel across 12 categories — science, history, geography and more. Ten questions, 15 seconds each. Face the AI, match a real player, or share a room code with a friend. No login required.",
       "og_desc": "Ten questions, 15 seconds each. Face the AI, match a real player, or duel a friend with a room code."
     },
     "howto": {
@@ -1576,7 +1573,7 @@
   },
   "lobby_ui": {
     "kicker": "Challenge",
-    "h1_main": "Knowledge Battle",
+    "h1_main": "Memory Games",
     "blurb": "Ten questions, 15 seconds each. Answer first to take the point — against the AI, a matched player, or a friend on a room code.",
     "you": "You",
     "rival": "Opponent",
@@ -1607,10 +1604,10 @@
   },
   "howto": {
     "back": "← Back to Home",
-    "h1": "How Knowledge Duels Work",
+    "h1": "How Memory Duels Work",
     "intro": "MemoryDuel is a 1v1 trivia duel built on active recall: pull the answer from memory and commit before the 15-second clock runs out. No download, no sign-up, and no ads during questions.",
     "core_title": "Why \"Memory\" in MemoryDuel?",
-    "core_body": "Early mini-games tested visual memory; today MemoryDuel focuses on one game: knowledge duels that train active recall — retrieving facts under time pressure. Retrieving a fact from memory is a well-studied way to practice recall, and we never claim it raises IQ or prevents disease. The retired mini-game URLs redirect to the duel lobby.",
+    "core_body": "Early mini-games tested visual memory; today MemoryDuel focuses on one game: memory duels that train active recall — retrieving facts under time pressure. Retrieving a fact from memory is a well-studied way to practice recall, and we never claim it raises IQ or prevents disease. The retired mini-game URLs redirect to the duel lobby.",
     "h2_ways": "Ways to Play",
     "mode_ai_t": "vs AI",
     "mode_ai_d": "Ten questions against a bot, 15 seconds each. Pick Easy, Normal or Hard for different bot speed and accuracy. Practice only — never changes rating.",
@@ -1741,7 +1738,7 @@
     "live_tag": "Same time online"
   },
   "challenge": {
-    "title": "Knowledge Battle",
+    "title": "Memory Games",
     "sub": "Same 10 questions, 15s each · No login required",
     "accept": "Accept the challenge →",
     "create": "Send a challenge",
@@ -1814,7 +1811,7 @@
     "free_title": "Free",
     "free_price": "$0",
     "free_note": "Always free, forever.",
-    "free_f1": "90-second knowledge duels",
+    "free_f1": "90-second memory duels",
     "free_f2": "Daily challenge with streak",
     "free_f3": "Async friend challenges",
     "free_f4": "No ads during duels",
@@ -2116,7 +2113,15 @@
     "ai_practice_cta": "Practice with AI",
     "elo_note_timing_invalid": "Invalid timing detected — this duel does not count toward Elo.",
     "sfx_on": "Sound on — click to mute",
-    "sfx_off": "Sound off — click to unmute"
+    "sfx_off": "Sound off — click to unmute",
+    "round_ready": "Ready",
+    "sm_lobby_title": "Sequence Memory Lobby",
+    "nr_lobby_title": "Number Recall Lobby",
+    "ct_lobby_title": "Chimp Test Lobby",
+    "eg_lobby_title": "Emoji Recall Lobby",
+    "cr_lobby_title": "Color Recall Lobby",
+    "wr_lobby_title": "Word Recall Lobby",
+    "cm_lobby_title": "Card Match Lobby"
   },
   "language": "Language",
   "playpage": {
@@ -2124,7 +2129,7 @@
     "h1": "Choose your memory game",
     "lead": "All seven memory games are free to play — no account needed. Pick a game to see its rules, modes and your personal bests.",
     "cta": "Open the game lobby",
-    "note": "Looking for the old knowledge duels? They now live on their own site: <a href=\"https://www.recallduel.com\" rel=\"noopener noreferrer\">www.recallduel.com</a> (manual visit, no automatic redirect)."
+    "note": "Looking for the old memory duels? They now live on their own site: <a href=\"https://www.recallduel.com\" rel=\"noopener noreferrer\">www.recallduel.com</a> (manual visit, no automatic redirect)."
   },
   "dmix": {
     "tag": "9 stages · 3 games · 1 board",

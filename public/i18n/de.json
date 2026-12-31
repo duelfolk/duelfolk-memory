@@ -10,7 +10,7 @@
     "btn_back": "Zurück"
   },
   "_site": {
-    "name": "MemoryDuel Wissensduell",
+    "name": "MemoryDuel Gedächtnisspiel",
     "emoji": "🧠"
   },
   "nav": {
@@ -149,11 +149,11 @@
     "back_to_login": "Zurück zur Anmeldung"
   },
   "home": {
-    "badge": "🧠 Wissensduell",
+    "badge": "🧠 Gedächtnisspiel",
     "h1a": "Streng dein Gehirn an, ",
     "h1em": "besiege deine Gegner",
     "h1b": "Durchspiel für Durchspiel.",
-    "desc": "1v1-Wissensduell in Wissenschaft, Geschichte, Geographie, Sport, Film und mehr. Keine Anmeldung, keine Installation. Tippen und loslegen.",
+    "desc": "1v1-Gedächtnisspiel in Wissenschaft, Geschichte, Geographie, Sport, Film und mehr. Keine Anmeldung, keine Installation. Tippen und loslegen.",
     "stat_questions": "Fragen",
     "stat_categories": "Kategorien",
     "stat_languages": "Sprachen",
@@ -175,9 +175,9 @@
     "section_title_3": "✨ Spielanleitung",
     "lobby": "Duell-Lobby",
     "train_page": "Solo-Training",
-    "footer_tag": "MemoryDuel · Wissensduell · Werbefrei · Ergebnisse gespeichert",
+    "footer_tag": "MemoryDuel · Gedächtnisspiel · Werbefrei · Ergebnisse gespeichert",
     "how_to_play": "Highlights",
-    "how_to_play_desc": "Schnelle Wissensduelle, jedes Match ist aufregend",
+    "how_to_play_desc": "Schnelle Gedächtnisspiele, jedes Match ist aufregend",
     "feature_timed": "Zeitlimit-Duelle",
     "feature_timed_desc": "15 Sekunden pro Frage, Geschwindigkeit + Genauigkeit zählen. Schnellere Antworten = mehr Punkte.",
     "feature_multilang": "Mehrsprachig",
@@ -188,25 +188,25 @@
     "feature_rank_desc": "Level auf während du spielst, tritt gegen Gegner ähnlichen Niveaus an.",
     "value_why": "Warum wählen",
     "value_why_suffix": "?",
-    "value_why_desc": "Echtzeit-Wissensduelle — Geschwindigkeit gewinnt, Wissen siegt",
+    "value_why_desc": "Echtzeit-Gedächtnisspiele — Geschwindigkeit gewinnt, Wissen siegt",
     "value_free": "100% Kostenlos",
     "value_free_desc": "Keine Anmeldung, keine Werbung, keine Paywall — alle Duelle und Funktionen sind kostenlos.",
     "value_online": "Online-Duell",
-    "value_online_desc": "Spieler weltweit in Echtzeit matchen — 3 Sekunden zum Start, schnelle Wissensduelle.",
+    "value_online_desc": "Spieler weltweit in Echtzeit matchen — 3 Sekunden zum Start, schnelle Gedächtnisspiele.",
     "value_multi": "Multi-Kategorie",
     "value_multi_desc": "Wissenschaft, Geschichte, Geographie, Film und 12+ — jedes Duell bringt Neues bei.",
     "footer_brand": "Unser Markenportfolio",
     "footer_brand_math": "NumeriDuel Mathe-Duell",
     "footer_brand_board": "BoardDuel Brettspiele",
-    "footer_brand_memory": "MemoryDuel Wissensduell",
+    "footer_brand_memory": "MemoryDuel Gedächtnisspiel",
     "footer_about": "Über",
     "footer_privacy": "Datenschutz",
     "footer_terms": "Nutzungsbedingungen",
-    "footer_copy": "© 2026 MemoryDuel · Wissensduell · Werbefrei · Rein Statisch",
+    "footer_copy": "© 2026 MemoryDuel · Gedächtnisspiel · Werbefrei · Rein Statisch",
     "site_network": "🎯 Unser Markenportfolio",
     "mathduel_name": "NumeriDuel Mathe-Duell",
     "boardduel_name": "Board Duel Brettspiel-Duell",
-    "memoryduel_name": "MemoryDuel Wissens-Duell",
+    "memoryduel_name": "MemoryDuel Gedächtnisspiel",
     "footer": "© 2026 MemoryDuel · Kostenlos spielbar · Anonyme Statistik erst nach Zustimmung",
     "btn_start_duel": "Duell Starten",
     "btn_login_register": "Anmelden / Registrieren",
@@ -234,8 +234,8 @@
     "1v1_duel": "1v1 Duell",
     "online_match": "Online-Match",
     "title": "🧠 MemoryDuel",
-    "meta_desc": "Wissensduell-Plattform mit über 65.000 Fragen in 12+ Kategorien. 1v1-Echtzeitduell, KI-Training, Ranglistenspiele. Tippen und spielen, keine Installation.",
-    "og_title": "🧠 MemoryDuel · Wissensduell",
+    "meta_desc": "Gedächtnisspiel-Plattform mit über 65.000 Fragen in 12+ Kategorien. 1v1-Echtzeitduell, KI-Training, Ranglistenspiele. Tippen und spielen, keine Installation.",
+    "og_title": "🧠 MemoryDuel · Gedächtnisspiel",
     "og_desc": "65.000+ Fragen · 12+ Kategorien · 6 Sprachen · 1v1 Echtzeit. Tippen und spielen, keine Anmeldung, keine Installation, keine Werbung.",
     "hero_questions": "65.000+ Fragen",
     "hero_languages": "6 Sprachen",
@@ -252,7 +252,7 @@
     "join_room": "Raum Beitreten",
     "create_room": "Privaten Raum Erstellen",
     "section_features": "Funktionen",
-    "features_desc": "Alles was du für Wissensduelle brauchst.",
+    "features_desc": "Alles was du für Gedächtnisspiele brauchst.",
     "feat_timed": "Zeitduell",
     "feat_timed_desc": "Erst antworten, Punkte holen. Geschwindigkeit gewinnt.",
     "feat_multi": "Mehrsprachig",
@@ -284,14 +284,14 @@
     "back_lobby": "Zurück zur Lobby"
   },
   "train": {
-    "title": "Wissensduell · 10 Fragen, je 15 Sekunden · MemoryDuel",
-    "meta_desc": "MemoryDuel Wissensduell — kostenloses 1v1-Quizduell: zehn Fragen, je 15 Sekunden, gegen eine KI oder einen Freund per Raumcode. Schnell antworten und punkten. Keine Anmeldung, keine Werbung.",
+    "title": "Gedächtnisspiel · 10 Fragen, je 15 Sekunden · MemoryDuel",
+    "meta_desc": "MemoryDuel Gedächtnisspiel — kostenloses 1v1-Quizduell: zehn Fragen, je 15 Sekunden, gegen eine KI oder einen Freund per Raumcode. Schnell antworten und punkten. Keine Anmeldung, keine Werbung.",
     "og_title": "🧠 MemoryDuel · KI-Duell",
     "og_desc": "Zehn Fragen, je 15 Sekunden, gegen einen KI-Gegner. Schnell antworten und nach Tempo punkten. Kostenlos, keine Anmeldung, keine Werbung.",
     "og_image_alt": "MemoryDuel KI-Duell",
     "twitter_title": "🧠 MemoryDuel · KI-Duell",
     "twitter_desc": "Zehn Fragen, je 15 Sekunden, gegen einen KI-Gegner · Kostenlos, keine Anmeldung, keine Werbung",
-    "h1": "Wissensduell — 10 Fragen, je 15 Sekunden",
+    "h1": "Gedächtnisspiel — 10 Fragen, je 15 Sekunden",
     "h1em": "Fordere deine Grenzen",
     "desc": "Karten-Paare und Ziffern-Blitzgedächtnis. Mehrere Schwierigkeitsgrade. Persönliche Bestzeiten lokal gespeichert. Keine Werbung, kein Tracking.",
     "feat_card": "Karten Paare",
@@ -423,7 +423,7 @@
   },
   "contact": {
     "title": "Kontakt · MemoryDuel",
-    "meta_desc": "Kontakt - MemoryDuel Wissensduell. Fragen, Anregungen und Partnerschaften willkommen.",
+    "meta_desc": "Kontakt - MemoryDuel Gedächtnisspiel. Fragen, Anregungen und Partnerschaften willkommen.",
     "h1": "Kontakt",
     "intro": "Danke, dass du MemoryDuel nutzt. Wenn du Fragen, Anregungen oder Partnerschaftsanfragen hast, kannst du uns gerne kontaktieren.",
     "email_cat": "E-Mail-Kontakt",
@@ -637,7 +637,7 @@
   "mm_blog_memory_training_games_3": "MemoryDuel",
   "titles": {
     "privacy": "Datenschutz · MemoryDuel",
-    "terms": "Nutzungsbedingungen · MemoryDuel Wissensduell"
+    "terms": "Nutzungsbedingungen · MemoryDuel Gedächtnisspiel"
   },
   "account": {
     "default_player": "Spieler",
@@ -782,9 +782,8 @@
     "memory_train": "MemoryDuel · Solo-Training",
     "auto": {
       "hc_隐私政策MemoryDuel_88576": "Datenschutz · MemoryDuel",
-      "hc_服务条款MemoryDuel知识对_34002": "Nutzungsbedingungen · MemoryDuel Wissens-Duell"
-    },
-    "title.auto.hc_服务条款MemoryDuel知识对_34002": "Nutzungsbedingungen · MemoryDuel Gedächtnisspiele"
+      "hc_服务条款MemoryDuel知识对_34002": "Nutzungsbedingungen · MemoryDuel Gedächtnisspiel"
+    }
   },
   "player": {
     "guest": "Gast",
@@ -842,11 +841,9 @@
       "hc_404页面未找到_81629": "404 - Seite nicht gefunden",
       "hc_记忆训练记忆力翻牌配对数字记忆_1529": "Gedächtnis-Training,Gedächtnis,Karten-Paarung,Zahlengedächtnis,memory game,memory duel,brain training",
       "hc_MemoryDuel隐私政策了解我_81684": "MemoryDuel Datenschutzerklärung: Erfahre, wie wir deine Daten erheben, nutzen und schützen.",
-      "hc_MemoryDuel知识对战的服务条_46680": "Nutzungsbedingungen für MemoryDuel Wissens-Duell. Durch die Nutzung dieser Seite stimmst du den folgenden Bedingungen zu.",
-      "hc_服务条款MemoryDuel知识对_70160": "Nutzungsbedingungen · MemoryDuel Wissens-Duell"
-    },
-    "meta.auto.hc_MemoryDuel知识对战的服务条_46680": "Nutzungsbedingungen für MemoryDuel Gedächtnisspiele. Durch die Nutzung dieser Seite stimmst du den folgenden Bedingungen zu.",
-    "meta.auto.hc_服务条款MemoryDuel知识对_70160": "Nutzungsbedingungen · MemoryDuel Gedächtnisspiele"
+      "hc_MemoryDuel知识对战的服务条_46680": "Nutzungsbedingungen für MemoryDuel Gedächtnisspiel. Durch die Nutzung dieser Seite stimmst du den folgenden Bedingungen zu.",
+      "hc_服务条款MemoryDuel知识对_70160": "Nutzungsbedingungen · MemoryDuel Gedächtnisspiel"
+    }
   },
   "battle": {
     "answer_prefix": "Antwort: ",
@@ -877,10 +874,10 @@
     "bank_empty": "Fragenpool leer. Start nicht möglich."
   },
   "home_v2": {
-    "badge": "🧠 Wissensduell",
+    "badge": "🧠 Gedächtnisspiel",
     "sign_in": "Anmelden",
     "hero_h1": "Überliste deine Gegner, <em>eine Frage</em> nach der anderen.",
-    "hero_sub": "1-gegen-1 Wissensduell in Wissenschaft, Geschichte, Geografie und mehr. Kein Login, keine Installation — tippe zum Spielen.",
+    "hero_sub": "1-gegen-1 Gedächtnisspiel in Wissenschaft, Geschichte, Geografie und mehr. Kein Login, keine Installation — tippe zum Spielen.",
     "cta_start": "Duell starten",
     "cta_online": "Online-Gegner finden",
     "chip_questions": "📚 <b>65.000+</b> Fragen",
@@ -906,7 +903,7 @@
     "join_room": "Raum beitreten",
     "create_room": "➕ Erstellen",
     "features_title": "Warum MemoryDuel",
-    "features_sub": "Gemacht für schnelle, faire, private Wissensduelle.",
+    "features_sub": "Gemacht für schnelle, faire, private Gedächtnisspiele.",
     "feat1_t": "Getaktete Quiz",
     "feat1_d": "15 s Druck machen jede Runde scharf.",
     "feat2_t": "6 Sprachen",
@@ -928,7 +925,7 @@
     "step3_n": "Schritt 3",
     "step3_t": "Antworte zuerst zum Gewinnen",
     "step3_d": "Schlag die Uhr und deinen Rivalen. Steig auf, sammle Abzeichen.",
-    "footer_blurb": "Wissensduelle, 5 Minuten am Stück. Keine Werbung während des Duells, privat von Haus aus.",
+    "footer_blurb": "Gedächtnisspiele, 5 Minuten am Stück. Keine Werbung während des Duells, privat von Haus aus.",
     "footer_copy": "© 2026 MemoryDuel · Entdecke die Duel-Familie",
     "features_nav": "Funktionen",
     "nav_play": "Spielen",
@@ -936,7 +933,7 @@
     "nav_leaderboard": "Bestenliste",
     "games_title": "Wähle ein Spiel",
     "games_sub": "Zwei Wege, dein Gedächtnis zu trainieren — gegen einen Gegner oder gegen die Zeit und dich selbst.",
-    "game_knowledge": "Wissens-Duell",
+    "game_knowledge": "Gedächtnisspiel",
     "game_knowledge_d": "Quiz-Duelle zu Wissenschaft, Geschichte und Geografie. Im Rennen gegen Freunde oder die KI, 15 Sekunden pro Frage.",
     "game_daily_d": "Drei aus fünf Gedächtnisspielen, täglich rotierend. Für alle dieselben Aufgaben, Serie baut sich täglich auf.",
     "tag_live": "Live",
@@ -1447,18 +1444,18 @@
     "share_copied": "Ergebnis & Link kopiert!",
     "share_copy_failed": "Kopieren fehlgeschlagen — bitte manuell kopieren.",
     "share_text": "MemoryDuel · {n}/{total} richtig ({pct}%) · Kannst du mich schlagen? {url}",
-    "share_card_sub": "MemoryDuel · Wissensduell",
+    "share_card_sub": "MemoryDuel · Gedächtnisspiel",
     "share_card_cta": "Kannst du mein Ergebnis toppen?",
     "share_card_saved": "Ergebniskarte gespeichert!"
   },
   "kd_battle": {
-    "title": "MemoryDuel · Wissensduell",
-    "complete": "Wissensduell abgeschlossen",
-    "meta_desc": "Wissensduell — zehn Fragen, je 15 Sekunden, zuerst antworten und punkten. Kostenlos, keine Anmeldung, keine Werbung.",
-    "og_title": "🧠 MemoryDuel · Wissensduell",
-    "og_desc": "Wissensduell — zehn Fragen, je 15 Sekunden, zuerst antworten und punkten. Kostenlos, keine Anmeldung, keine Werbung.",
-    "og_image_alt": "MemoryDuel Wissensduell",
-    "twitter_title": "🧠 MemoryDuel · Wissensduell",
+    "title": "MemoryDuel · Gedächtnisspiel",
+    "complete": "Gedächtnisspiel abgeschlossen",
+    "meta_desc": "Gedächtnisspiel — zehn Fragen, je 15 Sekunden, zuerst antworten und punkten. Kostenlos, keine Anmeldung, keine Werbung.",
+    "og_title": "🧠 MemoryDuel · Gedächtnisspiel",
+    "og_desc": "Gedächtnisspiel — zehn Fragen, je 15 Sekunden, zuerst antworten und punkten. Kostenlos, keine Anmeldung, keine Werbung.",
+    "og_image_alt": "MemoryDuel Gedächtnisspiel",
+    "twitter_title": "🧠 MemoryDuel · Gedächtnisspiel",
     "twitter_desc": "Zehn Fragen, je 15 Sekunden, zuerst antworten und punkten · Kostenlos, keine Anmeldung, keine Werbung"
   },
   "seo": {
@@ -1468,7 +1465,7 @@
     },
     "battle": {
       "title": "Wissensbattle · 10 Fragen, 15 Sekunden pro Frage · MemoryDuel",
-      "desc": "Kostenloses 1-gegen-1-Wissensduell. Zehn Fragen, 15 Sekunden pro Frage, die erste richtige Antwort bringt den Punkt. Wissenschaft, Geschichte, Geografie, Sport, Filme und mehr. Keine Anmeldung, keine Installation, keine Werbung während des Duells."
+      "desc": "Kostenloses 1-gegen-1-Gedächtnisspiel. Zehn Fragen, 15 Sekunden pro Frage, die erste richtige Antwort bringt den Punkt. Wissenschaft, Geschichte, Geografie, Sport, Filme und mehr. Keine Anmeldung, keine Installation, keine Werbung während des Duells."
     },
     "daily": {
       "title": "Tägliche Herausforderung — MemoryDuel",
@@ -1478,7 +1475,7 @@
     },
     "lobby": {
       "title": "Wissensbattle — MemoryDuel",
-      "desc": "1-gegen-1-Wissensduell in 12 Kategorien — Wissenschaft, Geschichte, Geografie und mehr. Zehn Fragen, 15 Sekunden pro Frage. Tritt gegen die KI an, finde einen echten Spieler oder teile einen Raumcode mit einem Freund. Keine Anmeldung nötig.",
+      "desc": "1-gegen-1-Gedächtnisspiel in 12 Kategorien — Wissenschaft, Geschichte, Geografie und mehr. Zehn Fragen, 15 Sekunden pro Frage. Tritt gegen die KI an, finde einen echten Spieler oder teile einen Raumcode mit einem Freund. Keine Anmeldung nötig.",
       "og_desc": "Zehn Fragen, 15 Sekunden pro Frage. Tritt gegen die KI an, finde einen echten Spieler oder duelliere dich mit einem Freund per Raumcode."
     },
     "howto": {
@@ -1607,10 +1604,10 @@
   },
   "howto": {
     "back": "← Zurück zur Startseite",
-    "h1": "So funktionieren Wissensduelle",
-    "intro": "MemoryDuel ist ein 1-gegen-1-Wissensduell auf Basis von Active Recall: Hole die Antwort aus deinem Gedächtnis und entscheide dich, bevor die 15 Sekunden um sind. Ohne Download, ohne Anmeldung und ohne Werbung zwischen den Fragen.",
+    "h1": "So funktionieren Gedächtnisspiele",
+    "intro": "MemoryDuel ist ein 1-gegen-1-Gedächtnisspiel auf Basis von Active Recall: Hole die Antwort aus deinem Gedächtnis und entscheide dich, bevor die 15 Sekunden um sind. Ohne Download, ohne Anmeldung und ohne Werbung zwischen den Fragen.",
     "core_title": "Warum „Memory“ in MemoryDuel?",
-    "core_body": "Frühe Minispiele testeten das visuelle Gedächtnis; heute konzentriert sich MemoryDuel auf genau ein Spiel: Wissensduelle, die das aktive Abrufen von Fakten unter Zeitdruck trainieren. Dieses Abrufen ist eine erforschte Lernform — wir versprechen weder höhere Intelligenz noch Krankheitsprävention. Die alten URLs der eingestellten Minispiele leiten zur Duell-Lobby weiter.",
+    "core_body": "Frühe Minispiele testeten das visuelle Gedächtnis; heute konzentriert sich MemoryDuel auf genau ein Spiel: Gedächtnisspiele, die das aktive Abrufen von Fakten unter Zeitdruck trainieren. Dieses Abrufen ist eine erforschte Lernform — wir versprechen weder höhere Intelligenz noch Krankheitsprävention. Die alten URLs der eingestellten Minispiele leiten zur Duell-Lobby weiter.",
     "h2_ways": "Vier Spielarten",
     "mode_ai_t": "Gegen KI",
     "mode_ai_d": "Zehn Fragen gegen einen Bot, 15 Sekunden pro Frage. Leicht, Normal oder Schwer verändern Tempo und Trefferquote des Bots. Nur Training — Rating bleibt unverändert.",
@@ -1741,7 +1738,7 @@
     "live_tag": "Gleichzeitig online"
   },
   "challenge": {
-    "title": "Wissensduell",
+    "title": "Gedächtnisspiel",
     "sub": "Dieselben 10 Fragen, 15s pro Frage · Ohne Anmeldung",
     "accept": "Herausforderung annehmen →",
     "create": "Herausforderung senden",
@@ -1814,7 +1811,7 @@
     "free_title": "Kostenlos",
     "free_price": "0 €",
     "free_note": "Für immer kostenlos.",
-    "free_f1": "90-Sekunden-Wissensduelle",
+    "free_f1": "90-Sekunden-Gedächtnisspiele",
     "free_f2": "Tägliche Herausforderung mit Serie",
     "free_f3": "Asynchrone Freundes-Duelle",
     "free_f4": "Keine Werbung während Duelle",
@@ -2116,7 +2113,15 @@
     "ai_practice_cta": "Mit KI üben",
     "elo_note_timing_invalid": "Ungültiges Timing erkannt — dieses Duell zählt nicht für die Elo.",
     "sfx_on": "Ton an — klicken zum Stummschalten",
-    "sfx_off": "Ton aus — klicken zum Einschalten"
+    "sfx_off": "Ton aus — klicken zum Einschalten",
+    "round_ready": "Bereit",
+    "sm_lobby_title": "Sequenzgedächtnis-Lobby",
+    "nr_lobby_title": "Zahlen merken-Lobby",
+    "ct_lobby_title": "Schimpansen-Test-Lobby",
+    "eg_lobby_title": "Emoji-Merkspiel-Lobby",
+    "cr_lobby_title": "Farben merken-Lobby",
+    "wr_lobby_title": "Wörter merken-Lobby",
+    "cm_lobby_title": "Kartenpaare-Lobby"
   },
   "language": "Sprache",
   "playpage": {
@@ -2124,7 +2129,7 @@
     "h1": "Wähle dein Gedächtnisspiel",
     "lead": "Alle sieben Gedächtnisspiele sind kostenlos — kein Konto nötig. Wähle ein Spiel, um Regeln, Modi und deine Bestleistungen zu sehen.",
     "cta": "Spiel-Lobby öffnen",
-    "note": "Auf der Suche nach den alten Wissensduellen? Sie stehen jetzt auf einer eigenen Website: <a href=\"https://www.recallduel.com\" rel=\"noopener noreferrer\">www.recallduel.com</a> (manueller Besuch, keine automatische Weiterleitung)."
+    "note": "Auf der Suche nach den alten Gedächtnisspielen? Sie stehen jetzt auf einer eigenen Website: <a href=\"https://www.recallduel.com\" rel=\"noopener noreferrer\">www.recallduel.com</a> (manueller Besuch, keine automatische Weiterleitung)."
   },
   "dmix": {
     "tag": "9 Stufen · 3 Spiele · 1 Rangliste",

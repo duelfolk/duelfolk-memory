@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#F4F5F9">
 <script>(function(){try{var t=localStorage.getItem('md-theme2');if(t==='dark'||(t!=='light'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.setAttribute('data-theme','dark');var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content','#12131F');}}catch(e){}})();</script>
-<script>window.__I18N_CONFIG__={supported:["en","zh","ja","es","fr","de"],dictVersion:98,defaultLang:"en"};</script>
-<script src="/i18n/i18n.js?v=98" defer></script>
-<script src="/i18n/lang-switcher.js?v=98" defer></script>
+<script>window.__I18N_CONFIG__={supported:["en","zh","ja","es","fr","de"],dictVersion:99,defaultLang:"en"};</script>
+<script src="/i18n/i18n.js?v=99" defer></script>
+<script src="/i18n/lang-switcher.js?v=99" defer></script>
 <title>Sequence Memory — Play · MemoryDuel</title>
 <meta name="description" content="Watch tiles light up on a 3×3 grid, then replay the exact sequence. Five rounds, rising length, one shared puzzle per duel.">
 <link rel="canonical" href="https://www.memoryduel.com/games/sequence-memory/">
@@ -37,6 +37,7 @@
 
 <script type="module" src="/src/mem/game.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Sequence Memory","url":"https://www.memoryduel.com/games/sequence-memory/","description":"Watch tiles light up on a 3×3 grid, then replay the exact sequence. Five rounds, rising length, one shared puzzle per duel.","genre":"Memory game","applicationCategory":"Game","operatingSystem":"Web browser","isAccessibleForFree":true,"inLanguage":["en","zh-CN","ja","de","es","fr"],"publisher":{"@type":"Organization","name":"MemoryDuel","url":"https://www.memoryduel.com/"}}</script>
+<script src="/js/sw-register.js" defer></script>
 </head>
 <body class="home-v2" data-shell="arcade">
 <div class="topbar">
@@ -92,7 +93,7 @@
       <div class="play-game-id">
         <img src="/games/sequence-memory/cover.svg" alt="Sequence Memory" width="48" height="48">
         <div>
-          <h1 id="play-game-title">Sequence Memory</h1>
+          <h1 id="play-game-title" data-i18n="md2.game_sequence_name">Sequence Memory</h1>
           <p id="play-mode-label" data-i18n="md2.mode_solo_t">Solo / Engine</p>
         </div>
       </div>
@@ -104,10 +105,10 @@
         <div class="scorebar">
           <div class="pcard me" id="pcard-me">
             <span class="pcard-av">Y</span>
-            <div class="pcard-meta"><span class="pcard-name">You</span><span class="pcard-sub">Ready</span></div>
+            <div class="pcard-meta"><span class="pcard-name" data-i18n="md2.you_label">You</span><span class="pcard-sub" data-i18n="md2.round_ready">Ready</span></div>
             <span class="pcard-score">0</span>
           </div>
-          <div class="score-mid"><b id="score-round">Ready</b><span id="score-round-sub"></span></div>
+          <div class="score-mid"><b id="score-round" data-i18n="md2.round_ready">Ready</b><span id="score-round-sub"></span></div>
           <div class="pcard" id="pcard-opp">
             <span class="pcard-av">?</span>
             <div class="pcard-meta"><span class="pcard-name">Opponent</span><span class="pcard-sub"></span></div>

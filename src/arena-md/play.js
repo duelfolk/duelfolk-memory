@@ -385,16 +385,22 @@ export function initArenaPlay(game) {
 
   /* P3-T081：页面主标题随模式改写 —— 普通模式用当前游戏名；daily 用中性 "Daily Mix" + 当日三款游戏名
      （来自 /api/md/mem/daily/today 的 queue，绝不硬编码 Sequence Memory 或把 daily 固定到某一款游戏） */
+  function trKey(key, fallback) {
+    try {
+      const v = window.i18n && window.i18n.t && window.i18n.t(key);
+      return (v && v !== key) ? v : fallback;
+    } catch (_) { return fallback; }
+  }
   function setPlayTitle(mode, games) {
     const titleEl = $('play-game-title');
     if (mode === 'daily') {
       const q = Array.isArray(games) ? games : dailyQueue;
-      const names = (q || []).map((s) => (SITE_GAMES[s] && SITE_GAMES[s].title) || s).filter(Boolean);
+      const names = (q || []).map((s) => (SITE_GAMES[s] ? trKey(SITE_GAMES[s].titleKey, SITE_GAMES[s].title) : s)).filter(Boolean);
       const text = names.length ? `Daily Mix: ${names.join(' · ')}` : 'Daily Mix';
       if (titleEl) titleEl.textContent = text;
       try { document.title = `${text} — MemoryDuel`; } catch (_) { /* noop */ }
     } else if (titleEl) {
-      titleEl.textContent = meta.title;
+      titleEl.textContent = trKey(meta.titleKey, meta.title);
     }
   }
 
@@ -563,7 +569,7 @@ export function initArenaPlay(game) {
       if (masterTiers) masterTiers.hidden = mode !== 'master';
     }
     if (!keepStatus) /* 状态由当前视图管理，不清空错误提示 */
-    setRoundLabel('Ready', '');
+    setRoundLabel(tOr('md2.round_ready', 'Ready'), '');
     setScoreCard('me', tOr('md2.you_label', 'You'), tOr(info.titleKey, info.title), 0, false);
     setScoreCard('opp', mode === 'master' ? tOr('md2.ai_label', 'Memory Bot') : tOr('md2.opponent_label', 'Opponent'), '', 0, false);
   }
@@ -1511,6 +1517,7 @@ export function initArenaPlay(game) {
   const params = new URLSearchParams(window.location.search);
   currentMode = normalizeMode(params.get('mode') || 'solo');
   setPlayTitle(currentMode);
+  window.addEventListener('i18n:change', () => { try { setPlayTitle(currentMode); } catch (_) { /* noop */ } });
   if (currentMode === 'daily') {
     // P3-T081：daily 落地时动态取当日队列（三款游戏名），失败则保持中性的 "Daily Mix"
     fetch('/api/md/mem/daily/today', { headers: { Accept: 'application/json' }, credentials: 'same-origin' })

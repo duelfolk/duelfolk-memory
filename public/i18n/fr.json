@@ -149,7 +149,7 @@
     "back_to_login": "Retour à la connexion"
   },
   "home": {
-    "badge": "🧠 Duel de Connaissances",
+    "badge": "🧠 Jeux de mémoire",
     "h1a": "Faites travailler vos méninges, ",
     "h1em": "battez vos adversaires",
     "h1b": "partie par partie.",
@@ -175,9 +175,9 @@
     "section_title_3": "✨ Comment Jouer",
     "lobby": "Salle de Duels",
     "train_page": "Entraînement",
-    "footer_tag": "MemoryDuel · Duel de Connaissances · Sans pub · Scores sauvegardés",
+    "footer_tag": "MemoryDuel · Jeux de mémoire · Sans pub · Scores sauvegardés",
     "how_to_play": "Points Forts",
-    "how_to_play_desc": "Duels de connaissances rapides, chaque match est passionnant",
+    "how_to_play_desc": "Duels de mémoires rapides, chaque match est passionnant",
     "feature_timed": "Duels Chronométrés",
     "feature_timed_desc": "15 secondes par question, vitesse + précision comptent. Réponses rapides = plus de points.",
     "feature_multilang": "Multi-langues",
@@ -188,7 +188,7 @@
     "feature_rank_desc": "Montez de niveau en jouant, affrontez des adversaires de niveau similaire.",
     "value_why": "Pourquoi choisir",
     "value_why_suffix": " ?",
-    "value_why_desc": "Duels de connaissances en temps réel — la vitesse gagne, le savoir conquiert",
+    "value_why_desc": "Duels de mémoires en temps réel — la vitesse gagne, le savoir conquiert",
     "value_free": "100% Gratuit",
     "value_free_desc": "Sans inscription, sans pub, sans paywall — tous les duels et fonctionnalités sont gratuits.",
     "value_online": "Duel en Ligne",
@@ -198,15 +198,15 @@
     "footer_brand": "Notre Portefeuille de Marques",
     "footer_brand_math": "NumeriDuel Duel Math",
     "footer_brand_board": "BoardDuel Jeux de Société",
-    "footer_brand_memory": "MemoryDuel Duel de Connaissances",
+    "footer_brand_memory": "MemoryDuel Jeux de mémoire",
     "footer_about": "À propos",
     "footer_privacy": "Politique de Confidentialité",
     "footer_terms": "Conditions d'Utilisation",
-    "footer_copy": "© 2026 MemoryDuel · Duel de Connaissances · Sans pub · Statique pur",
+    "footer_copy": "© 2026 MemoryDuel · Jeux de mémoire · Sans pub · Statique pur",
     "site_network": "🎯 Notre Portefeuille de Marques",
     "mathduel_name": "NumeriDuel Duel de Maths",
     "boardduel_name": "Board Duel Duel de Plateau",
-    "memoryduel_name": "MemoryDuel Bataille de Connaissances",
+    "memoryduel_name": "MemoryDuel Jeux de mémoire",
     "footer": "© 2026 MemoryDuel · Jeu gratuit · Statistiques anonymes uniquement après consentement",
     "btn_start_duel": "Démarrer le Duel",
     "btn_login_register": "Connexion / Inscription",
@@ -234,8 +234,8 @@
     "1v1_duel": "Duel 1v1",
     "online_match": "Match en Ligne",
     "title": "🧠 MemoryDuel",
-    "meta_desc": "Plateforme de duels de connaissances avec plus de 65 000 questions dans 12+ catégories. Duel 1v1 en temps réel, entraînement IA, matchs classés. Touchez pour jouer, sans installation.",
-    "og_title": "🧠 MemoryDuel · Duel de Connaissances",
+    "meta_desc": "Plateforme de duels de mémoires avec plus de 65 000 questions dans 12+ catégories. Duel 1v1 en temps réel, entraînement IA, matchs classés. Touchez pour jouer, sans installation.",
+    "og_title": "🧠 MemoryDuel · Jeux de mémoire",
     "og_desc": "65 000+ questions · 12+ catégories · 6 langues · 1v1 en temps réel. Touchez pour jouer, sans inscription, sans installation, sans pub.",
     "hero_questions": "65 000+ Questions",
     "hero_languages": "6 Langues",
@@ -252,7 +252,7 @@
     "join_room": "Rejoindre la Salle",
     "create_room": "Créer une Salle Privée",
     "section_features": "Fonctionnalités",
-    "features_desc": "Tout ce dont vous avez besoin pour les duels de connaissances.",
+    "features_desc": "Tout ce dont vous avez besoin pour les duels de mémoires.",
     "feat_timed": "Duel Chronométré",
     "feat_timed_desc": "Répondez d'abord pour marquer. La vitesse gagne.",
     "feat_multi": "Multi-langues",
@@ -285,7 +285,7 @@
   },
   "train": {
     "title": "Duel de connaissances · 10 questions, 15 s chacune · MemoryDuel",
-    "meta_desc": "MemoryDuel Duel de Connaissances — duel de quiz 1v1 gratuit : dix questions, 15 secondes chacune, contre une IA ou un ami grâce à un code de salle. Répondez vite pour marquer. Sans inscription, sans pub.",
+    "meta_desc": "MemoryDuel Jeux de mémoire — duel de quiz 1v1 gratuit : dix questions, 15 secondes chacune, contre une IA ou un ami grâce à un code de salle. Répondez vite pour marquer. Sans inscription, sans pub.",
     "og_title": "🧠 MemoryDuel · Duel IA",
     "og_desc": "Dix questions, 15 secondes chacune, contre un adversaire IA. Répondez vite et marquez selon la vitesse. Gratuit, sans inscription, sans pub.",
     "og_image_alt": "MemoryDuel Duel IA",
@@ -423,7 +423,7 @@
   },
   "contact": {
     "title": "Contactez-nous · MemoryDuel",
-    "meta_desc": "Contactez-nous - MemoryDuel Duel de Connaissances. Questions, suggestions et partenariats bienvenus.",
+    "meta_desc": "Contactez-nous - MemoryDuel Jeux de mémoire. Questions, suggestions et partenariats bienvenus.",
     "h1": "Contactez-nous",
     "intro": "Merci d'utiliser MemoryDuel. Si vous avez des questions, suggestions ou demandes de partenariat, n'hésitez pas à nous contacter.",
     "email_cat": "Contact par Email",
@@ -782,9 +782,8 @@
     "memory_train": "MemoryDuel · Entraînement solo",
     "auto": {
       "hc_隐私政策MemoryDuel_88576": "Politique de Confidentialité · MemoryDuel",
-      "hc_服务条款MemoryDuel知识对_34002": "Conditions d'Utilisation · MemoryDuel Bataille de Connaissances"
-    },
-    "title.auto.hc_服务条款MemoryDuel知识对_34002": "Conditions d'Utilisation · MemoryDuel Jeux de mémoire"
+      "hc_服务条款MemoryDuel知识对_34002": "Conditions d'Utilisation · MemoryDuel Jeux de mémoire"
+    }
   },
   "player": {
     "guest": "Invité",
@@ -842,11 +841,9 @@
       "hc_404页面未找到_81629": "404 - Page non trouvée",
       "hc_记忆训练记忆力翻牌配对数字记忆_1529": "Entraînement de Mémoire,mémoire,Appariement de Cartes,Mémoire des Nombres,memory game,memory duel,brain training",
       "hc_MemoryDuel隐私政策了解我_81684": "Politique de Confidentialité de MemoryDuel : découvrez comment nous collectons, utilisons et protégeons vos données.",
-      "hc_MemoryDuel知识对战的服务条_46680": "Conditions d'Utilisation de MemoryDuel Bataille de Connaissances. En utilisant ce site, vous acceptez les conditions suivantes.",
-      "hc_服务条款MemoryDuel知识对_70160": "Conditions d'Utilisation · MemoryDuel Bataille de Connaissances"
-    },
-    "meta.auto.hc_MemoryDuel知识对战的服务条_46680": "Conditions d'Utilisation de MemoryDuel Jeux de mémoire. En utilisant ce site, vous acceptez les conditions suivantes.",
-    "meta.auto.hc_服务条款MemoryDuel知识对_70160": "Conditions d'Utilisation · MemoryDuel Jeux de mémoire"
+      "hc_MemoryDuel知识对战的服务条_46680": "Conditions d'Utilisation de MemoryDuel Jeux de mémoire. En utilisant ce site, vous acceptez les conditions suivantes.",
+      "hc_服务条款MemoryDuel知识对_70160": "Conditions d'Utilisation · MemoryDuel Jeux de mémoire"
+    }
   },
   "battle": {
     "answer_prefix": "Réponse : ",
@@ -906,7 +903,7 @@
     "join_room": "Rejoindre le salon",
     "create_room": "➕ Créer",
     "features_title": "Pourquoi MemoryDuel",
-    "features_sub": "Conçu pour des duels de connaissances rapides, équitables et privés.",
+    "features_sub": "Conçu pour des duels de mémoires rapides, équitables et privés.",
     "feat1_t": "Quiz chronométrés",
     "feat1_d": "La pression des 15 s aiguise chaque manche.",
     "feat2_t": "6 langues",
@@ -928,7 +925,7 @@
     "step3_n": "Étape 3",
     "step3_t": "Réponds le premier pour gagner",
     "step3_d": "Bats la montre et ton rival. Grimpe le classement, gagne des badges.",
-    "footer_blurb": "Duels de connaissances, 5 minutes à la fois. Sans pub pendant les duels et privé par défaut.",
+    "footer_blurb": "Duels de mémoires, 5 minutes à la fois. Sans pub pendant les duels et privé par défaut.",
     "footer_copy": "© 2026 MemoryDuel · Explore la famille Duel",
     "features_nav": "Fonctionnalités",
     "nav_play": "Jouer",
@@ -1452,13 +1449,13 @@
     "share_card_saved": "Carte enregistrée !"
   },
   "kd_battle": {
-    "title": "MemoryDuel · Duel de Connaissances",
+    "title": "MemoryDuel · Jeux de mémoire",
     "complete": "Duel de connaissances terminé",
-    "meta_desc": "Duel de Connaissances — dix questions, 15 secondes chacune, répondez le premier pour marquer. Gratuit, sans inscription, sans pub.",
-    "og_title": "🧠 MemoryDuel · Duel de Connaissances",
-    "og_desc": "Duel de Connaissances — dix questions, 15 secondes chacune, répondez le premier pour marquer. Gratuit, sans inscription, sans pub.",
-    "og_image_alt": "MemoryDuel Duel de Connaissances",
-    "twitter_title": "🧠 MemoryDuel · Duel de Connaissances",
+    "meta_desc": "Jeux de mémoire — dix questions, 15 secondes chacune, répondez le premier pour marquer. Gratuit, sans inscription, sans pub.",
+    "og_title": "🧠 MemoryDuel · Jeux de mémoire",
+    "og_desc": "Jeux de mémoire — dix questions, 15 secondes chacune, répondez le premier pour marquer. Gratuit, sans inscription, sans pub.",
+    "og_image_alt": "MemoryDuel Jeux de mémoire",
+    "twitter_title": "🧠 MemoryDuel · Jeux de mémoire",
     "twitter_desc": "Dix questions, 15 secondes chacune, répondez le premier pour marquer · Gratuit, sans inscription, sans pub"
   },
   "seo": {
@@ -1607,10 +1604,10 @@
   },
   "howto": {
     "back": "← Retour à l'accueil",
-    "h1": "Comment fonctionnent les duels de connaissances",
+    "h1": "Comment fonctionnent les duels de mémoires",
     "intro": "MemoryDuel est un duel de connaissances 1 contre 1 fondé sur le rappel actif : faites remonter la réponse de votre mémoire et validez avant la fin des 15 secondes. Sans téléchargement, sans inscription et sans pub pendant les questions.",
     "core_title": "Pourquoi « Memory » dans MemoryDuel ?",
-    "core_body": "Les premiers mini-jeux testaient la mémoire visuelle ; aujourd’hui, MemoryDuel se concentre sur un seul jeu : les duels de connaissances qui entraînent le rappel actif sous pression de temps. Cette récupération en mémoire est un entraînement cognitif étudié, mais nous ne promettons jamais d’augmenter le QI ni de prévenir des maladies. Les anciennes adresses des mini-jeux retirés redirigent vers le lobby des duels.",
+    "core_body": "Les premiers mini-jeux testaient la mémoire visuelle ; aujourd’hui, MemoryDuel se concentre sur un seul jeu : les duels de mémoires qui entraînent le rappel actif sous pression de temps. Cette récupération en mémoire est un entraînement cognitif étudié, mais nous ne promettons jamais d’augmenter le QI ni de prévenir des maladies. Les anciennes adresses des mini-jeux retirés redirigent vers le lobby des duels.",
     "h2_ways": "Quatre façons de jouer",
     "mode_ai_t": "Contre l’IA",
     "mode_ai_d": "Dix questions contre un bot, 15 secondes chacune. Facile, Normal ou Difficile modifient la vitesse et la précision du bot. Entraînement uniquement — classement inchangé.",
@@ -1741,7 +1738,7 @@
     "live_tag": "En même temps"
   },
   "challenge": {
-    "title": "Duel de Connaissances",
+    "title": "Jeux de mémoire",
     "sub": "Les mêmes 10 questions, 15s chacune · Sans inscription",
     "accept": "Accepter le défi →",
     "create": "Envoyer un défi",
@@ -1814,7 +1811,7 @@
     "free_title": "Gratuit",
     "free_price": "0 €",
     "free_note": "Gratuit pour toujours.",
-    "free_f1": "Duels de connaissances de 90 s",
+    "free_f1": "Duels de mémoires de 90 s",
     "free_f2": "Défi quotidien et série",
     "free_f3": "Défis asynchrones entre amis",
     "free_f4": "Aucune pub pendant les duels",
@@ -2116,7 +2113,15 @@
     "ai_practice_cta": "S’entraîner avec l’IA",
     "elo_note_timing_invalid": "Timing invalide détecté — ce duel ne compte pas pour l’Elo.",
     "sfx_on": "Son activé — cliquer pour couper",
-    "sfx_off": "Son coupé — cliquer pour activer"
+    "sfx_off": "Son coupé — cliquer pour activer",
+    "round_ready": "Prêt",
+    "sm_lobby_title": "Mémoire de séquence — Salon",
+    "nr_lobby_title": "Rappel de chiffres — Salon",
+    "ct_lobby_title": "Test du chimpanzé — Salon",
+    "eg_lobby_title": "Mémoire emoji — Salon",
+    "cr_lobby_title": "Mémoire des couleurs — Salon",
+    "wr_lobby_title": "Mémoire de mots — Salon",
+    "cm_lobby_title": "Mémoire des cartes — Salon"
   },
   "language": "Langue",
   "playpage": {
@@ -2124,7 +2129,7 @@
     "h1": "Choisissez votre jeu de mémoire",
     "lead": "Les sept jeux de mémoire sont gratuits, sans compte requis. Choisissez un jeu pour voir ses règles, ses modes et vos meilleurs scores.",
     "cta": "Ouvrir le salon de jeu",
-    "note": "Vous cherchez les anciens duels de connaissance ? Ils ont désormais leur propre site : <a href=\"https://www.recallduel.com\" rel=\"noopener noreferrer\">www.recallduel.com</a> (visite manuelle, sans redirection automatique)."
+    "note": "Vous cherchez les anciens duels de mémoire ? Ils ont désormais leur propre site : <a href=\"https://www.recallduel.com\" rel=\"noopener noreferrer\">www.recallduel.com</a> (visite manuelle, sans redirection automatique)."
   },
   "dmix": {
     "tag": "9 étapes · 3 jeux · 1 tableau",

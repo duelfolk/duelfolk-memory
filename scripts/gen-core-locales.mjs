@@ -146,7 +146,7 @@ const PAGES = [
   },
   {
     out: 'games/sequence-memory/lobby/index.html', path: '/games/sequence-memory/lobby/',
-    head: { title: 'md2.game_sequence_name', desc: 'md2.sm_sub', ogTitle: 'md2.game_sequence_name', ogDesc: 'md2.sm_sub', twTitle: 'md2.game_sequence_name', twDesc: 'md2.sm_sub' },
+    head: { title: 'md2.sm_lobby_title', desc: 'md2.sm_sub', ogTitle: 'md2.sm_lobby_title', ogDesc: 'md2.sm_sub', twTitle: 'md2.sm_lobby_title', twDesc: 'md2.sm_sub' },
   },
   {
     out: 'games/number-recall/index.html', path: '/games/number-recall/',
@@ -154,7 +154,7 @@ const PAGES = [
   },
   {
     out: 'games/number-recall/lobby/index.html', path: '/games/number-recall/lobby/',
-    head: { title: 'md2.game_number_name', desc: 'md2.nr_sub', ogTitle: 'md2.game_number_name', ogDesc: 'md2.nr_sub', twTitle: 'md2.game_number_name', twDesc: 'md2.nr_sub' },
+    head: { title: 'md2.nr_lobby_title', desc: 'md2.nr_sub', ogTitle: 'md2.nr_lobby_title', ogDesc: 'md2.nr_sub', twTitle: 'md2.nr_lobby_title', twDesc: 'md2.nr_sub' },
   },
   {
     out: 'games/chimp-test/index.html', path: '/games/chimp-test/',
@@ -162,7 +162,7 @@ const PAGES = [
   },
   {
     out: 'games/chimp-test/lobby/index.html', path: '/games/chimp-test/lobby/',
-    head: { title: 'md2.game_chimp_name', desc: 'md2.ct_sub', ogTitle: 'md2.game_chimp_name', ogDesc: 'md2.ct_sub', twTitle: 'md2.game_chimp_name', twDesc: 'md2.ct_sub' },
+    head: { title: 'md2.ct_lobby_title', desc: 'md2.ct_sub', ogTitle: 'md2.ct_lobby_title', ogDesc: 'md2.ct_sub', twTitle: 'md2.ct_lobby_title', twDesc: 'md2.ct_sub' },
   },
   {
     out: 'games/emoji-ghost/index.html', path: '/games/emoji-ghost/',
@@ -170,7 +170,7 @@ const PAGES = [
   },
   {
     out: 'games/emoji-ghost/lobby/index.html', path: '/games/emoji-ghost/lobby/',
-    head: { title: 'md2.game_emoji_name', desc: 'md2.eg_sub', ogTitle: 'md2.game_emoji_name', ogDesc: 'md2.eg_sub', twTitle: 'md2.game_emoji_name', twDesc: 'md2.eg_sub' },
+    head: { title: 'md2.eg_lobby_title', desc: 'md2.eg_sub', ogTitle: 'md2.eg_lobby_title', ogDesc: 'md2.eg_sub', twTitle: 'md2.eg_lobby_title', twDesc: 'md2.eg_sub' },
   },
   {
     out: 'games/color-recall/index.html', path: '/games/color-recall/',
@@ -178,7 +178,7 @@ const PAGES = [
   },
   {
     out: 'games/color-recall/lobby/index.html', path: '/games/color-recall/lobby/',
-    head: { title: 'md2.game_color_name', desc: 'md2.cr_sub', ogTitle: 'md2.game_color_name', ogDesc: 'md2.cr_sub', twTitle: 'md2.game_color_name', twDesc: 'md2.cr_sub' },
+    head: { title: 'md2.cr_lobby_title', desc: 'md2.cr_sub', ogTitle: 'md2.cr_lobby_title', ogDesc: 'md2.cr_sub', twTitle: 'md2.cr_lobby_title', twDesc: 'md2.cr_sub' },
   },
   {
     out: 'games/word-recall/index.html', path: '/games/word-recall/',
@@ -186,7 +186,7 @@ const PAGES = [
   },
   {
     out: 'games/word-recall/lobby/index.html', path: '/games/word-recall/lobby/',
-    head: { title: 'md2.game_word_name', desc: 'md2.wr_sub', ogTitle: 'md2.game_word_name', ogDesc: 'md2.wr_sub', twTitle: 'md2.game_word_name', twDesc: 'md2.wr_sub' },
+    head: { title: 'md2.wr_lobby_title', desc: 'md2.wr_sub', ogTitle: 'md2.wr_lobby_title', ogDesc: 'md2.wr_sub', twTitle: 'md2.wr_lobby_title', twDesc: 'md2.wr_sub' },
   },
   {
     out: 'games/card-match/index.html', path: '/games/card-match/',
@@ -194,7 +194,7 @@ const PAGES = [
   },
   {
     out: 'games/card-match/lobby/index.html', path: '/games/card-match/lobby/',
-    head: { title: 'md2.game_card_name', desc: 'md2.cm_sub', ogTitle: 'md2.game_card_name', ogDesc: 'md2.cm_sub', twTitle: 'md2.game_card_name', twDesc: 'md2.cm_sub' },
+    head: { title: 'md2.cm_lobby_title', desc: 'md2.cm_sub', ogTitle: 'md2.cm_lobby_title', ogDesc: 'md2.cm_sub', twTitle: 'md2.cm_lobby_title', twDesc: 'md2.cm_sub' },
   },
   {
     out: 'play/index.html', path: '/play/',

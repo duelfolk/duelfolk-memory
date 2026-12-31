@@ -25,7 +25,7 @@ test('W9-2: /me/ 页面存在，canonical/hreflang 环与 dictVersion 完整', (
     assert.ok(html.includes(`hreflang="${hl}" href="${ORIGIN}${prefix}/me/"`), `缺 hreflang ${hl}`);
   }
   assert.equal((html.match(/hreflang="/g) || []).length, 7);
-  assert.ok(html.includes('dictVersion:98'));
+  assert.ok(html.includes('dictVersion:99'));
   assert.ok(html.includes('/css/me.css?v=1'));
   assert.ok(html.includes('/js/funnel-track.mjs?v=1'), '保留 W1-1 统一发射器');
   assert.ok(html.includes("'signup'"), '保留 W1-1 signup 注册埋点');
