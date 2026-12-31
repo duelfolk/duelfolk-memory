@@ -84,8 +84,8 @@ function openDaily({ lang = 'zh', url, todayData, withHeaders = true, getLang })
   };
 }
 
-test('E1-06 MD static red lines: dictVersion:96, data-i18n-static, dayNo, p0-6 no boot literal overwrite', () => {
-  assert.ok(HTML.includes('dictVersion:96,'), 'dictVersion stays96');
+test('E1-06 MD static red lines: dictVersion:97, data-i18n-static, dayNo, p0-6 no boot literal overwrite', () => {
+  assert.ok(HTML.includes('dictVersion:97,'), 'dictVersion stays97');
   assert.match(HTML, /id="kdDate"[^>]*data-i18n-static="daily\.today"/);
   assert.ok(HTML.includes('id="kdSub" data-i18n-static="daily.sub"'), 'kdSub keeps data-i18n-static');
   assert.ok(!TS.includes("$('kdSub').textContent ="), 'p0-6 guard respected');

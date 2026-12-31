@@ -1,7 +1,7 @@
 {
-  "name": "MemoryDuel - Wissensduell-Quiz",
+  "name": "MemoryDuel – Gedächtnisspiele",
   "short_name": "MemoryDuel",
-  "description": "Kostenlose 1v1-Wissensduelle: zehn Fragen, je 15 Sekunden, Punkte nach Geschwindigkeit. KI-Training, Tages-Challenge und Themen-Quiz. Kein Login, keine Werbung.",
+  "description": "Sieben kurze Gedächtnisspiele: Sequence Memory, Number Recall, Chimp Test, Emoji Recall, Color Recall, Word Recall und Card Match. 1v1-Duelle, Elo-Rangliste und tägliches Mix. Kein Login nötig.",
   "lang": "de",
   "dir": "ltr",
   "start_url": "/?lang=de",

@@ -381,45 +381,45 @@
     "load_failed": "Fragen konnten nicht geladen werden. Neu laden."
   },
   "about": {
-    "title": "Über · MemoryDuel Wissensduell",
-    "meta_desc": "MemoryDuel - Eine Wissensduell-Plattform mit mehrstufigen Fragenbanken. 1v1 und Multiplayer-Online-Wissensduelle.",
+    "title": "Über MemoryDuel — Gedächtnisspiele",
+    "meta_desc": "MemoryDuel ist eine kostenlose Website mit sieben Gedächtnisspielen: Sequence Memory, Number Recall, Chimp Test, Emoji Recall, Color Recall, Word Recall und Card Match. 1v1-Duelle, Elo-Rangliste und tägliches Mix; kein Login.",
     "h1": "Über MemoryDuel",
     "what_title": "Was ist das?",
-    "what_desc": "MemoryDuel ist ein <strong>1-gegen-1-Wissensduell</strong>: zehn Fragen, je 15 Sekunden, 12 Kategorien. Wer zuerst richtig antwortet, punktet. Ohne Anmeldung, ohne Installation, ohne Werbung.",
-    "modes_title": "So läuft ein Duell",
+    "what_desc": "MemoryDuel ist eine <strong>kostenlose Gedächtnisspiel-Website</strong>. Sieben kurze Spiele trainieren Ihr Arbeitsgedächtnis: Sequence Memory, Number Recall, Chimp Test, Emoji Recall, Color Recall, Word Recall und Card Match. Solo, mit Freund*innen per Raumcode, auf der Elo-Leiter oder im täglichen Mix. Kein Login, keine Installation.",
+    "modes_title": "So funktionieren die Spiele",
     "mode_duel": "Duell wählen",
     "mode_duel_desc": "Gegen eine jederzeit bereite KI antreten oder per Raumcode gegen einen echten Mitspieler spielen.",
-    "mode_train": "Kategorie wählen",
-    "mode_train_desc": "Wissenschaft, Geschichte, Technik, Sport, Film und mehr – 12 Kategorien in sechs Sprachen.",
-    "mode_ai": "Antworten und punkten",
-    "mode_ai_desc": "Schnelligkeit und Richtigkeit zählen. Die Fragenbank wächst täglich.",
+    "mode_train": "Modus wählen",
+    "mode_train_desc": "Solo, Freundesraum, Ranglistenduell, Pass & Play, KI-Training oder das gemeinsame Tagesmix.",
+    "mode_ai": "Erinnern und punkten",
+    "mode_ai_desc": "Je länger die richtig erinnerte Sequenz, desto höher der Punktestand; Tempo entscheidet bei Gleichstand.",
     "features_title": "Funktionen",
     "feature_multilang_title": "Mehrsprachige Unterstützung",
-    "feature_multilang_desc": "Fragen auf Chinesisch, Englisch, Japanisch, Deutsch, Französisch und Spanisch. Spieler aus aller Welt konkurrieren zusammen.",
+    "feature_multilang_desc": "Die Oberfläche gibt es auf English, 简体中文, 日本語, Deutsch, Español und Français.",
     "feature_realtime_title": "Online 1v1-Duelle",
     "feature_realtime_desc": "Raum erstellen, Code teilen und losspielen — der Fortschritt synchronisiert sich automatisch.",
     "feature_rank_title": "Rangsystem",
-    "feature_rank_desc": "Fünf Ränge von Bronze bis Diamant. Steige mit Gewinnsträhnen in der Rangliste auf.",
+    "feature_rank_desc": "Sechs Stufen von Bronze bis Master. Gewertete 1v1-Duelle bewegen Sie auf der Leiter.",
     "feature_ai_title": "KI-Training",
     "feature_ai_desc": "Starte ein Spiel jederzeit ohne auf einen echten Gegner zu warten.",
     "feature_noad_title": "Werbefrei & Privat",
     "feature_noad_desc": "Keine Unterbrechungen, kein Nutzerverhalten-Tracking.",
     "feature_crossdev_title": "Geräteübergreifend",
     "feature_crossdev_desc": "Spiele auf Handy, Tablet oder Computer. Jederzeit, überall.",
-    "why_title": "Warum Wissensduelle spielen?",
-    "why_desc": "Kurze, getimte Fragen fördern aktives Erinnern statt bloßem Wiederlesen. Der Druck eines Duells macht aus zehn Fragen ein Spiel.",
+    "why_title": "Warum Gedächtnisspiele spielen?",
+    "why_desc": "Kurze, zeitlich begrenzte Erinnerungsrunden halten das Arbeitsgedächtnis aktiv. Ein Duell bringt genau genug Druck, um jede Runde zum Spiel zu machen.",
     "why_benefits_intro": "10 Minuten tägliche Duelle in Wissensfragen, Wissenschaft, Kunst, Geschichte und mehr. Langfristige Vorteile umfassen:",
-    "benefit_1": "Wissen erweitern und das Gehirn aktiv halten",
+    "benefit_1": "Arbeitsgedächtnis trainieren und das Gehirn aktiv halten",
     "benefit_2": "Schnelle Reaktion und Entscheidungsfähigkeit verbessern",
-    "benefit_3": "Wissensbegeisterte aus aller Welt kennenlernen",
+    "benefit_3": "Schnelle Duelle mit Freund*innen oder auf der Elo-Leiter",
     "tech_title": "Technologie-Stack",
-    "tech_desc": "Ein schlankes Web-Frontend mit einem Cloudflare Worker. Die Fragen stammen aus einer täglich aktualisierten Fragenbank, der Spielstand wird über die API synchronisiert. Ohne Anmeldung.",
+    "tech_desc": "Ein leichtes statisches Frontend auf Cloudflare Pages; Sitzungen, Wertungen und Tageswarteschlangen kommen von einem Cloudflare Worker. Keine Werbung, keine Downloads.",
     "feedback_title": "Feedback",
     "feedback_desc": "Für Spielvorschläge, Funktionsfeedback oder vermutete Probleme kontaktiere <a href=\"mailto:support@memoryduel.com\">support@memoryduel.com</a>. Wir nehmen jedes Feedback ernst.",
     "cta_title": "Bereit es zu versuchen?",
-    "cta_desc": "Zehn Fragen, ein Gegner, keine Registrierung.",
-    "cta_btn": "Duell starten",
-    "footer": "© 2026 MemoryDuel · Wissensduell · Werbefrei · Privat"
+    "cta_desc": "Sieben Spiele. Ein schnelles Duell. Keine Anmeldung.",
+    "cta_btn": "Ein Spiel starten",
+    "footer": "© 2026 MemoryDuel · Gedächtnisspiele · Werbefrei · Privat"
   },
   "contact": {
     "title": "Kontakt · MemoryDuel",
@@ -598,7 +598,7 @@
   "mm_terms_7": "1. Annahme der Bedingungen",
   "mm_terms_8": "Wenn du auf <a href=\"/\">memoryduel.com</a> zugreifst oder die Seite nutzt (im Folgenden „diese Website“), stimmst du diesen Bedingungen zu. Wenn du nicht einverstanden bist, nutze diese Website bitte nicht.",
   "mm_terms_9": "2. Beschreibung des Dienstes",
-  "mm_terms_10": "MemoryDuel ist eine browserbasierte Plattform für Allgemeinwissen-Duelle mit Online-Wissensduellen, KI-Training und Themen-Quiz. Die Website wird <strong>„wie besehen“ und „wie verfügbar“</strong> bereitgestellt, ohne ausdrückliche oder stillschweigende Gewährleistung, einschließlich Marktgängigkeit, Eignung für einen bestimmten Zweck oder Nichtverletzung von Rechten Dritter.",
+  "mm_terms_10": "MemoryDuel ist eine browserbasierte Gedächtnisspiel-Plattform mit sieben kurzen Gedächtnisspielen, 1v1-Duellen, Ranglisten-Spielen und einem täglichen Mix. Die Website wird <strong>„wie besehen“ und „wie verfügbar“</strong> bereitgestellt, ohne ausdrückliche oder stillschweigende Gewährleistung, einschließlich Marktgängigkeit, Eignung für einen bestimmten Zweck oder Nichtverletzung von Rechten Dritter.",
   "mm_terms_11": "3. Haftungsausschluss",
   "mm_terms_12": "Wir garantieren nicht:",
   "mm_terms_13": "Der Dienst wird unterbrechungsfrei, fehlerfrei oder immer sicher sein",
@@ -609,7 +609,7 @@
   "mm_terms_18": "Soweit gesetzlich zulässig, haften diese Website, ihre Betreiber, Mitwirkenden und verbundenen Unternehmen nicht für indirekte, zufällige, besondere, Folge- oder Strafschäden (einschließlich Zeitverlust, Datenverlust, entgangener Gewinne oder seelischer Belastung), auch wenn sie auf die Möglichkeit hingewiesen wurden.",
   "mm_terms_19": "5. Geistiges Eigentum",
   "mm_terms_20": "<strong>Quellcode</strong>: Der gesamte eigene Code steht unter CC-BY 4.0.",
-  "mm_terms_21": "<strong>Frageninhalte</strong>: Die Fragen in unserem Pool sind Originalinhalte; eine kommerzielle Nutzung ohne Genehmigung ist untersagt.",
+  "mm_terms_21": "<strong>Inhalte</strong>: Spielinhalte und Materialien dieser Website gehören dem Betreiber; eine kommerzielle Nutzung ohne Genehmigung ist untersagt.",
   "mm_terms_22": "<strong>Marke</strong>: „MemoryDuel“ und das Seitenlogo sind Marken des Betreibers; eine Nutzung ohne schriftliche Genehmigung ist untersagt.",
   "mm_terms_23": "<strong>Deine Einsendungen</strong>: Wenn du Feedback, Vorschläge oder Fragen sendest, räumst du uns eine unbeschränkte, kostenlose und unbefristete Lizenz zu deren Nutzung ein.",
   "mm_terms_24": "6. Verhalten der Nutzer",
@@ -783,7 +783,8 @@
     "auto": {
       "hc_隐私政策MemoryDuel_88576": "Datenschutz · MemoryDuel",
       "hc_服务条款MemoryDuel知识对_34002": "Nutzungsbedingungen · MemoryDuel Wissens-Duell"
-    }
+    },
+    "title.auto.hc_服务条款MemoryDuel知识对_34002": "Nutzungsbedingungen · MemoryDuel Gedächtnisspiele"
   },
   "player": {
     "guest": "Gast",
@@ -843,7 +844,9 @@
       "hc_MemoryDuel隐私政策了解我_81684": "MemoryDuel Datenschutzerklärung: Erfahre, wie wir deine Daten erheben, nutzen und schützen.",
       "hc_MemoryDuel知识对战的服务条_46680": "Nutzungsbedingungen für MemoryDuel Wissens-Duell. Durch die Nutzung dieser Seite stimmst du den folgenden Bedingungen zu.",
       "hc_服务条款MemoryDuel知识对_70160": "Nutzungsbedingungen · MemoryDuel Wissens-Duell"
-    }
+    },
+    "meta.auto.hc_MemoryDuel知识对战的服务条_46680": "Nutzungsbedingungen für MemoryDuel Gedächtnisspiele. Durch die Nutzung dieser Seite stimmst du den folgenden Bedingungen zu.",
+    "meta.auto.hc_服务条款MemoryDuel知识对_70160": "Nutzungsbedingungen · MemoryDuel Gedächtnisspiele"
   },
   "battle": {
     "answer_prefix": "Antwort: ",
@@ -1461,7 +1464,7 @@
   "seo": {
     "home": {
       "title": "MemoryDuel — Memory-Spiele, 1v1-Duelle & Daily Mix",
-      "desc": "Vier schnelle Gedächtnisspiele — Sequenzgedächtnis, Zahlen merken, Schimpansen-Test und Emoji-Merkspiel — mit 1v1-Räumen, Rangliste und 9-Stufen-Daily-Mix."
+      "desc": "Sieben schnelle Gedächtnisspiele — Sequenzgedächtnis, Zahlen merken, Schimpansen-Test, Emoji-Merkspiel, Farbgedächtnis, Wörter merken und Kartenpaare — mit 1v1-Räumen, Rangliste und 9-Stufen-Daily-Mix."
     },
     "battle": {
       "title": "Wissensbattle · 10 Fragen, 15 Sekunden pro Frage · MemoryDuel",
@@ -1480,7 +1483,7 @@
     },
     "howto": {
       "title": "So funktionieren Memory-Duelle — Modi, Räume & Wertung · MemoryDuel",
-      "desc": "Offizielle MemoryDuel-Regeln: 4 Gedächtnisspiele, 5-Runden-Freunde-Räume, Ranglisten-Elo, Pass & Play, KI-Master und der tägliche 9-Stufen-Mix."
+      "desc": "Offizielle MemoryDuel-Regeln: 7 Gedächtnisspiele, 5-Runden-Freunde-Räume, Ranglisten-Elo, Pass & Play, KI-Master und der tägliche 9-Stufen-Mix."
     },
     "blog": {
       "title": "Die besten Gehirntraining-Spiele für jedes Alter · MemoryDuel",

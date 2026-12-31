@@ -1,7 +1,7 @@
 {
-  "name": "MemoryDuel - 知識デュエルクイズ",
-  "short_name": "メモリデュエル",
-  "description": "10問×15秒の1v1知識デュエル。早く答えるほど高得点。AI対戦、デイリーチャレンジ、トピック別クイズ。ログイン不要・広告なし。",
+  "name": "MemoryDuel — 記憶ゲーム",
+  "short_name": "MemoryDuel",
+  "description": "7 つの記憶ゲーム：シーケンス記憶、数字記憶、チンパンジーテスト、絵文字記憶、色記憶、単語記憶、カード合わせ。1v1 対戦、Elo ランキング、デイリーミックス。ログイン不要。",
   "lang": "ja",
   "dir": "ltr",
   "start_url": "/?lang=ja",

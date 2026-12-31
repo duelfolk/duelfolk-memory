@@ -630,4 +630,8 @@
     <loc>https://www.memoryduel.com/daily-mix/</loc>
     <changefreq>weekly</changefreq><priority>0.8</priority><lastmod>2026-12-31</lastmod>
   </url>
+  <url>
+    <loc>https://www.memoryduel.com/play/</loc>
+    <changefreq>weekly</changefreq><priority>0.7</priority><lastmod>2026-12-31</lastmod>
+  </url>
 </urlset>

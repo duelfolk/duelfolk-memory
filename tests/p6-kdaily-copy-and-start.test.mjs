@@ -66,7 +66,7 @@ test('E8-05 KD_SUB_COPY 与六语 JSON daily.sub 逐字一致，静态 kdSub 同
   }
 });
 
-test('E8-05 六语 daily 命名空间含 wall_clock_mismatch / invalid_ms 且 key 集合完全对齐，dictVersion=96 全站一致', () => {
+test('E8-05 六语 daily 命名空间含 wall_clock_mismatch / invalid_ms 且 key 集合完全对齐，dictVersion=97 全站一致', () => {
   const enDailyKeys = Object.keys(DICTS.en.daily).sort();
   for (const lang of LANGS) {
     const d = DICTS[lang].daily;
@@ -78,7 +78,7 @@ test('E8-05 六语 daily 命名空间含 wall_clock_mismatch / invalid_ms 且 ke
     }
     assert.deepEqual(Object.keys(d).sort(), enDailyKeys, `${lang} daily key 集合与 en 完全一致`);
   }
-  assert.equal(fs.readFileSync(path.join(ROOT, 'public/i18n/VERSION'), 'utf8').trim(), '96');
+  assert.equal(fs.readFileSync(path.join(ROOT, 'public/i18n/VERSION'), 'utf8').trim(), '97');
 
   const htmlVersions = [];
   (function walk(dir) {
@@ -93,7 +93,7 @@ test('E8-05 六语 daily 命名空间含 wall_clock_mismatch / invalid_ms 且 ke
     }
   })(ROOT);
   assert.ok(htmlVersions.length >= 20, '扫描到全站 HTML dictVersion');
-  assert.deepEqual([...new Set(htmlVersions.map((x) => x.v))], [96], '全部源码 HTML dictVersion 均为 96');
+  assert.deepEqual([...new Set(htmlVersions.map((x) => x.v))], [97], '全部源码 HTML dictVersion 均为 97');
 });
 
 test('E8-05 纯函数：requestDailyStart 吞掉网络/同步异常返回 null，不阻塞开局', async () => {

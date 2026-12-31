@@ -10,13 +10,12 @@
 |---|---|
 | `index.html` | Vite 入口首页，含 `data-stage` 发布阶段标记与 `data-build` 构建标记 |
 | `public/` | 原样拷贝的静态资源（多语言、SEO 页面、service-worker、manifest、游戏页 `train.html` 等） |
-| `src/pages/home.ts` | 发布阶段兜底（构建已剔除 beta 元素，此文件仅在缓存兜底时隐藏） |
-| `src/assets/js/home.mjs` ← 注 | 首页交互逻辑，位于 `public/assets/js/`，以 `<script type="module" src>` 直接引用，不参与打包 |
-| `legacy/` | 尚未用新架构重写的旧游戏页面，**仅测试环境发布** |
-| `scripts/` | `copy-legacy.mjs`（beta 构建复制 legacy）、`filter-sitemap.mjs`（按 `data-stage` 过滤死链） |
+| `src/mem/*` | 7 款记忆游戏运行时（game-ui.js / home.js / game.js） |
+| `src/arena-md/*` | 页面壳层：shell / lobby / play / rank / stats |
+| `public/` | 原样拷贝的静态资源（`play/`、`daily-mix/`、`how-to-play/`、`i18n/`、`shared/`、`css/`、`fonts/`） |
+| `scripts/` | `gen-core-locales.mjs`（六语核心页）、`prune-trivia-output.mjs`（剔 quiz 输出）、`filter-sitemap.mjs`（sitemap 校验/过滤） |
 
-> 注：首页交互脚本 `home.mjs` 通过 `src=` 直接引用 `public/` 下的静态模块并自调用 `initHome()`。
-> 不要把它改成内联 `import`，否则 Vite 会尝试打包 public 资源而构建失败。
+> 注（2026-12-31）：旧文档中的 `legacy/`、`public/games/`、`src/assets/js/home.mjs` 均已不存在；浏览器脚本通过 `public/js/*.mjs` 与 `public/shared/*.js` 加载。`src/pages/*.ts` 仅保留历史页逻辑。
 
 ## 二、分支模型（trunk-based）
 
@@ -31,7 +30,7 @@ game/<slug>  单游戏功能分支
 | 分支 | 对应 Pages 项目 | 环境变量 | 发布内容 |
 |---|---|---|---|
 | `main` | `memoryduel-web` | 无（`VITE_SHOW_BETA` 未设） | 仅 `data-stage="live"` 的游戏 |
-| `beta` | `memoryduel-beta` | `VITE_SHOW_BETA=1` | 全部游戏（含 `legacy/`） |
+| `beta` | `memoryduel-beta` | `VITE_SHOW_BETA=1` | 全部游戏 |
 | `game/<slug>` | 预览部署 | 无 | 单游戏 PR 预览 |
 
 ## 三、发布阶段开关（feature flag）
@@ -47,7 +46,7 @@ game/<slug>  单游戏功能分支
 
 ### 上线一款新游戏
 
-1. 在 `game/<slug>` 分支开发，放入 `public/games/<slug>/`（自包含静态页）。
+1. 在 `game/<slug>` 分支开发：在 `src/mem/*` + `/games/<slug>/` 接入游戏，并同步 `LAUNCH_GAMES` / `LAUNCH_SLUGS` / `SITE_GAMES` 三处清单。
 2. 合并到 `beta` 并推送 → 在 `beta.memoryduel.com` 验收。
 3. 验收通过后：**先 `git merge beta` 拿到代码，再把首页入口标 `data-stage="live"`，最后推 `main`**。
    - 顺序不能反：先合代码再改标记，否则主站只有开关没有页面。
@@ -55,15 +54,15 @@ game/<slug>  单游戏功能分支
 
 ### 新增一款「测试期」游戏（暂不主站上线）
 
-1. 放入 `legacy/games/<slug>/`，首页入口标 `data-stage="beta"`。
-2. 仅 `beta` 构建会复制 `legacy/` 到产物，主站不会出现。
+1. 在首页/目录入口标 `data-stage="beta"`（构建期 filter-stage 会从生产 HTML 中剔除）。
+2. 仅 `VITE_SHOW_BETA=1` 的 beta 构建会保留 beta 入口。
 
 ## 五、构建与产物
 
 ```bash
 pnpm install --frozen-lockfile
 pnpm build          # 生产：VITE_SHOW_BETA 未设，剔除 beta 元素，过滤 sitemap
-pnpm build:beta     # 测试：VITE_SHOW_BETA=1，保留全部，复制 legacy
+pnpm build:beta     # 测试：VITE_SHOW_BETA=1，保留全部 beta 入口
 ```
 
 产物在 `dist/`，由 Cloudflare Pages 以 `destination_dir: dist` 托管。
@@ -87,4 +86,3 @@ curl -s https://beta.memoryduel.com/ | grep -oE 'href="/train[^"]*"'
 - **生产 SPA 回退**：未上线的游戏路径（如 `/games/x/`）在主站应返回 404，这是预期行为，不是故障。
 - **Pages 项目必须创建时带 source**：重建项目要一步带 `source.github`，之后再 PATCH 构建与环境变量；先建再改 source 类型会失败。
 - **自定义域名 DNS 需手动建 CNAME**：绑定 `beta.memoryduel.com` 后，Cloudflare 不会自动写入 DNS，要用 Global API Key（`CF_EMAIL`+`CF_API_KEY`）补一条 CNAME 指向 `<项目>.pages.dev`，证书随后自动签发（约 3–5 分钟）。
-- **`home.mjs` 不要改内联 import**：见第一节注。

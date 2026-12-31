@@ -381,45 +381,45 @@
     "load_failed": "Failed to load questions. Please refresh."
   },
   "about": {
-    "title": "About · MemoryDuel Knowledge Battle",
-    "meta_desc": "MemoryDuel - A knowledge battle platform with multi-category question banks. 1v1 and multiplayer online knowledge duels.",
+    "title": "About · MemoryDuel — Memory Games",
+    "meta_desc": "MemoryDuel is a free memory-games site with seven quick games: Sequence Memory, Number Recall, Chimp Test, Emoji Recall, Color Recall, Word Recall and Card Match. 1v1 duels, ranked Elo and a daily mix; no login needed.",
     "h1": "About MemoryDuel",
     "what_title": "What is this?",
-    "what_desc": "MemoryDuel is a <strong>1v1 knowledge duel</strong>. Ten questions, 15 seconds each, across 12 categories. Answer first and score. No login, no install, no ads.",
-    "modes_title": "How a duel works",
+    "what_desc": "MemoryDuel is a <strong>free memory-games site</strong>. Seven short games train your working memory: Sequence Memory, Number Recall, Chimp Test, Emoji Recall, Color Recall, Word Recall and Card Match. Play solo, challenge a friend with a room code, climb the Elo ladder, or take today’s Daily Mix. No login, no install.",
+    "modes_title": "How the games work",
     "mode_duel": "Pick a duel",
     "mode_duel_desc": "Play an always-ready AI opponent, or get paired with a real player using a room code.",
-    "mode_train": "Pick a category",
-    "mode_train_desc": "Science, history, tech, sports, movies and more — 12 categories in six languages.",
-    "mode_ai": "Answer and score",
-    "mode_ai_desc": "Speed and accuracy both count. A fresh question bank is added every day.",
+    "mode_train": "Pick a mode",
+    "mode_train_desc": "Solo, friend room, ranked duel, Pass & Play, AI practice, or the shared Daily Mix.",
+    "mode_ai": "Recall and score",
+    "mode_ai_desc": "Your score grows with the longest correct sequence or recall; speed breaks ties.",
     "features_title": "Features",
     "feature_multilang_title": "Multi-language Support",
-    "feature_multilang_desc": "Questions in Chinese, English, Japanese, German, French, Spanish. Players from around the world compete together.",
+    "feature_multilang_desc": "The interface is available in English, 简体中文, 日本語, Deutsch, Español and Français.",
     "feature_realtime_title": "Online 1v1 Duels",
     "feature_realtime_desc": "Create a room, share the code, and play — progress syncs automatically.",
     "feature_rank_title": "Rank System",
-    "feature_rank_desc": "Five-tier ranking from Bronze to Diamond. Climb the leaderboard with winning streaks.",
+    "feature_rank_desc": "Six tiers from Bronze to Master. Rated 1v1 duels move you up or down the ladder.",
     "feature_ai_title": "AI Training",
     "feature_ai_desc": "Start a game anytime without waiting for a real opponent.",
     "feature_noad_title": "Ad-free & Private",
     "feature_noad_desc": "Zero interruptions, no user behavior tracking.",
     "feature_crossdev_title": "Cross-device",
     "feature_crossdev_desc": "Play on phone, tablet, or computer. Anytime, anywhere.",
-    "why_title": "Why Play Knowledge Battles?",
-    "why_desc": "Short, timed quizzes keep you recalling facts instead of just rereading them. A duel adds just enough pressure to make ten questions feel like a game.",
+    "why_title": "Why play memory games?",
+    "why_desc": "Short, timed recall rounds keep your working memory active. A duel adds just enough pressure to make every round feel like a game.",
     "why_benefits_intro": "10 minutes of daily battles across trivia, science, art, history and more. Long-term benefits include:",
-    "benefit_1": "Broaden knowledge and keep your brain active",
+    "benefit_1": "Train working memory and keep your brain active",
     "benefit_2": "Improve quick reaction and decision-making skills",
-    "benefit_3": "Meet knowledge enthusiasts from around the world",
+    "benefit_3": "Play quick duels with friends or on the Elo ladder",
     "tech_title": "Tech Stack",
-    "tech_desc": "A lightweight web front end backed by a Cloudflare Worker. Questions are served from a daily-updated question bank; duel progress syncs through the API. No login required.",
+    "tech_desc": "A lightweight static front end on Cloudflare Pages, with sessions, ratings and daily queues served by a Cloudflare Worker. No ads, no downloads.",
     "feedback_title": "Feedback",
     "feedback_desc": "For game suggestions, feature feedback, or suspected issues, contact <a href=\"mailto:support@memoryduel.com\">support@memoryduel.com</a>. We take every piece of feedback seriously.",
     "cta_title": "Ready to give it a try?",
-    "cta_desc": "Ten questions. One opponent. No sign-up.",
-    "cta_btn": "Start a duel",
-    "footer": "© 2026 MemoryDuel · Knowledge Battle · Ad-free · Private"
+    "cta_desc": "Seven games. One quick duel. No sign-up.",
+    "cta_btn": "Play a game",
+    "footer": "© 2026 MemoryDuel · Memory Games · Ad-free · Private"
   },
   "contact": {
     "title": "Contact Us · MemoryDuel",
@@ -598,7 +598,7 @@
   "mm_terms_7": "1. Acceptance of terms",
   "mm_terms_8": "Accessing or using <a href=\"/\">memoryduel.com</a> (hereinafter \"this site\") means you agree to these Terms. If you disagree, please don't use this site.",
   "mm_terms_9": "2. Service description",
-  "mm_terms_10": "MemoryDuel is a browser-based general-knowledge battle platform offering online knowledge duels, AI practice, and topic quizzes. The site is provided <strong>\"as is\" and \"as available\"</strong> without any express or implied warranties, including merchantability, fitness for a particular purpose, or non-infringement.",
+  "mm_terms_10": "MemoryDuel is a browser-based memory-games platform offering seven quick memory games, 1v1 duels, ranked play and a daily mix. The site is provided <strong>\"as is\" and \"as available\"</strong> without any express or implied warranties, including merchantability, fitness for a particular purpose, or non-infringement.",
   "mm_terms_11": "3. Disclaimer",
   "mm_terms_12": "We do not guarantee:",
   "mm_terms_13": "The service will be uninterrupted, error-free, or always secure",
@@ -609,7 +609,7 @@
   "mm_terms_18": "To the maximum extent permitted by law, this site, its operators, contributors, or affiliates are not liable for any indirect, incidental, special, consequential, or punitive damages (including lost time, data loss, lost profits, or emotional distress), even if told of the possibility.",
   "mm_terms_19": "5. Intellectual property",
   "mm_terms_20": "<strong>Source code</strong>: all original code is released under CC-BY 4.0.",
-  "mm_terms_21": "<strong>Question content</strong>: questions in our bank are original; commercial use without permission is prohibited.",
+  "mm_terms_21": "<strong>Content</strong>: the game content and site materials are the operator's; commercial use without permission is prohibited.",
   "mm_terms_22": "<strong>Trademark</strong>: \"MemoryDuel\" and the site logo are the operator's trademarks; use without written permission is prohibited.",
   "mm_terms_23": "<strong>Your submissions</strong>: if you send feedback, suggestions, or questions, you grant us an unlimited, free, perpetual license to use them.",
   "mm_terms_24": "6. User conduct",
@@ -783,7 +783,8 @@
     "auto": {
       "hc_隐私政策MemoryDuel_88576": "Privacy Policy · MemoryDuel",
       "hc_服务条款MemoryDuel知识对_34002": "Terms of Service · MemoryDuel Knowledge Battle"
-    }
+    },
+    "title.auto.hc_服务条款MemoryDuel知识对_34002": "Terms of Service · MemoryDuel — Memory Games"
   },
   "player": {
     "guest": "Guest",
@@ -843,7 +844,9 @@
       "hc_MemoryDuel隐私政策了解我_81684": "MemoryDuel Privacy Policy — learn how we collect, use and protect your data.",
       "hc_MemoryDuel知识对战的服务条_46680": "Terms of Service for MemoryDuel Knowledge Battle. By using this site you agree to the following terms.",
       "hc_服务条款MemoryDuel知识对_70160": "Terms of Service · MemoryDuel Knowledge Battle"
-    }
+    },
+    "meta.auto.hc_MemoryDuel知识对战的服务条_46680": "Terms of Service for MemoryDuel memory games. By using this site you agree to the following terms.",
+    "meta.auto.hc_服务条款MemoryDuel知识对_70160": "Terms of Service · MemoryDuel — Memory Games"
   },
   "battle": {
     "answer_prefix": "Answer: ",
@@ -1461,7 +1464,7 @@
   "seo": {
     "home": {
       "title": "MemoryDuel — Memory games, 1v1 duels & daily mix",
-      "desc": "Four fast working-memory games — Sequence Memory, Number Recall, Chimp Test and Emoji Recall — plus 1v1 rooms, ranked Elo and a 9-stage Daily Mix."
+      "desc": "Seven fast memory games — Sequence Memory, Number Recall, Chimp Test, Emoji Recall, Color Recall, Word Recall and Card Match — plus 1v1 rooms, ranked Elo and a 9-stage Daily Mix."
     },
     "battle": {
       "title": "Knowledge Battle · 10 Questions, 15 Seconds Each · MemoryDuel",
@@ -1480,7 +1483,7 @@
     },
     "howto": {
       "title": "How Memory Duels Work — Modes, Rooms & Scoring · MemoryDuel",
-      "desc": "Official MemoryDuel rules: 4 memory games, 5-round friend rooms, ranked Elo, Pass & Play, AI Master and the 9-stage Daily Mix."
+      "desc": "Official MemoryDuel rules: 7 memory games, 5-round friend rooms, ranked Elo, Pass & Play, AI Master and the 9-stage Daily Mix."
     },
     "blog": {
       "title": "Best Brain Training Games for All Ages · MemoryDuel",

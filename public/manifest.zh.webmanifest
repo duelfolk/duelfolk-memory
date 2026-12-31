@@ -1,7 +1,7 @@
 {
-  "name": "记忆对决 MemoryDuel - 知识竞速对战",
-  "short_name": "记忆对决",
-  "description": "1v1 知识竞速对决：10 题 × 15 秒，答得越快分越高。支持 AI 陪练、每日挑战与专题题库，免登录、无广告。",
+  "name": "MemoryDuel — 记忆小游戏",
+  "short_name": "MemoryDuel",
+  "description": "七款记忆小游戏：序列记忆、数字回忆、黑猩猩测试、表情回忆、颜色回忆、单词回忆和翻牌配对。支持 1v1 对战、排位 Elo 与每日混合挑战，无需登录。",
   "lang": "zh-CN",
   "dir": "ltr",
   "start_url": "/?lang=zh",

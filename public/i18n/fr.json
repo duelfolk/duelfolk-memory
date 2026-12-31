@@ -381,45 +381,45 @@
     "load_failed": "Échec du chargement. Rafraîchir."
   },
   "about": {
-    "title": "À propos · MemoryDuel Duel de Connaissances",
-    "meta_desc": "MemoryDuel - Une plateforme de duel de connaissances avec des banques de questions multi-catégories. Duels 1v1 et multijoueur en ligne.",
+    "title": "À propos de MemoryDuel — Jeux de mémoire",
+    "meta_desc": "MemoryDuel est un site gratuit de jeux de mémoire proposant sept jeux rapides : Sequence Memory, Number Recall, Chimp Test, Emoji Recall, Color Recall, Word Recall et Card Match. Duels 1v1, classement Elo et mix quotidien ; sans inscription.",
     "h1": "À propos de MemoryDuel",
     "what_title": "Qu'est-ce que c'est ?",
-    "what_desc": "MemoryDuel est un <strong>duel de connaissances 1 contre 1</strong> : dix questions, 15 secondes chacune, 12 catégories. Répondez le premier pour marquer. Sans compte, sans installation, sans publicité.",
-    "modes_title": "Comment se déroule un duel",
+    "what_desc": "MemoryDuel est un <strong>site gratuit de jeux de mémoire</strong>. Sept jeux courts entraînent votre mémoire de travail : Sequence Memory, Number Recall, Chimp Test, Emoji Recall, Color Recall, Word Recall et Card Match. Jouez en solo, défiez un ami avec un code de salon, grimpez l’échelle Elo ou faites le mix quotidien. Sans inscription ni installation.",
+    "modes_title": "Comment jouer",
     "mode_duel": "Choisissez un duel",
     "mode_duel_desc": "Affrontez une IA toujours prête, ou jouez contre un vrai adversaire avec un code de salle.",
-    "mode_train": "Choisissez une catégorie",
-    "mode_train_desc": "Sciences, histoire, tech, sport, cinéma et plus : 12 catégories en six langues.",
-    "mode_ai": "Répondez et marquez",
-    "mode_ai_desc": "La vitesse et la justesse comptent. La banque de questions s’enrichit chaque jour.",
+    "mode_train": "Choisissez un mode",
+    "mode_train_desc": "Solo, salon d’amis, duel classé, Pass & Play, entraînement contre l’IA ou le mix quotidien partagé.",
+    "mode_ai": "Se souvenir et marquer",
+    "mode_ai_desc": "Le score augmente avec la séquence ou le rappel correct le plus long ; la vitesse départage.",
     "features_title": "Fonctionnalités",
     "feature_multilang_title": "Support Multi-langues",
-    "feature_multilang_desc": "Questions en chinois, anglais, japonais, allemand, français et espagnol. Joueurs du monde entier compétissent ensemble.",
+    "feature_multilang_desc": "L’interface est disponible en English, 简体中文, 日本語, Deutsch, Español et Français.",
     "feature_realtime_title": "Duels 1v1 en ligne",
     "feature_realtime_desc": "Créez une salle, partagez le code et jouez — la progression se synchronise automatiquement.",
     "feature_rank_title": "Système de Rang",
-    "feature_rank_desc": "Cinq rangs de Bronze à Diamant. Grimpez le classement avec des séries gagnantes.",
+    "feature_rank_desc": "Six paliers, de Bronze à Master. Les duels 1v1 classés font monter ou descendre l’échelle.",
     "feature_ai_title": "Entraînement IA",
     "feature_ai_desc": "Commencez une partie à tout moment sans attendre un adversaire réel.",
     "feature_noad_title": "Sans Pub et Privé",
     "feature_noad_desc": "Zéro interruption, pas de suivi du comportement utilisateur.",
     "feature_crossdev_title": "Multi-appareils",
     "feature_crossdev_desc": "Jouez sur téléphone, tablette ou ordinateur. N'importe quand, n'importe où.",
-    "why_title": "Pourquoi jouer aux Duels de Connaissances ?",
-    "why_desc": "Des questions courtes et chronométrées obligent à se souvenir plutôt qu’à relire. La pression d’un duel transforme dix questions en partie de jeu.",
+    "why_title": "Pourquoi jouer à des jeux de mémoire ?",
+    "why_desc": "Des manches courtes et chronométrées gardent la mémoire de travail active. Un duel ajoute juste ce qu’il faut de pression pour que chaque manche reste un jeu.",
     "why_benefits_intro": "10 minutes de duels quotidiens en culture, science, art, histoire et plus. Les bénéfices à long terme incluent :",
-    "benefit_1": "Élargir les connaissances et garder le cerveau actif",
+    "benefit_1": "Entraînez la mémoire de travail et gardez le cerveau actif",
     "benefit_2": "Améliorer la réaction rapide et les capacités de décision",
-    "benefit_3": "Rencontrer des passionnés de connaissances du monde entier",
+    "benefit_3": "Des duels rapides avec des amis ou sur l’échelle Elo",
     "tech_title": "Stack Technique",
-    "tech_desc": "Une interface web légère adossée à un Cloudflare Worker. Les questions viennent d’une banque mise à jour chaque jour, la progression est synchronisée via l’API. Sans compte.",
+    "tech_desc": "Un front-end statique léger sur Cloudflare Pages ; les sessions, classements et files quotidiennes sont servis par un Cloudflare Worker. Sans publicité ni téléchargement.",
     "feedback_title": "Retour",
     "feedback_desc": "Pour des suggestions de jeux, des commentaires sur les fonctionnalités ou des problèmes suspects, contactez <a href=\"mailto:support@memoryduel.com\">support@memoryduel.com</a>. Nous prenons chaque commentaire au sérieux.",
     "cta_title": "Prêt à essayer ?",
-    "cta_desc": "Dix questions, un adversaire, aucune inscription.",
-    "cta_btn": "Lancer un duel",
-    "footer": "© 2026 MemoryDuel · Duel de Connaissances · Sans pub · Privé"
+    "cta_desc": "Sept jeux. Un duel rapide. Sans inscription.",
+    "cta_btn": "Jouer à un jeu",
+    "footer": "© 2026 MemoryDuel · Jeux de mémoire · Sans publicité · Privé"
   },
   "contact": {
     "title": "Contactez-nous · MemoryDuel",
@@ -598,7 +598,7 @@
   "mm_terms_7": "1. Acceptation des conditions",
   "mm_terms_8": "Accéder à <a href=\"/\">memoryduel.com</a> ou l'utiliser (ci-après « ce site ») signifie que vous acceptez les présentes conditions. Si vous n'êtes pas d'accord, veuillez ne pas utiliser ce site.",
   "mm_terms_9": "2. Description du service",
-  "mm_terms_10": "MemoryDuel est une plateforme de duels de culture générale dans le navigateur, proposant des duels de connaissances en ligne, des entraînements contre l'IA et des quiz thématiques. Le site est fourni <strong>« en l'état » et « selon disponibilité »</strong>, sans garantie expresse ou implicite, y compris de qualité marchande, d'adéquation à un usage particulier ou d'absence de contrefaçon.",
+  "mm_terms_10": "MemoryDuel est une plateforme de jeux de mémoire dans le navigateur proposant sept jeux rapides, des duels 1v1, des parties classées et un mix quotidien. Le site est fourni <strong>« en l'état » et « selon disponibilité »</strong>, sans garantie expresse ou implicite, y compris de qualité marchande, d'adéquation à un usage particulier ou d'absence de contrefaçon.",
   "mm_terms_11": "3. Clause de non-responsabilité",
   "mm_terms_12": "Nous ne garantissons pas :",
   "mm_terms_13": "Le service sera ininterrompu, exempt d'erreurs ou toujours sécurisé",
@@ -609,7 +609,7 @@
   "mm_terms_18": "Dans toute la mesure permise par la loi, ce site, ses exploitants, contributeurs ou affiliés ne sauraient être tenus responsables des dommages indirects, accessoires, spéciaux, consécutifs ou punitifs (y compris la perte de temps, la perte de données, la perte de bénéfices ou la détresse émotionnelle), même s'ils ont été informés de cette possibilité.",
   "mm_terms_19": "5. Propriété intellectuelle",
   "mm_terms_20": "<strong>Code source</strong> : tout le code original est publié sous CC-BY 4.0.",
-  "mm_terms_21": "<strong>Contenu des questions</strong> : les questions de notre banque sont originales ; toute utilisation commerciale sans autorisation est interdite.",
+  "mm_terms_21": "<strong>Contenu</strong> : les contenus de jeu et les éléments du site appartiennent à l'exploitant ; toute utilisation commerciale sans autorisation est interdite.",
   "mm_terms_22": "<strong>Marque</strong> : « MemoryDuel » et le logo du site sont des marques de l'exploitant ; toute utilisation sans autorisation écrite est interdite.",
   "mm_terms_23": "<strong>Vos contributions</strong> : si vous envoyez des retours, des suggestions ou des questions, vous nous accordez une licence illimitée, gratuite et perpétuelle pour les utiliser.",
   "mm_terms_24": "6. Comportement des utilisateurs",
@@ -783,7 +783,8 @@
     "auto": {
       "hc_隐私政策MemoryDuel_88576": "Politique de Confidentialité · MemoryDuel",
       "hc_服务条款MemoryDuel知识对_34002": "Conditions d'Utilisation · MemoryDuel Bataille de Connaissances"
-    }
+    },
+    "title.auto.hc_服务条款MemoryDuel知识对_34002": "Conditions d'Utilisation · MemoryDuel Jeux de mémoire"
   },
   "player": {
     "guest": "Invité",
@@ -843,7 +844,9 @@
       "hc_MemoryDuel隐私政策了解我_81684": "Politique de Confidentialité de MemoryDuel : découvrez comment nous collectons, utilisons et protégeons vos données.",
       "hc_MemoryDuel知识对战的服务条_46680": "Conditions d'Utilisation de MemoryDuel Bataille de Connaissances. En utilisant ce site, vous acceptez les conditions suivantes.",
       "hc_服务条款MemoryDuel知识对_70160": "Conditions d'Utilisation · MemoryDuel Bataille de Connaissances"
-    }
+    },
+    "meta.auto.hc_MemoryDuel知识对战的服务条_46680": "Conditions d'Utilisation de MemoryDuel Jeux de mémoire. En utilisant ce site, vous acceptez les conditions suivantes.",
+    "meta.auto.hc_服务条款MemoryDuel知识对_70160": "Conditions d'Utilisation · MemoryDuel Jeux de mémoire"
   },
   "battle": {
     "answer_prefix": "Réponse : ",
@@ -1461,7 +1464,7 @@
   "seo": {
     "home": {
       "title": "MemoryDuel — Jeux de mémoire, duels 1v1 et mix quotidien",
-      "desc": "Quatre jeux rapides de mémoire de travail — Séquence, Chiffres, Test du chimpanzé et Emoji — avec salons 1v1, Elo classé et Mix quotidien de 9 étapes."
+      "desc": "Sept jeux rapides de mémoire — Séquence, Chiffres, Test du chimpanzé, Emoji, Couleurs, Mots et Paires — avec salons 1v1, Elo classé et Mix quotidien de 9 étapes."
     },
     "battle": {
       "title": "Bataille de connaissances · 10 questions, 15 secondes chacune · MemoryDuel",
@@ -1480,7 +1483,7 @@
     },
     "howto": {
       "title": "Comment fonctionnent les duels de mémoire — Modes et règles · MemoryDuel",
-      "desc": "Règles officielles de MemoryDuel : 4 jeux de mémoire, salons de 5 manches entre amis, Elo classé, Pass & Play, maître IA et mix quotidien de 9 étapes."
+      "desc": "Règles officielles de MemoryDuel : 7 jeux de mémoire, salons de 5 manches entre amis, Elo classé, Pass & Play, maître IA et mix quotidien de 9 étapes."
     },
     "blog": {
       "title": "Meilleurs jeux d'entraînement cérébral pour tous les âges · MemoryDuel",

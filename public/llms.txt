@@ -1,71 +1,55 @@
-# MemoryDuel (记忆对决)
+# MemoryDuel
 
-> 在线知识对决与专题测验站：1v1 知识问答对战、每日挑战、174 个带解析的专题测验；六种语言各 5.9 万–6.8 万道题；免费、无需登录即可玩、无广告。
+> MemoryDuel is a free browser site with seven short memory games: Sequence Memory, Number Recall, Chimp Test, Emoji Recall, Color Recall, Word Recall and Card Match. Play solo, challenge friends in 5-round rooms, climb the Elo ladder, or take the shared daily mix. No login or install needed.
 
-## 项目概述
+## Status (2026-12-31)
 
-MemoryDuel（https://www.memoryduel.com/ ，中文名「记忆对决」）是一个以「先答先得分」为核心的知识问答对战平台。主玩法是 10 道题、每题 15 秒的 1v1 知识对决（Knowledge Battle）：答对速度越快得分越高，最后一题双倍计分，结果由服务端判定。站点同时提供每日挑战（全球同一套题、每天一次、UTC 重置）与 174 个可独立阅读、可交互作答的专题测验页。
+- MemoryDuel is a memory-game site. The seven games above are the current product.
+- The site's former knowledge-quiz content ("Knowledge Battle" / knowledge-duel) now lives on its own domain: https://www.recallduel.com (manual link only; memoryduel.com does not redirect to it automatically).
+- Old /quiz/* trivia pages on memoryduel.com return HTTP 410 Gone. Old /games/knowledge-duel/* pages are transition pages, not part of the game catalogue.
 
-> 说明：站点早期曾提供翻牌配对等记忆力小游戏，现已下线并 301 重定向到知识对决大厅；当前产品以知识问答对战与专题测验为主。部分旧页面（如 `/how-to-play/`、`/blog/memory-training-games/`）为历史 URL 保留，内容已转向知识对决。
+## Games
 
-## 玩法与模式
+- Sequence Memory — https://www.memoryduel.com/games/sequence-memory/
+  Tiles light up one after another on a 3×3 grid, then you replay the exact sequence. Five rounds per duel; both players get the same seeded boards.
+- Number Recall — https://www.memoryduel.com/games/number-recall/
+  A digit string flashes and disappears; type it back exactly. Chunking the string helps. Duels use the same seeded strings.
+- Chimp Test — https://www.memoryduel.com/games/chimp-test/
+  Numbers 1…N flash on a 5×5 grid, then hide. Tap the squares in ascending order.
+- Emoji Recall — https://www.memoryduel.com/games/emoji-ghost/
+  Study a set of emojis, then choose which of four lookalikes was part of the set.
+- Color Recall — https://www.memoryduel.com/games/color-recall/
+  Colored squares flash one at a time on a 3×3 grid; pick each color and its cell in order.
+- Word Recall — https://www.memoryduel.com/games/word-recall/
+  Read a short word list, then pick the words in order from a shuffled pool that includes decoys.
+- Card Match — https://www.memoryduel.com/games/card-match/
+  Face-down card pairs: flip, remember and clear the board. Extra mismatches cost points.
 
-- **知识对决（Knowledge Battle）** (`/games/knowledge-duel/lobby/`, 对战页 `/train`、`/battle`) — 10 题 × 15 秒；题型为四选一；按答对速度得 5–15 分，末题双倍；支持：
-  - 对战 AI：可选 Easy / Normal / Hard 难度，影响评分变化；
-  - 随机匹配：系统为真人玩家配对（`/api/md/match/join` → 轮询配对结果）；
-  - 房间码：创建 6 位房间码，好友加入同一局对战；
-- **每日挑战** (`/daily/`) — 全球同一套 10 题，每天一次机会，服务端判分并记录连胜；UTC 00:00 重置；登录用户可获得 15–60 金币；
-- **专题测验** (`/quiz/` 与 `/quiz/<slug>/`) — 174 个英文主题页，每页 15–24 道题，含答案键、逐题解析、覆盖范围、FAQ 与相关测验推荐；德语/西班牙语/法语/简体中文另有 105 个本地化专题页、日本語另有 95 个（共 515 个本地化专题页）与 5 个本地化题库索引（`/de/quiz/`、`/es/quiz/`、`/fr/quiz/`、`/zh/quiz/`、`/ja/quiz/`）；支持站内题干搜索 (`/search/`)；
+## Modes
 
-## 题库与语言
+- Solo endless — personal-best runs with rising difficulty.
+- Friend room — 5-round room with invite code / link; both players face the same seeded rounds. Elo applies.
+- Ranked duel — matched 1v1 with Elo.
+- Pass & Play — two players share one device, alternating on the same rounds.
+- AI room — unrated practice against easy / normal / hard AI.
+- Daily Mix — a shared daily board: three games × three stages = nine rounds, the same queue for everyone. Word Recall is not part of the daily queue.
 
-- 12 个分类：science、history、geography、sports、movies、tech、culture、general、games、music、nature、arts。
-- 题量（2026-12-24 实测 `/api/md/quiz/counts`）：English 71,198；简体中文 69,848；日本語 62,056；Deutsch 70,472；Español 69,842；Français 70,255（六语合计 413,671 道，约 41.4 万道）。
-- 界面支持 6 种语言：English、简体中文、日本語、Deutsch、Español、Français。核心页面在 `zh/`、`/ja/`、`/de/`、`/es/`、`/fr/` 路径下有真实本地化版本（同路径后缀，如 `/zh/`、`/zh/daily/`、`/de/battle`），英文为默认语言、无前缀；6 个语言版本通过 hreflang + x-default 互链，`?lang=xx` 仍作为旧链接的客户端兼容参数保留。
-- 专题测验内容页：英文 174 篇；德语、西班牙语、法语、简体中文各 105 篇、日本語 95 篇（共 515 篇本地化专题页，`/de/quiz/<slug>/`、`/es/quiz/<slug>/`、`/fr/quiz/<slug>/`、`/zh/quiz/<slug>/`、`/ja/quiz/<slug>/`），同一主题的 6 个语言版本通过 hreflang 互相关联。
+## Pages
 
-## 账号、金币与隐私
+- Home: https://www.memoryduel.com/
+- Play catalogue: https://www.memoryduel.com/play/
+- How to play: https://www.memoryduel.com/how-to-play/
+- Daily Mix: https://www.memoryduel.com/daily-mix/
+- Leaderboard: https://www.memoryduel.com/rank/
+- Stats: https://www.memoryduel.com/stats/
+- About: https://www.memoryduel.com/about/
 
-- **免登录可玩**：匿名会话在浏览器本地创建，无需注册即可开始对局、每日挑战与专题测验。
-- **可选账号**：支持邮箱密码、Google、GitHub 登录；登录后同步金币、任务、排行榜与进度，并可在 NumeriDuel、BoardDuel 等姐妹站之间单点登录。
-- **积分与个人空间**：历史积分仍在展示，对局提示（hint）暂仍消耗 20 积分（待后端下线）；金币裂变/加成卡已下线，不再出售金币。个人空间 (`/me/`) 提供账号信息、快捷入口与 Duel Plus 预览，**没有付费订阅**。旧 `/membership/` 301 到 `/me/`。
-- **段位**：Bronze → Silver → Gold → Platinum → Diamond；排行榜为全站累计榜。
-- **隐私**：默认无广告；分析统计需用户同意后启用；不向第三方出售数据。详见 `/privacy/`。
-- **PWA**：提供 manifest 与 Service Worker，可安装到主屏幕并缓存静态资源；题库依赖在线 API，未提供完整离线对局。
+## Languages
 
-## 主要页面
+The interface is available in English, 简体中文, 日本語, Deutsch, Español and Français.
 
-- `/` — 首页
-- `/games/knowledge-duel/lobby/` — 知识对决大厅（选分类、难度、匹配/建房/加入）
-- `/train` — 对局页（AI 对战 / 房间对局引擎）
-- `/battle` — 知识对决落地页与结果页
-- `/daily/` — 每日挑战
-- `/quiz/` — 174 个专题测验索引（`/zh/quiz/`、`/ja/quiz/`、`/de/quiz/`、`/es/quiz/`、`/fr/quiz/` 为本地化索引页）
-- `/quiz/<slug>/` — 专题测验（例：`/quiz/flags/`、`/quiz/geography/`、`/quiz/harry-potter/`）
-- `/de/quiz/<slug>/`、`/es/quiz/<slug>/`、`/fr/quiz/<slug>/`、`/zh/quiz/<slug>/`、`/ja/quiz/<slug>/` — 本地化专题测验
-- `/zh/`、`/ja/`、`/de/`、`/es/`、`/fr/`（及其 `/train`、`/battle`、`/daily/`、`/games/knowledge-duel/lobby/`、`/me/`、`/about/`、`/contact/`、`/privacy/`、`/terms/`、`/how-to-play/`、`/blog/memory-training-games/`）— 核心页的本地化版本
-- `/search/` — 专题与题干搜索
-- `/me/` — 个人空间（账号、每日挑战/对局/排行榜/Duel Plus 预览入口，免费）
-- `/membership/` — 301 跳转到 `/me/`
-- `/about/`、`/contact/`、`/privacy/`、`/terms/`
-- 历史页面：`/how-to-play/`（现内容为知识对决玩法说明）、`/blog/memory-training-games/`
+## Sister sites
 
-## 技术栈与索引
-
-- 前端：静态 HTML + CSS + 原生 JavaScript（Vite 构建部分入口），无重型框架
-- 托管：Cloudflare Pages；API：Cloudflare Workers（`/api/md/*`、`/api/auth/*`、`/api/coins/*` 等）
-- 站点地图：`https://www.memoryduel.com/sitemap.xml`（核心页）与 `/sitemap-quiz.xml`（专题页）
-- 搜索/AI 爬虫：欢迎索引；`/api/`、`/ws`、`/data/` 禁止抓取；详见 `/robots.txt` 与 `/llms-full.txt`
-
-## 链接
-
-- 主页：https://www.memoryduel.com/
-- 知识对决大厅：https://www.memoryduel.com/games/knowledge-duel/lobby/
-- 对局页：https://www.memoryduel.com/train
-- 每日挑战：https://www.memoryduel.com/daily/
-- 专题测验索引：https://www.memoryduel.com/quiz/
-- 关于：https://www.memoryduel.com/about/
-- Sitemap：https://www.memoryduel.com/sitemap.xml ；https://www.memoryduel.com/sitemap-quiz.xml
-- 完整版说明：https://www.memoryduel.com/llms-full.txt
-
-最后更新：2026-12-19
+- RecallDuel — knowledge quiz duels: https://www.recallduel.com
+- NumeriDuel — number & logic games: https://www.numeriduel.com
+- BoardDuel — board games: https://www.boardduel.com

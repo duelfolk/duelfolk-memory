@@ -1,7 +1,7 @@
 {
-  "name": "MemoryDuel - Duel de Connaissances",
+  "name": "MemoryDuel — Jeux de mémoire",
   "short_name": "MemoryDuel",
-  "description": "Duels de connaissances 1v1 gratuits : dix questions, 15 secondes chacune, points selon la vitesse. Entraînement contre l'IA, défi du jour et quiz par thème. Sans inscription, sans publicité.",
+  "description": "Sept jeux de mémoire : Sequence Memory, Number Recall, Chimp Test, Emoji Recall, Color Recall, Word Recall et Card Match. Duels 1v1, classement Elo et mix quotidien. Sans inscription.",
   "lang": "fr",
   "dir": "ltr",
   "start_url": "/?lang=fr",

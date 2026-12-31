@@ -33,7 +33,6 @@ function isRetiredKnowledgePath(block) {
   try { p = new URL(m[1]).pathname; } catch { return false; }
   p = p.replace(/^\/(zh|ja|de|es|fr)(?=\/|$)/, '') || '/';
   if (p === '/train' || p === '/train.html') return true;
-  if (p === '/play' || p === '/play/' || p === '/play.html') return true;
   if (p === '/games/knowledge-duel' || p.startsWith('/games/knowledge-duel/')) return true;
   if (p === '/how-to-play/memory-match' || p.startsWith('/how-to-play/memory-match/')) return true;
   return false;

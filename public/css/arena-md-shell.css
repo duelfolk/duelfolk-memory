@@ -1,0 +1,209 @@
+@font-face{font-family:Sora;font-style:normal;font-weight:400 800;font-display:swap;src:url(/fonts/sora-latin.woff2) format("woff2")}
+@font-face{font-family:Space Grotesk;font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/space-grotesk-latin-400.woff2) format("woff2")}
+@font-face{font-family:Space Grotesk;font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/space-grotesk-latin-700.woff2) format("woff2")}
+
+:root{--am-sb-w:236px;--am-sb-rail:74px;--topbar-h:48px;--hud-h:116px}
+
+body.home-v2[data-shell=arcade]{
+  --sb-w:236px;--sb-rail:74px;
+  --bg:#F4F5F9;--bg-subtle:#F1F2FA;--surface:#FFFFFF;--card:#FFFFFF;
+  --border:#E3E6F0;--border-strong:#6B7194;/* P3-T095：控件边框 non-text 对比 ≥3:1（#6B7194 on #FFFFFF = 4.76:1，旧 #C7CBEE 仅 1.59） */
+  --text-strong:#15132E;--text:#1E1B39;--text-muted:#475569;
+  --paper:var(--text);--mute:var(--text-muted);--mute2:#475569;--line:var(--border);--line2:var(--border-strong);
+  --ink:var(--bg);--ink2:var(--surface);--ink3:var(--bg-subtle);--card-line:var(--border);
+  --brand:#4F46E5;--brand-hover:#4338CA;--brand-bright:#4338CA;--brand-soft:#EEF1FB;
+  /* T-033：外壳 --brand-ink 不再写 #2E2588；主 CTA 用独立 --cta-ink 切断外部覆盖链 */
+  --brand-ink:#FFFFFF;--cta-ink:#FFFFFF;--note-ink:#475569;--brand-text:#4338CA;
+  --violet:#6D28D9;--violet-bright:#7C3AED;--violet-soft:#F3E8FF;
+  --amber:#F59E0B;--status-warn:#F59E0B;--warn-ink:#B45309;
+  --green:#15803D;--red:#DC2626;--status-ok:#15803D;--status-bad:#DC2626;
+  --swatch-border:#6B7194;/* P3-T095：色板外轮廓 on #FFFFFF = 4.76:1（旧 alpha .2 合成后仅 1.54） */
+  --r-ctrl:12px;--r-card:18px;--r-pill:999px;--r-sm:12px;
+  --mem-show-w:100%;--mem-grid-3-max:340px;--mem-grid-5-max:360px;
+  --mem-cell-3-min:88px;--mem-cell-5-min:58px;--mem-grid-gap:10px;--mem-grid-5-gap:8px;
+  --kd-track-h:6px;--word-btn-min-h:44px;--word-btn-fs:14px;
+  --wordpool-max-h:min(46dvh,320px);--undo-row-h:44px;
+  --violet-rgb:109,40,217;
+  --disp:"Space Grotesk","Sora",system-ui,sans-serif;
+  --ui:"Sora","Space Grotesk",system-ui,-apple-system,"PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",sans-serif;
+  --font-sans:var(--ui);--font-display:var(--disp);
+  /* P3-T088（选 B 系统等宽栈）：游戏页样式链未加载 JetBrains Mono，删除引用，直接用系统等宽 + tabular-nums，零新增字体请求 */
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --shadow-card:0 2px 6px rgba(30,27,57,.05),0 10px 26px -14px rgba(30,27,57,.10);
+  margin:0;background:var(--bg);color:var(--text);font-family:var(--ui);line-height:1.5;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+body.home-v2[data-shell=arcade]{--brand-ink:#FFFFFF}
+
+html[data-theme=dark] body.home-v2[data-shell=arcade]{
+  --bg:#12131F;--bg-subtle:#1E2033;--surface:#1A1B2E;--card:#1A1B2E;
+  --border:#2D2E48;--border-strong:#6E7396;/* P3-T095：暗色控件边框 on #1A1B2E = 3.67:1（旧 #3A3C5A 仅 1.59） */
+  --text-strong:#F2F3FA;--text:#E8EAF4;--text-muted:#9AA0BC;--mute2:#A5ACC8;
+  --brand:#818CF8;--brand-hover:#6366F1;--brand-bright:#A5B4FC;--brand-soft:#262A5E;
+  --brand-ink:#C7D2FE;--cta-ink:#12131F;--note-ink:#9AA0BC;--brand-text:#A5B4FC;
+  --violet:#8B5CF6;--violet-bright:#A78BFA;--violet-soft:#2A2350;
+  --status-ok:#86EFAC;--status-bad:#FCA5A5;--warn-ink:#FDE68A;--status-warn:#F59E0B;
+  --swatch-border:#6E7396;/* P3-T095：暗色色板外轮廓 on #1A1B2E = 3.67:1（旧 alpha .27 合成后仅 2.31） */
+  --card-line:#2D2E48;
+  --shadow-card:0 8px 24px rgba(0,0,0,.32);
+}
+html[data-theme=dark] body.home-v2[data-shell=arcade]{--brand-ink:#C7D2FE}
+
+body.home-v2[data-shell=arcade] *,body.home-v2[data-shell=arcade] *::before,body.home-v2[data-shell=arcade] *::after{box-sizing:border-box}
+body.home-v2[data-shell=arcade] button,body.home-v2[data-shell=arcade] input,body.home-v2[data-shell=arcade] select{font-family:inherit}
+body.home-v2[data-shell=arcade] a{text-decoration:none}
+body.home-v2[data-shell=arcade] [hidden]{display:none!important}
+body.home-v2[data-shell=arcade] :focus-visible{outline:2px solid var(--brand-bright);outline-offset:2px}
+
+body.home-v2[data-shell=arcade] .main{min-height:70vh;min-height:70svh;margin-left:var(--sb-w);padding-bottom:env(safe-area-inset-bottom,0px);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px);transition:margin-left .22s ease}
+@supports (height:100dvh){body.home-v2[data-shell=arcade] .main{min-height:70dvh}}
+@supports (height:100svh){body.home-v2[data-shell=arcade] .main{min-height:70svh}}
+body.home-v2[data-shell=arcade] .wrap{max-width:1020px;margin:0 auto;padding:0 26px}
+
+/* Brand matrix footer (BD dark footer) */
+body.home-v2[data-shell=arcade] .site-footer{margin-left:var(--sb-w);background:#111329;color:#C9CCF2;padding:42px 0 30px;transition:margin-left .22s ease}
+body.home-v2[data-shell=arcade] .site-footer .sf-title{font-family:var(--disp);font-weight:700;color:#fff;font-size:1.05rem;margin-bottom:16px;letter-spacing:-.01em}
+body.home-v2[data-shell=arcade] .site-footer .sf-matrix{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+body.home-v2[data-shell=arcade] .site-footer .sf-item{display:inline-flex;align-items:center;gap:9px;border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:11px 18px;font-size:.9rem;font-weight:600;color:#fff;transition:border-color .15s ease,transform .15s ease}
+body.home-v2[data-shell=arcade] .site-footer .sf-item:hover{border-color:rgba(255,255,255,.45);transform:translateY(-2px);color:#fff}
+body.home-v2[data-shell=arcade] .site-footer .sf-item .pip{width:9px;height:9px;border-radius:3px;flex:none}
+body.home-v2[data-shell=arcade] .site-footer .sf-item.current{background:rgba(79,70,229,.28);border-color:rgba(139,92,246,.55)}
+body.home-v2[data-shell=arcade] .site-footer .sf-links{display:flex;gap:20px;flex-wrap:wrap;font-size:.84rem;margin-bottom:16px}
+body.home-v2[data-shell=arcade] .site-footer .sf-links a{color:#C9CCF2;min-height:40px;display:inline-flex;align-items:center}
+body.home-v2[data-shell=arcade] .site-footer .sf-links a:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
+body.home-v2[data-shell=arcade] .site-footer .sf-copy{font-size:.76rem;color:#8B8FC0;border-top:1px solid rgba(255,255,255,.12);padding-top:16px}
+body.home-v2[data-shell=arcade] .site-footer .wrap{max-width:1020px}
+
+body.home-v2[data-shell=arcade].rail .main,body.home-v2[data-shell=arcade].rail .site-footer{margin-left:var(--sb-rail)}
+
+/* Sidebar */
+body.home-v2[data-shell=arcade] .sidebar{position:fixed;inset:0 auto 0 0;width:var(--sb-w);z-index:50;background:#fff;border-right:1px solid var(--line);display:flex;flex-direction:column;padding:18px 14px 14px;transition:width .22s ease,transform .22s ease}
+body.home-v2[data-shell=arcade] .sb-top{display:flex;align-items:center;gap:10px;padding:2px 6px 14px}
+body.home-v2[data-shell=arcade] .logo{font-family:var(--disp);font-weight:700;font-size:1.3rem;line-height:1;white-space:nowrap;letter-spacing:-.01em;color:var(--text-strong);text-decoration:none}
+body.home-v2[data-shell=arcade] .logo b{color:var(--brand);font-weight:700}
+body.home-v2[data-shell=arcade] .sb-collapse{margin-left:auto;flex:none;width:26px;height:26px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--mute);font-size:.8rem;line-height:1;display:grid;place-items:center;cursor:pointer;padding:0}
+body.home-v2[data-shell=arcade] .sb-collapse:hover{color:var(--paper);border-color:var(--brand-bright)}
+body.home-v2[data-shell=arcade] .sb-login{display:flex;align-items:center;gap:6px;padding:0 2px 14px;border-bottom:1px solid var(--line)}/* 真构建冒烟修复（2026-12-31）：加入 .sb-sfx 后 236px 侧栏内容区 204px，gap 8→6 防溢出 */
+body.home-v2[data-shell=arcade] .btn-login{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;background:#4F46E5;color:#fff;border:0;border-radius:11px;font-weight:700;font-size:.9rem;padding:9px 4px;white-space:nowrap;text-decoration:none;min-height:44px;min-width:0;cursor:pointer;transition:background .15s ease}
+body.home-v2[data-shell=arcade] .btn-login:hover{background:#4338CA;color:#fff}
+body.home-v2[data-shell=arcade] .sb-theme,body.home-v2[data-shell=arcade] .sb-sfx{flex:none;width:38px;height:44px;border:1px solid var(--line);background:var(--surface);border-radius:11px;display:grid;place-items:center;color:var(--mute);cursor:pointer;padding:0}
+body.home-v2[data-shell=arcade] .sb-theme:hover,body.home-v2[data-shell=arcade] .sb-sfx:hover{color:var(--paper);border-color:var(--brand-bright)}
+body.home-v2[data-shell=arcade] .sb-theme svg,body.home-v2[data-shell=arcade] .sb-sfx svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+body.home-v2[data-shell=arcade] .sb-login [data-lang-switcher]{flex:none;display:flex}
+body.home-v2[data-shell=arcade] .sb-login .lang-switcher{--lsw-bg:var(--surface);--lsw-fg:var(--text-muted);--lsw-border:var(--line);--lsw-hover:var(--bg-subtle)}
+body.home-v2[data-shell=arcade] .sb-login .lang-switcher .lsw-btn{width:38px;height:44px;border-radius:11px;border:1px solid var(--line);background:var(--surface)}
+body.home-v2[data-shell=arcade] .sb-me{font-size:.8rem;color:var(--mute);padding:10px 8px 2px;min-height:20px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body.home-v2[data-shell=arcade] .sb-me b{color:var(--text-strong)}
+body.home-v2[data-shell=arcade] .sb-nav{flex:1;overflow-y:auto;padding-top:8px;scrollbar-width:none}
+body.home-v2[data-shell=arcade] .sb-nav::-webkit-scrollbar{display:none;width:0}
+body.home-v2[data-shell=arcade] .nav-item{display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:10px;min-height:44px;color:var(--text-muted);font-size:.86rem;font-weight:500;white-space:nowrap;text-decoration:none}
+body.home-v2[data-shell=arcade] .nav-item:hover{background:var(--ink3);color:var(--paper)}
+body.home-v2[data-shell=arcade] .nav-item.active{background:var(--brand-soft);color:var(--brand-text);font-weight:700}
+body.home-v2[data-shell=arcade] .nav-item>svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+body.home-v2[data-shell=arcade] .nav-item .mini{width:22px;height:22px;flex:none;border-radius:6px;display:block}
+body.home-v2[data-shell=arcade] .nav-item span{cursor:pointer;overflow:hidden;text-overflow:ellipsis}
+body.home-v2[data-shell=arcade] .nav-group{margin:14px 0 4px;padding:0 10px;font-size:.66rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mute2)}
+body.home-v2[data-shell=arcade] .nav-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:12px;border-top:1px solid var(--line)}
+body.home-v2[data-shell=arcade] .lang-pill{border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:.72rem;font-weight:600;color:var(--mute);white-space:nowrap}
+body.home-v2[data-shell=arcade] .lang-pill b{color:var(--paper)}
+body.home-v2[data-shell=arcade] .sb-copy{font-size:.68rem;color:var(--mute2);white-space:nowrap}
+
+/* Rail (collapsed desktop sidebar) */
+body.home-v2[data-shell=arcade].rail .sidebar{width:var(--sb-rail)}
+body.home-v2[data-shell=arcade].rail .sb-top .logo,
+body.home-v2[data-shell=arcade].rail .btn-login span,
+body.home-v2[data-shell=arcade].rail .nav-item span,
+body.home-v2[data-shell=arcade].rail .nav-group,
+body.home-v2[data-shell=arcade].rail .lang-pill,
+body.home-v2[data-shell=arcade].rail .sb-copy,
+body.home-v2[data-shell=arcade].rail .sb-me,
+body.home-v2[data-shell=arcade].rail .sb-login [data-lang-switcher]{display:none}
+body.home-v2[data-shell=arcade].rail .sb-top{justify-content:center;padding:2px 0 14px}
+body.home-v2[data-shell=arcade].rail .sb-collapse{margin-left:0}
+body.home-v2[data-shell=arcade].rail .sb-login{justify-content:center;flex-wrap:wrap}
+body.home-v2[data-shell=arcade].rail .btn-login{flex:none;width:44px;padding:9px 0}
+body.home-v2[data-shell=arcade].rail .nav-item{justify-content:center;padding:10px 0}
+
+/* Topbar & mobile drawer */
+body.home-v2[data-shell=arcade] .topbar,body.home-v2[data-shell=arcade] .overlay{display:none}
+@media (max-width:1119.98px){
+  body.home-v2[data-shell=arcade] .sidebar{transform:translate(-100%);width:264px;box-shadow:0 0 40px #1e1b4b33}
+  body.home-v2[data-shell=arcade].nav-open .sidebar{transform:translate(0);box-shadow:0 10px 40px #1e1b4b38}
+  body.home-v2[data-shell=arcade].nav-open .overlay{display:block;position:fixed;inset:0;background:#1e1b4b66;z-index:40}
+  body.home-v2[data-shell=arcade].rail .sidebar{width:264px}
+  body.home-v2[data-shell=arcade].rail .sb-top .logo,
+  body.home-v2[data-shell=arcade].rail .btn-login span,
+  body.home-v2[data-shell=arcade].rail .nav-item span,
+  body.home-v2[data-shell=arcade].rail .nav-group,
+  body.home-v2[data-shell=arcade].rail .lang-pill,
+  body.home-v2[data-shell=arcade].rail .sb-copy,
+  body.home-v2[data-shell=arcade].rail .sb-me{display:revert}
+  body.home-v2[data-shell=arcade].rail .sb-login [data-lang-switcher]{display:flex}
+  body.home-v2[data-shell=arcade] .sb-collapse{display:none}
+  body.home-v2[data-shell=arcade] .topbar{display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:30;min-height:var(--topbar-h);background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px}
+  html[data-theme=dark] body.home-v2[data-shell=arcade] .topbar{background:rgba(18,19,31,.92)}
+  body.home-v2[data-shell=arcade] .burger{width:38px;height:38px;border:1px solid var(--line);background:var(--surface);border-radius:10px;display:grid;place-items:center;color:var(--text-strong);cursor:pointer;padding:0}
+  body.home-v2[data-shell=arcade] .burger svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+  body.home-v2[data-shell=arcade] .topbar .logo{font-size:1.15rem}
+  body.home-v2[data-shell=arcade] .topbar .btn-login{margin-left:auto;flex:none;padding:8px 14px;min-height:40px;font-size:.84rem}
+  body.home-v2[data-shell=arcade] .topbar .topbar-lsw{display:flex;--lsw-bg:var(--surface);--lsw-fg:var(--text-muted);--lsw-border:var(--line)}
+  body.home-v2[data-shell=arcade] .topbar .topbar-lsw .lsw-btn{width:38px;height:38px;border:1px solid var(--line);border-radius:10px}
+  body.home-v2[data-shell=arcade] .main,body.home-v2[data-shell=arcade].rail .main,body.home-v2[data-shell=arcade] .site-footer,body.home-v2[data-shell=arcade].rail .site-footer{margin-left:0}
+}
+
+html[data-theme=dark] body.home-v2[data-shell=arcade] .sidebar,
+html[data-theme=dark] body.home-v2[data-shell=arcade] .sb-collapse{background:var(--surface);border-color:var(--line);color:var(--mute)}
+html[data-theme=dark] body.home-v2[data-shell=arcade] .sb-theme{color:var(--amber)}
+html[data-theme=dark] body.home-v2[data-shell=arcade] .sb-sfx{color:var(--amber)}
+/* P2-T066：音效开关关闭态视觉降噪（仍保持 44px 触达与可见） */
+body.home-v2[data-shell=arcade] .sb-sfx[aria-pressed=false]{opacity:.72}
+body.home-v2[data-shell=arcade] .sb-sfx[aria-pressed=false]:hover{opacity:1}
+html[data-theme=dark] body.home-v2[data-shell=arcade] .nav-item{color:var(--mute)}
+html[data-theme=dark] body.home-v2[data-shell=arcade] .nav-item:hover{background:var(--ink3);color:var(--paper)}
+html[data-theme=dark] body.home-v2[data-shell=arcade] .nav-item.active{background:var(--brand-soft);color:var(--brand-bright)}
+
+/* Shared buttons, chips, panels */
+body.home-v2[data-shell=arcade] .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:var(--r-ctrl);font-weight:700;font-size:16px;padding:11px 22px;border:1px solid transparent;cursor:pointer;min-height:44px;touch-action:manipulation;transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease;background:none}
+body.home-v2[data-shell=arcade] .btn:hover{transform:translateY(-1px)}
+/* T-033：主 CTA 独立规则，前景固定 --cta-ink（浅 #FFFFFF on #4F46E5 = 6.29:1） */
+body.home-v2[data-shell=arcade] .btn-primary-cta{background:var(--brand);color:var(--cta-ink)}
+body.home-v2[data-shell=arcade] .btn-primary-cta:hover{background:var(--brand-hover);color:var(--cta-ink)}
+.note,p.note{color:var(--note-ink,#475569)}
+body.home-v2[data-shell=arcade] .btn-violet{background:#6D28D9;color:#fff;box-shadow:0 8px 20px rgba(109,40,217,.28)}
+body.home-v2[data-shell=arcade] .btn-violet:hover{background:#5B21B6;color:#fff;box-shadow:0 10px 24px rgba(109,40,217,.36)}
+body.home-v2[data-shell=arcade] .btn-ghost{background:var(--surface);color:var(--violet);border-color:var(--border-strong)}
+html[data-theme=dark] body.home-v2[data-shell=arcade] .btn-ghost{color:var(--brand-bright);border-color:#3B3570}
+body.home-v2[data-shell=arcade] .btn-ghost:hover{border-color:var(--violet-bright)}
+body.home-v2[data-shell=arcade] .chips{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+body.home-v2[data-shell=arcade] .chip{display:inline-flex;align-items:center;gap:7px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:.85rem;font-weight:600;color:var(--text)}
+body.home-v2[data-shell=arcade] .chip .dot{width:7px;height:7px;border-radius:99px;background:var(--green);box-shadow:0 0 0 3px rgba(34,197,94,.16);flex:none}
+body.home-v2[data-shell=arcade] .panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);padding:22px 22px 20px;position:relative}
+body.home-v2[data-shell=arcade] .panel-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+body.home-v2[data-shell=arcade] .panel-title{font-family:var(--disp);font-weight:700;font-size:1.12rem;letter-spacing:-.01em;color:var(--text-strong);display:inline-flex;align-items:center;gap:7px}
+body.home-v2[data-shell=arcade] .panel-title svg{width:18px;height:18px;fill:none;stroke:var(--violet);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+body.home-v2[data-shell=arcade] .panel-meta{font-size:.82rem;color:var(--mute);display:flex;gap:12px;align-items:center}
+body.home-v2[data-shell=arcade] .panel-meta a{color:var(--brand-text);font-weight:700;display:inline-flex;align-items:center;min-height:32px}
+body.home-v2[data-shell=arcade] .sec-h{font-family:var(--disp);font-weight:800;font-size:1.22rem;margin:0 0 14px;color:var(--text-strong);letter-spacing:-.01em}
+body.home-v2[data-shell=arcade] .sec-h small{display:block;font-family:var(--ui);font-weight:500;font-size:.82rem;color:var(--mute);margin-top:3px;letter-spacing:0}
+
+@media (max-width:639.98px){
+  body.home-v2[data-shell=arcade] .wrap{padding:0 16px}
+  body.home-v2[data-shell=arcade] .site-footer,body.home-v2[data-shell=arcade].rail .site-footer{padding:32px 0 24px;margin-left:0}
+  body.home-v2[data-shell=arcade] .site-footer .sf-item{padding:10px 14px;font-size:.84rem}
+}
+
+/* T-023/T-024：横屏矮屏压缩顶栏，竖屏小屏压缩壳层并保留 dvh 回退 */
+@media (max-height:500px) and (orientation:landscape){
+  :root{--topbar-h:36px}
+  body.home-v2[data-shell=arcade] .topbar{min-height:36px;padding:4px 12px}
+  body.home-v2[data-shell=arcade] .main{min-height:0}
+}
+@media (max-width:380px) and (orientation:portrait), (max-height:700px) and (orientation:portrait){
+  body.home-v2[data-shell=arcade] .topbar{min-height:48px;padding-top:calc(6px + env(safe-area-inset-top,0px))}
+}
+@media (prefers-reduced-motion:reduce){
+  /* 真构建冒烟补漏（2026-12-31）：壳层 .sb-theme/.sb-collapse/.btn-login/.sf-item 等仍被 tokens.css 的 * 兜底压成 0.01ms；
+     用 arcade 后代通配 + !important 覆盖，保证浏览器实测严格 0s（P3-T085 严判口径）。 */
+  html,body.home-v2[data-shell=arcade],body.home-v2[data-shell=arcade] *,body.home-v2[data-shell=arcade] *::before,body.home-v2[data-shell=arcade] *::after{transition:none!important;animation:none!important}
+  body.home-v2[data-shell=arcade] .sidebar,body.home-v2[data-shell=arcade] .main,body.home-v2[data-shell=arcade] .site-footer,body.home-v2[data-shell=arcade] .btn{transition:none!important}
+}

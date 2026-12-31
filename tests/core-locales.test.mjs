@@ -92,13 +92,13 @@ test('构建链已接入 gen-core-locales.mjs，且覆盖 10 个核心页 × 5 �
   }
 });
 
-test('sitemap.xml：12 个可索引落地页 × 6 语言 = 72 条（裸 /battle 空态入口已移出），每条带 7 行互链', () => {
+test('sitemap.xml：12 个可索引落地页 × 6 语言 = 72 条 + 9 个单语页，每条带 7 行互链', () => {
   const SITEMAP_PAGES = PAGES.filter((p) => p.url !== '/battle');
   const sm = fs.readFileSync(path.join(ROOT, 'public/sitemap.xml'), 'utf8');
   assert.ok(sm.includes('xmlns:xhtml="http://www.w3.org/1999/xhtml"'), 'sitemap 缺 xhtml 命名空间');
   const clean = sm.replace(/<!--[\s\S]*?-->/g, '');
   const blocks = [...clean.matchAll(/<url>[\s\S]*?<\/url>/g)].map((m) => m[0]);
-  assert.equal(blocks.length, SITEMAP_PAGES.length * 6 + 8, `应有 ${SITEMAP_PAGES.length * 6 + 8} 个 <url>（含 7 款游戏页与 /daily-mix/），实际 ${blocks.length}`);
+  assert.equal(blocks.length, SITEMAP_PAGES.length * 6 + 9, `应有 ${SITEMAP_PAGES.length * 6 + 9} 个 <url>（含 7 款游戏页、/daily-mix/ 与 /play/），实际 ${blocks.length}`);
   for (const prefix of ['', '/de', '/es', '/fr', '/zh', '/ja']) {
     assert.ok(!blocks.some((b) => b.includes(`<loc>${ORIGIN + prefix}/battle</loc>`)), `sitemap 不应再收录裸 ${prefix}/battle`);
   }
@@ -108,7 +108,7 @@ test('sitemap.xml：12 个可索引落地页 × 6 语言 = 72 条（裸 /battle 
       assert.ok(blocks.some((b) => b.includes(`<loc>${loc}</loc>`)), `sitemap 缺 <loc>${loc}</loc>`);
     }
   }
-  const EXTRA_URLS = new Set(['/games/sequence-memory/', '/games/number-recall/', '/games/chimp-test/', '/games/emoji-ghost/', '/games/color-recall/', '/games/word-recall/', '/games/card-match/', '/daily-mix/']);
+  const EXTRA_URLS = new Set(['/games/sequence-memory/', '/games/number-recall/', '/games/chimp-test/', '/games/emoji-ghost/', '/games/color-recall/', '/games/word-recall/', '/games/card-match/', '/daily-mix/', '/play/']);
   for (const b of blocks) {
     const loc = /<loc>([^<]+)<\/loc>/.exec(b)[1];
     const pathFromOrigin = loc.slice(ORIGIN.length);
