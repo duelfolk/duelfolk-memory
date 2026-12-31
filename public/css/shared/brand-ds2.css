@@ -688,6 +688,8 @@ body {
 .sites-footer .sf-emoji { font-size: 18px; }
 .sites-footer .sf-links { text-align: center; margin: 16px 0 10px; }
 .sites-footer .sf-links a {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 44px; min-height: 44px;
   color: var(--m, var(--text-muted, #5B6B7F));
   font-size: 13px; margin: 0 10px; text-decoration: none; transition: color .15s;
 }
@@ -880,7 +882,7 @@ input, textarea, select, table, pre, code { max-width: 100%; box-sizing: border-
 #site-header .sh-lang-label { font-size: 14px; font-weight: 500; }
 #site-header .sh-sites-btn {
   display: inline-flex; align-items: center; justify-content: center;
-  width: 22px; height: 22px; margin-left: -4px; border: 0; border-radius: 6px;
+  width: 44px; height: 44px; margin-left: -10px; border: 0; border-radius: 8px;
   background: none; color: var(--text-muted); cursor: pointer;
 }
 #site-header .sh-sites-btn:hover { background: var(--brand-subtle); color: var(--brand-700); }
@@ -944,3 +946,9 @@ html[data-theme="dark"] #nfBack:hover,
 html[data-theme="dark"] #nfBack:focus-visible,
 html[data-theme="dark"] #nfBack.nf-btn.secondary:hover,
 html[data-theme="dark"] #nfBack.nf-btn.secondary:focus-visible { color: #C7D2FE; border-color: #A5B4FC; background: #1E2040; }
+
+/* 2026-12-31：窄屏头部操作区间距收紧，避免 390px 下 .sh-actions 右溢出 */
+@media (max-width: 420px) {
+  #site-header .sh-in { gap: 8px; }
+  #site-header .sh-actions { gap: 4px; }
+}

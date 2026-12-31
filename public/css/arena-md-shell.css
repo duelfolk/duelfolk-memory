@@ -69,7 +69,7 @@ body.home-v2[data-shell=arcade] .site-footer .sf-item:hover{border-color:rgba(25
 body.home-v2[data-shell=arcade] .site-footer .sf-item .pip{width:9px;height:9px;border-radius:3px;flex:none}
 body.home-v2[data-shell=arcade] .site-footer .sf-item.current{background:rgba(79,70,229,.28);border-color:rgba(139,92,246,.55)}
 body.home-v2[data-shell=arcade] .site-footer .sf-links{display:flex;gap:20px;flex-wrap:wrap;font-size:.84rem;margin-bottom:16px}
-body.home-v2[data-shell=arcade] .site-footer .sf-links a{color:#C9CCF2;min-height:40px;display:inline-flex;align-items:center}
+body.home-v2[data-shell=arcade] .site-footer .sf-links a{color:#C9CCF2;min-height:44px;display:inline-flex;align-items:center}
 body.home-v2[data-shell=arcade] .site-footer .sf-links a:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
 body.home-v2[data-shell=arcade] .site-footer .sf-copy{font-size:.76rem;color:#8B8FC0;border-top:1px solid rgba(255,255,255,.12);padding-top:16px}
 body.home-v2[data-shell=arcade] .site-footer .wrap{max-width:1020px}
@@ -86,12 +86,12 @@ body.home-v2[data-shell=arcade] .sb-collapse:hover{color:var(--paper);border-col
 body.home-v2[data-shell=arcade] .sb-login{display:flex;align-items:center;gap:6px;padding:0 2px 14px;border-bottom:1px solid var(--line)}/* 真构建冒烟修复（2026-12-31）：加入 .sb-sfx 后 236px 侧栏内容区 204px，gap 8→6 防溢出 */
 body.home-v2[data-shell=arcade] .btn-login{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;background:#4F46E5;color:#fff;border:0;border-radius:11px;font-weight:700;font-size:.9rem;padding:9px 4px;white-space:nowrap;text-decoration:none;min-height:44px;min-width:0;cursor:pointer;transition:background .15s ease}
 body.home-v2[data-shell=arcade] .btn-login:hover{background:#4338CA;color:#fff}
-body.home-v2[data-shell=arcade] .sb-theme,body.home-v2[data-shell=arcade] .sb-sfx{flex:none;width:38px;height:44px;border:1px solid var(--line);background:var(--surface);border-radius:11px;display:grid;place-items:center;color:var(--mute);cursor:pointer;padding:0}
+body.home-v2[data-shell=arcade] .sb-theme,body.home-v2[data-shell=arcade] .sb-sfx{flex:none;width:44px;height:44px;border:1px solid var(--line);background:var(--surface);border-radius:11px;display:grid;place-items:center;color:var(--mute);cursor:pointer;padding:0}
 body.home-v2[data-shell=arcade] .sb-theme:hover,body.home-v2[data-shell=arcade] .sb-sfx:hover{color:var(--paper);border-color:var(--brand-bright)}
 body.home-v2[data-shell=arcade] .sb-theme svg,body.home-v2[data-shell=arcade] .sb-sfx svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 body.home-v2[data-shell=arcade] .sb-login [data-lang-switcher]{flex:none;display:flex}
 body.home-v2[data-shell=arcade] .sb-login .lang-switcher{--lsw-bg:var(--surface);--lsw-fg:var(--text-muted);--lsw-border:var(--line);--lsw-hover:var(--bg-subtle)}
-body.home-v2[data-shell=arcade] .sb-login .lang-switcher .lsw-btn{width:38px;height:44px;border-radius:11px;border:1px solid var(--line);background:var(--surface)}
+body.home-v2[data-shell=arcade] .sb-login .lang-switcher .lsw-btn{width:44px;height:44px;border-radius:11px;border:1px solid var(--line);background:var(--surface)}
 body.home-v2[data-shell=arcade] .sb-me{font-size:.8rem;color:var(--mute);padding:10px 8px 2px;min-height:20px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 body.home-v2[data-shell=arcade] .sb-me b{color:var(--text-strong)}
 body.home-v2[data-shell=arcade] .sb-nav{flex:1;overflow-y:auto;padding-top:8px;scrollbar-width:none}
@@ -142,12 +142,12 @@ body.home-v2[data-shell=arcade] .topbar,body.home-v2[data-shell=arcade] .overlay
   body.home-v2[data-shell=arcade] .sb-collapse{display:none}
   body.home-v2[data-shell=arcade] .topbar{display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:30;min-height:var(--topbar-h);background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px}
   html[data-theme=dark] body.home-v2[data-shell=arcade] .topbar{background:rgba(18,19,31,.92)}
-  body.home-v2[data-shell=arcade] .burger{width:38px;height:38px;border:1px solid var(--line);background:var(--surface);border-radius:10px;display:grid;place-items:center;color:var(--text-strong);cursor:pointer;padding:0}
+  body.home-v2[data-shell=arcade] .burger{width:44px;height:44px;border:1px solid var(--line);background:var(--surface);border-radius:10px;display:grid;place-items:center;color:var(--text-strong);cursor:pointer;padding:0}
   body.home-v2[data-shell=arcade] .burger svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
   body.home-v2[data-shell=arcade] .topbar .logo{font-size:1.15rem}
-  body.home-v2[data-shell=arcade] .topbar .btn-login{margin-left:auto;flex:none;padding:8px 14px;min-height:40px;font-size:.84rem}
+  body.home-v2[data-shell=arcade] .topbar .btn-login{margin-left:auto;flex:none;padding:8px 14px;min-height:44px;font-size:.84rem}
   body.home-v2[data-shell=arcade] .topbar .topbar-lsw{display:flex;--lsw-bg:var(--surface);--lsw-fg:var(--text-muted);--lsw-border:var(--line)}
-  body.home-v2[data-shell=arcade] .topbar .topbar-lsw .lsw-btn{width:38px;height:38px;border:1px solid var(--line);border-radius:10px}
+  body.home-v2[data-shell=arcade] .topbar .topbar-lsw .lsw-btn{width:44px;height:44px;border:1px solid var(--line);border-radius:10px}
   body.home-v2[data-shell=arcade] .main,body.home-v2[data-shell=arcade].rail .main,body.home-v2[data-shell=arcade] .site-footer,body.home-v2[data-shell=arcade].rail .site-footer{margin-left:0}
 }
 

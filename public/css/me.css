@@ -22,3 +22,14 @@ html[data-theme="dark"] .me-card{background:#1c1e2e}
 .me-foot{color:var(--m,#6b7280);font-size:.82rem;margin-top:24px;text-align:center}
 .hidden{display:none!important}
 @media(max-width:680px){.me-grid{grid-template-columns:1fr}.me-wrap{padding:24px 14px 48px}.me-wrap h1{font-size:1.5rem}}
+
+/* 2026-12-31：/me/ 旧壳移动端修复（390px 下列表与语言切换溢出、触控目标 <44） */
+.md-theme{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;flex:none;border-radius:50%;padding:0;border:1px solid var(--line,rgba(23,24,40,.12));background:var(--card,#fff);color:var(--ink,#1e1b39);cursor:pointer}
+@media (max-width: 640px) {
+  .me-nav-inner{height:auto;min-height:56px;flex-wrap:wrap;gap:10px;padding:8px 14px}
+  .me-brand{flex:1 1 100%;display:inline-flex;align-items:center;min-height:44px}
+  .me-nav-links{margin-left:0;width:100%;flex-wrap:wrap}
+  .me-nav-links a{min-height:44px;display:inline-flex;align-items:center;padding:10px 12px}
+  .me-btn{min-height:44px}
+  .sites-footer .sf-item{min-height:44px}
+}
