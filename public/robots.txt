@@ -45,8 +45,8 @@ Allow: /
 User-agent: cohere-ai
 Allow: /
 
-Sitemap: https://www.memoryduel.com/sitemap.xml
-# LLMs: https://www.memoryduel.com/llms.txt
-# LLMs-Full: https://www.memoryduel.com/llms-full.txt
-# AI: https://www.memoryduel.com/ai.txt
+Sitemap: https://memory.duelfolk.com/sitemap.xml
+# LLMs: https://memory.duelfolk.com/llms.txt
+# LLMs-Full: https://memory.duelfolk.com/llms-full.txt
+# AI: https://memory.duelfolk.com/ai.txt
 
