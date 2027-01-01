@@ -24,6 +24,7 @@ const WINDOW_MS = 15000;
 /* 默认英文兜底（i18n.js 尚未加载或字典缺键时） */
 const EN = {
   'challenge.title': 'Knowledge Battle',
+  'challenge.bm_none': '{correct}/{total} correct',
   'challenge.sub': 'Same 10 questions, 15s each · No login required',
   'challenge.accept': 'Accept the challenge →',
   'challenge.create': 'Send a challenge',
@@ -170,7 +171,9 @@ function shareCardData(id, res, questions) {
     icon: '⚔️',
     gameName: t('challenge.title'),
     title: `${res.score} / ${(questions && questions.length) || TOTAL}`,
-    subtitle: `${res.correct}/${res.total || TOTAL} correct · Knowledge Battle`,
+    // ⑤ 2026-12-31：原先六语共用一条硬编码英文副标题（比分 + 英文游戏名）；
+    // 改用现成词条（challenge.bm_none + challenge.title），与卡片右上游戏名同源。
+    subtitle: `${t('challenge.bm_none', { correct: res.correct, total: res.total || TOTAL })} · ${t('challenge.title')}`,
     badge: benchmarkBadge(res.benchmark) || (res.versus && res.versus.outcome === 'win' ? '🏆 ' + t('challenge.win') : null),
     ...(benchmarkCardLine(res.benchmark) ? { metaLines: [benchmarkCardLine(res.benchmark)] } : {}),
     grid,
@@ -347,7 +350,7 @@ function renderReport(id, data, res, questions, mePid) {
   el.innerHTML = header() + `<div class="ch-card">
       <span class="ch-chip">${isRcReport ? '🧠 ' + esc(rcT('chip')) : '⚔️ ' + esc(t('challenge.title'))}</span>
       <h1 class="ch-h1">${res.score} <span style="font-size:16px;color:var(--text-muted,#6B7280);font-weight:600">/ ${res.total || TOTAL}</span></h1>
-      <p class="ch-sub">${res.correct}/${res.total || TOTAL} correct${res.replayed ? ' · ' + esc(t('challenge.replayed')) : ''}</p>
+      <p class="ch-sub">${esc(t('challenge.bm_none', { correct: res.correct, total: res.total || TOTAL }))}${res.replayed ? ' · ' + esc(t('challenge.replayed')) : ''}</p>
       ${renderGrid(res.marks)}
       ${benchmarkLine(res.benchmark) ? `<p id="chBenchmark" style="margin:12px 0 4px;font-weight:700;font-size:15px;color:var(--brand-600,#4F46E5)">🏆 ${esc(benchmarkLine(res.benchmark))}</p>` : ''}
       ${renderVersus(res.versus)}

@@ -37,8 +37,12 @@
       697 个 /quiz/* 知识页下线改由 Pages Function 410 承载，站内零 301/302，
       首页与游戏控制器全面换新。升 V 一次性弃掉 mdusw-v6 全部旧缓存，
       阻断旧 quiz 页面离线缓存复活；同时显式跳过 /quiz/ 与 /api/ 缓存。
+   🔴 2026-12-31（卡片审计 ⑤）：V 从 mdusw-v8 升到 mdusw-v9 ——
+      分享卡引擎 share-card.js / challenge-report.mjs 改版（1200×630 文字避让与折行、
+      战书副标题六语化），页面引用串同步升版（share-card ?v=2/4、challenge-report ?v=2）。
+      /shared/ 与 /js/ 走 stale-while-revalidate，不升 V 老用户首访仍拿旧引擎。
    ═══════════════════════════════════════════════════════════════ */
-const V = 'mdusw-v8';
+const V = 'mdusw-v9';
 /* T-054：只有「带内容 hash 的构建产物」才允许 cache-first。
    旧实现 ASSET_RE = /^\/(assets|fonts)\// 把非 hash 的 /assets/js/home.mjs 也一刀切
    cache-first，源站发布新版后普通刷新永远拿到旧内容。 */

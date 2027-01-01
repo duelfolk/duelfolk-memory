@@ -75,10 +75,10 @@ test('战书客户端：端点/鉴权/漏斗齐备且不首屏建会话', () => 
 
 test('战书入口继续挂载且版本同步（/play/ 过渡页已无战书卡）', () => {
   const battle = read('battle.html');
-  assert.ok(battle.includes('/js/challenge-report.mjs?v=1'));
+  assert.ok(battle.includes('/js/challenge-report.mjs?v=2'));
   assert.ok(battle.includes('id="bd-challenge"'));
   const daily = read('daily/index.html');
-  assert.ok(daily.includes('/js/challenge-report.mjs?v=1'));
+  assert.ok(daily.includes('/js/challenge-report.mjs?v=2'));
   assert.ok(daily.includes('id="kdChallenge"'));
   for (const s of [battle, daily]) {
     assert.ok(s.includes('dictVersion:102'), 'dictVersion 应同步到97');

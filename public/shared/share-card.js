@@ -209,6 +209,56 @@ function wrapText(ctx, text, maxWidth) {
   return lines;
 }
 
+/* ─── 工具:单行省略截断 ───────────────────────────────────────
+   🔴 2026-12-31（卡片 ⑤）：原先所有文字「要么整串画、要么干脆丢掉多余行」。
+      现在超宽时先缩字、仍超宽才截断，并且把省略号画出来 —— 用户能看出
+      「后面还有」，而不是一句被安静砍掉的残句。二分找最长可容纳前缀。 */
+function ellipsize(ctx, text, maxWidth) {
+  const str = String(text == null ? '' : text);
+  if (!str) return '';
+  if (ctx.measureText(str).width <= maxWidth) return str;
+  const ell = '…';
+  if (ctx.measureText(ell).width > maxWidth) return '';
+  let lo = 0, hi = str.length;
+  while (lo < hi) {
+    const mid = Math.ceil((lo + hi) / 2);
+    if (ctx.measureText(str.slice(0, mid).trimEnd() + ell).width <= maxWidth) lo = mid;
+    else hi = mid - 1;
+  }
+  return str.slice(0, lo).trimEnd() + ell;
+}
+
+/* ─── 工具:均衡折行 ───────────────────────────────────────────
+   🔴 2026-12-31（卡片 ⑤）：CTA / 副标题折行时，普通贪心会把末行剩成
+      一两个词（「…— pouvez-vous / faire mieux ?」）。做法：先贪心拿到
+      最少行数 n，再二分「仍能保持 n 行的最小宽度」，让各行长度接近。
+      无空格超长词按字符硬切，任何一行都不许超过 maxWidth。 */
+function wrapBalanced(ctx, text, maxWidth) {
+  const str = String(text == null ? '' : text);
+  if (!str.trim()) return [];
+  const full = wrapText(ctx, str, maxWidth);
+  let best = full;
+  if (full.length > 1) {
+    let lo = maxWidth / full.length, hi = maxWidth;
+    for (let i = 0; i < 12; i++) {
+      const mid = (lo + hi) / 2;
+      const t = wrapText(ctx, str, mid);
+      if (t.length <= full.length) { best = t; hi = mid; } else { lo = mid; }
+    }
+  }
+  const out = [];
+  for (const line of best) {
+    if (ctx.measureText(line).width <= maxWidth + 0.5) { out.push(line); continue; }
+    let piece = '';
+    for (const ch of Array.from(line)) {
+      if (piece && ctx.measureText(piece + ch).width > maxWidth) { out.push(piece); piece = ''; }
+      piece += ch;
+    }
+    if (piece) out.push(piece);
+  }
+  return out;
+}
+
 /* ─── 工具:绘制圆角矩形 ─── */
 function roundRect(ctx, x, y, w, h, r) {
   if (r > w/2) r = w/2;
@@ -246,22 +296,31 @@ function normalizeBadge(badge) {
   return { icon, text };
 }
 
+/* ─── 工具:徽章量宽（绘制与版式计算共用同一份）───
+   🔴 2026-12-31（卡片 ⑤）：版式需要知道徽章实际占地（标题要与它避让），
+      所以把量宽抽出来给 layoutCard 与 drawBadge 共用，避免两处算两份。 */
+function badgeMetrics(ctx, badge) {
+  const b = normalizeBadge(badge);
+  if (!b) return null;
+  const padX = 18, padY = 10, h = 56;
+  ctx.font = `700 24px ${FONT_UI}`;
+  const textW = b.text ? ctx.measureText(b.text).width : 0;
+  // 🔴 42 而不是 36：emoji 在 28px 字号下的实际推进宽度接近 28px，
+  //    按 36 排会让文字紧贴图标（实测「💯PERFECT」连在一起）。
+  const iconW = b.icon ? 42 : 0;
+  return { b, padX, padY, h, iconW, textW, w: textW + iconW + padX * 2 };
+}
+
 /* ─── 工具:绘制带文字徽章 ───────────────────────────────
    🔴 opts.right：给定右边界则**先量宽再右对齐**。原先调用处写死
       「右边 - 220px」的偏移量，徽章实际宽度随文字长短变化，窄徽章会
       离右边缘留下空档，宽徽章则会越出卡片内边距。现在按实际宽度定位。 */
 function drawBadge(ctx, x, y, badge, opts) {
-  const b = normalizeBadge(badge);
-  if (!b) return 0;
-  const icon = b.icon, text = b.text;
-  const padX = 18, padY = 10;
-  const h = 56;
-  ctx.font = `700 24px ${FONT_UI}`;
-  const textW = text ? ctx.measureText(text).width : 0;
-  // 🔴 42 而不是 36：emoji 在 28px 字号下的实际推进宽度接近 28px，
-  //    按 36 排会让文字紧贴图标（实测「💯PERFECT」连在一起）。
-  const iconW = icon ? 42 : 0;
-  const w = textW + iconW + padX * 2;
+  const m = badgeMetrics(ctx, badge);
+  if (!m) return 0;
+  const icon = m.b.icon, text = m.b.text;
+  const padX = m.padX, h = m.h, iconW = m.iconW;
+  const w = m.w;
   let bx = x;
   if (opts && typeof opts.right === 'number') bx = Math.max(0, opts.right - w);
   ctx.fillStyle = COLORS.accent;
@@ -388,6 +447,196 @@ function formatDuration(s, labels) {
   return sec > 0 ? `${fmtNum(m)}${L.min}${fmtNum(sec)}${L.sec}` : `${fmtNum(m)}${L.min}`;
 }
 
+/* ─── 版式计算（renderCard 与测试/夹具共用同一份几何）────────────
+   🔴 2026-12-31（卡片 ⑤ 避让与折行）：1200×630 卡的全部文字排布先在这里
+      算完，renderCard 只负责按结果画。这样「引擎实际怎么排」和「测试量到
+      什么」是同一份数据，不会再出现两套估算互相漂移。
+      规则：
+        · 页头：左侧品牌行（图标 + MemoryDuel · memoryduel.com）与右侧游戏名
+          互相量宽避让。游戏名从 22px 起缩字，仍超宽才截断加 …，绝不压字。
+        · 标题：64px 起；折行超过 3 行就按 2px 步进缩字（下限 40px），
+          缩到 40 仍超 3 行才把第 3 行截断加 …（不再静默丢弃第 4 行起的内容）。
+        · 副标题：30px 均衡折行，超过 2 行缩字（下限 22px），所有行都画。
+        · CTA 药丸：700 28px 起均衡折行（内容区 960，左右各留 40），
+          最多 2 行（必要时缩字，下限 20px）；两行时药丸向上长，底边不动。
+        · meta / 10 格成绩条：按剩余空间自动收敛，与 CTA 药丸保持间距。
+        · 标题首行墨迹若会碰到页头（品牌行/图标/徽章），整块下移避让。 */
+function layoutCard(ctx, card, site) {
+  const siteKey = resolveSite(site);
+  const S = SITES[siteKey];
+  const cardX = 80, cardY = 70, cardW = W - 160, cardH = H - 140;
+  const padX = 40;
+  const contentL = cardX + padX;              // 120
+  const contentR = cardX + cardW - padX;      // 1080
+  const contentW = contentR - contentL;       // 960
+  const textMaxW = contentW - 40;             // 920：标题/副标题版心
+  const L = { cardX, cardY, cardW, cardH, padX, contentL, contentR, contentW, textMaxW };
+
+  /* ── 1) 页头：品牌行 + 游戏名（量宽避让）──
+     品牌行实测宽度随语言变化（es「Duelo de conocimiento completado」等长游戏名
+     曾以 407px 压到品牌行 5px），所以游戏名可用宽度 = 右内边界 − 品牌行右端 − 24。 */
+  const brandText = S.name + ' · ' + S.host;
+  ctx.font = `800 28px ${FONT_UI}`;
+  const brandW = ctx.measureText(brandText).width;
+  const brandX = cardX + 140;                 // 220
+  const brandTop = cardY + 56;                // 126
+  const brandBottom = brandTop + 28;          // 154
+  const brandRight = brandX + brandW;
+  const rawName = String(card.gameName || GAME_NAMES[card.game] || card.game || '');
+  const gGap = 24;
+  const gMaxW = Math.max(0, contentR - brandRight - gGap);
+  let gSize = 22;
+  ctx.font = `600 ${gSize}px ${FONT_UI}`;
+  while (gSize > 13 && rawName && ctx.measureText(rawName).width > gMaxW) {
+    gSize = Math.round((gSize - 0.5) * 10) / 10;
+    ctx.font = `600 ${gSize}px ${FONT_UI}`;
+  }
+  const gText = ellipsize(ctx, rawName, gMaxW);
+  const gW = gText ? ctx.measureText(gText).width : 0;
+  L.brand = { text: brandText, x0: brandX, y0: brandTop, width: brandW, right: brandRight };
+  L.gameName = {
+    raw: rawName, text: gText, size: gSize, width: gW, maxW: gMaxW,
+    x0: contentR - gW, gap: gMaxW > 0 ? (gMaxW - gW) : 0, trimmed: gText !== rawName,
+  };
+
+  /* ── 2) 徽章几何（与 drawBadge 同一份量宽；标题要跟它避让）── */
+  const bm = badgeMetrics(ctx, card.badge);
+  L.badge = bm ? { w: bm.w, h: bm.h, x0: contentR - bm.w, y0: cardY + 80, y1: cardY + 80 + bm.h } : null;
+
+  /* ── 3) CTA 药丸（底边固定 512，两行时向上长）
+     旧实现按单行算宽（fr 1065.8 > 内容区），且右端会越出白卡内边距。
+     现在先均衡折行、必要时逐级缩字（28→20），药丸宽 = 最长行 + 80，封顶 960。 */
+  const ctaText = card.cta == null ? '' : String(card.cta).trim();
+  if (ctaText) {
+    const cMaxTextW = contentW - 80;          // 880
+    const cSizes = [28, 26, 24, 22, 20];
+    let cSize = cSizes[0], cLines = [];
+    for (const s of cSizes) {
+      ctx.font = `700 ${s}px ${FONT_UI}`;
+      cLines = wrapBalanced(ctx, ctaText, cMaxTextW);
+      cSize = s;
+      if (cLines.length <= 2) break;
+    }
+    ctx.font = `700 ${cSize}px ${FONT_UI}`;
+    cLines = wrapBalanced(ctx, ctaText, cMaxTextW);
+    let cTrimmed = false;
+    if (cLines.length > 2) {
+      // 缩到 20px 仍超 2 行（极端长文）：第 2 行并入余下内容截断加 …，不静默丢字
+      cLines = [cLines[0], ellipsize(ctx, cLines.slice(1).join(' '), cMaxTextW)];
+      cTrimmed = true;
+    }
+    const cWidths = cLines.map((s) => ctx.measureText(s).width);
+    const maxLineW = Math.max.apply(null, cWidths);
+    const single = cLines.length <= 1;
+    const cLh = Math.round(cSize * 1.2);
+    const pillW = Math.min(contentW, maxLineW + 80);
+    const pillH = single ? 60 : cLines.length * cLh + 28;
+    const bottom = cardY + cardH - 108 + 60;  // 512：旧单行药丸底边，保持不变
+    const top = bottom - pillH;
+    const centers = single
+      ? [top + 32]
+      : cLines.map((_, i) => top + pillH / 2 + (i - (cLines.length - 1) / 2) * cLh + 2);
+    L.cta = { text: ctaText, size: cSize, lines: cLines, widths: cWidths, lh: cLh, pillW, pillH, top, bottom, radius: single ? 30 : 26, centers, trimmed: cTrimmed };
+  }
+  const ctaTop = L.cta ? L.cta.top : (cardY + cardH - 108);
+
+  /* ── 4) 10 格成绩条（W3-3）：放在 CTA 上方 20px ── */
+  const grid = normalizeGrid(card);
+  const gridH = grid ? 34 + (grid.text ? 32 : 0) : 0;
+  const gridY = grid ? ctaTop - 20 - gridH : null;
+  L.grid = grid ? { y: gridY, h: gridH } : null;
+  /* 下半区上限：副标题 / meta 都不得越过这条线（否则会撞 grid 或 CTA） */
+  const lowerLimit = gridY != null ? gridY - 8 : ctaTop - 6;
+
+  /* ── 5) 副标题：均衡折行，全部行都画；>2 行缩字（30→22），再超才第 2 行省略 ── */
+  let sub = null;
+  if (card.subtitle && String(card.subtitle).trim()) {
+    let sSize = 30, sLines = [];
+    for (; sSize >= 22; sSize -= 1) {
+      ctx.font = `500 ${sSize}px ${FONT_UI}`;
+      sLines = wrapBalanced(ctx, String(card.subtitle), textMaxW);
+      if (sLines.length <= 2) break;
+    }
+    if (sSize < 22) sSize = 22;
+    ctx.font = `500 ${sSize}px ${FONT_UI}`;
+    sLines = wrapBalanced(ctx, String(card.subtitle), textMaxW);
+    let sTrimmed = false;
+    if (sLines.length > 2) {
+      sLines = [sLines[0], ellipsize(ctx, sLines.slice(1).join(' '), textMaxW)];
+      sTrimmed = true;
+    }
+    const sLh = Math.round(sSize * 1.27);
+    sub = {
+      size: sSize, lines: sLines, widths: sLines.map((s) => ctx.measureText(s).width),
+      lh: sLh, height: sLines.length * sLh, trimmed: sTrimmed,
+    };
+  }
+
+  /* ── 6) 标题：64→40 里挑「≤3 行，且不压到下半区」的最大字号 ──
+     只有缩到 40 仍超 3 行才把第 4 行起并入第 3 行截断加 …：用户能看出还有内容，
+     而不是像旧版那样把 titleLines[3+] 直接丢掉。首行墨迹若会碰页头（品牌行/图标/徽章），
+     整块下移避让；下移后放不下则继续缩字，保住副标题。 */
+  const titleStr = String(card.title == null ? '' : card.title);
+  const subNeed = sub ? 6 + sub.height : 0;
+  const tY0 = cardY + cardH * 0.33;           // 231.7：与 2026-10-26 版一致
+  const tSizes = [64, 62, 60, 58, 56, 54, 52, 50, 48, 46, 44, 42, 40];
+  let title = null;
+  for (const s of tSizes) {
+    ctx.font = `900 ${s}px ${FONT_UI}`;
+    let lines = wrapText(ctx, titleStr, textMaxW);
+    let trimmed = false;
+    if (lines.length > 3) {
+      if (s > 40) continue;                   // 先靠缩字把行数收进 3 行
+      lines = [lines[0], lines[1], ellipsize(ctx, lines.slice(2).join(' '), textMaxW)];
+      trimmed = true;
+    }
+    const widths = lines.map((x) => ctx.measureText(x).width);
+    const lh = Math.round(s * 1.125);
+    const half = s * 0.62;
+    let centers = lines.map((_, i) => tY0 + (i - (lines.length - 1) / 2) * lh);
+    if (lines.length) {
+      const inkTop = centers[0] - half;
+      const w0 = widths[0];
+      const left = W / 2 - w0 / 2, right = W / 2 + w0 / 2;
+      let need = -Infinity;
+      if (right > 112 && left < Math.max(brandRight, 204) + 8) need = Math.max(need, brandBottom + 6);
+      if (bm && right > (contentR - bm.w) - 8 && left < contentR) need = Math.max(need, L.badge.y1 + 4);
+      const dy = need > inkTop ? need - inkTop : 0;
+      if (dy > 0) centers = centers.map((y) => y + dy);
+    }
+    const bottom = centers.length ? centers[centers.length - 1] + lh / 2 : tY0;
+    title = {
+      size: s, lines, widths, lh, centers, trimmed,
+      top: centers.length ? centers[0] - half : tY0,
+      bottom,
+    };
+    if (bottom + subNeed <= lowerLimit) break; // 放得下：不再缩
+  }
+  L.title = title;
+  let flow = title.bottom;
+
+  /* ── 7) 副标题落位（标题之下）── */
+  if (sub) {
+    sub.top = flow + 6;
+    sub.centers = sub.lines.map((_, i) => sub.top + sub.lh / 2 + i * sub.lh);
+    sub.bottom = sub.top + sub.height;
+    flow = sub.bottom;
+    L.subtitle = sub;
+  }
+
+  /* ── 8) meta：副标题下方，按剩余空间收敛行数（不与 grid / CTA 相撞）── */
+  const metaAll = (card.meta || card.metaLines) ? metaLinesOf(card) : [];
+  const metaTop = flow + 8;
+  const metaBottomAt = (n) => metaTop + (n - 1) * 32 + 24;
+  let metaN = Math.min(metaAll.length, grid ? 1 : 4);
+  while (metaN > 1 && metaBottomAt(metaN) > lowerLimit) metaN--;
+  if (metaN >= 1 && metaBottomAt(metaN) > lowerLimit) metaN = 0;
+  L.meta = { top: metaTop, n: metaN, total: metaAll.length, lines: metaAll.slice(0, metaN), bottom: metaN ? metaBottomAt(metaN) : metaTop };
+
+  L.url = { text: card.url || S.host, y: cardY + cardH - 20 };
+  return L;
+}
+
 /* ─── 主函数: 在 canvas 上渲染卡 ─── */
 function renderCard(canvas, card, site) {
   if (!canvas || !card) throw new Error('canvas and card are required');
@@ -395,7 +644,6 @@ function renderCard(canvas, card, site) {
   if (!ctx) throw new Error('2d context not available');
 
   const siteKey = resolveSite(site);
-  const S = SITES[siteKey];
   const C = applyColors(siteKey);
 
   canvas.width = W;
@@ -427,99 +675,74 @@ function renderCard(canvas, card, site) {
   roundRect(ctx, cardX, cardY, cardW, cardH, 32);
   ctx.fill();
 
+  /* 版式先算完：所有避让/折行/缩字都在 layoutCard 里 */
+  const L = layoutCard(ctx, card, siteKey);
+
   /* ─── 左上:游戏图标 + 站名 ─── */
   drawGameIcon(ctx, cardX + 40, cardY + 40, card.game, card.icon);
   ctx.fillStyle = C.text;
   ctx.font = `800 28px ${FONT_UI}`;
   ctx.textAlign = 'left';
   ctx.textBaseline = 'top';
-  ctx.fillText(`${S.name} · ${S.host}`, cardX + 140, cardY + 56);
+  ctx.fillText(L.brand.text, L.brand.x0, L.brand.y0);
 
-  // 游戏名(右上小标签)
-  const gameName = card.gameName || GAME_NAMES[card.game] || card.game;
-  ctx.font = `600 22px ${FONT_UI}`;
-  ctx.fillStyle = COLORS.primary;
-  ctx.textAlign = 'right';
-  ctx.fillText(gameName, cardX + cardW - 40, cardY + 48);
+  /* ─── 右上:游戏名（已按品牌行避让，垂直居中于品牌行）───
+     🔴 2026-12-31：旧实现右对齐 1080 却未与品牌行量宽（es 的 long gameName
+        407px 压到品牌行 5px）；且 alphabetic 基线比品牌行高 10px。现在按
+        layoutCard 的 x0/size 画，textBaseline=middle 与品牌行同轴。 */
+  if (L.gameName.text) {
+    ctx.font = `600 ${L.gameName.size}px ${FONT_UI}`;
+    ctx.fillStyle = COLORS.primary;
+    ctx.textAlign = 'right';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(L.gameName.text, L.contentR, cardY + 70);
+  }
   ctx.textAlign = 'left';
 
   /* ─── 徽章(右上,游戏名下方)─── */
   if (card.badge) {
     // 🔴 右对齐到内容右边界：宽度随文字长短变化，写死偏移会窄的贴不住边、
     //    宽的越出内边距。drawBadge 内部先量宽再定位。
-    drawBadge(ctx, cardX + 40, cardY + 80, card.badge, { right: cardX + cardW - 40 });
+    drawBadge(ctx, cardX + 40, cardY + 80, card.badge, { right: L.contentR });
   }
 
-  /* ─── 主标题(中上,大字)─── */
-  const titleSize = 64;
+  /* ─── 主标题（缩字/最多 3 行，全部行按 layout 坐标居中绘制）─── */
   ctx.fillStyle = COLORS.text;
-  ctx.font = `900 ${titleSize}px ${FONT_UI}`;
+  ctx.font = `900 ${L.title.size}px ${FONT_UI}`;
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
+  L.title.lines.forEach((ln, i) => ctx.fillText(ln, W / 2, L.title.centers[i]));
 
-  const titleLines = wrapText(ctx, card.title || '', cardW - 120);
-  // 🔴 2026-10-26：0.36 → 0.33。原位置把标题压到 246，副标题/meta/CTA/URL
-  //    四段全挤在下面 220px 里，导致 meta 压在 CTA 按钮上、URL 溢出白卡底边。
-  const titleStartY = cardY + cardH * 0.33;
-  if (titleLines.length === 1) {
-    ctx.fillText(titleLines[0], W/2, titleStartY);
-  } else if (titleLines.length === 2) {
-    ctx.fillText(titleLines[0], W/2, titleStartY - 36);
-    ctx.fillText(titleLines[1], W/2, titleStartY + 36);
-  } else {
-    // 最多显示 3 行
-    ctx.fillText(titleLines[0], W/2, titleStartY - 72);
-    ctx.fillText(titleLines[1], W/2, titleStartY);
-    ctx.fillText(titleLines[2], W/2, titleStartY + 72);
-  }
-
-  /* ─── 副文案(标题下方) ─── */
-  const subY = titleStartY + (titleLines.length === 1 ? 62 : titleLines.length * 50 + 30);
-  if (card.subtitle) {
-    ctx.font = `500 30px ${FONT_UI}`;
+  /* ─── 副文案（多行全部绘制）─── */
+  if (L.subtitle) {
+    ctx.font = `500 ${L.subtitle.size}px ${FONT_UI}`;
     ctx.fillStyle = COLORS.textLight;
     ctx.textBaseline = 'middle';
-    const subLines = wrapText(ctx, card.subtitle, cardW - 120);
-    ctx.fillText(subLines[0], W/2, subY);
+    L.subtitle.lines.forEach((ln, i) => ctx.fillText(ln, W / 2, L.subtitle.centers[i]));
   }
 
-  /* ─── CTA 按钮(下部) ─── */
-  const ctaTop = cardY + cardH - 108;
-  if (card.cta) {
-    const ctaText = card.cta;
-    ctx.font = `700 28px ${FONT_UI}`;
-    const tw = ctx.measureText(ctaText).width;
-    const btnW = tw + 80, btnH = 60;
-    const btnX = (W - btnW) / 2;
-    const btnY = ctaTop;
-    const grad = ctx.createLinearGradient(btnX, btnY, btnX + btnW, btnY + btnH);
+  /* ─── CTA 药丸（可 2 行，底边固定）─── */
+  if (L.cta) {
+    const c = L.cta;
+    const btnX = (W - c.pillW) / 2;
+    const grad = ctx.createLinearGradient(btnX, c.top, btnX + c.pillW, c.top + c.pillH);
     grad.addColorStop(0, COLORS.primary);
     grad.addColorStop(1, COLORS.primaryLight);
     ctx.fillStyle = grad;
-    roundRect(ctx, btnX, btnY, btnW, btnH, 30);
+    roundRect(ctx, btnX, c.top, c.pillW, c.pillH, c.radius);
     ctx.fill();
     ctx.fillStyle = COLORS.white;
+    ctx.font = `700 ${c.size}px ${FONT_UI}`;
+    ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText(ctaText, W/2, btnY + btnH/2 + 2);
+    c.lines.forEach((ln, i) => ctx.fillText(ln, W / 2, c.centers[i]));
   }
 
-  /* ─── meta 信息(副标题与 CTA 之间,居中) ──────────────────
-     🔴 2026-10-26 重排。原实现把 meta 放在「右下角」(x=920 中心, y=450 起)，
-        而 CTA 按钮在 420~480 —— 两行以上 meta 必然压在按钮上（实测 4 行时
-        第 1 行正好落在按钮内部），最后一行还会溢出白卡底边。
-        现在 meta 移到副标题正下方、CTA 之上，并改为整卡居中对齐
-        （原先偏右，与标题/按钮对不齐）。行数按可用空间自动收敛，
-        标题多行时也不会重叠。 */
-  if (card.meta || card.metaLines) {
-    const all = metaLinesOf(card);
-    const metaY = subY + 26;
-    let n = Math.min(all.length, card.grid ? 1 : 4);
-    while (n > 1 && metaY + ((n - 1) * 32 + 24) > ctaTop - 12) n--;
-    drawMeta(ctx, W / 2, metaY, all.slice(0, n), 'center');
-  }
+  /* ─── meta 信息(副标题与 CTA 之间,居中；行数已按剩余空间收敛) ─── */
+  if (L.meta.n >= 1) drawMeta(ctx, W / 2, L.meta.top, L.meta.lines, 'center');
 
   /* ─── 10 格成绩条（W3-3 异步战书，仅 card.grid 时绘制）─── */
-  if (card.grid) drawGrid(ctx, card, ctaTop - 88);
+  if (card.grid && L.grid) drawGrid(ctx, card, L.grid.y);
 
   /* ─── 网址(白卡底部内) ───
      🔴 原先画在 H-32=598，落在白卡底边(560)之外，视觉上像「溢出」。 */
@@ -527,8 +750,7 @@ function renderCard(canvas, card, site) {
   ctx.fillStyle = COLORS.textLight;
   ctx.textBaseline = 'bottom';
   ctx.textAlign = 'center';
-  const urlText = card.url || S.host;
-  ctx.fillText(urlText, W/2, cardY + cardH - 20);
+  ctx.fillText(L.url.text, W / 2, L.url.y);
 
   return canvas;
 }
@@ -600,6 +822,8 @@ function buildCardDataURL(card) {
 if (typeof window !== 'undefined') {
   window.ShareCard = {
     renderCard, downloadCard, toDataURL, copyToClipboard, buildCardDataURL, toSVG,
+    /* 2026-12-31（⑤）：版式计算与文字工具，测试/夹具直接量引擎真实几何 */
+    layoutCard, badgeMetrics, wrapBalanced, ellipsize,
     /* 调试/测试用：查看当前生效的站点配置与配色 */
     SITES, resolveSite, colorsFor,
     /* 调试/测试用：数值格式化与文案标签覆盖（Node 侧走 module.exports） */
@@ -613,6 +837,7 @@ if (typeof module !== 'undefined' && module.exports) {
     // 暴露给 Node 测试用的纯函数
     wrapText, formatDuration, drawBadge, normalizeBadge, drawGameIcon, drawMeta, roundRect,
     normalizeGrid, drawGrid,
+    layoutCard, badgeMetrics, wrapBalanced, ellipsize,
     labelsOf, fmtNum, DEFAULT_LABELS, FONT_UI,
     SITES, resolveSite, colorsFor, applyColors,
     COLORS, W, H,

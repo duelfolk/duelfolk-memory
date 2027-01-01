@@ -542,3 +542,206 @@ test('share-card.d.ts 是类型声明而非运行时模块，且 src/ 内无值�
 test('pathToFileURL 被引用（审计器需识别动态 import 测试）', () => {
   assert.ok(pathToFileURL, '确保 node:url 已引入');
 });
+
+/* ═══════════════════════════════════════════════════════════════
+   5. 版式：1200×630 避让与折行（2026-12-31 卡片审计 ⑤）
+   ────────────────────────────────────────────────────────────────
+   旧实现的问题（都是「排不下就硬画」）：
+     · 游戏名固定 22px 右对齐，不与左侧品牌行量宽 —— es 的
+       「Duelo de conocimiento completado」407px 直接压到品牌行上；
+     · CTA 按单行算宽（fr 1065.8 > 内容区 960），药丸越出白卡内边距；
+     · 副标题只画 wrapText 的第 0 行，第二行起静默消失；
+     · 标题 titleLines[3+] 静默丢弃；标题首行会顶到徽章/品牌行。
+   现在全部几何由 layoutCard 一份算出（renderCard 只照着画），下面用
+   一个按字符类别估宽的假 ctx 在 Node 里直接量 L，并断言不变量。
+   ═══════════════════════════════════════════════════════════════ */
+function mockCtx() {
+  const ctx = { font: '10px sans-serif' };
+  ctx.measureText = (t) => {
+    const m = /(\d+(?:\.\d+)?)px/.exec(ctx.font);
+    const size = m ? Number(m[1]) : 10;
+    let w = 0;
+    for (const ch of Array.from(String(t))) {
+      if (/[\u2E80-\u9FFF\uF900-\uFAFF\uFF00-\uFFEF\u3000-\u303F]/.test(ch)) w += size;
+      else if (/\p{Extended_Pictographic}/u.test(ch)) w += size * 1.2;
+      else w += size * 0.56;
+    }
+    return { width: w };
+  };
+  return ctx;
+}
+
+function recordingCtx() {
+  const ctx = mockCtx();
+  ctx.texts = [];
+  const noop = () => {};
+  ctx.createLinearGradient = () => ({ addColorStop: noop });
+  for (const k of ['fillRect', 'beginPath', 'arc', 'fill', 'moveTo', 'lineTo', 'arcTo', 'closePath', 'save', 'restore', 'stroke']) ctx[k] = noop;
+  ctx.fillText = (t, x, y) => ctx.texts.push({ t: String(t), x, y, font: ctx.font, align: ctx.textAlign, baseline: ctx.textBaseline });
+  return ctx;
+}
+
+function layoutOf(card, site = 'memory') {
+  const SC = loadAsBrowser();
+  return SC.layoutCard(mockCtx(), card, site);
+}
+
+test('⑤ 引擎导出 layoutCard 等版式函数，基础卡几何保持设计位', () => {
+  const SC = loadAsBrowser();
+  for (const fn of ['layoutCard', 'badgeMetrics', 'wrapBalanced', 'ellipsize']) {
+    assert.equal(typeof SC[fn], 'function', `ShareCard.${fn} 应为函数`);
+  }
+  const L = layoutOf({
+    game: 'knowledge-duel', gameName: 'Memory Games', title: '8 / 10', subtitle: 'MemoryDuel · Memory Games',
+    badge: { icon: '⚡', text: '80%' }, cta: 'Play again', metaLines: ['🎯 8 / 10 correct'], url: 'www.memoryduel.com',
+  });
+  assert.equal(L.title.size, 64);
+  assert.equal(L.title.lines.length, 1);
+  assert.equal(L.title.lines[0], '8 / 10');
+  assert.equal(L.title.trimmed, false);
+  assert.ok(Math.abs(L.title.centers[0] - (70 + 490 * 0.33)) < 0.01, '单行无冲突标题仍居中在 231.7');
+  assert.equal(L.cta.lines.length, 1);
+  assert.equal(L.cta.top, 452);
+  assert.equal(L.cta.bottom, 512);
+  assert.equal(L.url.y, 540);
+  assert.ok(L.meta.n >= 1 && L.meta.bottom <= L.cta.top - 6 + 0.01, 'meta 不得压到药丸');
+});
+
+test('⑤ 页头量宽避让：长游戏名逐级缩字，不压品牌行、不越右边界', () => {
+  const L = layoutOf({ game: 'knowledge-duel', gameName: 'Duelo de conocimiento completado · Juegos de memorias', title: '8 / 10' });
+  const g = L.gameName;
+  assert.ok(g.size < 22, '22px 放不下时应缩字，实际 size=' + g.size);
+  assert.ok(g.size > 13, '缩字有下限 13px');
+  assert.ok(g.width <= g.maxW + 0.01, '游戏名宽度不得超过可用宽');
+  assert.ok(g.x0 >= L.brand.right + 24 - 0.01, '游戏名左端与品牌行右端至少保留 24px');
+  assert.ok(g.x0 + g.width <= L.contentR + 0.01, '右端不越出内容右边界');
+  assert.equal(g.trimmed, false, '缩字能放下就不该截断');
+  assert.ok(L.brand.right > L.brand.x0 && Math.abs(L.brand.x0 - (80 + 140)) < 0.01);
+
+  // 极端长名：缩到 13px 仍放不下 → 以 … 结尾，而不是压上去
+  const E = layoutOf({ game: 'x', gameName: 'Supercalifragilistic'.repeat(12), title: '8 / 10' });
+  assert.equal(E.gameName.size, 13);
+  assert.ok(E.gameName.trimmed && E.gameName.text.endsWith('…'));
+  assert.ok(E.gameName.width <= E.gameName.maxW + 0.01);
+  assert.ok(E.gameName.x0 >= E.brand.right + 24 - 0.01);
+});
+
+test('⑤ 标题超 3 行：先缩字（下限 40px），仍超才第 3 行省略，不静默丢内容', () => {
+  const longZh = '这是一段非常长的标题用来测试缩字与省略的行为'.repeat(4);
+  const L = layoutOf({ game: 'x', title: longZh, subtitle: '副标题' });
+  assert.equal(L.title.size, 40);
+  assert.equal(L.title.lines.length, 3);
+  assert.equal(L.title.trimmed, true);
+  assert.ok(L.title.lines[2].endsWith('…'), '第 3 行应以 … 明示还有内容');
+  for (const w of L.title.widths) assert.ok(w <= 920 + 0.5);
+  // 省略号前必须仍是原文前缀（没有被改写、没跳过中间段落）
+  const shown = L.title.lines.join('').replace(/…$/, '');
+  assert.ok(shown.length > 0);
+  assert.equal(shown, longZh.slice(0, shown.length), '省略号前必须是原文前缀');
+  // 普通短标题不缩字不省略
+  const S = layoutOf({ game: 'x', title: '8 / 10' });
+  assert.equal(S.title.size, 64);
+  assert.equal(S.title.trimmed, false);
+});
+
+test('⑤ 标题避让页头：首行会碰徽章时整块下移，不碰时保持原位', () => {
+  const card = { game: 'x', title: 'ABCDEFGHIJKLMNOPQRSTUV', badge: { icon: '🏆', text: 'WIN' } };
+  const L = layoutOf(card);
+  assert.equal(L.title.lines.length, 1);
+  assert.equal(L.title.size, 64);
+  const right = 600 + L.title.widths[0] / 2;
+  assert.ok(right > L.badge.x0, '夹具前提：该标题首行确实与徽章横向重叠');
+  assert.ok(L.title.top >= L.badge.y1 + 4 - 0.01, '标题墨迹顶不得高于徽章底 + 4：top=' + L.title.top);
+  assert.ok(L.title.centers[0] > 231.7 + 10, '应整块下移而不是只挪首行');
+  // 无徽章且窄标题：不触发避让
+  const N = layoutOf({ game: 'x', title: 'ABCDEFGHIJKLMNOPQRSTUV' });
+  assert.ok(Math.abs(N.title.centers[0] - 231.7) < 0.01, '无冲突时标题仍在 231.7');
+});
+
+test('⑤ 副标题多行全部绘制；CTA 均衡折行两行时药丸向上长、底边不动', () => {
+  const card = {
+    game: 'x', icon: '🧠', gameName: 'Memory Games', title: '8 / 10',
+    subtitle: 'MemoryDuel · Memory Games · Same ten questions for everyone — can you beat your streak?',
+    badge: { icon: '⚡', text: '80%' },
+    cta: 'Same ten questions for everyone — can you beat your streak? Play now',
+    metaLines: ['🎯 8 / 10 correct'], url: 'www.memoryduel.com',
+  };
+  const SC = loadAsBrowser();
+  const ctx = recordingCtx();
+  SC.renderCard({ getContext: () => ctx, width: 0, height: 0 }, card, 'memory');
+  const L = SC.layoutCard(mockCtx(), card, 'memory');
+  assert.equal(L.subtitle.lines.length, 2, '该副标题在 30px 下应折成 2 行');
+  assert.equal(L.subtitle.size, 30);
+  const drawn = ctx.texts.map((o) => o.t);
+  for (const ln of L.subtitle.lines) assert.ok(drawn.includes(ln), '副标题每一行都应真正绘制：' + ln);
+  for (const ln of L.title.lines) assert.ok(drawn.includes(ln), '标题每一行都应真正绘制：' + ln);
+  assert.equal(L.cta.lines.length, 2);
+  assert.equal(L.cta.top, 416);
+  assert.equal(L.cta.bottom, 512, '两行药丸底边不动');
+  assert.ok(L.cta.pillW <= L.contentW + 0.01, '药丸不得越出内容区 960');
+  for (const w of L.cta.widths) assert.ok(w <= 880 + 0.5, 'CTA 每行 ≤ 880');
+  for (const ln of L.cta.lines) assert.ok(drawn.includes(ln), 'CTA 两行都应绘制：' + ln);
+  assert.ok(Math.min(...L.cta.widths) >= Math.max(...L.cta.widths) * 0.55,
+    '两行宽度应大致均衡，不会末行只剩一两个词：' + L.cta.widths.map((x) => x.toFixed(1)).join('/'));
+  assert.ok(L.meta.n >= 1 && L.meta.bottom <= L.cta.top - 6 + 0.01, 'meta 不得压到两行药丸');
+  // 副标题 / 标题 / CTA 的纵向顺序：不重叠
+  assert.ok(L.subtitle.top >= L.title.bottom - 0.01);
+  assert.ok(L.subtitle.bottom <= L.cta.top - 6 + 0.01, '副标题底不得压到药丸');
+});
+
+test('⑤ 极端长 CTA：缩到 20px 仍超 2 行才省略，药丸封顶内容区宽', () => {
+  const L = layoutOf({ game: 'x', title: '8 / 10', cta: 'Play again with your friends and see who knows more about everything '.repeat(5) });
+  assert.equal(L.cta.size, 20);
+  assert.equal(L.cta.lines.length, 2);
+  assert.ok(L.cta.trimmed && L.cta.lines[1].endsWith('…'), '放不下的尾部应以 … 表示');
+  assert.ok(L.cta.pillW <= 960 + 0.01);
+  for (const w of L.cta.widths) assert.ok(w <= 880 + 0.5);
+  assert.equal(L.cta.bottom, 512);
+  assert.ok(L.cta.top >= 400 && L.cta.top < 452, '两行药丸应向上长（top=' + L.cta.top + '）');
+  // 单行 CTA 长度上限：960 内容区 - 左右各 40 内边距
+  const S = layoutOf({ game: 'x', title: '8 / 10', cta: 'Les mêmes énigmes pour tous — pouvez-vous faire mieux ?' });
+  assert.ok(S.cta.pillW <= 960 + 0.01, 'fr 长 CTA 药丸不得越出内容区');
+  for (const w of S.cta.widths) assert.ok(w <= 880 + 0.5);
+});
+
+test('⑤ meta / 成绩条不与 CTA 相撞：放不下就收敛行数', () => {
+  const marks = Array.from({ length: 10 }, (_, i) => i !== 3);
+  const L = layoutOf({
+    game: 'knowledge-duel', icon: '⚔️', gameName: 'Memory Games', title: '8 / 10', subtitle: '8/10 correct · Memory Games',
+    badge: '🏆 WIN', grid: marks, gridText: '8/10', cta: 'Accept', metaLines: ['🥉 top 20%', 'second line'],
+    url: 'https://www.memoryduel.com/r/x',
+  });
+  assert.equal(L.meta.n, 1, '有 10 格成绩条时 meta 最多 1 行');
+  assert.ok(L.meta.bottom <= L.grid.y - 8 + 0.01, 'meta 不得压到成绩条');
+  assert.ok(L.grid.y + L.grid.h <= L.cta.top - 20 + 0.01, '成绩条与 CTA 保留 20px');
+
+  const M = layoutOf({
+    game: 'x', title: '8 / 10',
+    subtitle: 'MemoryDuel · Memory Games · Same ten questions for everyone — can you beat your streak?',
+    cta: 'Same ten questions for everyone — can you beat your streak? Play now', metaLines: ['m1', 'm2', 'm3', 'm4'],
+  });
+  assert.ok(M.meta.n < 4, '剩余空间不够时应收敛行数：n=' + M.meta.n);
+  assert.ok(M.meta.n === 0 || M.meta.bottom <= M.cta.top - 6 + 0.01);
+
+  const T = layoutOf({
+    game: 'x', title: '这是一段非常长的标题用来测试缩字与省略的行为'.repeat(4), subtitle: '副标题', cta: 'Play',
+    metaLines: ['a', 'b', 'c', 'd'],
+  });
+  assert.ok(T.meta.n === 0 || T.meta.bottom <= T.cta.top - 6 + 0.01);
+  assert.ok(T.subtitle.bottom <= T.cta.top - 6 + 0.01, '副标题也不得压到药丸');
+});
+
+test('⑤ 战报副标题六语化：不再硬编码英文「correct · Knowledge Battle」', () => {
+  const src = fs.readFileSync(path.join(ROOT, 'public/js/challenge-report.mjs'), 'utf8');
+  assert.ok(!src.includes('correct · Knowledge Battle'), '不得再硬编码英文副标题');
+  assert.ok(!src.includes('}/${res.total || TOTAL} correct'), '报告页 ch-sub 不得再拼英文 correct');
+  assert.ok(src.includes("t('challenge.bm_none'"), '副标题应走现成词条 challenge.bm_none');
+  assert.ok(src.includes("t('challenge.title')"), '副标题应拼本地化游戏名 challenge.title');
+  assert.ok(src.includes("'challenge.bm_none': '{correct}/{total} correct'"), 'EN 兜底表应补 challenge.bm_none');
+  for (const lg of ['en', 'zh', 'ja', 'de', 'es', 'fr']) {
+    const d = JSON.parse(fs.readFileSync(path.join(ROOT, `public/i18n/${lg}.json`), 'utf8'));
+    const v = d.challenge && d.challenge.bm_none;
+    assert.ok(typeof v === 'string' && v.includes('{correct}') && v.includes('{total}'),
+      `${lg}.challenge.bm_none 应含 {correct} 与 {total}`);
+  }
+});

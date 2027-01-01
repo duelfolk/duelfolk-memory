@@ -184,7 +184,7 @@ test('P2-1 daily 分享回流闭环：首方 UV 像素 + 分享卡 PNG + 回流�
   assert.ok(TPL.includes('id="kdCard"') && TPL.includes('id="kdCardCanvas"'), '应存在分享卡按钮与 canvas');
   // share-card.js 为同步经典脚本（解析时立即执行），Vite 注入的模块 bundle 为 type="module"（延迟到文档解析后执行），运行时仍在 ShareCard 就绪后执行
   assert.match(HTML, new RegExp('<script type="module" crossorigin src="' + BUNDLE.src.replace('/', '\\/') + '"><\\/script>'), '产物引用外链 module bundle');
-  assert.ok(HTML.includes('src="/shared/share-card.js?v=1"'), '产物保留 share-card.js 同步外链脚本');
+  assert.ok(HTML.includes('src="/shared/share-card.js?v=2"'), '产物保留 share-card.js 同步外链脚本');
   assert.ok(TS.includes("window.ShareCard.renderCard(cv, buildShareCard(), 'memory')"), '分享卡应使用 memory 站点品牌渲染');
   assert.ok(TS.includes("window.ShareCard.downloadCard(cv, 'memoryduel-daily-'"), '分享卡应导出 PNG 文件');
   // 3) 回流路径带 ref=share，便于区分分享带来的访问

@@ -3,7 +3,7 @@
    ────────────────────────────────────────────────────────────────
    首页绝大多数访客不会发起战书，首屏不再静态加载 challenge-report.mjs（24KB 源码）
    及其 3 个静态子模块（share-benchmark / share-platform-copy / recall-mode）。
-   仅在以下情况动态 import('/js/challenge-report.mjs?v=1')（模块 URL 缓存 Promise，只拉一次）：
+   仅在以下情况动态 import('/js/challenge-report.mjs?v=2')（模块 URL 缓存 Promise，只拉一次）：
      ① 用户点击 [data-challenge-create] 战书按钮；
      ② URL 带 challenge / challenge_id / challengeId 参数；
      ③ body 带 data-challenge-id（战报容器）。
@@ -11,7 +11,7 @@
    随后移除自身 document 捕获委托，后续点击完全交给模块原生绑定，杜绝双 POST。
    ═══════════════════════════════════════════════════════════════ */
 
-const REPORT_URL = '/js/challenge-report.mjs?v=1';
+const REPORT_URL = '/js/challenge-report.mjs?v=2';
 
 export function hasChallengeParam(win) {
   try {
