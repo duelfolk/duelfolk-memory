@@ -245,7 +245,7 @@ export function shellTopHtml({ active = 'home', playHref = '/#games' } = {}) {
 
   return `<div class="topbar">
   <button class="burger" id="burger" type="button" aria-label="Open navigation" aria-expanded="false">${BURGER_SVG}</button>
-  <a class="logo" href="/" aria-label="MemoryDuel"><svg class="mk md-wordmark" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" data-mark="/shared/icons.svg#duel-brain" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="/shared/icons.svg#duel-brain"/></svg><span class="brand-word">MemoryDuel</span></a>
+  <a class="logo" href="https://duelfolk.com/" aria-label="MemoryDuel"><svg class="mk md-wordmark" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" data-mark="/shared/icons.svg#duel-brain" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="/shared/icons.svg#duel-brain"/></svg><span class="brand-word">MemoryDuel</span></a>
   <a class="btn-login" href="${playHref}"><span data-i18n="md2.play_now">Play now</span></a>
   <div id="lang-switcher" class="topbar-lsw"></div>
 </div>
@@ -253,7 +253,7 @@ export function shellTopHtml({ active = 'home', playHref = '/#games' } = {}) {
 
 <aside class="sidebar" id="sidebar" aria-label="Site navigation">
   <div class="sb-top">
-    <a class="logo" href="/" aria-label="MemoryDuel"><svg class="mk md-wordmark" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" data-mark="/shared/icons.svg#duel-brain" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="/shared/icons.svg#duel-brain"/></svg><span class="brand-word">MemoryDuel</span></a>
+    <a class="logo" href="https://duelfolk.com/" aria-label="MemoryDuel"><svg class="mk md-wordmark" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" data-mark="/shared/icons.svg#duel-brain" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="/shared/icons.svg#duel-brain"/></svg><span class="brand-word">MemoryDuel</span></a>
     <button class="sb-collapse" id="collapse" type="button" title="Collapse navigation" aria-label="Collapse navigation">&laquo;</button>
   </div>
   <div class="sb-login">
@@ -273,9 +273,9 @@ export function shellTopHtml({ active = 'home', playHref = '/#games' } = {}) {
     ${gameLinks}
 
     <div class="nav-group" data-i18n="md2.explore_more">Explore More</div>
-    <a class="nav-item" href="https://www.boardduel.com/?${UTM_TAIL}" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><circle cx="9" cy="9" r="1"/><circle cx="15" cy="15" r="1"/></svg><span>BoardDuel</span></a>
-    <a class="nav-item" href="https://www.numeriduel.com/?${UTM_TAIL}" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9h16M9 9v11"/></svg><span>NumeriDuel</span></a>
-    <a class="nav-item" href="https://www.recallduel.com/?${UTM_TAIL}" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 4z"/></svg><span>RecallDuel</span></a>
+    <a class="nav-item" href="https://duelfolk.com/board/" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><circle cx="9" cy="9" r="1"/><circle cx="15" cy="15" r="1"/></svg><span>BoardDuel</span></a>
+    <a class="nav-item" href="https://duelfolk.com/math/" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9h16M9 9v11"/></svg><span>NumeriDuel</span></a>
+    <a class="nav-item" href="https://duelfolk.com/" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 4z"/></svg><span>RecallDuel</span></a>
 
     <div class="nav-group" data-i18n="md2.group_help">Help</div>
     ${navItem('howto', '/how-to-play/', NAV_ICONS.book, 'md2.how_to_play', 'How to play')}
@@ -293,10 +293,10 @@ export function shellFooterHtml() {
   <div class="wrap">
     <div class="sf-title" data-i18n="md2.footer_explore">Explore the Duel family</div>
     <div class="sf-matrix">
-      <a class="sf-item" href="https://www.boardduel.com/?${UTM_TAIL}" rel="noopener"><span class="pip" style="background:#2FC4C9"></span>BoardDuel</a>
-      <a class="sf-item" href="https://www.numeriduel.com/?${UTM_TAIL}" rel="noopener"><span class="pip" style="background:#F59E0B"></span>NumeriDuel</a>
+      <a class="sf-item" href="https://duelfolk.com/board/" rel="noopener"><span class="pip" style="background:#2FC4C9"></span>BoardDuel</a>
+      <a class="sf-item" href="https://duelfolk.com/math/" rel="noopener"><span class="pip" style="background:#F59E0B"></span>NumeriDuel</a>
       <a class="sf-item current" href="/" aria-current="page"><span class="pip" style="background:#4F46E5"></span>MemoryDuel</a>
-      <a class="sf-item" href="https://www.recallduel.com/?${UTM_TAIL}" rel="noopener"><span class="pip" style="background:#EC4899"></span>RecallDuel</a>
+      <a class="sf-item" href="https://duelfolk.com/" rel="noopener"><span class="pip" style="background:#EC4899"></span>RecallDuel</a>
     </div>
     <div class="sf-links">
       <a href="/about/" data-i18n="md2.nav_about">About</a>
