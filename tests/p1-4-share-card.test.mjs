@@ -4,7 +4,7 @@
  * 覆盖三件事：
  *  1. 引擎：card.icon / gameName / metaLines 覆盖生效，且 numeri 存量路径逐字不变
  *  2. 单一渲染路径：映射表在文件里只定义一份，renderCard 内不内联字面量
- *     （toSVG 已于 2026-01-01 卡片审计 ⑥ 删除；「画了什么」全部用真跑 renderCard
+ *     （toSVG 已于 2027-01-01 卡片审计 ⑥ 删除；「画了什么」全部用真跑 renderCard
  *       的记录型 ctx 抓取，不再有第二套估算/渲染路径可漂移）
  *  3. 降级：线上 /daily/ 页在 ShareCard 引擎缺失 / 渲染抛错时真实降级为文本分享（JSDOM 打完 10 题实测）
  *
