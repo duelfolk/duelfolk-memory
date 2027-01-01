@@ -77,8 +77,6 @@ declare global {
       toDataURL: (canvas: HTMLCanvasElement, type?: string, quality?: number) => string;
       copyToClipboard: (canvas: HTMLCanvasElement) => Promise<boolean>;
       buildCardDataURL: (card: ShareCardInput, site?: string) => string;
-      /** 无 Canvas 环境的 SVG 兜底（Node 测试与人眼审图用） */
-      toSVG: (card: ShareCardInput, site?: string) => string | null;
       SITES: Record<string, unknown>;
       resolveSite: (site?: string) => string;
       colorsFor: (site?: string) => Record<string, string>;

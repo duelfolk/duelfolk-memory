@@ -41,8 +41,12 @@
       分享卡引擎 share-card.js / challenge-report.mjs 改版（1200×630 文字避让与折行、
       战书副标题六语化），页面引用串同步升版（share-card ?v=2/4、challenge-report ?v=2）。
       /shared/ 与 /js/ 走 stale-while-revalidate，不升 V 老用户首访仍拿旧引擎。
+   🔴 2027-01-01（卡片审计 ⑥）：V 从 mdusw-v9 升到 mdusw-v10 ——
+      清理死代码：分享卡引擎删掉第二渲染路径 toSVG（share-card.js 变短、内容变了），
+      MD 侧 invite 引擎（/shared/invite-card.mjs）与退役知识大厅死链一并移除；
+      页面引用串同步升版（share-card ?v=3/5）。升 V 弃掉旧缓存。
    ═══════════════════════════════════════════════════════════════ */
-const V = 'mdusw-v9';
+const V = 'mdusw-v10';
 /* T-054：只有「带内容 hash 的构建产物」才允许 cache-first。
    旧实现 ASSET_RE = /^\/(assets|fonts)\// 把非 hash 的 /assets/js/home.mjs 也一刀切
    cache-first，源站发布新版后普通刷新永远拿到旧内容。 */

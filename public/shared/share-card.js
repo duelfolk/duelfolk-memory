@@ -102,7 +102,7 @@ const BASE_COLORS = {
 };
 
 /* ─── 配色(对齐 /assets/css/style.css)───
-   🔴 COLORS 是可变单例：renderCard/toSVG 每次调用会按 site 重设它，
+   🔴 COLORS 是可变单例：renderCard 每次调用会按 site 重设它，
    这样下方所有 drawXxx 辅助函数无需逐个改签名即可自动跟随站点品牌。 */
 const COLORS = Object.assign({}, BASE_COLORS);
 
@@ -122,9 +122,9 @@ function applyColors(siteKey) {
 const W = 1200, H = 630;
 
 /* ─── 游戏图标 / 名称映射 ───────────────────────────────────────
-   🔴 提到模块作用域是刻意的：原先 canvas 的 renderCard 与 toSVG 各自
-      内联了一份同名字面量对象，两张表会各自漂移（改一张忘另一张，
-      导出 PNG 和导出 SVG 就显示不同游戏名）。
+   🔴 提到模块作用域是刻意的：图标/名称表全引擎只此一份，renderCard
+      直接读（原先 canvas 的 renderCard 与已删除的 toSVG 各自内联过一份，
+      会各自漂移——⑥ 已删掉 toSVG 这条第二渲染路径）。
    🔴 不再为每个新游戏往这两张表里塞条目：调用方传 card.icon /
       card.gameName 即可覆盖（P1-4 memoryduel 每日挑战就是这么接的）。
       理由：表里的口味是 numeri 的（24点/金字塔/数独），把三站的游戏
@@ -821,7 +821,7 @@ function buildCardDataURL(card) {
    site 省略时会自动读 <html data-site="...">，三站页面通常已带该属性。 */
 if (typeof window !== 'undefined') {
   window.ShareCard = {
-    renderCard, downloadCard, toDataURL, copyToClipboard, buildCardDataURL, toSVG,
+    renderCard, downloadCard, toDataURL, copyToClipboard, buildCardDataURL,
     /* 2026-12-31（⑤）：版式计算与文字工具，测试/夹具直接量引擎真实几何 */
     layoutCard, badgeMetrics, wrapBalanced, ellipsize,
     /* 调试/测试用：查看当前生效的站点配置与配色 */
@@ -833,7 +833,7 @@ if (typeof window !== 'undefined') {
 
 if (typeof module !== 'undefined' && module.exports) {
   module.exports = {
-    renderCard, downloadCard, toDataURL, copyToClipboard, buildCardDataURL, toSVG,
+    renderCard, downloadCard, toDataURL, copyToClipboard, buildCardDataURL,
     // 暴露给 Node 测试用的纯函数
     wrapText, formatDuration, drawBadge, normalizeBadge, drawGameIcon, drawMeta, roundRect,
     normalizeGrid, drawGrid,
@@ -844,82 +844,9 @@ if (typeof module !== 'undefined' && module.exports) {
   };
 }
 
-/* ─── 调试用: SVG 预览(便于无 Canvas 环境下人眼审)─── */
-function toSVG(card, site) {
-  if (!card) return null;
-  const siteKey = resolveSite(site);
-  const S = SITES[siteKey];
-  applyColors(siteKey);
-  // 🔴 与 canvas 的 renderCard 共用同一批映射/同一套 meta 行规则，
-  //     避免两条渲染路径各写一份然后漂移（PNG 与 SVG 显示不同游戏名）。
-  const icon = card.icon || GAME_ICONS[card.game] || '🎮';
-  const name = card.gameName || GAME_NAMES[card.game] || card.game;
-
-  const metaText = metaLinesOf(card).join('  ·  ');
-
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="315" viewBox="0 0 1200 630" font-family="Sora, Space Grotesk, Inter, system-ui, -apple-system, PingFang SC, Microsoft YaHei, sans-serif">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="${COLORS.primary}"/>
-      <stop offset="1" stop-color="${COLORS.primaryDark}"/>
-    </linearGradient>
-    <linearGradient id="card" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="${COLORS.primary}"/>
-      <stop offset="1" stop-color="${COLORS.primaryLight}"/>
-    </linearGradient>
-  </defs>
-  <rect width="1200" height="630" fill="url(#bg)"/>
-  <circle cx="1300" cy="730" r="360" fill="rgba(255,255,255,0.06)"/>
-  <circle cx="-100" cy="-100" r="280" fill="rgba(255,255,255,0.06)"/>
-  <circle cx="1000" cy="100" r="140" fill="rgba(255,255,255,0.04)"/>
-  <rect x="80" y="70" width="1040" height="490" rx="32" fill="#FFFFFF"/>
-  <rect x="120" y="110" width="80" height="80" rx="18" fill="url(#card)"/>
-  <text x="160" y="160" font-size="44" text-anchor="middle" fill="white">${icon}</text>
-  <text x="220" y="158" font-size="28" font-weight="800" fill="${COLORS.text}">${escapeXml(S.name + ' · ' + S.host)}</text>
-  <text x="1080" y="156" font-size="22" font-weight="600" fill="${COLORS.primary}" text-anchor="end">${name}</text>
-  ${card.cta ? (() => {
-    // 中英文混合宽度估算: 中文 32px/字, 英文/标点 16px/字
-    const cjk = (card.cta.match(/[\u4e00-\u9fa5]/g) || []).length;
-    const ascii = card.cta.length - cjk;
-    const tw = cjk * 32 + ascii * 18 + 80;
-    return `<rect x="${(1200 - tw) / 2}" y="452" width="${tw}" height="60" rx="30" fill="${COLORS.primary}"/>
-    <text x="600" y="491" font-size="30" font-weight="700" fill="white" text-anchor="middle">${escapeXml(card.cta)}</text>`;
-  })() : ''}
-  ${(() => {
-    // 🔴 与 canvas 路径共用同一个归一化：字符串/对象都吃，
-    //    空徽章不画空药丸（原先这里只认 {icon,text} 对象）。
-    const b = normalizeBadge(card.badge);
-    if (!b) return '';
-    const cjk = (b.text.match(/[\u4e00-\u9fa5]/g) || []).length;
-    const ascii = b.text.length - cjk;
-    const tw = (b.icon ? 42 : 0) + cjk * 28 + ascii * 16 + 36;
-    return `<rect x="${1080 - tw}" y="190" width="${tw}" height="56" rx="28" fill="${COLORS.accent}"/>
-    ${b.icon ? `<text x="${1080 - tw + 18}" y="226" font-size="28">${b.icon}</text>` : ''}
-    ${b.text ? `<text x="${1080 - tw + 18 + (b.icon ? 42 : 0)}" y="226" font-size="24" font-weight="700" fill="${COLORS.text}">${escapeXml(b.text)}</text>` : ''}`;
-  })()}
-  <text x="600" y="300" font-size="56" font-weight="900" fill="${COLORS.text}" text-anchor="middle">${escapeXml(card.title || '')}</text>
-  <text x="600" y="352" font-size="28" font-weight="500" fill="${COLORS.textLight}" text-anchor="middle">${escapeXml(card.subtitle || '')}</text>
-  ${(() => {
-    // W3-3：10 格成绩条（与 canvas 路径共用 normalizeGrid，PNG/SVG 一致）
-    const g = normalizeGrid(card);
-    if (!g) return `<text x="600" y="420" font-size="24" font-weight="500" fill="${COLORS.textLight}" text-anchor="middle">${escapeXml(metaText)}</text>`;
-    const cell = 34, gap = 8, n = g.cells.length, totalW = n * cell + (n - 1) * gap, x0 = (1200 - totalW) / 2;
-    const y = 372;
-    const rects = g.cells.map((ok, i) => `<rect x="${x0 + i * (cell + gap)}" y="${y}" width="${cell}" height="${cell}" rx="8" fill="${ok ? '#10B981' : '#EF4444'}"/>` +
-      `<text x="${x0 + i * (cell + gap) + cell / 2}" y="${y + cell / 2 + 7}" font-size="18" font-weight="800" fill="#fff" text-anchor="middle">${ok ? '✓' : '✕'}</text>`).join('');
-    return rects + (g.text ? `<text x="600" y="${y + cell + 28}" font-size="20" font-weight="700" fill="${COLORS.textLight}" text-anchor="middle">${escapeXml(g.text)}</text>` : '');
-  })()}
-  <text x="600" y="540" font-size="20" font-weight="500" fill="${COLORS.textLight}" text-anchor="middle">${escapeXml(card.url || S.host)}</text>
-</svg>`;
-}
-
-function escapeXml(s) {
-  return String(s).replace(/[<>&"']/g, c => ({
-    '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;', "'": '&apos;'
-  })[c]);
-}
-
-if (typeof module !== 'undefined' && module.exports) {
-  module.exports.toSVG = toSVG;
-}
+/* 🔴 2027-01-01（卡片审计 ⑥）：原 toSVG 已删除。
+   它是第二套渲染路径，靠 CJK 32px / ASCII 18px 估算宽度，与 canvas 的
+   measureText/wrapText 不是一套，⑤ 版式改造后更不可能与 PNG 对齐，
+   且线上没有任何调用方（只被测试与类型声明引用）。现在只保留
+   renderCard 一条渲染路径。 */
 })();

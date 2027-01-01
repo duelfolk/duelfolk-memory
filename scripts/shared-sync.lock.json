@@ -14,7 +14,6 @@
     "public/shared/README.md": "5d01c3d114176a85af7309263947a2640b54f0f275bcd390eb36af447c0bb21e",
     "public/shared/analytics.js": "f9b739ed348074dcd85adc40bd4d07460bb89001886cf4dd52511ad13a58b09e",
     "public/shared/consent.css": "3b5b08a95b29d9b6062e7fc345a3b1acc7a0ebc729ffd6cb848751dde2ace441",
-    "public/shared/invite-card.mjs": "97131e492c51c761516859f88338baf8e7b49758ffb515c335a96ff80c2d5e0f",
     "public/shared/install-prompt-store.ts": "b441049a1d56913186111e95fe366670f05bd0b476b578b3a0cb5c9e0e12f2d3",
     "public/shared/capabilities-core.ts": "d31e49799318b6703e4a053c3db65f622b42c3ec7743952e247c42e9fc57ff3e"
   }

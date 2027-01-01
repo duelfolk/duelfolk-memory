@@ -2,7 +2,7 @@
  * W3–4 异步战书前端契约测试
  * ────────────────────────────────────────────────────────────────
  * 覆盖：
- *  1. 10 格成绩卡：share-card.js 的 grid/gridText 在 PNG 与 SVG 两条路径均生效
+ *  1. 10 格成绩卡：share-card.js 的 grid/gridText 在 canvas 绘制路径生效（toSVG 已按 ⑥ 删除）
  *  2. 战书客户端：端点、鉴权头、漏斗埋点、不首屏建会话
  *  3. 三处入口（/play/、/battle、/daily/）均挂载且版本同步
  *  4. 六语 challenge.* 键齐全 + dictVersion == public/i18n/VERSION
@@ -27,18 +27,43 @@ function loadShareCard() {
   return sandbox.ShareCard;
 }
 
-test('10 格成绩卡 SVG 路径：grid + gridText 生效，10 格对错可辨', () => {
+/* ⑥ 2027-01-01：toSVG 第二渲染路径已删，成绩卡断言改为真跑 renderCard（线上唯一绘制路径），
+   用记录型 ctx 抓「每格填了什么色、画了什么字」。 */
+function recordCard(card, site = 'memory') {
   const SC = loadShareCard();
-  const svg = SC.toSVG({
+  const ctx = { font: '10px sans-serif', texts: [], fills: [] };
+  ctx.measureText = (t) => {
+    const m = /(\d+(?:\.\d+)?)px/.exec(ctx.font);
+    const size = m ? Number(m[1]) : 10;
+    let w = 0;
+    for (const ch of Array.from(String(t))) {
+      w += /[\u2E80-\u9FFF\uF900-\uFAFF\uFF00-\uFFEF\u3000-\u303F]/.test(ch) ? size : size * 0.56;
+    }
+    return { width: w };
+  };
+  const noop = () => {};
+  ctx.createLinearGradient = () => ({ addColorStop: noop });
+  for (const k of ['beginPath', 'moveTo', 'lineTo', 'arcTo', 'arc', 'closePath', 'save', 'restore', 'stroke']) ctx[k] = noop;
+  ctx.fillRect = () => {};
+  ctx.fill = () => ctx.fills.push(ctx.fillStyle);
+  ctx.fillText = (t) => ctx.texts.push(String(t));
+  SC.renderCard({ getContext: () => ctx, width: 0, height: 0 }, card, site);
+  return ctx;
+}
+
+test('10 格成绩卡（canvas 唯一路径）：grid + gridText 生效，10 格对错可辨', () => {
+  const ctx = recordCard({
     game: 'knowledge-duel', icon: '⚔️', gameName: 'Knowledge Battle',
     title: '8 / 10', subtitle: '8/10 correct',
     grid: [true, true, true, true, true, true, true, true, false, false],
     gridText: '8/10', cta: 'Accept the challenge', url: 'https://www.memoryduel.com/r/abc234567',
-  }, 'memory');
-  assert.equal((svg.match(/#10B981/g) || []).length, 8, '应画 8 个绿色对格');
-  assert.equal((svg.match(/#EF4444/g) || []).length, 2, '应画 2 个红色错格');
-  assert.ok(svg.includes('8/10'), '应显示 gridText');
-  assert.ok(svg.includes('Accept the challenge'));
+  });
+  assert.equal(ctx.fills.filter((c) => c === '#10B981').length, 8, '应画 8 个绿色对格');
+  assert.equal(ctx.fills.filter((c) => c === '#EF4444').length, 2, '应画 2 个红色错格');
+  assert.equal(ctx.texts.filter((t) => t === '✓').length, 8, '8 个对格各画一个 ✓');
+  assert.equal(ctx.texts.filter((t) => t === '✕').length, 2, '2 个错格各画一个 ✕');
+  assert.ok(ctx.texts.includes('8/10'), '应显示 gridText');
+  assert.ok(ctx.texts.includes('Accept the challenge'), '应画出 CTA（单行、不被截断）');
 });
 
 test('normalizeGrid 补齐到 10 格且零改动存量卡', () => {

@@ -118,7 +118,7 @@ test('三页 theme-color 统一冷纸底，且早脚本在暗色下改成同一�
 });
 
 test('自造金色 #F5B300 已从三页皮肤层清除（统一走 --md-ember）', () => {
-  const files = ['src/styles/home-arena.css', 'src/styles/knowledge-lobby.css', 'public/train.html'];
+  const files = ['src/styles/home-arena.css', 'public/train.html'];
   for (const f of files) {
     assert.doesNotMatch(read(f), /#F5B300/i, `${f} 仍残留自造金色 #F5B300`);
   }
