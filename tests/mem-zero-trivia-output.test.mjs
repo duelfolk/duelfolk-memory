@@ -57,6 +57,18 @@ test('dist/index.html 为新首页：无 /quiz/、挂 src/mem/home.js、含 4 �
   assert.ok(html.includes('/src/mem/home.js') || /assets\/main-[A-Za-z0-9_-]+\.js/.test(html), '首页应加载新首页入口');
   for (const slug of ['sequence-memory', 'number-recall', 'chimp-test', 'emoji-ghost']) {
     assert.ok(html.includes(`/games/${slug}/`), `dist/index.html 应含 ${slug} 入口`);
+
+  // 主页快捷游戏图标（.dtile）统一进入对应游戏大厅 /lobby/，不直达开局页
+  for (const pageRel of ['index.html', 'zh/index.html', 'ja/index.html', 'es/index.html', 'fr/index.html', 'de/index.html']) {
+    const pageHtml = fs.readFileSync(path.join(DIST, pageRel), 'utf-8');
+    const dtileTags = [...pageHtml.matchAll(/<a\b[^>]*class="dtile"[^>]*>/g)].map((m) => m[0]);
+    assert.equal(dtileTags.length, 7, `dist/${pageRel} 应含 7 个 .dtile 快捷图标`);
+    const prefix = pageRel === 'index.html' ? '' : '/' + pageRel.split('/')[0];
+    for (const tag of dtileTags) {
+      const href = /href="([^"]+)"/.exec(tag)?.[1] || '';
+      assert.match(href, new RegExp('^' + prefix + '/games/[a-z0-9-]+/lobby/$'), `dist/${pageRel} .dtile 应指向大厅，实际 ${href}`);
+    }
+  }
   }
   assert.ok(!html.includes('duel-sequence'), '首页不得再引用旧 duel-sequence');
 });

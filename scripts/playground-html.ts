@@ -548,7 +548,7 @@ function buildHomeMain(): string {
   </a>`).join('');
 
   // 7 dtile hooks: src/mem/home.js highlights today's 3 queue slugs with .is-today
-  const dtiles = SLUGS.map((s) => `<a class="dtile" data-game="${s}" href="/games/${s}/">
+  const dtiles = SLUGS.map((s) => `<a class="dtile" data-game="${s}" href="/games/${s}/lobby/">
     <img src="/playground-assets/games/${s}.svg" alt="" width="44" height="44" loading="lazy" />
     <span data-i18n="${NAV_KEY[s]}">${esc(tEn(NAV_KEY[s]))}</span>
   </a>`).join('');
