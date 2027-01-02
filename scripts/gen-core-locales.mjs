@@ -48,7 +48,7 @@ const distDir = join(root, 'dist');
 const i18nDir = join(root, 'public', 'i18n');
 const topicL10nPath = join(root, 'data', 'quiz-topic-l10n.json');
 
-const ORIGIN = 'https://www.memoryduel.com';
+const ORIGIN = 'https://memory.duelfolk.com';
 
 /** 语言槽：code = 路径前缀 / 字典文件名；htmlLang = <html lang>；ogLocale */
 const LOCALES = [
