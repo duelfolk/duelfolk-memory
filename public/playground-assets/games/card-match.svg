@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" role="img" aria-label="Card Match">
+  <rect width="220" height="220" rx="36" fill="#bfe3ff"/>
+  <circle cx="26" cy="30" r="7" fill="#e8f5ff"/><circle cx="194" cy="190" r="8" fill="#e8f5ff"/>
+  <g transform="rotate(-12 82 114)"><rect x="34" y="48" width="96" height="132" rx="18" fill="#7c3aed" stroke="#002b50" stroke-width="5"/><rect x="46" y="60" width="72" height="108" rx="12" fill="#9f67ff"/><text x="82" y="136" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="56" fill="#ffffff">?</text></g>
+  <g transform="rotate(9 140 116)"><rect x="88" y="46" width="98" height="134" rx="18" fill="#ffffff" stroke="#002b50" stroke-width="5"/><path d="M137 74l11 24 26 3-19 18 5 26-23-13-23 13 5-26-19-18 26-3z" fill="#ffe169" stroke="#002b50" stroke-width="4" stroke-linejoin="round"/></g>
+</svg>

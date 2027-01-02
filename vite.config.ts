@@ -1,6 +1,7 @@
 import { execSync } from 'node:child_process';
 import { readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
+import { playgroundShell } from './scripts/playground-html';
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vite';
 
@@ -95,7 +96,7 @@ function stripEnvPlaceholders() {
  *   对外承诺的 /games/<slug>/ 都必须显式注册在下方 rollupOptions.input。
  */
 export default defineConfig({
-  plugins: [injectBuildSha(), filterStage(), stripEnvPlaceholders()],
+  plugins: [injectBuildSha(), filterStage(), stripEnvPlaceholders(), playgroundShell()],
   build: {
     outDir: 'dist',
     emptyOutDir: true,

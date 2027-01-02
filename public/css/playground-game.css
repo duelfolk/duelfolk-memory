@@ -1,0 +1,356 @@
+/* ==========================================================================
+   MemoryDuel — Playground game page skin (paint-only, loaded last on /games/<slug>/)
+   The original DOM, state classes and JS are untouched; only light candy paint.
+   ========================================================================== */
+body.pg-game-page,
+html[data-theme="dark"] body.pg-game-page {
+  --font-display: "Fredoka", "Sora", system-ui, sans-serif !important;
+  --font-body: "Sora", system-ui, sans-serif !important;
+  --bg: #eef2ff !important;
+  --surface: #ffffff !important;
+  --line: #dbe3f5 !important;
+  --border-strong: #002b50 !important;
+  --text: #17395c !important;
+  --text-strong: #002b50 !important;
+  --mute: #4b6382 !important;
+  --brand: #4f46e5 !important;
+  --brand-text: #4338ca !important;
+  --brand-soft: #ede9fe !important;
+  --brand-bright: #6d28d9 !important;
+  --violet: #6d28d9 !important;
+  --violet-soft: #ede9fe !important;
+  --violet-bright: #7c3aed !important;
+  background-color: #eef2ff !important;
+  background-image: radial-gradient(#d6def7 2.4px, transparent 2.6px) !important;
+  background-size: 28px 28px !important;
+  color: #002b50 !important;
+  color-scheme: light;
+}
+html body.pg-game-page .topbar,
+html body.pg-game-page .sidebar,
+html body.pg-game-page #overlay,
+html body.pg-game-page > .overlay {
+  display: none !important;
+}
+html body.pg-game-page .main {
+  margin-left: 0 !important;
+  padding: 0 16px 56px !important;
+  max-width: 1180px;
+  margin-right: auto;
+  margin-left: auto !important;
+}
+html body.pg-game-page main.main {
+  margin: 0 auto !important;
+}
+/* Single live language switcher pill (replaces the hidden topbar one) */
+.pg-lsw-hdr {
+  display: flex;
+  justify-content: flex-end;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 18px 16px 0;
+  position: relative;
+  z-index: 30;
+}
+.pg-lsw-hdr .lang-switcher__btn,
+.pg-lsw-hdr .lang-switcher--float {
+  position: static !important;
+  inset: auto !important;
+}
+
+/* HUD header pill */
+html body.home-v2.pg-game-page[data-shell="arcade"] .play-top,
+html body.pg-game-page .play-top {
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  background: #ffffff !important;
+  border: 2.5px solid #002b50 !important;
+  border-radius: 999px !important;
+  padding: 10px 16px 10px 12px !important;
+  margin: 14px 0 18px !important;
+  box-shadow: 0 4px 0 rgba(0, 43, 80, 0.16) !important;
+}
+html body.pg-game-page .play-game-id img {
+  width: 44px !important;
+  height: 44px !important;
+  border-radius: 14px !important;
+  border: 2px solid #002b50;
+  background: #ede9fe;
+}
+html body.pg-game-page .play-game-id h1 {
+  font-family: var(--font-display, "Fredoka", sans-serif) !important;
+  font-size: 1.3rem !important;
+  font-weight: 700 !important;
+  color: #002b50 !important;
+  margin: 0 !important;
+}
+html body.pg-game-page .play-game-id p {
+  color: #4b6382 !important;
+  font-weight: 700 !important;
+  margin: 2px 0 0 !important;
+}
+html body.pg-game-page .play-back {
+  background: #ffe169 !important;
+  color: #002b50 !important;
+  border: 2px solid #002b50 !important;
+  border-radius: 999px !important;
+  font-weight: 800 !important;
+  box-shadow: 0 3px 0 #002b50 !important;
+  padding: 8px 16px !important;
+}
+html body.pg-game-page .play-back:hover { background: #ffd43b !important; }
+
+/* Main stage card + side panels */
+html body.home-v2.pg-game-page[data-shell="arcade"] .play-main-card,
+html body.pg-game-page .play-main-card {
+  background: #ffffff !important;
+  border: 3px solid #002b50 !important;
+  border-radius: 26px !important;
+  box-shadow: 0 7px 0 rgba(0, 43, 80, 0.14) !important;
+  padding: 22px !important;
+}
+html body.home-v2.pg-game-page[data-shell="arcade"] .panel,
+html body.pg-game-page .panel {
+  background: #ffffff !important;
+  border: 2.5px solid #002b50 !important;
+  border-radius: 22px !important;
+  box-shadow: 0 5px 0 rgba(0, 43, 80, 0.12) !important;
+  padding: 18px !important;
+}
+html body.pg-game-page .panel h3 { color: #002b50 !important; font-family: var(--font-display, "Fredoka", sans-serif) !important; }
+html body.pg-game-page .panel .pnote { color: #4b6382 !important; }
+
+/* Scorebar player cards */
+html body.home-v2.pg-game-page[data-shell="arcade"] .pcard,
+html body.pg-game-page .pcard {
+  background: #f4f7ff !important;
+  border: 2px solid #d5def5 !important;
+  border-radius: 18px !important;
+}
+html body.home-v2.pg-game-page[data-shell="arcade"] .pcard.me,
+html body.pg-game-page .pcard.me {
+  background: #ede9fe !important;
+  border-color: #6d28d9 !important;
+}
+html body.home-v2.pg-game-page[data-shell="arcade"] .pcard.turn,
+html body.pg-game-page .pcard.turn {
+  border-color: #4f46e5 !important;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.18) !important;
+}
+html body.pg-game-page .score-mid { color: #4b6382 !important; }
+html body.pg-game-page .score-mid b { color: #4f46e5 !important; }
+
+/* Play / primary buttons */
+html body.home-v2.pg-game-page[data-shell="arcade"] .mem-primary,
+html body.pg-game-page .mem-primary,
+html body.pg-game-page .play-main-card .btn {
+  background: #4f46e5 !important;
+  color: #ffffff !important;
+  border: 2px solid #002b50 !important;
+  border-radius: 999px !important;
+  font-weight: 800 !important;
+  box-shadow: 0 4px 0 #312e81 !important;
+}
+html body.home-v2.pg-game-page[data-shell="arcade"] .mem-primary:hover,
+html body.pg-game-page .mem-primary:hover { background: #4338ca !important; }
+
+/* Stage: memory cells */
+html body.home-v2.pg-game-page[data-shell="arcade"] .mem-cell,
+html body.pg-game-page .mem-cell {
+  background: #ffffff !important;
+  border: 2.5px solid #002b50 !important;
+  border-radius: 16px !important;
+  color: #002b50 !important;
+  font-weight: 800 !important;
+  box-shadow: 0 3px 0 rgba(0, 43, 80, 0.16) !important;
+}
+html body.home-v2.pg-game-page[data-shell="arcade"] .mem-cell.is-number,
+html body.pg-game-page .mem-cell.is-number {
+  background: #ede9fe !important;
+  border-color: #6d28d9 !important;
+  color: #312e81 !important;
+}
+html body.home-v2.pg-game-page[data-shell="arcade"] .mem-cell.is-lit,
+html body.pg-game-page .mem-cell.is-lit {
+  background: #ffe169 !important;
+  border-color: #002b50 !important;
+  color: #002b50 !important;
+  box-shadow: 0 3px 0 #002b50, 0 0 0 4px rgba(255, 225, 105, 0.55) !important;
+}
+html body.home-v2.pg-game-page[data-shell="arcade"] .mem-cell.is-picked,
+html body.pg-game-page .mem-cell.is-picked {
+  background: #6d28d9 !important;
+  border-color: #002b50 !important;
+  color: #ffffff !important;
+}
+html body.pg-game-page .mem-cell .step-badge {
+  background: #ffffff !important;
+  color: #002b50 !important;
+  border: 1.5px solid #002b50 !important;
+}
+html body.home-v2.pg-game-page[data-shell="arcade"] .mem-cell.is-revisited,
+html body.pg-game-page .mem-cell.is-revisited {
+  outline: 3px dashed #7c3aed !important;
+  outline-offset: -4px !important;
+}
+
+/* Stage: options, word choices, cards, swatches, digits, emojis */
+html body.home-v2.pg-game-page[data-shell="arcade"] .mem-option,
+html body.pg-game-page .mem-option {
+  background: #ffffff !important;
+  border: 2.5px solid #cfdaf2 !important;
+  border-radius: 20px !important;
+  box-shadow: 0 4px 0 rgba(0, 43, 80, 0.1) !important;
+}
+html body.home-v2.pg-game-page[data-shell="arcade"] .mem-option:hover,
+html body.pg-game-page .mem-option:hover {
+  border-color: #6d28d9 !important;
+  background: #f7f3ff !important;
+}
+html body.pg-game-page .mem-option-key { color: #4b6382 !important; font-weight: 700 !important; }
+html body.home-v2.pg-game-page[data-shell="arcade"] .mem-wordchoice,
+html body.pg-game-page .mem-wordchoice {
+  background: #ffffff !important;
+  border: 2.5px solid #cfdaf2 !important;
+  border-radius: 16px !important;
+  color: #002b50 !important;
+  font-weight: 700 !important;
+  box-shadow: 0 3px 0 rgba(0, 43, 80, 0.1) !important;
+}
+html body.home-v2.pg-game-page[data-shell="arcade"] .mem-wordchoice:hover,
+html body.pg-game-page .mem-wordchoice:hover {
+  border-color: #6d28d9 !important;
+  background: #f7f3ff !important;
+}
+html body.home-v2.pg-game-page[data-shell="arcade"] .mem-wordchoice.is-picked,
+html body.pg-game-page .mem-wordchoice.is-picked {
+  background: #ede9fe !important;
+  border-color: #6d28d9 !important;
+  color: #312e81 !important;
+  opacity: 1 !important;
+  box-shadow: 0 3px 0 #6d28d9 !important;
+}
+html body.home-v2.pg-game-page[data-shell="arcade"] .mem-card,
+html body.pg-game-page .mem-card {
+  background: #ffffff !important;
+  border: 2.5px solid #002b50 !important;
+  border-radius: 16px !important;
+  color: #002b50 !important;
+  box-shadow: 0 4px 0 rgba(0, 43, 80, 0.16) !important;
+}
+html body.home-v2.pg-game-page[data-shell="arcade"] .mem-card.is-open,
+html body.pg-game-page .mem-card.is-open {
+  background: #ede9fe !important;
+  border-color: #6d28d9 !important;
+  color: #312e81 !important;
+}
+html body.home-v2.pg-game-page[data-shell="arcade"] .mem-card.is-matched,
+html body.pg-game-page .mem-card.is-matched {
+  background: #d1fae5 !important;
+  border-color: #059669 !important;
+  color: #065f46 !important;
+  opacity: 1 !important;
+}
+html body.home-v2.pg-game-page[data-shell="arcade"] .mem-card.is-mismatch,
+html body.pg-game-page .mem-card.is-mismatch {
+  background: #ffe4e6 !important;
+  border-color: #dc2626 !important;
+  box-shadow: 0 3px 0 #dc2626 !important;
+}
+html body.home-v2.pg-game-page[data-shell="arcade"] .mem-swatch,
+html body.pg-game-page .mem-swatch {
+  border: 2.5px solid #002b50 !important;
+  border-radius: 14px !important;
+  box-shadow: 0 3px 0 rgba(0, 43, 80, 0.18) !important;
+}
+html body.home-v2.pg-game-page[data-shell="arcade"] .mem-swatch.is-active,
+html body.pg-game-page .mem-swatch.is-active {
+  outline: 3px solid #4f46e5 !important;
+  outline-offset: 3px !important;
+}
+html body.pg-game-page .mem-swatch-label { color: #002b50 !important; font-weight: 800 !important; }
+html body.home-v2.pg-game-page[data-shell="arcade"] .mem-digits .mem-digit,
+html body.home-v2.pg-game-page[data-shell="arcade"] .mem-emojis .mem-emoji,
+html body.pg-game-page .mem-digit,
+html body.pg-game-page .mem-emoji {
+  background: #ffffff !important;
+  border: 2.5px solid #002b50 !important;
+  border-radius: 16px !important;
+  color: #002b50 !important;
+  box-shadow: 0 3px 0 rgba(0, 43, 80, 0.16) !important;
+}
+html body.home-v2.pg-game-page[data-shell="arcade"] .mem-input,
+html body.pg-game-page .mem-input {
+  background: #ffffff !important;
+  border: 2.5px solid #002b50 !important;
+  border-radius: 16px !important;
+  color: #002b50 !important;
+  font-weight: 800 !important;
+}
+html body.home-v2.pg-game-page[data-shell="arcade"] .mem-undo-btn,
+html body.home-v2.pg-game-page[data-shell="arcade"] .mem-restart-btn,
+html body.pg-game-page .mem-undo-btn,
+html body.pg-game-page .mem-restart-btn {
+  background: #ffffff !important;
+  border: 2px solid #002b50 !important;
+  border-radius: 999px !important;
+  color: #002b50 !important;
+  font-weight: 800 !important;
+  box-shadow: 0 3px 0 rgba(0, 43, 80, 0.16) !important;
+}
+
+/* Setup / mode tabs / master tiers */
+html body.home-v2.pg-game-page[data-shell="arcade"] .rank-tab,
+html body.pg-game-page .rank-tab {
+  background: #ffffff !important;
+  border: 2px solid #cfdaf2 !important;
+  border-radius: 999px !important;
+  color: #002b50 !important;
+  font-weight: 800 !important;
+  box-shadow: 0 2px 0 rgba(0, 43, 80, 0.1) !important;
+}
+html body.home-v2.pg-game-page[data-shell="arcade"] .rank-tab.active,
+html body.home-v2.pg-game-page[data-shell="arcade"] .rank-tab.on,
+html body.pg-game-page .rank-tab.active,
+html body.pg-game-page .rank-tab.on {
+  background: #ffe169 !important;
+  border-color: #002b50 !important;
+  color: #002b50 !important;
+  box-shadow: 0 3px 0 #002b50 !important;
+}
+html body.pg-game-page .play-mode-list a {
+  border-radius: 14px !important;
+  border: 2px solid #e2e8f5 !important;
+  background: #f7f9ff !important;
+  color: #002b50 !important;
+  font-weight: 700 !important;
+}
+html body.pg-game-page .play-mode-list a.is-active,
+html body.pg-game-page .play-mode-list a[aria-current] {
+  background: #ede9fe !important;
+  border-color: #6d28d9 !important;
+  color: #312e81 !important;
+}
+
+/* Text legibility inside the game surface */
+html body.pg-game-page #play-status,
+html body.pg-game-page .mem-round-hint,
+html body.pg-game-page #score-round,
+html body.pg-game-page #score-round-sub {
+  color: #17395c !important;
+}
+html body.pg-game-page .mem-round-head { color: #002b50 !important; }
+
+/* Preserve overlays above everything but below the language pill */
+html body.pg-game-page .pass-handoff-overlay { z-index: 80 !important; }
+html body.pg-game-page #queue-overlay { z-index: 70 !important; }
+
+@media (max-width: 720px) {
+  html body.pg-game-page .main { padding: 0 10px 40px !important; }
+  html body.pg-game-page .play-main-card { padding: 14px 12px !important; border-radius: 20px !important; }
+  html body.pg-game-page .play-top { border-radius: 22px !important; padding: 8px 12px !important; }
+  .pg-lsw-hdr { padding: 12px 10px 0; }
+}
