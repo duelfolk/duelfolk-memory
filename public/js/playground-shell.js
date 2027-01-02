@@ -56,7 +56,7 @@
       all_modes: "All modes below",
       lobby_float_a: "Solo, friend & 1v1 modes",
       choose_duel: "Choose your mode",
-      choose_duel_sub: "Tap a card to select a mode, then launch from the bar below.",
+      choose_duel_sub: "Tap a card to play that mode right away.",
       start_cta: "Start game",
       chip_solo: "Endless levels · Your pace",
       chip_friend: "Invite code · Friendly 5 rounds",
@@ -121,7 +121,7 @@
       all_modes: "全部模式",
       lobby_float_a: "单人 · 好友 · 1v1 模式",
       choose_duel: "选择游戏模式",
-      choose_duel_sub: "点击卡片选中模式，再从下方启动条开始游戏。",
+      choose_duel_sub: "点击卡片立即开始该模式游戏。",
       start_cta: "开始游戏",
       chip_solo: "无尽关卡 · 自由节奏",
       chip_friend: "邀请码 · 五回合友谊赛",
@@ -186,7 +186,7 @@
       all_modes: "モード一覧",
       lobby_float_a: "ソロ・フレンド・1v1対応",
       choose_duel: "モードを選ぼう",
-      choose_duel_sub: "カードを選んで、下のバーからゲームスタート。",
+      choose_duel_sub: "カードをタップするとすぐにゲームが始まります。",
       start_cta: "ゲーム開始",
       chip_solo: "無限レベル · マイペース",
       chip_friend: "コード招待 · 5ラウンド",
@@ -251,7 +251,7 @@
       all_modes: "Todos los modos",
       lobby_float_a: "Modos solo, amigos y 1v1",
       choose_duel: "Elige tu modo",
-      choose_duel_sub: "Toca una tarjeta para elegir y pulsa iniciar abajo.",
+      choose_duel_sub: "Toca una tarjeta para jugar ese modo al instante.",
       start_cta: "Jugar",
       chip_solo: "Niveles sin fin · A tu ritmo",
       chip_friend: "Código · 5 rondas amistosas",
@@ -316,7 +316,7 @@
       all_modes: "Tous les modes",
       lobby_float_a: "Modes solo, amis et 1v1",
       choose_duel: "Choisissez votre mode",
-      choose_duel_sub: "Touchez une carte pour choisir, puis lancez depuis la barre ci-dessous.",
+      choose_duel_sub: "Touchez une carte pour lancer immédiatement ce mode.",
       start_cta: "Lancer la partie",
       chip_solo: "Niveaux sans fin · Libre",
       chip_friend: "Code salon · 5 manches",
@@ -381,7 +381,7 @@
       all_modes: "Alle Modi",
       lobby_float_a: "Solo-, Freundes- & 1v1-Modi",
       choose_duel: "Wähle deinen Modus",
-      choose_duel_sub: "Karte antippen zum Auswählen, dann unten auf Start tippen.",
+      choose_duel_sub: "Tippe auf eine Karte, um den Modus sofort zu spielen.",
       start_cta: "Spiel starten",
       chip_solo: "Endlose Level · Eigenes Tempo",
       chip_friend: "Code-Einladung · 5 Runden",
@@ -507,7 +507,7 @@
         if (card.classList.contains('is-selected')) selectedCard = card;
         card.addEventListener('click', function (e) {
           if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-          e.preventDefault();
+          // Direct entry: let the native <a class="mode-card" href="..."> navigate into the mode.
           selectCard(card);
         });
       })(cards[i]);

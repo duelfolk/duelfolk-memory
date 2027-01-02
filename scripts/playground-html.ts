@@ -53,7 +53,7 @@ const PG_EN: Record<string, string> = {
   "all_modes": "All modes below",
   "lobby_float_a": "Solo, friend & 1v1 modes",
   "choose_duel": "Choose your mode",
-  "choose_duel_sub": "Tap a card to select a mode, then launch from the bar below.",
+  "choose_duel_sub": "Tap a card to play that mode right away.",
   "start_cta": "Start game",
   "chip_solo": "Endless levels · Your pace",
   "chip_friend": "Invite code · Friendly 5 rounds",
@@ -858,7 +858,7 @@ function buildWrappedBody(html: string, bodyClass: string, mainHtml: string, leg
   const bodyCloseStart = out.toLowerCase().lastIndexOf('</body>');
   out = out.slice(0, bodyOpenEnd) + '\n' + insertHtml + '\n' + out.slice(bodyCloseStart);
 
-  let scripts = '<script src="/js/playground-shell.js?v=1" defer></script>';
+  let scripts = '<script src="/js/playground-shell.js?v=2" defer></script>';
   if (out.indexOf('lang-switcher.js') === -1) {
     scripts = '<script src="/i18n/lang-switcher.js?v=99" defer></script>\n' + scripts;
   }
@@ -925,7 +925,7 @@ function transformDailyMixHtml(html: string): string {
   let out = html.slice(0, replaceStart) + insertHtml + '\n' + scriptChunks.join('\n') + '\n' + html.slice(html.toLowerCase().lastIndexOf('</body>'));
   out = out.replace(/<body\b[^>]*>/i, '<body class="pg-shell pg-content pg-hub-page pg-dmix-page">');
   if (out.indexOf('playground-shell.js') === -1) {
-    out = out.replace('</body>', '<script src="/js/playground-shell.js?v=1" defer></script>\n</body>');
+    out = out.replace('</body>', '<script src="/js/playground-shell.js?v=2" defer></script>\n</body>');
   }
   return injectHead(out, true);
 }
