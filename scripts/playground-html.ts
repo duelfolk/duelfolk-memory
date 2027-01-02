@@ -1,5 +1,5 @@
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { relative, resolve } from 'node:path';
 const PG_EN: Record<string, string> = {
   "nav_play": "Play now",
   "home_h1_a": "Sharp memory.",
@@ -958,21 +958,17 @@ export function playgroundHtmlTransform(html: string, relFilename: string, _ctx?
 }
 
 export function playgroundShell() {
+  let rootDir = process.cwd();
   return {
     name: 'playground-shell',
+    configResolved(cfg: { root: string }) { rootDir = cfg.root; },
     transformIndexHtml: {
       order: 'post' as const,
       handler(html: string, ctx: { filename: string }) {
-        const clean = (ctx?.filename || '').replace(/\\/g, '/');
-        const rootIdx = clean.lastIndexOf('/pg-memory/');
-        let rel: string;
-        if (rootIdx >= 0) rel = '/' + clean.slice(rootIdx + '/pg-memory/'.length);
-        else if (clean.endsWith('/index.html')) {
-          if (clean.endsWith('/rank/index.html')) rel = '/rank/index.html';
-          else if (clean.endsWith('/stats/index.html')) rel = '/stats/index.html';
-          else rel = '/index.html';
-        } else return html;
-        return playgroundHtmlTransform(html, rel, { filename: clean });
+        if (!ctx?.filename) return html;
+        const relPath = relative(rootDir, ctx.filename).replace(/\\/g, '/');
+        if (relPath.startsWith('..') || relPath.startsWith('/')) return html;
+        return playgroundHtmlTransform(html, '/' + relPath, { filename: ctx.filename });
       },
     },
     closeBundle() {

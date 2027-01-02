@@ -94,7 +94,7 @@ if (VALIDATE) {
       let url;
       try { url = new URL(loc); } catch { dead.push(`${file}: 非法 URL ${loc}`); continue; }
       // 只校验本站域名，外链跳过
-      if (!/memoryduel\.com$/.test(url.hostname)) continue;
+      if (!/memoryduel\.com$|(^|\.)duelfolk\.com$/.test(url.hostname)) continue;
       const cand = locToCandidate(url.pathname.replace(/^\//, ''));
       checked++;
       if (!(await exists(resolve(distDir, cand)))) {
